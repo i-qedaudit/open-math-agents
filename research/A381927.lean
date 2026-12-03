@@ -217,6 +217,15 @@ private theorem rough_rest {p b q m u : ℕ} (hq : p ≤ q)
   have ne : z ≠ q := fun eq => nd (eq ▸ dz)
   exact gap ⟨z,short⟩ prime (by dsimp; omega)
 
+/-- Positive divisors enumerated by a transparent finite computation. -/
+def factorChoices (r : ℕ) : List ℕ :=
+  (List.range (r+1)).filter fun f => decide (0 < f ∧ f ∣ r)
+
+private theorem mem_factorChoices {f r : ℕ} (hf : 0 < f) (hd : f ∣ r) (hr : r ≠ 0) :
+    f ∈ factorChoices r := by
+  have bound := Nat.le_of_dvd (Nat.pos_of_ne_zero hr) hd
+  exact List.mem_filter.mpr ⟨List.mem_range.mpr (by omega), decide_eq_true ⟨hf,hd⟩⟩
+
 private theorem fold_min_le {x cap : ℕ} {xs : List ℕ} (hx : x ∈ xs) :
     xs.foldr min cap ≤ x := by
   induction xs with
@@ -231,7 +240,7 @@ prime factor below the first member of ps. An exhausted list gives 1. -/
 def cofactorBound (cap : ℕ) : List ℕ → ℕ → ℕ
   | [], _ => 1
   | p :: ps, r => if r = 1 then 1 else
-    ((r.divisors.sort.filter (fun f => decide (2 ≤ f))).map
+    (((factorChoices r).filter (fun f => decide (2 ≤ f))).map
       (fun f => p ^ (f-1) * cofactorBound cap ps (r / f))).foldr min cap
 
 theorem cofactorBound_le (cap : ℕ) (ps : List ℕ) (m : ℕ) (hm : 0 < m)
@@ -263,8 +272,8 @@ theorem cofactorBound_le (cap : ℕ) (ps : List ℕ) (m : ℕ) (hm : 0 < m)
     have tauPos : tau m ≠ 0 := by
       change m.divisors.card ≠ 0
       exact Finset.card_ne_zero.mpr ⟨m,Nat.mem_divisors_self _ hm.ne'⟩
-    have mem : e+1 ∈ ((tau m).divisors.sort.filter (fun f => decide (2 ≤ f))) := by
-      exact List.mem_filter.mpr ⟨(Finset.mem_sort _).mpr (Nat.mem_divisors.mpr ⟨td,tauPos⟩),
+    have mem : e+1 ∈ ((factorChoices (tau m)).filter (fun f => decide (2 ≤ f))) := by
+      exact List.mem_filter.mpr ⟨mem_factorChoices (by omega) td tauPos,
         decide_eq_true (by omega)⟩
     rw [cofactorBound, if_neg one]
     refine (fold_min_le (List.mem_map_of_mem mem)).trans ?_
@@ -329,13 +338,26 @@ theorem hits_cut (ds : List ℕ) {p e m budget : ℕ} (hp : p.Prime) (hm : 0 < m
       · simp only [hits]; split <;> omega
       · exact ih
 
+/-- Only exponents whose prime power can fit inside the remaining budget
+need to be considered. -/
+def exponentChoices (r budget : ℕ) : List ℕ :=
+  (List.range (min r (budget.log2+1) + 1)).filter fun f => decide (0 < f ∧ f ∣ r)
+
+private theorem exponentChoice_mem {e r budget p : ℕ} (hr : 0 < r) (dvd : e+1 ∣ r)
+    (hp : 2 ≤ p) (power : p^e ≤ budget) : e+1 ∈ exponentChoices r budget := by
+  have e2 : 2^e ≤ budget := (Nat.pow_le_pow_left hp e).trans power
+  have bpos : budget ≠ 0 := by have := pow_pos (by decide : 0 < (2:ℕ)) e; omega
+  have elog : e ≤ budget.log2 := (Nat.le_log2 bpos).mpr e2
+  have er := Nat.le_of_dvd hr dvd
+  exact List.mem_filter.mpr ⟨List.mem_range.mpr (by omega), decide_eq_true ⟨by omega,dvd⟩⟩
+
 def reject (h : ℕ) (lower : List ℕ → ℕ → ℕ) : List ℕ → ℕ → ℕ → List ℕ → Bool
   | [], r, budget, ds =>
     decide (ds.length < h ∨ budget < lower [] r ∨ r = 1 ∧ hits 1 ds < h)
   | p :: ps, r, budget, ds =>
     if ds.length < h ∨ budget < lower (p::ps) r then true
     else if r = 1 then decide (hits 1 ds < h)
-    else r.divisors.sort.all fun f =>
+    else (exponentChoices r budget).all fun f =>
       let a := p^(f-1)
       if budget < a then true else
         reject h lower ps (r/f) (budget/a) (cut p (f-1) (budget/a) (r/f) ds)
@@ -382,15 +404,298 @@ theorem reject_sound (h : ℕ) (lower : List ℕ → ℕ → ℕ)
         have ru := rough_rest (le_refl p) rough ue' free gap
         have qdiv : tau m/(e+1) = tau u := by rw [eqT,Nat.mul_div_cancel_left _ (by omega)]
         have tp : tau m ≠ 0 := Finset.card_ne_zero.mpr ⟨m,Nat.mem_divisors_self _ hm.ne'⟩
-        have fm : e+1 ∈ (tau m).divisors.sort := (Finset.mem_sort _).mpr
-          (Nat.mem_divisors.mpr ⟨⟨_,eqT⟩,tp⟩)
-        have sub := List.all_eq_true.mp cert _ fm
         have powpos : 0 < p^e := pow_pos prime.pos _
         have powle : p^e ≤ budget := (Nat.le_mul_of_pos_right _ ue).trans (eqP.le.trans small)
+        have fm : e+1 ∈ exponentChoices (tau m) budget :=
+          exponentChoice_mem (Nat.pos_of_ne_zero tp) ⟨_,eqT⟩ prime.two_le powle
+        have sub := List.all_eq_true.mp cert _ fm
         have usmall : u ≤ budget/p^e := (Nat.le_div_iff_mul_le powpos).mpr
           (by simpa only [Nat.mul_comm] using eqP.le.trans small)
         simp only [Nat.add_sub_cancel, qdiv, if_neg (Nat.not_lt.mpr powle)] at sub
         have upper := ih u (budget/p^e) _ ue usmall tailGood ru sub
         exact eqP ▸ (hits_cut ds prime ue usmall free).trans_lt upper
+
+open Finset
+/-- Sum of q-1 over prime factors of n, counted with multiplicity. -/
+def divisorCost (n : ℕ) : ℕ := (n.primeFactorsList.map (fun q => q-1)).sum
+
+private theorem cost_list (xs : List ℕ) (h : ∀ q ∈ xs, 0 < q) :
+    (xs.map (fun q => q-1)).sum + 1 ≤ xs.prod := by
+  induction xs with
+  | nil => simp
+  | cons q xs ih =>
+    have qp := h q (by simp)
+    have step := ih (fun v hv => h v (by simp [hv]))
+    let a := (xs.map (fun q => q-1)).sum
+    have m : a ≤ q*a := Nat.le_mul_of_pos_left _ qp
+    simp only [List.map_cons,List.sum_cons,List.prod_cons]
+    change q-1+a+1 ≤ q*xs.prod
+    calc
+      q-1+a+1 = q+a := by omega
+      _ ≤ q*(a+1) := by simpa only [Nat.mul_add,Nat.mul_one,Nat.add_comm] using Nat.add_le_add_left m q
+      _ ≤ q*xs.prod := Nat.mul_le_mul_left _ step
+
+theorem divisorCost_succ_le {n : ℕ} (hn : n ≠ 0) : divisorCost n + 1 ≤ n := by
+  simpa only [divisorCost, Nat.prod_primeFactorsList hn] using
+    cost_list n.primeFactorsList (fun q h => (Nat.prime_of_mem_primeFactorsList h).pos)
+
+theorem divisorCost_mul {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0) :
+    divisorCost (m*n) = divisorCost m + divisorCost n := by
+  unfold divisorCost
+  rw [((Nat.perm_primeFactorsList_mul hm hn).map (fun q => q-1)).sum_eq,
+    List.map_append, List.sum_append]
+
+private theorem cost_product (s : Finset ℕ) (f : ℕ → ℕ) (pos : ∀ p ∈ s, 0 < f p) :
+    divisorCost (∏ p ∈ s, f p) = ∑ p ∈ s, divisorCost (f p) := by
+  induction s using Finset.induction_on with
+  | empty => simp [divisorCost]
+  | @insert a s ha ih =>
+    have hp := pos a (by simp)
+    have tail : ∀ p ∈ s, 0 < f p := fun p h => pos p (by simp [h])
+    rw [Finset.prod_insert ha, Finset.sum_insert ha,
+      divisorCost_mul hp.ne' (Finset.prod_pos tail).ne', ih tail]
+
+theorem rough_cost_le {p m : ℕ} (hp : 0 < p) (hm : 0 < m) (rough : Rough p m) :
+    p ^ divisorCost (tau m) ≤ m := by
+  have c : divisorCost (tau m) ≤ ∑ q ∈ m.primeFactors, m.factorization q := by
+    rw [tau_eq m hm.ne', factorTau, cost_product _ _ (fun q _ => Nat.succ_pos _)]
+    apply Finset.sum_le_sum
+    intro q _
+    change divisorCost (m.factorization q + 1) ≤ m.factorization q
+    have := divisorCost_succ_le (n := m.factorization q + 1) (by omega)
+    omega
+  calc
+    p^divisorCost (tau m) ≤ p^(∑ q ∈ m.primeFactors, m.factorization q) :=
+      Nat.pow_le_pow_right hp c
+    _ = ∏ q ∈ m.primeFactors, p ^ m.factorization q := (Finset.prod_pow_eq_pow_sum _ _ _).symm
+    _ ≤ ∏ q ∈ m.primeFactors, q ^ m.factorization q := by
+      apply Finset.prod_le_prod'
+      intro q hq
+      have info := Nat.mem_primeFactors.mp hq
+      exact Nat.pow_le_pow_left (rough q info.1 info.2.1) _
+    _ = m := (Nat.prod_primeFactors_pow_factorization hm.ne').symm
+
+/-- A rough number with r divisors is at least r^a whenever every prime
+factor is at least 2^a. -/
+theorem rough_count_pow {a m : ℕ} (hm : 0 < m) (rough : Rough (2^a) m) :
+    (tau m)^a ≤ m := by
+  rw [tau_eq m hm.ne', factorTau, ←Finset.prod_pow]
+  conv_rhs => rw [Nat.prod_primeFactors_pow_factorization hm.ne']
+  apply Finset.prod_le_prod'
+  intro q hq
+  have info := Nat.mem_primeFactors.mp hq
+  have e2 : m.factorization q + 1 ≤ 2^(m.factorization q) := Nat.lt_two_pow_self
+  calc
+    (m.factorization q + 1)^a ≤ (2^(m.factorization q))^a := Nat.pow_le_pow_left e2 _
+    _ = (2^a)^(m.factorization q) := by rw [←pow_mul, Nat.mul_comm, pow_mul]
+    _ ≤ q^(m.factorization q) := Nat.pow_le_pow_left (rough q info.1 info.2.1) _
+
+/-- Three elementary lower bounds. Capping the cost exponent at 50
+keeps the numerical calculation bounded at the two record sizes. -/
+def elementaryBound : List ℕ → ℕ → ℕ
+  | [], _ => 1
+  | p :: _, r => max (p ^ min 50 (divisorCost r))
+      (max (r ^ p.log2) (r^4 / 19680))
+
+theorem elementaryBound_le (ps : List ℕ) (m : ℕ) (hm : 0 < m)
+    (valid : GoodSteps ps) (rough : Rough (ps.headD 0) m) :
+    elementaryBound ps (tau m) ≤ m := by
+  cases ps with
+  | nil => exact hm
+  | cons p ps =>
+    have hp := valid.1
+    have r : Rough p m := rough
+    have rlog : Rough (2 ^ p.log2) m := by
+      intro q pq dq
+      rw [Nat.log2_eq_log_two]
+      exact (Nat.pow_log_le_self 2 hp.ne_zero).trans (r q pq dq)
+    apply max_le
+    · exact (Nat.pow_le_pow_right hp.pos (min_le_right _ _)).trans (rough_cost_le hp.pos hm r)
+    · exact max_le (rough_count_pow hm rlog) (Nat.div_le_of_le_mul (tau_fourth_le hm.ne'))
+
+def checkPrimes : List ℕ → Bool
+  | [] => true
+  | p :: ps => decide p.Prime &&
+      (List.range (ps.headD 0)).all (fun z => decide (z ≤ p ∨ ¬z.Prime)) && checkPrimes ps
+
+theorem goodSteps_of_check (ps : List ℕ) (h : checkPrimes ps = true) : GoodSteps ps := by
+  induction ps with
+  | nil => trivial
+  | cons p ps ih =>
+    simp only [checkPrimes,Bool.and_eq_true,decide_eq_true_eq] at h
+    refine ⟨h.1.1, ?_, ih h.2⟩
+    intro z zp large
+    have v := of_decide_eq_true (List.all_eq_true.mp h.1.2 z (List.mem_range.mpr z.isLt))
+    exact v.elim (fun le => (Nat.not_lt_of_ge le) large) (fun no => no zp)
+
+theorem hits_length (k : ℕ) (ds : List ℕ) :
+    hits k ds = (ds.filter (fun d => decide (d ∣ k))).length := by
+  induction ds with
+  | nil => rfl
+  | cons d ds ih =>
+    by_cases h : d ∣ k <;> simp [hits, h, ih]
+
+theorem count_le_bucket {k : ℕ} (hk : 0 < k) (ds : List ℕ)
+    (cover : ∀ d, 0 < d → factorSigma d = tau k → d ∈ ds) : cnt k ≤ hits k ds := by
+  rw [hits_length]
+  refine (Finset.card_le_card ?_).trans
+    (List.toFinset_card_le (l := ds.filter (fun d => decide (d ∣ k))))
+  intro d hd
+  rcases Finset.mem_filter.mp hd with ⟨mem, eq⟩
+  have dvd := (Nat.mem_divisors.mp mem).1
+  have pos := Nat.pos_of_dvd_of_pos dvd hk
+  exact List.mem_toFinset.mpr (List.mem_filter.mpr
+    ⟨cover d pos ((sigma_eq d pos.ne').symm.trans eq), decide_eq_true dvd⟩)
+
+theorem tau_cap {k B T : ℕ} (hk : 0 < k) (small : k ≤ B)
+    (cap : 19680 * B < (T+1)^4) : tau k ≤ T := by
+  by_contra! larger
+  have below := (tau_fourth_le hk.ne').trans (Nat.mul_le_mul_left 19680 small)
+  have above := Nat.pow_le_pow_left (show T+1 ≤ tau k by omega) 4
+  omega
+
+/-- A certificate for all divisor counts up to T certifies the whole interval. -/
+theorem below_from_tables {h B T : ℕ} (ps : List ℕ) (bucket : ℕ → List ℕ)
+    (lower : List ℕ → ℕ → ℕ)
+    (cap : 19680 * B < (T+1)^4)
+    (low : ∀ ps m, 0 < m → GoodSteps ps → Rough (ps.headD 0) m →
+      lower ps (tau m) ≤ m)
+    (valid : GoodSteps ps) (start : ps.headD 0 ≤ 2)
+    (covers : ∀ d, 0 < d → d ≤ T → factorSigma d ≤ T → d ∈ bucket (factorSigma d))
+    (checked : ∀ t, t ≤ T → reject h lower ps t B (bucket t) = true) :
+    ∀ k, 0 < k → k ≤ B → cnt k < h := by
+  intro k pos small
+  have bound := tau_cap pos small cap
+  have upper := reject_sound h lower low ps k B (bucket (tau k)) pos small valid
+    (fun _ pq _ => start.trans pq.two_le) (checked _ bound)
+  apply (count_le_bucket pos _ ?_).trans_lt upper
+  intro d hd eq
+  have ds := (divisor_le_sigma d hd.ne').trans_eq (sigma_eq d hd.ne')
+  simpa only [eq] using covers d hd (ds.trans (eq.le.trans bound)) (eq.le.trans bound)
+
+theorem first_repeated_of_checks (below : ∀ k, 0 < k → k ≤ 19804679294399 → cnt k < 15) :
+    term 15 = 19804679294400 ∧ term 16 = 19804679294400 :=
+  repeated_at (by decide) (by rw [first_exact]) (fun k hk h => below k hk (by omega))
+
+theorem second_repeated_of_checks (below : ∀ k, 0 < k → k ≤ 353663292074399 → cnt k < 19) :
+    term 19 = 353663292074400 ∧ term 20 = 353663292074400 :=
+  repeated_at (by decide) (by rw [second_exact]) (fun k hk h => below k hk (by omega))
+
+/-- Contribution of a divisor and its paired quotient, counting a square root once. -/
+def pairWeight (n e : ℕ) : ℕ :=
+  if e ∣ n ∧ e ≤ n/e then e + (if e < n/e then n/e else 0) else 0
+
+def pairedSum (n : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | q+1 => pairedSum n q + pairWeight n q
+
+private theorem pairedSum_range (n q : ℕ) :
+    pairedSum n q = ∑ e ∈ Finset.range q, pairWeight n e := by
+  induction q with
+  | zero => simp [pairedSum]
+  | succ q ih => simp only [pairedSum, Finset.sum_range_succ, ih]
+
+theorem pairedSum_eq_sigma {n width : ℕ} (hn : 0 < n) (cap : n < width^2) :
+    pairedSum n width = sigma n := by
+  have support (e : ℕ) (nz : pairWeight n e ≠ 0) :
+      e ∈ Finset.range width ∧ e ∈ n.divisors := by
+    by_cases good : e ∣ n ∧ e ≤ n/e
+    · have square := (Nat.mul_le_mul_right e good.2).trans_eq (Nat.div_mul_cancel good.1)
+      have small : e < width := by
+        by_contra! opposite
+        have bad := (Nat.mul_le_mul opposite opposite).trans square
+        exact (not_lt_of_ge bad) (by simpa only [pow_two] using cap)
+      exact ⟨Finset.mem_range.mpr small, Nat.mem_divisors.mpr ⟨good.1,hn.ne'⟩⟩
+    · simp [pairWeight,good] at nz
+  rw [pairedSum_range]
+  let A := Finset.range width
+  let D := n.divisors
+  have same : ∑ e ∈ A, pairWeight n e = ∑ e ∈ D, pairWeight n e := by
+    calc
+      ∑ e ∈ A, pairWeight n e = ∑ e ∈ A ∩ D, pairWeight n e := by
+        symm
+        apply Finset.sum_subset Finset.inter_subset_left
+        intro e _ outside
+        by_contra nz
+        exact outside (Finset.mem_inter.mpr (support e nz))
+      _ = ∑ e ∈ D, pairWeight n e := by
+        apply Finset.sum_subset Finset.inter_subset_right
+        intro e _ outside
+        by_contra nz
+        exact outside (Finset.mem_inter.mpr (support e nz))
+  change ∑ e ∈ A, pairWeight n e = sigma n
+  rw [same]
+  let low := fun e : ℕ => if e ≤ n/e then e else 0
+  let high := fun e : ℕ => if n/e < e then e else 0
+  have splitPair : ∑ e ∈ D, pairWeight n e =
+      (∑ e ∈ D, low e) + (∑ e ∈ D, high (n/e)) := by
+    rw [←Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro e he
+    have dvd := (Nat.mem_divisors.mp he).1
+    have inv := Nat.div_div_self dvd hn.ne'
+    by_cases left : e ≤ n/e
+    · simp [pairWeight, low, high, dvd, left, inv]
+    · have strict : ¬e < n/e := fun h => left h.le
+      simp [pairWeight, low, high, dvd, left, strict, inv]
+  rw [splitPair]
+  change (∑ e ∈ n.divisors, low e) + (∑ e ∈ n.divisors, high (n/e)) = _
+  rw [Nat.sum_div_divisors, ←Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro e _
+  by_cases left : e ≤ n/e
+  · simp [low, left, not_lt_of_ge left]
+  · simp [low, left, Nat.lt_of_not_ge left]
+
+/-- A finite list covers the entire sigma fiber if it covers all positive
+integers through `t`, since each positive integer is at most its divisor sum. -/
+theorem exclude_fiber {B h t width : ℕ} (ps ds : List ℕ)
+    (valid : GoodSteps ps) (start : ps.headD 0 ≤ 2)
+    (wide : t < width^2) (cover : (List.range (t+1)).all
+      (fun d => decide (d = 0 ∨ pairedSum d width ≠ t ∨ d ∈ ds)) = true)
+    (checked : reject h elementaryBound ps t B ds = true)
+    {k : ℕ} (pos : 0 < k) (small : k ≤ B) (fiber : tau k = t) : cnt k < h := by
+  have neg := reject_sound h elementaryBound elementaryBound_le ps k B ds pos small valid
+    (fun _ pq _ => start.trans pq.two_le) (fiber ▸ checked)
+  apply (count_le_bucket pos ds ?_).trans_lt neg
+  intro d hd eq
+  have sig : factorSigma d = t := eq.trans fiber
+  have bound := (divisor_le_sigma d hd.ne').trans_eq ((sigma_eq d hd.ne').trans sig)
+  have pair := (pairedSum_eq_sigma hd (bound.trans_lt wide)).trans ((sigma_eq d hd.ne').trans sig)
+  have test := List.all_eq_true.mp cover d (List.mem_range.mpr (by omega))
+  exact ((of_decide_eq_true test).resolve_left hd.ne').resolve_left (not_not_intro pair)
+
+section CheckedFibers
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+private def recordPrimes : List ℕ :=
+  [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293]
+
+private theorem validRecordPrimes : GoodSteps recordPrimes :=
+  goodSteps_of_check _ (by decide +kernel)
+
+private def fiber720 : List ℕ :=
+  [264, 270, 280, 354, 376, 406, 418, 435, 459, 478, 537, 623, 649, 667, 719]
+
+/-- No positive integer below the first repeated term with exactly 720 divisors
+can reach the threshold 15. -/
+theorem below_first_of_tau_720 {k : ℕ} (pos : 0 < k) (small : k < 19804679294400)
+    (fiber : tau k = 720) : cnt k < 15 := by
+  apply exclude_fiber (width := 27) (B := 19804679294399) recordPrimes fiber720
+    validRecordPrimes (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) pos (by omega) fiber
+
+private def fiber2736 : List ℕ :=
+  [1110, 1362, 1510, 1582, 1617, 1695, 1702, 1822, 1887, 2035, 2049, 2303, 2497, 2567, 2599, 2627]
+
+/-- No positive integer below the first repeated term with exactly 2736 divisors
+can reach the threshold 15. -/
+theorem below_first_of_tau_2736 {k : ℕ} (pos : 0 < k) (small : k < 19804679294400)
+    (fiber : tau k = 2736) : cnt k < 15 := by
+  apply exclude_fiber (width := 53) (B := 19804679294399) recordPrimes fiber2736
+    validRecordPrimes (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) pos (by omega) fiber
+
+end CheckedFibers
 
 end A381927Records

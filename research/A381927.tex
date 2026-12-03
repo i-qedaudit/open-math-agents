@@ -187,9 +187,11 @@ python3 A381927_records.py 120000000 1
 python3 A381927_records.py 1000000000000 7
 python3 A381927_records.py 1000000000000000 12
 \end{verbatim}
-The accompanying Lean file uses the catalog's definition of \(C\) and
-checks the two exact counts, including the displayed witness lists. It also proves the fourth-power bound and the soundness of the exponent search from a valid cofactor bound.
-The two standalone programs check the finite exclusions used for minimality.
+The Lean file imports the catalog's definition of \(C\). Lean's kernel verifies
+the two exact counts and proves the fourth-power bound, the cofactor bounds
+and the soundness of the exponent search. It also verifies that every
+positive \(k<K\) with 720 or 2736 divisors satisfies \(C(k)<15\).
+The two standalone programs check the full ranges used for minimality.
 
 \paragraph{Source and scope.}
 The strict-increase statement is the second conjecture in Felix Huber's
