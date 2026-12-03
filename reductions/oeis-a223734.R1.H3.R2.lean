@@ -25,6 +25,11 @@ other binary case the class number is at most 12. For n=3 mod 8
 the analogous bound on h(-n) is 6. The order table cuts the finite
 verification off at floor(58843/4)=14710.
 
+The genus comparison for the one-representation sibling A223732 appears
+in desk note 1051382 by @loisperrigon and our earlier A223732 reduction
+in PR 187689. Its bound h(-4n)≤8p gives 24 for three representations.
+Here the power of two yields 20 and hence the finite cutoff 14710.
+
 Gauss's formula: Paul Pollack, Not Always Buried Deep, (4.37),
 https://www.pollack-math.net/NABDofficial.pdf .
 Primitive binary count: J. Müller, Elementary Number Theory, Theorem 6.5,
