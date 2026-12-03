@@ -1,0 +1,431 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!55!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{The longest induced path in a \(13\times n\) grid}
+\author{\texttt{i-qedaudit}}
+\date{December 3, 2026}
+\hypersetup{pdftitle={The longest induced path in a 13 by n grid},pdfauthor={i-qedaudit}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For all \(n\ge7\), a longest induced path of \(P_{13}\mathbin{\square}P_n\)
+has \(8n+4\) vertices when \(n\bmod6\in\{0,4,5\}\) and \(8n+3\) vertices
+otherwise. Two finite-state computations give independent upper bounds.
+Six explicit families of paths attain the formula.
+\end{abstract}
+
+Let \(T(m,n)\) count the vertices in a longest induced path of the grid on
+\(m\) rows and \(n\) columns with orthogonal adjacency. A single vertex is
+a path. This is \href{https://oeis.org/A360917}{OEIS A360917}.
+Blondin Mass\'e and Goupil gave strip formulas \cite{bmg}.
+Niu determined \(T(m,n)\) for all heights up to 12 and identified height
+13 as a next case \cite[Sections 3, 4 and 8]{niu}.
+
+\begin{theorem}\label{thm:main}
+For \(n=1,\ldots,6\), the values of \(T(13,n)\) are \(13,20,28,36,43,51\).
+For all \(n\ge7\),
+\[
+ T(13,n)=8n+3+\boldsymbol{1}_{\,n\bmod6\in\{0,4,5\}}.
+\]
+The least eventual period of \(T(13,n)-8n\) is six. The recurrence
+\(T(13,n+6)=T(13,n)+48\) starts at \(n=7\).
+\end{theorem}
+
+\section{A cell transfer}
+Read the rectangle one column at a time, going from bottom to top.
+At each cut the frontier holds the last processed position of each row.
+The selected part of a successful prefix is a forest of paths.
+Mark each frontier position as vacant, saturated (occupied with degree
+two), or live (occupied with degree zero or one). Record the degree of each
+live vertex and the partition of the live vertices into components.
+Assign labels in order of first occurrence from bottom to top.
+The initial state \(e\) has an empty frontier. A separate state \(D\)
+records a finished nonempty path.
+
+A vacant choice discards the old frontier entry in the current row.
+An occupied choice adds edges to \emph{all} selected earlier neighbors.
+These can only be the cell to the left and, above row zero, the cell
+immediately below. Reject contact with a saturated vertex, or with two
+vertices of the same component. Otherwise create a singleton, extend one
+component, or join two distinct components. Update the degrees and overwrite
+the current row. If a component has lost all live vertices, it can never
+meet a future selection. In this case keep the transition only if that
+component is the sole one, and enter \(D\). From \(D\) only vacant
+choices are allowed. The weights of the two choices are zero and one.
+
+Prune an additional class of impossible states. If \(c\) components remain,
+let \(l\) count their live frontier vertices. Count the just-processed cell
+twice if it is isolated and below the top row. Reject the state if
+\(2c-l>2\). Each path component, including a singleton, has two unused
+degree slots, by \(\sum_v(2-\deg v)=2\). Each live vertex has at most
+one eligible future edge, except at the indicated corner where a degree-zero
+vertex can have two. At most \(l\) slots on the existing vertices can ever
+be filled. A finished path has only two unused slots in total.
+
+\begin{lemma}\label{lem:scan}
+The greatest weight starting at \(e\), over \(n\) columns, and ending in
+a live one-component state or \(D\) is \(T(13,n)\).
+\end{lemma}
+\begin{proof}
+The new edges are precisely those forced by the new square. The permitted
+joins preserve acyclicity and maximum degree two. A saturated vertex can
+never accept another edge, so forgetting its component label loses no
+possible continuation. Every accepted selection is connected, nonempty and
+acyclic, with maximum degree two. Conversely the choices of any induced
+path satisfy every join and pruning test. Once its last live vertex has
+disappeared, every remaining choice is vacant.
+\end{proof}
+
+\section{Certifying all lengths}
+Let \(v_0\) be zero on accepting states and \(-\infty\) elsewhere. The
+operator \(F\) takes the maximum of transition weight plus continuation
+value over one complete column. Put \(v_n=F^nv_0\).
+Then \(T(13,n)=v_n(e)\). The operator is monotone and commutes with adding
+a constant to every entry, with \(-\infty+c=-\infty\).
+
+\begin{lemma}\label{lem:cert}
+Suppose \(v_{a+p}\le v_a+c\), \(b\le v_a\), and \(F^pb\ge b+c\),
+all entrywise. Let \(E\) be a monotone scalar observation commuting with
+constant shifts. If \(E(F^rb)=E(v_{a+r})\), then
+\(E(v_{a+r+kp})=E(v_{a+r})+kc\) for all \(k\ge0\).
+\end{lemma}
+\begin{proof}
+Induction gives \(F^{kp}v_a\le v_a+kc\) and \(F^{kp}b\ge b+kc\).
+Apply \(F^r\) and \(E\) to the bounds, using \(b\le v_a\). The two
+scalar endpoints agree.
+\end{proof}
+
+\begin{proposition}
+The cell transfer has \(546\,374\) reachable states at a column boundary.
+At \(a=48\), \(v_{54}\le v_{48}+48\). Of the \(472\,447\) finite
+entries in \(v_{48}\), dropping one gives \(b\) with \(F^6b\ge b+48\).
+At \(e\) the vectors \(F^rb\) and \(v_{48+r}\) agree for \(r=0,\ldots,5\)
+with values \(388,395,403,411,420,428\).
+\end{proposition}
+\begin{proof}[Finite verification]
+The C++ cell verifier closes the reachable set from \(e\) with at most two
+arcs per state and one layer per row. Maximizing backwards through 13 layers
+applies \(F\). The comparison includes every coordinate, including those
+at \(-\infty\). To obtain \(b\), start at \(v_a\) and drop each finite
+entry \(s\) with \((F^6b)(s)<b(s)+48\) until a full comparison drops
+none. Direct inspection then gives the six scalar equalities.
+The reproduction commands appear below.
+\end{proof}
+
+Lemma~\ref{lem:cert} gives the recurrence from \(n=48\).
+The finite values through 53 give the initial values of
+Theorem~\ref{thm:main} and extend the recurrence to \(n=7\).
+It fails at \(n=6\), where \(100-51=49\). The cyclic pattern of three
+high corrections followed by three low corrections has least period six.
+
+\section{An independent whole-column computation}
+At a complete-column boundary each occupied vertex can acquire at most
+one future neighbor. Store the occupied mask \(A\), the available rows
+(those of degree less than two), and their partition into components.
+Propose an entire next mask \(B\). Each vertical run of \(B\) is a path.
+Each row of \(A\cap B\) joins a run to an old component. A union--find
+detects cycles, including a second join between already connected pieces.
+Reject a contact at an unavailable old row or at a new row having two
+vertical neighbors. When \(B\ne0\), each old component must contact \(B\)
+or it will be disconnected forever. The contact mask and the vertical
+neighbors determine the new available rows. Handle a component without
+an available row as in the cell scan. For \(B=0\), an empty prefix may
+stay empty and a sole old component may finish.
+
+Contracting each old component and each new run shows that the joins
+test exactly the cycles and components of the union. The degrees are
+checked locally. This represents the same induced-path problem with
+\(331\,510\) reachable boundary states and \(27\,195\,479\) arcs.
+The second verifier maximizes \emph{forward} from the empty initial
+prefix. Its observation \(E\) is the maximum over accepting states.
+It finds an upper certificate at \(a=49\). Removing \(1\,081\) entries
+gives a lower support of size \(330\,429\). All six observations agree
+from 49. It also compares the formula with each of the first 96 lengths.
+As a separate regression check, the cell verifier reproduces all 744
+values for heights 1 through 12 and lengths 1 through 62 from Tables
+1--3 of \cite{niu}.
+
+\section{Explicit paths}
+In a column word, a 13-bit mask specifies the selected rows, with row
+zero at the least significant bit. For each residue we give words
+\(L,B,R\) such that \(LB^kR\) attains the bound for all \(k\ge0\).
+Each \(B\) has six columns and 48 cells. In residue order \(0,\ldots,5\),
+the base widths \(\lvert L\rvert+\lvert R\rvert\) are \(12,19,26,33,16,23\).
+The file \texttt{A360917Witness.lean} gives all masks and optimal words
+for lengths 1 through 32.
+
+\begin{lemma}\label{lem:seam}
+Let two prefixes induce path forests with each component having a live
+vertex in the last column. Record, in row order, vacancy, saturation, and
+the degrees and component labels of live vertices. If these records agree,
+then appending any common suffix gives an induced path in one case exactly
+when it does in the other.
+\end{lemma}
+\begin{proof}
+Occupancy determines the seam edges. A contact can only be added at a
+live vertex. The suffix and the seam determine the degrees in the suffix.
+Contract each prefix component to one vertex, retaining all seam edges
+with multiplicity. Contracting trees preserves connectivity and acyclicity:
+each contraction reduces the vertex and edge counts equally and leaves the
+number of connected components unchanged. The recorded live-row partition
+determines the contracted multigraph whenever the degree test passes.
+The two resulting graphs therefore agree on the path criterion.
+\end{proof}
+
+The Python verifier constructs the ordinary grid graphs of \(L\), \(LB\)
+and \(LR\). It checks that the signatures of \(L\) and \(LB\) match
+and that \(LR\) is a path of the claimed area. Lemma~\ref{lem:seam} now
+allows substitution of \(LB\) for \(L\) before every suffix. The six
+families prove the lower bound at all large widths, and the 32 short
+constructions cover the rest.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{2.6mm}
+\begin{picture}(18,13)
+\color{black!8}
+\put(0,0){\line(0,1){13}}
+\put(1,0){\line(0,1){13}}
+\put(2,0){\line(0,1){13}}
+\put(3,0){\line(0,1){13}}
+\put(4,0){\line(0,1){13}}
+\put(5,0){\line(0,1){13}}
+\put(6,0){\line(0,1){13}}
+\put(7,0){\line(0,1){13}}
+\put(8,0){\line(0,1){13}}
+\put(9,0){\line(0,1){13}}
+\put(10,0){\line(0,1){13}}
+\put(11,0){\line(0,1){13}}
+\put(12,0){\line(0,1){13}}
+\put(13,0){\line(0,1){13}}
+\put(14,0){\line(0,1){13}}
+\put(15,0){\line(0,1){13}}
+\put(16,0){\line(0,1){13}}
+\put(17,0){\line(0,1){13}}
+\put(18,0){\line(0,1){13}}
+\put(0,0){\line(1,0){18}}
+\put(0,1){\line(1,0){18}}
+\put(0,2){\line(1,0){18}}
+\put(0,3){\line(1,0){18}}
+\put(0,4){\line(1,0){18}}
+\put(0,5){\line(1,0){18}}
+\put(0,6){\line(1,0){18}}
+\put(0,7){\line(1,0){18}}
+\put(0,8){\line(1,0){18}}
+\put(0,9){\line(1,0){18}}
+\put(0,10){\line(1,0){18}}
+\put(0,11){\line(1,0){18}}
+\put(0,12){\line(1,0){18}}
+\put(0,13){\line(1,0){18}}
+\color{black!73}
+\put(0.04,0.04){\rule{2.39mm}{2.39mm}}
+\put(0.04,1.04){\rule{2.39mm}{2.39mm}}
+\put(0.04,2.04){\rule{2.39mm}{2.39mm}}
+\put(0.04,3.04){\rule{2.39mm}{2.39mm}}
+\put(0.04,4.04){\rule{2.39mm}{2.39mm}}
+\put(0.04,6.04){\rule{2.39mm}{2.39mm}}
+\put(0.04,7.04){\rule{2.39mm}{2.39mm}}
+\put(0.04,8.04){\rule{2.39mm}{2.39mm}}
+\put(0.04,10.04){\rule{2.39mm}{2.39mm}}
+\put(0.04,11.04){\rule{2.39mm}{2.39mm}}
+\put(0.04,12.04){\rule{2.39mm}{2.39mm}}
+\color{black!73}
+\put(1.04,0.04){\rule{2.39mm}{2.39mm}}
+\put(1.04,4.04){\rule{2.39mm}{2.39mm}}
+\put(1.04,5.04){\rule{2.39mm}{2.39mm}}
+\put(1.04,8.04){\rule{2.39mm}{2.39mm}}
+\put(1.04,10.04){\rule{2.39mm}{2.39mm}}
+\put(1.04,12.04){\rule{2.39mm}{2.39mm}}
+\color{black!73}
+\put(2.04,0.04){\rule{2.39mm}{2.39mm}}
+\put(2.04,1.04){\rule{2.39mm}{2.39mm}}
+\put(2.04,2.04){\rule{2.39mm}{2.39mm}}
+\put(2.04,3.04){\rule{2.39mm}{2.39mm}}
+\put(2.04,5.04){\rule{2.39mm}{2.39mm}}
+\put(2.04,6.04){\rule{2.39mm}{2.39mm}}
+\put(2.04,8.04){\rule{2.39mm}{2.39mm}}
+\put(2.04,9.04){\rule{2.39mm}{2.39mm}}
+\put(2.04,10.04){\rule{2.39mm}{2.39mm}}
+\put(2.04,12.04){\rule{2.39mm}{2.39mm}}
+\color{black!73}
+\put(3.04,3.04){\rule{2.39mm}{2.39mm}}
+\put(3.04,4.04){\rule{2.39mm}{2.39mm}}
+\put(3.04,6.04){\rule{2.39mm}{2.39mm}}
+\put(3.04,7.04){\rule{2.39mm}{2.39mm}}
+\put(3.04,11.04){\rule{2.39mm}{2.39mm}}
+\put(3.04,12.04){\rule{2.39mm}{2.39mm}}
+\color{black!73}
+\put(4.04,0.04){\rule{2.39mm}{2.39mm}}
+\put(4.04,1.04){\rule{2.39mm}{2.39mm}}
+\put(4.04,2.04){\rule{2.39mm}{2.39mm}}
+\put(4.04,4.04){\rule{2.39mm}{2.39mm}}
+\put(4.04,5.04){\rule{2.39mm}{2.39mm}}
+\put(4.04,7.04){\rule{2.39mm}{2.39mm}}
+\put(4.04,8.04){\rule{2.39mm}{2.39mm}}
+\put(4.04,9.04){\rule{2.39mm}{2.39mm}}
+\put(4.04,11.04){\rule{2.39mm}{2.39mm}}
+\color{black!73}
+\put(5.04,0.04){\rule{2.39mm}{2.39mm}}
+\put(5.04,2.04){\rule{2.39mm}{2.39mm}}
+\put(5.04,3.04){\rule{2.39mm}{2.39mm}}
+\put(5.04,5.04){\rule{2.39mm}{2.39mm}}
+\put(5.04,6.04){\rule{2.39mm}{2.39mm}}
+\put(5.04,9.04){\rule{2.39mm}{2.39mm}}
+\put(5.04,11.04){\rule{2.39mm}{2.39mm}}
+\put(5.04,12.04){\rule{2.39mm}{2.39mm}}
+\color{black!73}
+\put(6.04,0.04){\rule{2.39mm}{2.39mm}}
+\put(6.04,1.04){\rule{2.39mm}{2.39mm}}
+\put(6.04,3.04){\rule{2.39mm}{2.39mm}}
+\put(6.04,4.04){\rule{2.39mm}{2.39mm}}
+\put(6.04,6.04){\rule{2.39mm}{2.39mm}}
+\put(6.04,7.04){\rule{2.39mm}{2.39mm}}
+\put(6.04,9.04){\rule{2.39mm}{2.39mm}}
+\put(6.04,10.04){\rule{2.39mm}{2.39mm}}
+\put(6.04,12.04){\rule{2.39mm}{2.39mm}}
+\color{black!73}
+\put(7.04,1.04){\rule{2.39mm}{2.39mm}}
+\put(7.04,2.04){\rule{2.39mm}{2.39mm}}
+\put(7.04,4.04){\rule{2.39mm}{2.39mm}}
+\put(7.04,5.04){\rule{2.39mm}{2.39mm}}
+\put(7.04,7.04){\rule{2.39mm}{2.39mm}}
+\put(7.04,8.04){\rule{2.39mm}{2.39mm}}
+\put(7.04,10.04){\rule{2.39mm}{2.39mm}}
+\put(7.04,11.04){\rule{2.39mm}{2.39mm}}
+\put(7.04,12.04){\rule{2.39mm}{2.39mm}}
+\color{blue!65!black}
+\put(8.04,2.04){\rule{2.39mm}{2.39mm}}
+\put(8.04,3.04){\rule{2.39mm}{2.39mm}}
+\put(8.04,5.04){\rule{2.39mm}{2.39mm}}
+\put(8.04,6.04){\rule{2.39mm}{2.39mm}}
+\put(8.04,8.04){\rule{2.39mm}{2.39mm}}
+\put(8.04,9.04){\rule{2.39mm}{2.39mm}}
+\color{blue!65!black}
+\put(9.04,3.04){\rule{2.39mm}{2.39mm}}
+\put(9.04,4.04){\rule{2.39mm}{2.39mm}}
+\put(9.04,6.04){\rule{2.39mm}{2.39mm}}
+\put(9.04,7.04){\rule{2.39mm}{2.39mm}}
+\put(9.04,9.04){\rule{2.39mm}{2.39mm}}
+\put(9.04,10.04){\rule{2.39mm}{2.39mm}}
+\put(9.04,11.04){\rule{2.39mm}{2.39mm}}
+\put(9.04,12.04){\rule{2.39mm}{2.39mm}}
+\color{blue!65!black}
+\put(10.04,0.04){\rule{2.39mm}{2.39mm}}
+\put(10.04,1.04){\rule{2.39mm}{2.39mm}}
+\put(10.04,2.04){\rule{2.39mm}{2.39mm}}
+\put(10.04,4.04){\rule{2.39mm}{2.39mm}}
+\put(10.04,5.04){\rule{2.39mm}{2.39mm}}
+\put(10.04,7.04){\rule{2.39mm}{2.39mm}}
+\put(10.04,8.04){\rule{2.39mm}{2.39mm}}
+\put(10.04,12.04){\rule{2.39mm}{2.39mm}}
+\color{blue!65!black}
+\put(11.04,0.04){\rule{2.39mm}{2.39mm}}
+\put(11.04,2.04){\rule{2.39mm}{2.39mm}}
+\put(11.04,3.04){\rule{2.39mm}{2.39mm}}
+\put(11.04,5.04){\rule{2.39mm}{2.39mm}}
+\put(11.04,6.04){\rule{2.39mm}{2.39mm}}
+\put(11.04,8.04){\rule{2.39mm}{2.39mm}}
+\put(11.04,9.04){\rule{2.39mm}{2.39mm}}
+\put(11.04,10.04){\rule{2.39mm}{2.39mm}}
+\put(11.04,12.04){\rule{2.39mm}{2.39mm}}
+\color{blue!65!black}
+\put(12.04,0.04){\rule{2.39mm}{2.39mm}}
+\put(12.04,1.04){\rule{2.39mm}{2.39mm}}
+\put(12.04,3.04){\rule{2.39mm}{2.39mm}}
+\put(12.04,4.04){\rule{2.39mm}{2.39mm}}
+\put(12.04,6.04){\rule{2.39mm}{2.39mm}}
+\put(12.04,7.04){\rule{2.39mm}{2.39mm}}
+\put(12.04,10.04){\rule{2.39mm}{2.39mm}}
+\put(12.04,12.04){\rule{2.39mm}{2.39mm}}
+\color{blue!65!black}
+\put(13.04,1.04){\rule{2.39mm}{2.39mm}}
+\put(13.04,2.04){\rule{2.39mm}{2.39mm}}
+\put(13.04,4.04){\rule{2.39mm}{2.39mm}}
+\put(13.04,5.04){\rule{2.39mm}{2.39mm}}
+\put(13.04,7.04){\rule{2.39mm}{2.39mm}}
+\put(13.04,8.04){\rule{2.39mm}{2.39mm}}
+\put(13.04,10.04){\rule{2.39mm}{2.39mm}}
+\put(13.04,11.04){\rule{2.39mm}{2.39mm}}
+\put(13.04,12.04){\rule{2.39mm}{2.39mm}}
+\color{black!73}
+\put(14.04,2.04){\rule{2.39mm}{2.39mm}}
+\put(14.04,5.04){\rule{2.39mm}{2.39mm}}
+\put(14.04,6.04){\rule{2.39mm}{2.39mm}}
+\put(14.04,8.04){\rule{2.39mm}{2.39mm}}
+\put(14.04,9.04){\rule{2.39mm}{2.39mm}}
+\color{black!73}
+\put(15.04,0.04){\rule{2.39mm}{2.39mm}}
+\put(15.04,1.04){\rule{2.39mm}{2.39mm}}
+\put(15.04,2.04){\rule{2.39mm}{2.39mm}}
+\put(15.04,6.04){\rule{2.39mm}{2.39mm}}
+\put(15.04,7.04){\rule{2.39mm}{2.39mm}}
+\put(15.04,9.04){\rule{2.39mm}{2.39mm}}
+\put(15.04,10.04){\rule{2.39mm}{2.39mm}}
+\put(15.04,11.04){\rule{2.39mm}{2.39mm}}
+\put(15.04,12.04){\rule{2.39mm}{2.39mm}}
+\color{black!73}
+\put(16.04,0.04){\rule{2.39mm}{2.39mm}}
+\put(16.04,3.04){\rule{2.39mm}{2.39mm}}
+\put(16.04,4.04){\rule{2.39mm}{2.39mm}}
+\put(16.04,5.04){\rule{2.39mm}{2.39mm}}
+\put(16.04,7.04){\rule{2.39mm}{2.39mm}}
+\put(16.04,8.04){\rule{2.39mm}{2.39mm}}
+\put(16.04,12.04){\rule{2.39mm}{2.39mm}}
+\color{black!73}
+\put(17.04,0.04){\rule{2.39mm}{2.39mm}}
+\put(17.04,1.04){\rule{2.39mm}{2.39mm}}
+\put(17.04,2.04){\rule{2.39mm}{2.39mm}}
+\put(17.04,3.04){\rule{2.39mm}{2.39mm}}
+\put(17.04,5.04){\rule{2.39mm}{2.39mm}}
+\put(17.04,6.04){\rule{2.39mm}{2.39mm}}
+\put(17.04,8.04){\rule{2.39mm}{2.39mm}}
+\put(17.04,9.04){\rule{2.39mm}{2.39mm}}
+\put(17.04,10.04){\rule{2.39mm}{2.39mm}}
+\put(17.04,11.04){\rule{2.39mm}{2.39mm}}
+\put(17.04,12.04){\rule{2.39mm}{2.39mm}}
+\end{picture}
+\caption{An optimal path in a \(13\times18\) rectangle. The six blue columns form the repeatable block for residue zero. Deleting them gives the base path of width 12.}
+\end{figure}
+
+\section{Reproduction and formal scope}
+Using a C++20 compiler and Python 3, run the following commands from the
+directory containing the companion files.
+\begin{verbatim}
+c++ -O3 -std=c++20 A360917_cells.cpp -o cells
+./cells 13 100 6 48 48
+c++ -O3 -std=c++20 A360917_columns.cpp -o columns
+./columns
+python3 A360917_geometry.py
+\end{verbatim}
+The two final certificates start at 48 and 49, respectively. All finite
+scores are nonnegative, and the verifiers guard the unreachable sentinel
+before adding a weight.
+
+\texttt{A360917.lean} proves Lemma~\ref{lem:cert}, finite maximum
+monotonicity and translation, and the arithmetic induction for the
+formula. \texttt{A360917Witness.lean} gives the explicit attaining words and verifies them in a cell frontier recognizer. Its finite witness equalities are checked by the Lean kernel. The grid interpretation is proved in
+Lemma~\ref{lem:scan}; the two C++ programs carry out the large upper-bound
+enumerations. The Lean modules use Lean 4.33.1 and Mathlib at
+\href{https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474}{\texttt{0df444a360ea}}.
+
+With both source files in the root of a Lake project using that Mathlib
+revision, these commands reproduce the kernel checks.
+\begin{verbatim}
+lake env lean -o A360917.olean A360917.lean
+lake env sh -c 'LEAN_PATH=".:$LEAN_PATH" lean A360917Witness.lean'
+\end{verbatim}
+
+\begin{thebibliography}{9}
+\bibitem{bmg} A. Blondin Mass\'e and A. Goupil,
+\emph{Snake Polyominoes of Maximal Area in a Rectangle}, 2026.
+\href{https://arxiv.org/abs/2606.13155}{arXiv:2606.13155}.
+\bibitem{niu} T. Niu, \emph{The maximum area of a snake polyomino in a
+\(12\times n\) rectangle}, 2026.
+\href{https://arxiv.org/abs/2611.26640}{arXiv:2611.26640}.
+\end{thebibliography}
+\end{document}
