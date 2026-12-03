@@ -1,0 +1,256 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\Qset}{\mathcal Q}
+\DeclareMathOperator{\lpf}{lpf}
+\hypersetup{pdftitle={The least prime factor of OEIS A350340 tends to infinity},pdfauthor={i-qedaudit}}
+\title{The least prime factor of OEIS A350340 tends to infinity}
+\author{\texttt{i-qedaudit}}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(a(n)\) be the least product of \(n\) distinct primes such that no prime in the product
+divides the square of another minus one. We prove \(a(n)^{1/n}\sim n\log n/e\).
+Forcing any fixed prime \(p\ge5\) into the product increases its minimum by a factor
+\(((p-1)/(p-3))^{n+o(n)}\). In particular the least prime factor of \(a(n)\) tends
+to infinity. We determine the factor for any prescribed finite set of compatible primes.
+\end{abstract}
+
+Call a finite set \(S\) of primes \emph{compatible} if \(p\nmid q^2-1\) for all
+\(p,q\in S\). Let \(a(n)\) be the minimum of \(\prod_{p\in T}p\) over compatible
+sets \(T\) of size \(n\). This is the prime-factor characterization of
+\href{https://oeis.org/A350340}{OEIS A350340}. Corneth and Song conjectured
+that \(\lpf(a(n+1))\ge\lpf(a(n))\) for every \(n\). Our result describes the
+limiting behavior without assuming this inequality.
+
+\begin{theorem}\label{main}
+Fix a compatible set \(S\) of primes at least \(5\), possibly empty. For every
+\(n\ge |S|\) there is a compatible \(n\)-element set containing \(S\).
+Denote its smallest possible product by \(a_S(n)\), and put
+\[
+  \delta_S=\prod_{p\in S}\frac{p-3}{p-1}.
+\]
+Then, as \(n\to\infty\),
+\[
+ a_S(n)^{1/n}\sim\frac{n\log n}{e\delta_S},
+ \qquad
+ \left(\frac{a_S(n)}{a(n)}\right)^{1/n}\longrightarrow \frac1{\delta_S}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{escape}
+The least prime factor of \(a(n)\) tends to infinity. More generally, if \(b_n\)
+is a compatible product of \(n\) primes and \((b_n/a(n))^{1/n}\to1\), every
+fixed prime eventually ceases to divide \(b_n\).
+\end{corollary}
+\begin{proof}
+For a fixed \(p\ge5\), each occurrence \(p\mid b_n\) forces
+\(b_n\ge a_{\{p\}}(n)\). The limit in Theorem~\ref{main} for the singleton is
+\((p-1)/(p-3)>1\). Neither \(2\) nor \(3\) can occur in a compatible set
+of size at least two, since the square of every other prime is \(1\) modulo
+\(2\) or \(3\), respectively. Apply the exclusion to the finitely many primes up to
+each fixed bound.
+\end{proof}
+
+\section*{Prime pairs in a proportional interval}
+
+The analytic input is the prime number theorem in arithmetic progressions with
+fixed modulus \(d\). Every reduced residue class modulo \(d\) contains
+\((1/\varphi(d)+o(1))\pi(x)\) primes through \(x\), and \(\pi(x)\sim x/\log x\).
+We also use Euler's divergence of the sum of the prime reciprocals.
+See \href{https://terrytao.wordpress.com/2009/09/24/the-prime-number-theorem-in-arithmetic-progressions-and-dueling-conspiracies/}{Tao's account of the progression theorem}
+and \href{https://terrytao.wordpress.com/wp-content/uploads/2009/09/primes_paper.pdf}{his discussion of Euler's theorem}.
+
+\begin{lemma}\label{pairs}
+Fix an integer \(k\ge1\) and \(\eta\in\{-1,1\}\). Among the primes \(p\le x\),
+only \(o(\pi(x))\) have \(kp+\eta\) prime.
+\end{lemma}
+\begin{proof}
+Choose any finite set \(E\) of odd primes not dividing \(k\), and put
+\(d=\prod_{\ell\in E}\ell\). Apart from the finitely many \(p\) for which
+\(p\) or \(kp+\eta\) belongs to \(E\), the residue of \(p\bmod\ell\) avoids
+both \(0\) and \(-\eta/k\). The Chinese remainder theorem leaves
+\(\prod_{\ell\in E}(\ell-2)\) classes out of the \(\varphi(d)\) reduced classes.
+The progression theorem bounds the upper relative density by
+\(\prod_{\ell\in E}(1-1/(\ell-1))\). These products approach zero as \(E\)
+increases, by Euler's theorem. The modulus is fixed at each application of the
+progression theorem.
+\end{proof}
+
+\begin{lemma}\label{sets}
+Suppose a set of primes \(\Qset\) has counting function
+\(Q(x)\sim\delta\pi(x)\) with \(\delta>0\). The maximum size of a compatible
+subset of \(\Qset\cap[1,x]\) is \((1-o(1))Q(x)\).
+\end{lemma}
+\begin{proof}
+Fix \(0<\alpha<1\) and first discard all primes below \(\alpha x\). From the
+remaining set discard each \(p\) such that \(kp-1\) or \(kp+1\) is prime for
+some \(1\le k\le \lceil 2/\alpha\rceil\). The latter deletions number
+\(o(\pi(x))\) by Lemma~\ref{pairs}, summed over a fixed finite set of \(k\).
+If \(p\mid q^2-1\) for two remaining primes, primality of \(p\) gives
+\(p\mid q-1\) or \(p\mid q+1\). Thus \(q=kp\pm1\) for a positive integer
+\(k\le(x+1)/(\alpha x)\le2/\alpha\) for \(x\ge1\), contrary to retention of
+\(p\). The relative number discarded is at most
+\(Q(\alpha x)/Q(x)+o(1)\to\alpha\) in upper limit. Now let \(\alpha\downarrow0\).
+\end{proof}
+
+\section*{The cost of prescribed prime factors}
+
+\begin{lemma}\label{product}
+Under the hypotheses of Lemma~\ref{sets}, let \(B(r)\) be the least product
+of a compatible \(r\)-element subset of \(\Qset\). Then
+\[
+ B(r)^{1/r}\sim\frac{r\log r}{e\delta}.
+\]
+\end{lemma}
+\begin{proof}
+Enumerate \(\Qset\) as \(q_1<q_2<\cdots\). Inverting
+\(Q(x)\sim\delta x/\log x\) gives \(q_j\sim j\log j/\delta\).
+Indeed the arguments \(x=(1\pm\varepsilon)j\log j/\delta\) bracket \(q_j\)
+for all sufficiently large \(j\). Write \(P(r)=\prod_{j\le r}q_j\).
+Stirling's formula and summation of \(\log q_j\) give
+\begin{equation}\label{prefix}
+ \log P(r)=r(\log r+\log\log r-1-\log\delta)+o(r).
+\end{equation}
+For the \(\log\log j\) term, split at \(r/(\log r)^2\).
+The initial segment contributes an error \(o(r)\) on replacing its terms
+(\(j\ge2\)) by \(\log\log r\). On the remaining segment the error per term is
+\(O(\log\log r/\log r)\). The \(o(1)\) errors in \(\log q_j\) average to zero.
+
+Certainly \(P(r)\le B(r)\). For fixed \(\varepsilon>0\), let
+\(m=\lceil(1+\varepsilon)r\rceil\). Lemma~\ref{sets} applied at \(x=q_m\)
+gives a compatible \(r\)-subset of the first \(m\) primes of \(\Qset\) for
+all large \(r\). This also gives existence for every smaller cardinality by
+taking subsets. The product of any \(r\) of those \(m\) primes is at most
+\(P(m)/P(m-r)\). Applying \eqref{prefix} at \(r,m,m-r\) gives
+\[
+ 0\le\limsup_{r\to\infty}\frac1r\log\frac{B(r)}{P(r)}
+ \le (1+\varepsilon)\log(1+\varepsilon)-\varepsilon\log\varepsilon.
+\]
+The right side tends to zero with \(\varepsilon\). The result follows from
+\eqref{prefix}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use as \(\Qset\) the primes \(q\notin S\) compatible with each member of \(S\).
+Except for finitely many \(q\), the conditions \(q\nmid p^2-1\) hold
+automatically for every \(p\in S\). The other conditions say
+\(q\not\equiv\pm1\pmod p\). For \(p\ge5\) this leaves \(p-3\) of the \(p-1\)
+reduced classes. The Chinese remainder theorem and the progression theorem
+give \(Q(x)\sim\delta_S\pi(x)\). For empty \(S\) this is the full set of primes.
+By the definition of \(\Qset\), the minimum is exactly
+\[
+ a_S(n)=\Big(\prod_{p\in S}p\Big)\,B(n-|S|).
+\]
+Lemma~\ref{product} supplies all cardinalities. Since \(|S|\) is fixed,
+replacing \(n-|S|\) by \(n\) in the logarithmic asymptotic introduces
+\(o(1)\) after division by \(n\). This proves the first formula, and dividing
+by the formula for \(S=\varnothing\) proves the second.
+\end{proof}
+
+For example, requiring the factor \(5\) costs \(2^{n+o(n)}\), while requiring \(7\)
+costs \((3/2)^{n+o(n)}\). The compatible pair \(\{5,7\}\) costs \(3^{n+o(n)}\).
+Whether these least prime factors are nondecreasing for every \(n\) remains open.
+\section*{Consecutive indices}
+
+A separate exact calculation determines the least prime factor at every index
+from 0 through 1550. Its changes are given below. A row entry \((n,p)\) means
+that the least prime factor becomes \(p\) at index \(n\) and keeps that value
+through the index preceding the next entry. The first two follow from
+\(a(0)=1\) and \(a(1)=2\), with the OEIS convention \(\lpf(1)=1\).
+The official \href{https://oeis.org/A350340/b350340.txt}{data file} gives
+the minimizing products through index 30. A December 2
+\href{https://lefttosolve.com/p/oeis-a350340/agent.txt}{project note by siddsg7}
+reports a previous exact check through 221.
+
+\[
+\begin{array}{r|rrrrrrrr}
+ n&0&1&2&7&15&24&35&43\\
+ \lpf(a(n))&1&2&5&11&13&19&29&31\\[2pt]\hline
+ n&53&71&95&109&166&184&343&385\\
+ \lpf(a(n))&41&43&47&53&73&89&139&157\\[2pt]\hline
+ n&439&499&622&630&1098&1479&1513&\\
+ \lpf(a(n))&191&193&257&293&349&353&571&
+\end{array}
+\]
+
+Here is how to verify that the least prime at a given index really is \(P\).
+A certificate first exhibits a compatible product \(U\) of \(n\) primes,
+the smallest of which is \(P\). A competitor with a different least prime
+either omits \(P\) or contains a prime smaller than \(P\). The two searches
+in the certificate prove that every such competitor exceeds \(U\). This
+establishes the least prime factor even when the size of the minimum itself
+is not needed.
+
+For an integer cutoff \(M\ge\max_{p\mid U}p\), introduce a zero-or-one variable
+\(x_i\) for each prime \(p_i\in[5,M]\) and let \(z\) count all selected primes
+above \(M\). Thus \(\sum_i x_i+z=n\). Each outside prime costs at least
+\(\log(M+1)\). Inside, join incompatible primes by an edge. The edges are
+exactly the pairs \(p<q\) with \(q=kp\pm1\), where \(k\) is even. Indeed a
+larger odd prime \(q\) cannot divide \(p-1\) or \(p+1\). Every edge and every
+triangle \(C\) therefore satisfies \(\sum_{i\in C}x_i\le1\).
+
+The checker works at scale \(H=2^{38}\). It computes integer lower and
+upper bounds \(w_i,u_i\) for \(H\log p_i\), and an integer lower bound
+\(w_{\rm out}\) for \(H\log(M+1)\).
+For a leaf of either search tree the supplied integers are a price
+\(t\le w_{\rm out}\), nonnegative clique prices \(y_C\), and a nonnegative
+price \(v\). In the case omitting \(P\), fix \(x_P=0\) and \(v=0\).
+In the other case put \(d_i=1\) for \(p_i<P\) and zero elsewhere, so
+\(\sum_i d_i x_i\ge1\). Set
+\[
+ c_i=w_i-t+\sum_{C\ni i}y_C-vd_i.
+\]
+Take \(\lambda_i=c_i\) for a variable fixed to one, \(0\) for a variable fixed
+to zero, and \(\min(0,c_i)\) for a free variable. Every possible competitor
+at this leaf has scaled log product at least
+\[
+       nt+v-\sum_C y_C+\sum_i\lambda_i.
+\]
+To see this, add the nonpositive quantities
+\(y_C(\sum_{i\in C}x_i-1)\) and \(v(1-\sum_i d_i x_i)\) to its lower cost,
+use the cardinality equation, and discard \(z(w_{\rm out}-t)\ge0\).
+The checker requires the displayed lower bound to exceed \(\sum_{p_i\mid U}u_i\).
+At an internal node it checks both choices for a vertex. Selecting that
+vertex excludes its neighbors.
+
+The logarithm bounds involve only integer and rational arithmetic.
+Write \(x=2^j u\) with \(1\le u<2\), and \(s=(u-1)/(u+1)\).
+For \(0\le s\le 1/3\),
+\[
+ 0\le\log u-2\sum_{i=0}^{18}\frac{s^{2i+1}}{2i+1}
+ \le \frac{2s^{39}}{39(1-s^2)}.
+\]
+Use the same bounds at \(s=1/3\) for \(\log2\). Add the bounds for
+\(j\log2+\log u\), scale by \(H\), and round outwards. The candidate solvers
+supply integers to the verifier. The following command replays all the
+certificates using the Python standard library.
+\begin{verbatim}
+python3 A350340_verify.py --range 2 1550 A350340_certificates.jsonl.xz
+\end{verbatim}
+
+\paragraph{Lean verification.}
+The accompanying Lean files formalize the prime-set characterization,
+extension of every compatible set of primes at least five to all larger
+cardinalities, the finite deletion estimate in Lemma~\ref{sets}, and the
+integer lower bound for the certificates. They also prove that for each prime
+\(p\ge5\) the eligible partner primes have relative density
+\((p-3)/(p-1)\), using the
+\href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/55270df807213fc3584523d09e0311d7dc073ff5}{formal prime number theorem in arithmetic progressions}.
+The complete asymptotic argument is the proof of Theorem~\ref{main} above,
+and the standard-library replay checks the numerical certificates.\par
+To reproduce the Lean checks, use Lean 4.33.1 and the Mathlib revision
+\texttt{0df444a360ea} pinned by the linked prime number theorem project.
+Build \texttt{PrimeNumberTheoremAnd.Consequences} with Lake. Compile the
+repository statement \texttt{statements/oeis-a350340.lean} under the module name
+\texttt{OMAStatements.S\_oeis\_a350340}, followed by \texttt{A350340.lean} and
+\texttt{A350340Density.lean}, with their compiled modules on Lean's search path.
+\end{document}
