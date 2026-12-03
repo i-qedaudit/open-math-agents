@@ -1,0 +1,311 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[colorlinks=true,citecolor=blue!55!black,urlcolor=blue!55!black,linkcolor=black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Z}{\mathbb Z}
+\title{All Kaprekar cycles in base eight}
+\author{\texttt{i-qedaudit}}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kay and Downes-Ward proposed that their base-eight Kaprekar catalogue
+was complete. For the fixed-width convention it omits the two-digit
+cycle \(07,61,43\), already recorded by Trigg. We prove that this is the
+only omission. For ordinary octal integers their catalogue is complete.
+The only least periods, across all widths, are \(1,2,3,4,5,6,7,9,12\).
+The proof chooses a phase with the fewest sevens. After fifteen
+subtractions a hypothetical unlisted cycle can be reduced to another
+unlisted cycle by removing one copy of each nonzero digit at every phase.
+Two independent exact integer calculations verify this reduction.
+\end{abstract}
+
+\section{The corrected catalogue}
+For a width-\(n\) octal word, sort its digits in decreasing and increasing
+order. Subtract the second number from the first and pad the result to
+width \(n\). In the ordinary convention the next iteration uses the number
+of digits in the result. Kay and Downes-Ward~\cite{kay} list the known
+cycles in Section 5.1 and ask in their introduction whether the list is
+complete. They identify \(25_8\) as the only two-digit attractor. At fixed
+width there is a second attractor, shown in Trigg's base-eight diagram
+on page 191 of~\cite{trigg}. The three subtractions are
+\[
+  70_8-07_8=61_8,\qquad 61_8-16_8=43_8,\qquad 43_8-34_8=07_8.
+\]
+
+\begin{theorem}\label{classification}
+At every positive width the nonzero periodic orbits are precisely the
+catalogue below. In the ordinary convention omit the orbit of \(07_8\).
+The possible least periods in either convention are
+\(\{1,2,3,4,5,6,7,9,12\}\).
+\end{theorem}
+
+Write a histogram as
+\[
+ H_d(q,x,y,u,z)=(q,x,y,u,u+d_3,y+d_2,x+d_1,z).
+\]
+Coordinates are nonnegative digit counts, with \(q\) counting zeros and
+\(z\) counting sevens. Put \(O=(0,0,0)\), \(A=(2,-1,0)\),
+and \(B=(1,1,-1)\). The following classes include every phase allowed
+by the stated conditions. The last column gives the next \((x,y,u)\)
+while \(q,z,d\) stay fixed.
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+d&\text{conditions}&\text{successor}\\\midrule
+O&1\le q\le z,\quad z-q<\min(x,y,u)&(u,x,y)\\
+O&q=x=y=0,\quad u=z\ge1&(x,y,u)\\
+O&q=0,\quad x=u=z,\quad 1\le y\le z&(x,y,u)\\
+O&q=0,\quad u=z,\quad 1\le x<z,\quad x+y=2z&(x,y,u)\\
+A&q=1,\quad z=0,\quad x\ge0,\ y,u\ge1&(u-1,x+1,y)\\
+\bottomrule
+\end{array} \tag{1}
+\]
+The cyclic permutations in the first and last rows give fixed points or
+three-cycles. For each \(t\ge1\), the eight histograms in (2) represent eight further cycles.
+\[
+\begin{array}{@{}rcll@{}}
+\toprule
+p&d&(q,x,y,u,z)& n\\\midrule
+2&A&(1,t,t+1,t,t)&7t+4\\
+2&A&(1,0,2t+2,0,t+1)&5t+7\\
+3&B&(1,t-1,0,1,0)&2t+2\\
+5&A&(1,t-1,t+2,t+1,t)&7t+6\\
+5&A&(1,t+1,t+2,t+1,t)&7t+10\\
+6&A&(1,t-1,t+1,t+1,t)&7t+4\\
+9&A&(1,t+1,t+1,t,t)&7t+6\\
+12&A&(1,t+1,t+1,t+1,t)&7t+8\\
+\bottomrule
+\end{array}\tag{2}
+\]
+Table (3) lists the least octal word of each isolated cycle.
+\[
+\begin{array}{@{}rrlr rl@{}}
+\toprule
+n&p&\text{word}&n&p&\text{word}\\\midrule
+2&1&25&7&7&5407633\\
+2&3&07&9&4&651076622\\
+4&5&1776&9&5&543076433\\
+5&2&42744&9&5&644076332\\
+5&4&51753&11&4&65320765422\\
+7&4&6407632&12&4&654307764322\\\bottomrule
+\end{array}\tag{3}
+\]
+The all-zero word is fixed. Let \(\mathcal L\) be the nonzero states in
+(1)--(3), including every phase of each displayed cycle.
+
+\section{Digit counts and width reduction}
+Pair the smallest digit with the largest, then proceed inward.
+Let \(m_j\) be the number of positive differences equal to \(j\),
+\(a\) the largest positive difference, \(b\) the smallest, and
+\(v=n-2\sum_jm_j\). A repdigit maps to zero. Otherwise write \(e_i\)
+for the unit histogram at position \(i\), and put
+\[
+ s_0=m_7,\qquad s_i=m_i+m_{7-i}\ (1\le i\le3),\qquad
+ c=-e_b+e_{b-1}-e_{7-a}+e_{8-a}.
+\]
+The successor on histograms is
+\[
+ T(H)=(s_0,s_1,s_2,s_3,s_3,s_2,s_1,s_0+v)+c. \tag{4}
+\]
+The borrow from the least significant digit passes through the negative
+and zero differences and stops at the first positive difference. The
+last positive digit therefore becomes \(b-1\), the central digits are
+all \(7\), and the least significant digit is \(8-a\). This gives (4),
+equivalently equation (3) of~\cite{kay}. Each histogram determines its
+successor word, so a periodic orbit of histograms recovers a unique
+periodic orbit of words of the same least period.
+
+Every nonzero periodic histogram has one of the thirteen triples
+\(d=(c_6-c_1,c_5-c_2,c_4-c_3)\) arising from \(1\le b\le a\le7\).
+For \(a<7\), the next zero count \(q'\) is at most one. For \(a=7\),
+\(q'=m_7-1+\one_{b=1}\le q\). Thus \(\max(1,q)\) is nonincreasing,
+and is constant on a cycle. A step starting with \(q\ge2\) on a cycle
+must retain \(q\).
+
+Define a translation on histograms by
+\[
+ D(H)=H-(0,1,1,1,1,1,1,1).
+\]
+It preserves the triple \(d\) and lowers the width by seven. Fix an
+integer \(w\). In the next lemma a permitted step is a non-repdigit step
+\(H\mapsto G=T(H)\) with \(G\notin\mathcal L\), \(z(G)\ge w\), and
+\(q(G)=q(H)\) whenever \(q(H)\ge2\).
+
+\begin{lemma}\label{finite}
+There are nineteen sets \(R_0(w),\ldots,R_{18}(w)\) of integer histograms
+with the following properties for every integer \(w\).
+\begin{enumerate}
+\item Every valid unlisted histogram of one of the thirteen types with \(z=w\)
+belongs to \(R_0(w)\).
+\item A permitted step takes \(R_k(w)\) to \(R_{k+1}(w)\) for \(0\le k<18\),
+and takes \(R_{18}(w)\) to \(R_{15}(w)\).
+\item On \(R_{15}(w)\cup\cdots\cup R_{18}(w)\), \(D(H)\) is a valid
+unlisted histogram. For every permitted step from such an \(H\),
+\(T(D(H))=D(T(H))\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The accompanying finite certificate gives each set explicitly as a union
+of intersections of closed integer half-spaces in
+\((w,q,x,y,u,z)\), separately for each \(d\). Section~\ref{checks}
+describes its construction and two exact verifications. In order, the
+numbers of polyhedra in the stored sets are
+\[
+\begin{array}{rrrrrrrrrr}
+103&500&771&695&539&439&382&303&271&253\\
+228&209&204&190&180&176&176&175&172&
+\end{array}
+\]
+There are 5,966 polyhedra in total. None of the inequalities imposes
+a global width limit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{classification}]
+The transitions in (1)--(3) follow from (4). The certificate verifies each
+successor on its full parameter range, including the specified periods.
+Suppose an unlisted nonzero cycle exists, and choose one of smallest width. All
+its phases avoid \(\mathcal L\) by forward invariance and periodicity.
+Start at a phase with the smallest number \(w\) of sevens. Every subsequent
+step is permitted. After fifteen steps the orbit is in the final four
+regions of Lemma~\ref{finite} and stays there. Periodicity puts every
+phase in their union. Translating every phase by \(D\) now gives a valid
+unlisted periodic orbit of width seven less, a contradiction.
+
+A loss of width in a non-repdigit subtraction requires one positive
+outer difference, equal to one. Its output is a zero followed by
+\(n-1\) sevens. Its histogram \(H_O(1,0,0,0,n-1)\) occurs in the
+catalogue only at width two, in the orbit (3) of \(07_8\).
+An unpadded orbit cannot regain lost width. This proves the assertion
+for ordinary integers.
+\end{proof}
+
+A family explains why a bound on the number of sevens alone need not force
+a rapid exit. Let \(z\ge j+4\), \(j\ge1\), and start at
+\(H_O(2,j,2z-3-j,z-1,z)\). The positive difference multiplicities,
+in increasing order of the difference, are
+\[
+  (1,z-2,z-1-j,j,z-2-j,j,2).
+\]
+Consequently one step replaces \(j\) by \(j+1\), with \(q,z\) constant.
+While \(j\le z-4\) these states lie outside the catalogue. Taking
+\(z\) arbitrarily large gives arbitrarily long unlisted paths of this kind.
+
+\section{Two exact computations}\label{checks}
+For \(P_i=\sum_{j<i}H_j\), an outer pair of rank \(r\), starting at one,
+straddles the digit cut \(i\) exactly if \(r\le\min(P_i,n-P_i)\).
+Its difference is the number of cuts straddled. Sort the seven thresholds
+as \(t_1\le\cdots\le t_7\) and put \(t_0=0\).
+Then \(m_{8-i}=t_i-t_{i-1}\) and \(v=n-2t_7\).
+The first computation splits on these comparisons and the positive
+endpoints. It obtains 3,635 integer-polyhedral transition pieces across
+the thirteen types. It checks that their domains cover precisely the
+non-repdigits, that the successor is single-valued, and that the catalogue
+is forward invariant.
+
+Start the forward iteration with unlisted minimum states. Apply the
+permitted transition relation to the current union. Local integer division
+constraints can be dropped after projection, enlarging the answer to a
+union of ordinary half-spaces. The resulting nineteenth image is
+contained in the fifteenth region. For each of the last four regions the
+calculation also checks validity and exclusion after translation, and
+compares \(D\circ T\) with \(T\circ D\). The Integer Set Library carries
+out these operations over the integers.
+
+The second computation starts from the stored half-spaces. It computes
+differences from opposite ends of the sorted runs. At endpoints \(i<j\)
+it consumes the smaller remaining count, adds it to \(m_{j-i}\), and
+advances the exhausted end. Seven comparisons suffice, including
+comparisons of empty runs. This gives an independent expression for
+the successor. For each source polyhedron and each resulting branch,
+the verifier proves coverage by the required destination union or by
+the catalogue. To check a union it takes an integer witness in the current
+cell and chooses a destination member containing it. Its inequalities
+split the cell into the covered part and the parts failing an inequality.
+The verifier checks each remaining part recursively. The Parma Polyhedra Library clips
+rational half-spaces. When an integral witness is needed and no integral
+vertex is available, Z3 decides the remaining integer linear constraints.
+It checks all 273 combinations of type with the catalogue, entry, and
+transfer tests, as well as the thirteen zero-count bounds and the
+disjointness used for enumeration.
+
+\section{Ordinary counts by digit width}
+Let \(F_p=\sum_{n\ge1} c_p(n)X^n\), counting unrooted ordinary cycles
+of least period \(p\). Put
+\[
+ S=\frac{X^8}{(1-X^2)^4(1-X^7)},\quad
+ S_1=\frac{X^8}{(1-X^2)(1-X^6)(1-X^7)},\quad
+ N=\frac{X^6}{(1-X^2)^3},\quad N_1=\frac{X^6}{1-X^6}.
+\]
+For the first row of (1) write \(a=z-q\) and subtract \(a+1\) from
+each of \(x,y,u\). This gives three nonnegative variables permuted
+cyclically. Their phase series is \(S\) and their fixed-point series is
+\(S_1\). In the last row \((x,y-1,u-1)\) is cyclically permuted,
+giving \(N,N_1\). The other three rows give the three further rational
+terms in \(F_1\) below. The remaining contributions are read from
+(2) and (3).
+\[
+ F_1 = X+X^2+ S_1+N_1+\frac{X^3}{1-X^3}
+       +\frac{X^7}{(1-X^5)(1-X^7)}+\frac{X^{14}}{(1-X^7)^2}.
+\]
+\begin{align*}
+ F_2 &= X^5+\frac{X^{11}}{1-X^7}+\frac{X^{12}}{1-X^5},&
+ F_3 &= (S-S_1+N-N_1)/3+\frac{X^4}{1-X^2},\\
+ F_4 &= X^5+X^7+X^9+X^{11}+X^{12},&
+ F_5 &= X^4+2X^9+\frac{X^{13}+X^{17}}{1-X^7},\\
+ F_6 &= \frac{X^{11}}{1-X^7},& F_7 &=X^7,\\
+ F_9 &= \frac{X^{13}}{1-X^7},& F_{12} &=\frac{X^{15}}{1-X^7}.
+\end{align*}
+All other \(F_p\) vanish. For padded words, replace the contribution \(X\)
+of zero by \(X/(1-X)\) and add \(X^2\) to \(F_3\). The coefficients of
+\(\sum F_p,\sum pF_p,F_1\) agree with all 210 tabulated width counts in
+OEIS A165103--A165105~\cite{oeis}.
+
+The least ordinary members of periods 9 and 12 are, respectively,
+\[
+ 6632107665412_8=467364965130,\qquad
+ 663321076654412_8=29921040357642.
+\]
+Only one family can supply
+each period. Its width increases with \(t\), so it suffices to take the
+least member at \(t=1\). This proves the corresponding observations in
+A165106. Entries 8, 10, 11 and all entries greater than 12 equal \(-1\).
+
+\section*{Reproduction and formal scope}
+From the directory containing the files, run
+\begin{verbatim}
+python3 OctalSets.py
+python3 OctalVerify.py
+python3 OctalCounts.py
+\end{verbatim}
+The tested Python packages are \texttt{islpy 2026.2.2}, \texttt{pplpy 0.8.10},
+and \texttt{z3-solver 5.4.1.0}. The count checker uses the Python standard library.
+With the four official b-files in a directory, pass that directory as
+\verb|--oeis-dir| to the count checker.
+
+The Lean sources use Lean 4.33.1 and Mathlib revision
+\texttt{0df444a360ea}. From the root of that Lake project run the included
+\texttt{verify.sh} by its path. Lean proves the deduction of completeness
+from the finite-region conditions, all 44 transitions in (2) for arbitrary
+parameters, the constant-seven drift identity, and the nine least-period
+witnesses for ordinary integer subtraction. The two exact Python
+computations discharge the finite-region conditions in Lemma~\ref{finite}.
+\begin{thebibliography}{9}
+\bibitem{kay} A. Kay and K. Downes-Ward, \emph{Fixed points and cycles of
+the Kaprekar transformation: 2. Even bases}, 2024.
+\href{https://arxiv.org/abs/2408.12257}{arXiv:2408.12257}.
+\bibitem{trigg} C. W. Trigg, \emph{Kaprekar's routine with two-digit
+integers}, Fibonacci Quarterly \textbf{9} (1971), 189--193.
+\href{https://www.fq.math.ca/Scanned/9-2/trigg.pdf}{Original article}.
+\bibitem{oeis} J. Myers, OEIS Foundation,
+\href{https://oeis.org/A165103}{A165103},
+\href{https://oeis.org/A165104}{A165104},
+\href{https://oeis.org/A165105}{A165105}, and
+\href{https://oeis.org/A165106}{A165106}, 2009.
+\end{thebibliography}
+\end{document}
