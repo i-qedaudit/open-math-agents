@@ -6,20 +6,144 @@ power in an odd prime base or two equal prime repunits in distinct odd prime bas
 The exceptional repunit 1+3+9+27+81=121 gives 133 at the next iteration.
 
 H1 restricts the Nagell–Ljunggren equation to odd prime bases, odd lengths, and
-prime-power values. H2 restricts the Goormaghtigh equation to prime values and
+prime-power values. The digit count is proved prime and divides the output prime minus one,
+by lifting the exponent and taking a multiplicative order. H2 restricts the Goormaghtigh equation to prime values and
 two odd prime bases. The prime-power extraction and the base-two sum below
 are from the merged reduction for A247790, by Value-DD.
 -/
 namespace OMA.R_oeis_a247791_R1_H2_R1
 
-/-- The restricted prime-power repunit equation, including its known exception. -/
-def H1 : Prop := ∀ b v a j : ℕ, b.Prime → Odd b → 0 < v → a.Prime → Odd a →
-    2 ≤ j → ArithmeticFunction.sigma 1 (b ^ (2*v)) = a ^ j → b = 3 ∧ v = 2 ∧ a = 11
+open Finset
 
-/-- A prime repunit of odd length at least three has at most one odd prime base. -/
-def H2 : Prop := ∀ b c v w : ℕ, b.Prime → c.Prime → Odd b → Odd c → 0 < v → 0 < w →
-    (ArithmeticFunction.sigma 1 (b ^ (2*v))).Prime →
-    ArithmeticFunction.sigma 1 (b ^ (2*v)) = ArithmeticFunction.sigma 1 (c ^ (2*w)) → b = c
+/-- The restricted Nagell–Ljunggren equation at a prime digit count. -/
+def H1 : Prop := ∀ b a m j : ℕ, b.Prime → Odd b → a.Prime → Odd a →
+    m.Prime → 2 < m → m ∣ a-1 → 2 ≤ j →
+    (∑ i ∈ range m, b^i) = a^j → b = 3 ∧ m = 5 ∧ a = 11
+
+/-- The restricted Goormaghtigh equation with different prime digit counts. -/
+def H2 : Prop := ∀ b c a m n : ℕ, b.Prime → c.Prime → Odd b → Odd c → a.Prime →
+    m.Prime → n.Prime → 2 < m → 2 < n → m ≠ n → m ∣ a-1 → n ∣ a-1 →
+    (∑ i ∈ range m, b^i) = a → (∑ i ∈ range n, c^i) = a → False
+
+lemma rep_succ (b n : ℕ) : (∑ i ∈ range (n+1), b^i)=(∑ i ∈ range n, b^i)+b^n := sum_range_succ _ _
+lemma rep_add (b n k : ℕ) : (∑ i ∈ range (n+k), b^i)=(∑ i ∈ range n, b^i)+b^n*(∑ i ∈ range k, b^i) := by
+  simp [Finset.sum_range_add, pow_add, Finset.mul_sum]
+lemma rep_mul (b m k : ℕ) : (∑ i ∈ range (m*k), b^i)=(∑ i ∈ range m, b^i)*(∑ i ∈ range k, (b^m)^i) := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Nat.mul_succ, rep_add, ih, rep_succ, pow_mul]
+    ring
+
+lemma rep_ge {b : ℕ} (hb : 0 < b) (n : ℕ) : n ≤ (∑ i ∈ range n, b^i) := by
+  induction n with
+  | zero => exact Nat.zero_le _
+  | succ n ih =>
+    rw [rep_succ]
+    have h := pow_pos hb n
+    omega
+
+lemma rep_gt {b n : ℕ} (hb : 1 < b) (hn : 2 ≤ n) : n < (∑ i ∈ range n, b^i) := by
+  obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show n ≠ 0 by omega)
+  rw [rep_succ]
+  have h := Nat.le_self_pow (by omega : k ≠ 0) b
+  have h' := rep_ge (by omega : 0 < b) k
+  omega
+
+lemma geom_id {b : ℕ} (hb : 1 < b) (n : ℕ) : (b-1)*(∑ i ∈ range n, b^i)+1=b^n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [rep_succ, mul_add, ← Nat.add_right_comm, ih, pow_succ]
+    have hh : b-1+1=b := by omega
+    nlinarith only [congrArg (fun t : ℕ => t*b^n) hh]
+
+lemma prime_dvd_base_power_sub {b n a j : ℕ} (hb : 1 < b) (hj : 0 < j)
+    (hg : (∑ i ∈ range n, b^i)=a^j) : a ∣ b^n-1 := by
+  have he := geom_id hb n
+  have : b^n-1=(b-1)*(∑ i ∈ range n, b^i) := by omega
+  rw [this,hg]
+  exact dvd_mul_of_dvd_right (dvd_pow_self a hj.ne') _
+
+/-- A repunit that is a pure odd prime power cannot have base 1 modulo that prime. -/
+theorem no_base_one {b n a j : ℕ} (hb : 1 < b) (hn : 2 ≤ n) (ha : a.Prime) (hao : Odd a)
+    (hg : (∑ i ∈ range n, b^i)=a^j) : ¬ a ∣ b-1 := by
+  intro hd
+  have hnd : ¬ a ∣ b := by
+    intro hab
+    have h := Nat.dvd_sub hab hd
+    have h1 : b-(b-1)=1 := by omega
+    exact ha.not_dvd_one (h1 ▸ h)
+  have ht := Nat.emultiplicity_pow_sub_pow ha hao (y:=1) hd hnd n
+  have h := geom_id hb n
+  have hi : b^n-1=(b-1)*(∑ i ∈ range n, b^i) := by omega
+  rw [one_pow,hi,emultiplicity_mul ha.prime,hg,emultiplicity_pow_self ha.ne_zero ha.prime.not_isUnit] at ht
+  have hf : FiniteMultiplicity a (b-1) := Nat.finiteMultiplicity_iff.mpr ⟨ha.ne_one, by omega⟩
+  have hj : (j : ℕ∞) = emultiplicity a n :=
+    WithTop.add_left_cancel (finiteMultiplicity_iff_emultiplicity_ne_top.mp hf) ht
+  have hd' : a^j ∣ n := pow_dvd_iff_le_emultiplicity.mpr hj.le
+  have hle := Nat.le_of_dvd (by omega : 0 < n) hd'
+  have hg' := rep_gt hb hn
+  omega
+
+/-- The digit count of a proper repunit whose sole prime factor is odd must be prime. -/
+theorem length_prime {b n a j : ℕ} (hb : 1 < b) (hn : 2 ≤ n) (ha : a.Prime) (hao : Odd a)
+    (hg : (∑ i ∈ range n, b^i)=a^j) : n.Prime := by
+  by_contra hc
+  obtain ⟨u,hu,hu1,hun⟩ := Nat.exists_dvd_of_not_prime hn hc
+  obtain ⟨v, hv⟩ := hu
+  have hu2 : 2 ≤ u := by by_contra! h; interval_cases u <;> simp_all
+  have hv2 : 2 ≤ v := by by_contra! h; interval_cases v <;> simp_all
+  rw [hv,rep_mul] at hg
+  have hdu : (∑ i ∈ range u, b^i) ∣ a^j := hg ▸ dvd_mul_right _ _
+  have hdv : (∑ i ∈ range v, (b^u)^i) ∣ a^j := hg ▸ dvd_mul_left _ _
+  obtain ⟨i, _, hi⟩ := (Nat.dvd_prime_pow ha).mp hdu
+  obtain ⟨k, _, hk⟩ := (Nat.dvd_prime_pow ha).mp hdv
+  have hi0 : 0 < i := by
+    have hh := rep_gt hb hu2
+    by_contra! h; rw [show i=0 by omega, pow_zero] at hi; omega
+  exact no_base_one (Nat.one_lt_pow (by omega : u≠0) hb) hv2 ha hao hk (prime_dvd_base_power_sub hb hi0 hi)
+
+/-- Every such length divides one less than the unique prime factor. -/
+theorem length_dvd {b n a j : ℕ} (hb : 1 < b) (hn : 2 ≤ n) (ha : a.Prime) (hao : Odd a)
+    (hg : (∑ i ∈ range n, b^i)=a^j) : n ∣ a-1 := by
+  have hj : 0 < j := by
+    have h := rep_gt hb hn
+    by_contra! h'; rw [show j=0 by omega,pow_zero] at hg; omega
+  have hnp := length_prime hb hn ha hao hg
+  have hnd := no_base_one hb hn ha hao hg
+  have hbd := prime_dvd_base_power_sub hb hj hg
+  let : Fact a.Prime := ⟨ha⟩
+  let z : ZMod a := b
+  have hob : 0 < b^n := pow_pos (by omega) n
+  have ho : z^n=1 := by
+    change (b : ZMod a)^n=1
+    rw [←Nat.cast_pow, ←Nat.cast_one (R:=ZMod a)]
+    exact (ZMod.natCast_eq_natCast_iff _ _ _).mpr ((Nat.modEq_iff_dvd' hob).mpr hbd).symm
+  have hne : z ≠ 1 := by
+    intro hz
+    apply hnd
+    apply (Nat.modEq_iff_dvd' (show 1 ≤ b by omega)).mp
+    apply (ZMod.natCast_eq_natCast_iff _ _ _).mp
+    simpa [z] using hz.symm
+  have hnz : z ≠ 0 := by
+    intro h; rw [h,zero_pow (by omega : n≠0)] at ho; exact zero_ne_one ho
+  have hord : orderOf z = n :=
+    ((Nat.dvd_prime hnp).mp (orderOf_dvd_of_pow_eq_one ho)).resolve_left (fun h => hne (orderOf_eq_one_iff.mp h))
+  rw [←hord]
+  exact orderOf_dvd_of_pow_eq_one (ZMod.pow_card_sub_one_eq_one hnz)
+
+lemma fixed_length {n : ℕ} (hn : 2 ≤ n) :
+    StrictMono (fun b : ℕ => ∑ i ∈ range n, b^i) := by
+  intro b c h
+  apply Finset.sum_lt_sum (by intro i _; exact Nat.pow_le_pow_left h.le i)
+  exact ⟨1, Finset.mem_range.mpr (by omega), by simpa using h⟩
+
+lemma block_length {b v a j : ℕ} (hb : b.Prime) (hv : 0 < v) (ha : a.Prime) (hao : Odd a)
+    (h : ArithmeticFunction.sigma 1 (b^(2*v))=a^j) :
+    (2*v+1).Prime ∧ (2*v+1) ∣ a-1 := by
+  rw [ArithmeticFunction.sigma_one_apply_prime_pow hb] at h
+  exact ⟨length_prime hb.one_lt (by omega) ha hao h, length_dvd hb.one_lt (by omega) ha hao h⟩
 
 lemma block_ge {b v : ℕ} (hb : 3 ≤ b) (hv : 0 < v) (hp : b.Prime) :
     13 ≤ ArithmeticFunction.sigma 1 (b ^ (2*v)) := by
@@ -55,7 +179,11 @@ lemma classify (hpower : H1) (hunique : H2) {a : ℕ} (ha : a.Prime) (hao : Odd 
     · rw [pow_zero] at hj; omega
     · cases j with
       | zero => exact Or.inl (by simpa using hj)
-      | succ k => exact Or.inr (hpower b v a (k+2) hb hbo hv ha hao (by omega) hj)
+      | succ k =>
+        obtain ⟨hm,hdm⟩ := block_length hb hv ha hao hj
+        rw [ArithmeticFunction.sigma_one_apply_prime_pow hb] at hj
+        obtain ⟨h3,h5,h11⟩ := hpower b a (2*v+1) (k+2) hb hbo ha hao hm (by omega) hdm (by omega) hj
+        exact Or.inr ⟨h3, by omega, h11⟩
   | coprime u v hu hv hcop ihu ihv =>
     intro ho _ e hd
     rw [mul_pow, ArithmeticFunction.isMultiplicative_sigma.map_mul_of_coprime
@@ -70,7 +198,15 @@ lemma classify (hpower : H1) (hunique : H2) {a : ℕ} (ha : a.Prime) (hao : Odd 
     have hcl := block_ge (odd_prime_ge hc hco) hj hc
     exfalso
     rcases hbval with hbval | ⟨hb3, _, ha11⟩ <;> rcases hcval with hcval | ⟨hc3, _, ha11'⟩
-    · exact hne (hunique b c i j hb hc hbo hco hi hj (hbval ▸ ha) (hbval.trans hcval.symm))
+    · obtain ⟨hmp, hmd⟩ := block_length hb hi ha hao (show _ = a^1 by simpa using hbval)
+      obtain ⟨hnp, hnd⟩ := block_length hc hj ha hao (show _ = a^1 by simpa using hcval)
+      rw [ArithmeticFunction.sigma_one_apply_prime_pow hb] at hbval
+      rw [ArithmeticFunction.sigma_one_apply_prime_pow hc] at hcval
+      by_cases eq : 2*i+1=2*j+1
+      · rw [←eq] at hcval
+        exact hne ((fixed_length (n:=2*i+1) (by omega)).injective (hbval.trans hcval.symm))
+      · exact hunique b c a (2*i+1) (2*j+1) hb hc hbo hco ha hmp hnp (by omega) (by omega)
+          eq hmd hnd hbval hcval
     · omega
     · omega
     · exact hne (hb3.trans hc3.symm)
