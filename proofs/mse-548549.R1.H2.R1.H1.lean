@@ -3,7 +3,8 @@ import Mathlib
 
 /-!
 # Simultaneous rough values followed by arbitrary composite blocks
-Credit: @csjune
+The simultaneous block and digit-gap theorems are due to @csjune.
+This version uses a single explicit factorial period for all moduli up to a bound.
 
 One period in the digit length works at every multiple. All three values there
 survive a prescribed finite sieve. At the next W lengths each earlier value
@@ -14,31 +15,27 @@ namespace RepdigitBlocks
 
 open OMA.S_mse_548549 OMA.R_mse_548549_R1_H2_R1 Finset
 
-/-- A common repunit period for any finite collection of moduli coprime to ten.
-The factor 9 in the modulus also handles multiples of 3. -/
-theorem common_period (S : Finset ℕ) : ∃ T : ℕ, 0 < T ∧ ∀ k m : ℕ, m ∈ S →
-    Nat.Coprime 10 m → m ∣ ∑ i ∈ range (k*T), (10 : ℕ)^i := by
-  let U := S.filter (fun m ↦ 0 < m ∧ Nat.Coprime 10 m)
-  let T := U.lcm (fun m ↦ (9*m).totient)
-  have hT : 0 < T := Nat.pos_of_ne_zero (Finset.lcm_ne_zero_iff.mpr (by
-    intro m hm
-    have hmpos := (mem_filter.mp hm).2.1
-    exact (Nat.totient_pos.mpr (Nat.mul_pos (by decide) hmpos)).ne'))
-  refine ⟨T, hT, ?_⟩
-  intro k m hS hc
-  have hm : m ≠ 0 := by rintro rfl; norm_num at hc
-  have htot : (9*m).totient ∣ T := Finset.dvd_lcm (mem_filter.mpr ⟨hS, Nat.pos_of_ne_zero hm, hc⟩)
-  obtain ⟨j, hj⟩ := dvd_mul_of_dvd_right htot k
-  have hpow : (10 : ℕ)^(k*T) ≡ 1 [MOD 9*m] := by
-    rw [hj, pow_mul]
-    simpa using (Nat.ModEq.pow_totient (show Nat.Coprime 10 (9*m) from
-      Nat.coprime_mul_iff_right.mpr ⟨by decide, hc⟩)).pow j
-  have hgeom : 9 * (∑ i ∈ range (k*T), (10 : ℕ)^i) + 1 = 10^(k*T) := by
-    simpa only [Nat.mul_comm 9, Nat.reduceAdd] using geom_sum_mul_add (9 : ℕ) (k*T)
+/-- Every modulus at most C coprime to ten divides repunits of length a multiple of (9C)!. -/
+theorem factorial_repunit {m C : ℕ} (hm : m ≤ C) (hc : Nat.Coprime 10 m) (k : ℕ) :
+    m ∣ ∑ i ∈ range (k*(9*C).factorial), (10 : ℕ)^i := by
+  have pos : 0 < m := by by_contra! h; interval_cases m; norm_num at hc
+  have hφ := Nat.dvd_factorial (Nat.totient_pos.mpr (show 0 < 9*m by omega))
+    ((Nat.totient_le (9*m)).trans (show 9*m ≤ 9*C by omega))
+  obtain ⟨j, hj⟩ := dvd_mul_of_dvd_right hφ k
+  have powmod := (Nat.ModEq.pow_totient
+    (Nat.coprime_mul_iff_right.mpr ⟨(by decide : Nat.Coprime 10 9), hc⟩)).pow j
   apply Nat.modEq_zero_iff_dvd.mp
   apply Nat.ModEq.mul_left_cancel' (by decide : (9 : ℕ) ≠ 0)
   apply Nat.ModEq.add_right_cancel' 1
-  simpa [hgeom] using hpow
+  have geom := geom_sum_mul_add (9 : ℕ) (k*(9*C).factorial)
+  simp only [Nat.reduceAdd] at geom
+  rw [mul_zero, zero_add, mul_comm 9 (∑ i ∈ range _, 10^i), geom, hj, pow_mul]
+  simpa using powmod
+
+/-- One period for every member of a finite collection. -/
+theorem common_period (S : Finset ℕ) : ∃ T : ℕ, 0 < T ∧ ∀ k m : ℕ, m ∈ S →
+    Nat.Coprime 10 m → m ∣ ∑ i ∈ range (k*T), (10 : ℕ)^i :=
+  ⟨_, Nat.factorial_pos (9*S.sup id), fun k _ hm hc ↦ factorial_repunit (le_sup hm) hc k⟩
 
 private theorem coprime_ten (d n : ℕ) (hd : d = 2 ∨ d = 6 ∨ d = 8) :
     (ddd d n).Coprime 10 := by
@@ -70,14 +67,13 @@ theorem rough_then_composite (B W : ℕ) : ∃ T : ℕ, 0 < T ∧
   · let v := ddd d (k*T-1)
     change B < v.minFac
     have hpos : 2 ≤ v := two_le_value hdpos (k*T-1)
-    have hp : v.minFac.Prime := Nat.minFac_prime (by omega)
+    have divides := Nat.minFac_dvd v
     by_contra! hsmall
-    have hcop := (coprime_ten d (k*T-1) hd).coprime_dvd_left (Nat.minFac_dvd v)
-    have h := hmod k v.minFac (mem_union_left _ (mem_range.mpr (Nat.lt_succ_of_le hsmall))) hcop.symm
-    have hc : v ≡ 1 [MOD v.minFac] := by
-      have hh := ((Nat.modEq_zero_iff_dvd.mpr h).mul_left d).add_left 1
-      simpa [v, ddd, Nat.sub_add_cancel (by omega : 1 ≤ k*T)] using hh
-    exact hp.not_dvd_one ((hc.dvd_iff (dvd_refl _)).mp (Nat.minFac_dvd v))
+    have h := hmod k v.minFac (mem_union_left _ (by simpa using hsmall))
+      ((coprime_ten d _ hd).coprime_dvd_left divides).symm
+    apply (Nat.minFac_prime (by omega : v ≠ 1)).not_dvd_one
+    apply (Nat.dvd_add_left (dvd_mul_of_dvd_right h d)).mp
+    simpa only [v, ddd, Nat.sub_add_cancel ht] using divides
   · intro j hj
     have hmem : ddd d j ∈ moduli := mem_union_right _ (mem_biUnion.mpr
       ⟨d, by simpa [digits] using hd, mem_image.mpr ⟨j, mem_range.mpr hj, rfl⟩⟩)
