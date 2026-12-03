@@ -20,6 +20,10 @@ bound sharpens to 4*3502. This refinement can be checked by listing
 to floor(35275/4)=8818. These are witnesses to a lower bound on a
 binary class number, independent of the three-square conjecture.
 
+Earlier work on this exact tail: @hafidh561 identified the class-number
+classification route in the November 29 A223733 desk note. The finite
+form witnesses here make the needed cutoff explicit.
+
 Related work: @loisperrigon's A223732 desk note 1051382 and the
 A223732 reduction in PR 187689 use genus divisibility for general
 positive multiplicity. The signed orbit and coordinate-plane bounds

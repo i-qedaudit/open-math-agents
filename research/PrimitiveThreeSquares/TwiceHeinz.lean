@@ -6,7 +6,9 @@ import research.PrimitiveThreeSquares.TwiceOrders
 
 For OEIS A223733 the two bounded parts hold unconditionally in Lean.
 The statement for all natural numbers follows from the classical inputs
-below. These comprise two representation formulas, genus divisibility,
+below. On November 29 @hafidh561 identified the small-class classification
+route on the A223733 desk; the sibling A223732 work credited @loisperrigon.
+The inputs comprise two representation formulas, genus divisibility,
 and the Watkins–Klaise classification of quadratic orders of small class
 number. The sharper congruence restriction on discriminants is established
 by 45186 explicit reduced forms in the imported certificate.
