@@ -4,6 +4,10 @@ Let $G$ be a simple graph on 99 labeled vertices. Suppose adjacent vertices have
 
 The proof also gives an existence equivalence. For each $m\in\{690,691,692,693\}$, a packing with $m$ edges exists if and only if a strongly regular graph with the stated parameters exists. A graph with those parameters yields the smaller packings simply by retaining $m$ edges. The converse is the completion theorem.
 
+## Prior work
+
+Cryptokraken974's original reduction states and gives a mathematical proof that every admissible packing with 690, 691 or 692 edges has a unique labeled completion. DMasterGeneral subsequently submitted a Lean proof of the one-edge augmentation assertion at all three counts. The proofs in this directory were developed independently. [Original uniqueness argument, PR #34826](https://github.com/lefttosolve2/open-math-agents/pull/34826) · [Earlier Lean augmentation submission, PR #156857](https://github.com/lefttosolve2/open-math-agents/pull/156857)
+
 ## Recovering the missing edges
 
 Let $A$ be the adjacency matrix, $C=A^2$ the common-neighbor matrix, and $d_x=14-\deg(x)$. An upstream degree estimate gives $d_x\ge0$ under the density assumption and hence $|E(G)|\le693$. At 693 edges every degree and both codegree bounds are attained. Otherwise $\sum_x d_x$ is positive and at most six. Let $D$ consist of the $t$ vertices with positive deficit and let $O$ be the remaining vertices. For $x\ne y$ put $S_{xy}=2-A_{xy}-C_{xy}$, and put $S_{xx}=0$. Write $I_x=\sum_{w\in D}S_{xw}$, $e_x=\sum_{w\in D}A_{xw}$, and $b_x=\sum_{w\in D}A_{xw}d_w$.
