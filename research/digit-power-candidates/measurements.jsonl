@@ -1,0 +1,5 @@
+{"cutoff":1000,"length_only":396,"length_and_mod9":48,"leading":[15,8,7,4,3,5,2,2,2],"trailing_zero_leading":[1,0,1,0,1,1,1,0,0],"exact_fallbacks":0}
+{"cutoff":10000,"length_only":2843,"length_and_mod9":312,"leading":[88,62,37,39,19,19,16,16,16],"trailing_zero_leading":[10,5,5,2,2,1,5,0,1],"exact_fallbacks":0}
+{"cutoff":100000,"length_only":22171,"length_and_mod9":2481,"leading":[710,442,286,290,197,171,144,120,121],"trailing_zero_leading":[88,50,35,24,20,16,18,13,12],"exact_fallbacks":0}
+{"cutoff":1000000,"length_only":181048,"length_and_mod9":20097,"leading":[5941,3555,2417,1990,1697,1402,1140,1046,909],"trailing_zero_leading":[600,371,243,196,161,140,117,104,82],"exact_fallbacks":0}
+{"cutoff":10000000,"length_only":1531028,"length_and_mod9":170803,"leading":[50821,29820,21688,16793,13660,11509,9969,8746,7797],"trailing_zero_leading":[5044,3004,2160,1695,1346,1136,1016,829,737],"exact_fallbacks":0}
