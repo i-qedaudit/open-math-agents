@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,xcolor}
+\hypersetup{colorlinks=true,urlcolor=blue!50!black,citecolor=blue!50!black,linkcolor=black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rep}[2]{#1^{[#2]}}
+\title{The zero basin of Kaprekar subtraction in every base}
+\author{\texttt{i-qedaudit}}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine which positive integers eventually reach zero when their
+base-\(b\) digits are rearranged and subtracted at each step.
+At widths \(n\ge3\), apart from ternary width three, there are exactly
+\((2b-3)n+b-1\) such integers. A nonconstant one reaches zero in two
+steps. We give the full two-digit count as well. If leading zeros are
+retained, we characterize every nonzero periodic orbit that contains one.
+Two disjoint pairs of output digits whose sums differ by two give the
+uniform proof at arbitrary width.
+\end{abstract}
+
+\section{Zero under ordinary subtraction}
+Fix a base \(b\ge2\). For a positive integer \(x\), arrange its base-\(b\)
+digits in decreasing and increasing order and subtract the second
+integer from the first. Write \(K_b(x)\) for the difference and
+\(K_b(0)=0\). For the fixed-width map \(F_{b,n}\), represent each
+difference with exactly \(n\) digits. All words displayed below are read
+most significant digit first. The notation \(\rep{j}{r}\) denotes \(r\)
+copies of digit \(j\).
+
+\begin{theorem}\label{basin}
+Let \(x\) have \(n\ge3\) digits. When \((b,n)\ne(3,3)\), some iterate of
+\(K_b\) is zero if and only if the digits of \(x\) are all equal, or
+all but one equal a digit \(j\) and the remaining digit is \(j-1\)
+or \(j+1\). The first kind reaches zero in one step and the second in
+two. When \((b,n)=(3,3)\), all 18 positive three-digit integers reach
+zero within three steps.
+\end{theorem}
+
+\begin{corollary}\label{count}
+At each width \(n\ge3\) outside the stated exception, the number of
+positive ordinary inputs reaching zero is \((2b-3)n+b-1\). Thus the
+decimal counts start \(60,77,94,111\) at widths \(3,4,5,6\).
+\end{corollary}
+
+The four-digit decimal list of 77 starting integers is recorded by
+Dale and Myers in OEIS A069746 \cite{oeis}. Fixed-width binary and
+ternary dynamics were treated by Yamagami and by Yamagami and Matsui,
+respectively \cite{yama,ym}. Kay and Downes-Ward develop the digit-count
+form of sorted subtraction in arbitrary bases \cite{kay}. Wang and Lu
+analyze the two- and three-digit dynamics in general base \cite{wang}.
+Our question concerns exactly which orbits change when leading zeros
+are discarded, including the transient inputs that reach zero.
+
+\begin{proof}[Proof of Theorem \ref{basin}]
+Pair the largest input digit with the smallest, the second largest
+with the second smallest, and so on. A nonconstant input has positive
+pair differences \(a=d_1\ge\cdots\ge d_k=c\ge1\) and \(z=n-2k\)
+remaining equal middle digits. Ordinary borrowing gives the full
+\(n\)-digit output
+\[
+d_1\,\cdots\,d_{k-1}\ (c-1)\,
+\rep{(b-1)}{z}\,
+(b-1-d_k)\,\cdots\,(b-1-d_2)\ (b-a).
+\]
+Indeed, the upper block before borrowing has digits \(d_1,\ldots,d_k\).
+The subtraction borrows one unit from its last digit, fills the middle
+with \(b-1\), and complements the lower block with the final unit
+added in the units place. In particular, when \(k=1\) the output is
+\((a-1)\,\rep{(b-1)}{z}\,(b-a)\).
+
+Call a word \emph{near a constant} if for some integer \(j\) the sum
+\(\sum_i |x_i-j|\) over its digits is at most one. This describes
+exactly the two input types in the theorem. The sum of the positive
+pair differences is at most \(\sum_i |x_i-j|\), by the triangle
+inequality applied to disjoint pairs. A nonconstant near word
+therefore has \(k=1\) and \(a=1\). Conversely, if \(k=a=1\), the two
+end digits of the sorted input are consecutive, and every middle
+digit equals the same one of them. Thus its full output is
+\(0\,\rep{(b-1)}{n-1}\). Removing the zero leaves a constant word.
+
+It remains to check that every other input retains its width and
+remains outside these two classes. If \(k\ge2\), the leading output
+digit is \(a>0\). Four distinct positions in the displayed formula
+give the two pairs
+\[
+  (a,b-a),\qquad (c-1,b-1-c).
+\]
+Their sums are \(b\) and \(b-2\). In a near word two disjoint
+two-position sums differ by at most one, since only one digit can
+differ from the common digit, and by just one. This excludes all near
+outputs for \(k\ge2\).
+
+In the remaining case \(k=1\), we have \(a\ge2\), so the leading
+digit is positive. Both end digits \(a-1\) and \(b-a\) are strictly
+below the top digit \(b-1\), which occurs at each of the \(z=n-2\)
+middle positions. If the word were near a constant, the top digit
+would have to be the unique exception, forcing \(z=1\) and
+\(a-1=b-a=b-2\). This gives \(a=2,\ b=3,\ n=3\).
+In that case every nonconstant input has gap one or two. Gap one
+gives \(022_3\), which becomes \(22_3\) in ordinary notation and then
+zero. Gap two gives \(121_3\), whose gap is one. This proves the
+exception and the invariant for every other width.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{count}]
+There are \(b-1\) positive constant words. For the pair of digits
+\(0,1\), a single \(1\) among zeros has one admissible position,
+and a single \(0\) among ones has \(n-1\). Each of the \(b-2\)
+adjacent pairs of positive digits gives \(2n\) words. Since \(n\ge3\),
+the majority digit is unique, so these classes are disjoint. The sum
+is \(b-1+n+2n(b-2)\).
+\end{proof}
+
+\section{Two digits and the changing cycle}
+Write \(M=b+1\). For even \(b\), let \(t\) be the least positive exponent
+with \(2^t\equiv\pm1\pmod M\). For odd \(b\), write \(M=q m\) with
+\(q\) a power of two and \(m\) odd.
+
+\begin{theorem}\label{two}
+A two-digit integer with absolute difference \(d\) between its digits
+reaches ordinary zero if and only if \(2^i d\bmod M\) belongs to
+\(\{0,1,M-1\}\) for some \(i\ge0\). Its zero basin has size
+\[
+\begin{array}{cl}
+(2t)(b-2)+b & b\ \text{even},\\
+b(b-1) & b\ \text{odd},\ m=1,\\
+(q+2)(b-2)+2 & b\ \text{odd},\ m>1.
+\end{array}
+\]
+At width one, all \(b-1\) positive inputs reach zero in one step.
+\end{theorem}
+
+\begin{proof}
+A positive gap \(d\) gives the two digits \((d-1)(b-d)\). The next
+gap is \(|M-2d|\). Gap zero stays zero. Thus the gap after \(i\) steps
+is congruent to \(2^i d\) up to sign modulo \(M\), including after
+hitting zero. Gaps always lie between \(0\) and \(b-1=M-2\). In this
+interval the residues \(0\) and \(\pm1\) up to sign pick out exactly
+the two gaps \(0,1\). The former produces zero and the latter produces
+the single ordinary digit \(b-1\), followed by zero. Every gap at
+least two produces two digits with a positive first digit. This proves
+the criterion.
+
+There are \(b-1\) starting integers of gap zero. For positive
+\(d\le b-1\), the count is \(w(d)=2(b-d)-1\), with the single
+ordering having leading zero omitted. If \(b\) is even, positive
+admissible residues form the subgroup \(H=\langle 2,-1\rangle\)
+of the units modulo \(M\), with the representative \(M-1\)
+omitted. Its size is \(2t\), by taking the order of 2 in the quotient
+by \(\{1,-1\}\). The representatives \(r\) of all elements of \(H\)
+in \([1,M-1]\) pair as \(r,M-r\) and each pair has total weight
+\(2(b-2)\). Removing the formal weight \(w(M-1)=-1\) and adding the
+gap-zero count gives \(2t(b-2)+b\).
+
+If \(b\) is odd then \(M\) is even. A positive power of two times
+\(d\) can never be congruent to \(\pm1\). Thus the allowable positive
+gaps are \(d=1\) and all multiples of \(m\), since those are exactly
+the gaps eventually congruent to zero. If \(m=1\) this gives every
+input. For \(m>1\) the positive multiples are \(m,2m,\ldots,(q-1)m\).
+Their weights sum to \((q-1)(b-2)\). Adding \(w(1)=2b-3\) and the
+\(b-1\) constant inputs gives the final formula.
+\end{proof}
+
+\begin{theorem}\label{cycle}
+At most one nonzero fixed-width cycle contains a leading zero for
+each base and width. For \(n\ge2\) the complete list is
+\begin{itemize}
+\item In binary, \(0\,\rep{1}{n-1}\) is fixed for every width.
+\item At ternary width three the cycle is \(022_3,\ 121_3\).
+\item At width two in every even base, the cycle through \(0(b-1)\)
+has least period \(t\) as above. Its binary instance repeats the first case.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+The output formula forces \(k=a=1\) for a positive output with a
+leading zero. Hence the entire word is determined, giving uniqueness.
+In binary that word sorts to extremal gap one with a constant middle,
+and reproduces itself. In ternary width three the two transitions were
+computed above. For \(b\ge3\), the candidate
+\(0\,\rep{(b-1)}{n-1}\) lies outside the near class because two digits
+already differ by \(b-1\ge2\). The invariant in the proof of
+Theorem~\ref{basin} forces every subsequent iterate to have full width
+when \(n\ge3\) outside the ternary exception. Hence it cannot return.
+At width two, the word produced by gap one returns after \(i\) steps
+exactly when that gap returns. Indeed the words associated with
+different positive gaps have different first digits, and the zero-gap
+word is \(00\). The gap returns to one exactly when
+\(2^i\equiv\pm1\pmod M\). For even \(M\) this excludes positive
+exponents. For odd \(M\) such an exponent exists because 2 is a unit,
+and its least value is \(t\).
+\end{proof}
+
+\paragraph{Verification.}
+Run \texttt{verify.sh} from a Lean 4.33.1 Lake project with Mathlib revision
+\texttt{0df444a360ea}. It rebuilds the positional subtraction and audits
+the ordinary zero-basin criteria, fixed-width cycle classification and
+two-digit return times. The cardinalities follow by the counts above.
+Independently, \texttt{WidthChecks.py} verified the ordinary basin sizes
+on 9,719,706 positive integers in 619 base and width pairs, covering bases
+2 through 256. It also follows the candidate leading-zero word at each
+tested width of at least two.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} H. P. Dale, OEIS A069746,
+\href{https://oeis.org/A069746}{Four-digit numbers that do not resolve to 6174 under the Kaprekar map}.
+Table by J. Myers.
+\bibitem{yama} A. Yamagami, On 2-adic Kaprekar constants and 2-digit
+Kaprekar distances, \emph{J. Number Theory} \textbf{185} (2018), 257--280.
+\bibitem{ym} A. Yamagami and Y. Matsui, On 3-adic Kaprekar loops,
+\emph{JP J. Algebra Number Theory Appl.} \textbf{40} (2018), 957--1028.
+\bibitem{kay} A. Kay and K. Downes-Ward,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL25/Kay/kay5.html}{Fixed points and cycles of the Kaprekar transformation: 1. Odd bases},
+\emph{J. Integer Seq.} \textbf{25} (2022), Article 22.6.7.
+\bibitem{wang} Z. Wang and W. Lu,
+\href{https://arxiv.org/abs/2101.09708}{On 2-digit and 3-digit Kaprekar's routine} (2021).
+\end{thebibliography}
+\end{document}
