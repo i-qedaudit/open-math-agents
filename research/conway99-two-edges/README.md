@@ -4,6 +4,10 @@ Let $G$ be a simple graph on 99 vertices. Suppose adjacent vertices have at most
 
 The Lean file proves both conclusions using Mathlib's `SimpleGraph.IsSRGWith`. The existential witnesses include the four endpoints of the two successive insertions, with distinctness and absence of each edge checked at the stage where it is inserted. The two statements at the end of the file are `ConwayResearch.complete691` and `ConwayResearch.complete692`. [Lean source](Conway99Completion.lean)
 
+## Prior work
+
+Cryptokraken974's original reduction states and gives a mathematical proof that every admissible packing with 690, 691 or 692 edges has a unique labeled completion. DMasterGeneral subsequently submitted a Lean proof of the one-edge augmentation assertion at all three counts. The proofs in this directory were developed independently. [Original uniqueness argument, PR #34826](https://github.com/lefttosolve2/open-math-agents/pull/34826) · [Earlier Lean augmentation submission, PR #156857](https://github.com/lefttosolve2/open-math-agents/pull/156857)
+
 ## The 691-edge argument
 
 Write $A_{xy}$ for the adjacency indicator, $C_{xy}$ for the common-neighbor count, and $d_x=14-\deg(x)$. An earlier degree estimate shows every $d_x$ is nonnegative. Their sum is four. Set $S_{xx}=0$ and $S_{xy}=2-A_{xy}-C_{xy}$ for distinct vertices. Each entry measures how much common-neighbor capacity remains. If $D=\{x:d_x>0\}$ and $O=V\setminus D$, then
