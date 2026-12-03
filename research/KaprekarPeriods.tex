@@ -1,0 +1,307 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!60!black,citecolor=blue!50!black,linkcolor=black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ind}[1]{\mathbf1_{#1}}
+\newcommand{\rep}[2]{\underbrace{#1\cdots #1}_{#2}}
+\title{The missing six-cycle and the first fourteen decimal Kaprekar periods}
+\author{\texttt{i-qedaudit}}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Subtract the increasing rearrangement of the decimal digits of an integer
+from the decreasing rearrangement and discard leading zeros. We prove that
+no integer has least period \(6,9,10,11,12\), or \(13\) under this map. This
+determines six missing terms of OEIS A151959. We classify all cycles of
+lengths \(4,7,8,14\) at arbitrary digit widths. The computation partitions
+a fixed number of unbounded digit multiplicities by exact linear
+inequalities. A second partition independently verifies the period-six
+result. In every fixed base, existence of a specified period is decidable
+and its cycle-count sequence by width is eventually quasi-polynomial.
+\end{abstract}
+
+Let \(K_B\) denote the subtraction in base \(B\ge2\), using the digits of the
+current number at each iteration. Write \(K=K_{10}\). The least member of
+any orbit of exact period \(p\), minimized over such orbits, is
+\(a(p)\) in OEIS A151959. Its value is \(-1\) when there is no such orbit.
+Joseph Myers used the digit pattern after one subtraction to search all
+widths through 140 digits. His observations appear in the OEIS entry. Mayne, Shapiro and Van Cott discuss the resulting list in their
+paper on two-cycles \cite{oeis,msc}.
+
+\begin{theorem}\label{main}
+The first fourteen terms of A151959, starting at period one, are
+\[
+\begin{array}{c|rrrrrrr}
+p&1&2&3&4&5&6&7\\ \hline
+a(p)&0&53955&64308654&61974&86420987532&-1&420876\\[3pt]
+p&8&9&10&11&12&13&14\\ \hline
+a(p)&7509843&-1&-1&-1&-1&-1&753098643
+\end{array}
+\]
+There are exactly two four-cycles, with least members \(61974,62964\),
+two eight-cycles, with least members \(7509843,76320987633\), and one
+fourteen-cycle, with least member \(753098643\). For every \(t\ge0\)
+there is exactly one seven-cycle of width \(6+2t\), whose least member
+has decimal digits \(4\,\rep{3}{t}\,2087\,\rep{6}{t+1}\). These exhaust
+the seven-cycles.
+\end{theorem}
+
+The minima for periods \(1,2,3,4,5,7,8,14\) already appear in
+\cite{oeis}. The new assertions are the six exclusions and the unbounded
+classification at periods \(4,7,8,14\). We give an exact computer-assisted
+proof. The elementary digit lemmas and the positive orbits also have
+accompanying Lean verifications. The exhaustive exclusions use the
+integer-arithmetic programs.
+
+\section{Subtraction on digit multiplicities}
+The width of a positive integer never increases. Consequently a cycle
+of length greater than one has one common width \(n\). For a sorted
+multiset of \(n\) digits, match the smallest with the largest, the next
+smallest with the next largest, and continue while they differ.
+Let \(d_1\ge\cdots\ge d_k>0\) be the positive differences and
+\(z=n-2k\) the number of identical central digits left over. Write
+\(m_j=\#\{i:d_i=j\}\), \(a=d_1\) and \(b=d_k\).
+If \(k=0\), the image is zero. The digit word of the subtraction, written
+from most to least significant and allowing its first digit to vanish, is
+\[
+d_1\cdots d_{k-1}\;(b-1)\;(B-1)^{[z]}\;
+(B-1-d_k)\cdots(B-1-d_2)\;(B-a).
+\tag{1}
+\]
+Here the bracketed exponent denotes repetitions. Formula (1) also covers
+\(k=1\). The lowest digit borrows from the next one. The borrow traverses
+all the negative differences and the equal middle and ends at the first
+positive difference. Equivalently both sides evaluate to the difference
+of the sorted numerals by summing place values. The only positive-profile
+case losing width is \(k=1,\ a=1\). We discard it.
+
+In base ten put \(s_0=m_9\) and \(s_i=m_i+m_{9-i}\) for \(1\le i\le4\).
+For a state \((s_0,\ldots,s_4,z;b,a)\) the digit counts \(h_j\) of the
+image start at \(h_i=h_{9-i}=s_i\) for \(0\le i\le4\). Add \(z\) to
+\(h_9\), then make the four changes
+\[
+-e_b+e_{b-1}-e_{9-a}+e_{10-a}.
+\tag{2}
+\]
+The \(e_j\) are digit coordinate vectors. Hence the width is
+\(2\sum s_i+z\). For fixed extrema the initial constraints set \(s_i=0\)
+if no difference in \([b,a]\) contributes to group \(i\). Otherwise
+\(s_i\) is at least the number of distinct required endpoints in that
+group. Any remaining multiplicity can be assigned within that group.
+
+The next differences are determined by \(h\). Consume the two outer
+digit runs of lengths \(L,R\) at digits \(i<j\). This adds
+\(\min(L,R)\) to \(m_{j-i}\). Advance the exhausted end, keeping its
+opposite remainder. Upon meeting at one digit, the remaining digits
+form the next center. Zero runs can be consumed and ties can be
+resolved at the lower end. Thus each step has finitely many branches
+with integer affine tests and outputs, independently of \(n\).
+
+The evolution on histograms preserves the exact periods of numbers.
+In fact \(K_B\) factors as the histogram map followed by sorted
+subtraction. Reversing the two factors gives the histogram transition.
+Each sends periodic points of the other map to periodic points of the
+same least period. For example, if a histogram repeats, the following
+number repeats. On a cycle its predecessor is uniquely determined.
+The same reasoning applies to the paired counts together with the two
+borrow endpoints, since they determine the entire next histogram.
+
+\section{A bound on changes of the center}
+\begin{lemma}\label{middle}
+Let \(z'\) be the center of the next sorted histogram. Then
+\[
+ z'\le\left|z-2\ind{b=5}+2\ind{a=5}\right|,\qquad
+ z'\equiv z\pmod2.
+\]
+If \(z'>z\), the increase is exactly two. This can occur only when
+\(b<5=a\), or when \(b=5<a\) and \(z=0\).
+\end{lemma}
+\begin{proof}
+If \(P\) digits are below five, exactly \(\min(P,n-P)\) outer pairs
+straddle that cut. All those differences are positive, whence
+\(z'\le |n-2P|\). Before the borrow corrections the imbalance
+\(n-2P\) is \(z\). The first correction moves a high digit below five
+exactly when \(b=5\). The second moves a low digit above the cut exactly
+when \(a=5\). This proves the inequality. Both center sizes have the
+parity of \(n\). Testing the two indicators gives the remaining assertions.
+\end{proof}
+
+Fix a proposed least period \(p>1\). If the center stays constant,
+rotate the cycle to an occurrence of the lexicographically least
+\((b,a)\) on it. This yields 45 initial cases. On every subsequent step
+impose \(z'=z_0\) and \((b',a')\ge(b_0,a_0)\).
+If the center varies, choose the last point of a minimum plateau just
+before an increase. The eight possible endpoint pairs are those in
+Lemma~\ref{middle}. Impose \(z_1=z_0+2\) and
+\(0\le z_j-z_0\le2j\). Every varying cycle is included. In both
+situations require the last endpoints and center to return, solve
+\(h_p=h_0\), and remove \(h_d=h_0\) for every proper positive divisor
+\(d\mid p\). A closed walk has least period dividing \(p\), so these
+removals leave precisely the primitive orbits, possibly represented at
+more than one admissible phase.
+
+\section{The exact finite computations}
+All coordinates on a branch are affine functions of the six starting
+parameters. For any integral expression \(f\), the two cases
+\(f\ge0\) and \(-f-1\ge0\) exhaust all integer points. We intersect
+each branch with its chosen halfspace, dropping it when its real
+relaxation is empty. If one side is empty the program may keep the
+parent region for the other side, which preserves its integer points.
+Equality uses two halfspaces. For unequal vectors
+the program branches on the first differing coordinate and its sign.
+The following are the complete nonempty parameter regions after the
+shorter returns have been removed. All have constant center.
+\[
+\begin{array}{rcl}
+\toprule
+p&(b,a)&(s_0,s_1,s_2,s_3,s_4,z)\\ \midrule
+4&(2,6)&(0,0,1,1,0,1)\\
+4&(2,7)&(0,0,2,0,0,1)\\
+7&(1,4)&(0,1,1,t,1,0),\quad t\in\mathbb Z_{\ge0}\\
+8&(1,7)&(0,1,1,0,1,1),\ (0,1,2,2,0,1)\\
+14&(1,7)&(0,1,1,1,1,1),\ (0,1,2,1,0,1)\\
+\bottomrule
+\end{array}
+\]
+At seven the output partitions \(t=0\) and \(t\ge1\). At fourteen the
+two parameter points encode phases of the same orbit. The search for
+each period uses all 53 starting cases. The node counts below count
+recursive states at complete subtractions, including the starts.
+\[
+\begin{array}{r|rrrrrrrrrr}
+p&4&6&7&8&9&10&11&12&13&14\\ \hline
+\text{nodes}&10511&31827&45060&59308&74367&90178&106939&124054&142232&160757
+\end{array}
+\]
+
+The default verifier implements closed rational halfspaces with integer
+arithmetic. It homogenizes the six unknowns with an extra coordinate
+\(u\ge0\). The nonnegative orthant is generated by its seven coordinate
+rays. A positive \(u\) represents a parameter point, and \(u=0\) a
+recession direction. Each ray records which of the defining inequalities
+are tight. Cutting by \(f\ge0\) retains all extreme rays with nonnegative
+value. A new extreme ray on \(f=0\) is obtained from two adjacent old
+rays \(v,w\) with \(f(v)>0>f(w)\) as
+\(-f(w)v+f(v)w\), divided by the coordinate gcd. For completeness,
+an extreme ray in the cut which was not extreme before lies in the
+relative interior of an old face. Intersecting this face with the
+cutting hyperplane lowers its dimension by one, so that old face was
+two-dimensional. Two old rays generate such a face precisely when no
+third extreme ray satisfies all inequalities tight on both. This gives
+the bit-mask test in the code and applies to lower-dimensional pointed
+cones as well. A cone having no ray with \(u>0\) has no affine point.
+For each surviving region the listed integral points or integral ray
+give its full lattice-point description. An optional verifier backend
+uses the Parma Polyhedra Library. These two backends agree on every
+case and its number of nodes at every depth.
+
+A separate integer-polyhedral computation verifies period six using
+a different digit transition and rotation rule. Write
+\(P_j=\sum_{i<j}h_i\) for \(1\le j\le9\). Sort the nine numbers
+\(\min(P_j,n-P_j)\) into \(T_1\le\cdots\le T_9\), with \(T_0=0\).
+At the \(r\)-th outer pair the difference of its digits is the number
+of cuts \(j\) it straddles. It straddles cut \(j\) exactly for
+\(r\le\min(P_j,n-P_j)\). Consequently \(m_{10-j}=T_j-T_{j-1}\)
+and \(z'=n-2T_9\). This verifier uses \texttt{isl}, tests integer
+feasibility, and imposes no restriction from Lemma~\ref{middle}.
+It rotates only by the least endpoint pair. To reduce the dimension,
+observe from (2) that \(s'_0\le\max(1,s_0)\). If the maximum of \(s_0\)
+on a cycle is \(q\ge2\), every phase must have \(s_0=q,\ a=9,\ b=1\)
+because a strict decrease from \(q\) could never be recovered. At each phase
+the two borrow adjustments cancel, \(h_0=q\), \(h_9=q+z\).
+Deleting \(q-1\) matched pairs of outer digits \(0,9\) preserves
+all other differences and the center, keeps both endpoints, and
+commutes with the transition. This deletion is injective on those
+phases since \(q\) is fixed. It suffices to take \(s_0=0\) or \(1\).
+The 45 initial endpoint cases gave 1,577,625 recursive states and no
+primitive six-step return.
+
+\section{Attaining orbits}
+Applying ordinary subtraction to the isolated parameter points and
+following them for their period gives the minima in Theorem~\ref{main}.
+For the seven-cycle write \(A=\rep{3}{t}\), \(C=\rep{6}{t}\). Its
+successive decimal words are
+\[
+\begin{gathered}
+4A2087C6,\quad85A17C42,\quad75A08C43,\quad84A08C52,\\
+86A08C32,\quad86A26C32,\quad64A26C54 .
+\end{gathered}
+\]
+Sorting and subtracting any one gives the next, cyclically, for every
+\(t\ge0\). The first word is uniquely smallest by its leading digit.
+The case \(t=0\) includes the six-digit word \(420876\). Formula (2)
+applied at the phase \((b,a)=(1,4)\) gives the displayed parameter
+family. The isolated points and this ray exhaust the computed
+regions, proving the theorem.
+
+\section{Decidability and counting in other bases}
+\begin{theorem}
+For fixed \(B\ge2\) and \(p\ge1\) it is decidable whether an unpadded
+base-\(B\) Kaprekar cycle of least period \(p\) exists. Its number of
+cycles of width \(n\) is eventually quasi-polynomial in \(n\) and has
+a rational ordinary generating function.
+\end{theorem}
+\begin{proof}
+Use the \(B\) histogram coordinates and the outer-run matching
+algorithm above. Each run comparison is an integer linear inequality
+and each count update is addition or subtraction. At most \(B-1\)
+comparisons of two different digits are needed in one subtraction.
+Formula (1) reconstructs the next histogram by a finite choice of its
+endpoints. Length loss and the zero fixed point can be handled
+separately. Thus a fixed number \(p\) of steps, closure and removal of
+shorter returns give a Presburger formula for the periodic histograms,
+with width \(n\) their coordinate sum. Quantifying the coordinates and
+width decides existence. When existence holds one can also find its
+least width and the least numeric orbit member by search. Hence the
+minimum-or-minus-one function is computable as a function of the period.
+Quantifying the intermediate histograms and counting the initial one
+counts each periodic histogram once. Divide by \(p\)
+for unrooted cycles. Each width fiber is finite, so Woods's Presburger
+counting theorem gives a piecewise quasi-polynomial and a rational
+generating function \cite{woods}. In one parameter the formula is
+quasi-polynomial beyond its final breakpoint.
+\end{proof}
+
+\section*{Reproduction}
+Run the following commands from the directory containing these files.
+\begin{verbatim}
+python3 Kaprekar_cycles.py --workers 4 \
+  4 6 7 8 9 10 11 12 13 14 > regions.jsonl
+python3 Kaprekar_check.py regions.jsonl
+\end{verbatim}
+The first uses only the Python standard library and \texttt{kaprekar\_cones.py}.
+It prints one JSON record per initial case. With \texttt{pplpy 0.8.10} installed,
+\texttt{--backend ppl} selects the independent polyhedral backend.
+\texttt{Kaprekar\_folded.py} runs the separate period-six calculation with
+\texttt{islpy 2026.2.2}. Run \texttt{python3 Kaprekar\_folded.py --workers 4}.
+The numeric checker compares literal subtraction with the count formulas,
+checks the region generators, and enumerates the images of every input
+digit multiset through width eleven. This last computation independently
+verifies every positive-period minimum displayed in the table, since
+each is at most eleven digits long.
+The Lean files use Lean 4.33.1 and Mathlib at
+\texttt{0df444a360ea}. Place both Lean files in the root of that Lake project and run
+\begin{verbatim}
+lake env sh -c 'export LEAN_PATH=".:$LEAN_PATH"
+  lean -o KaprekarDigits.olean KaprekarDigits.lean &&
+  lean KaprekarCycles.lean'
+\end{verbatim}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation. \href{https://oeis.org/A151959}{A151959}
+and \href{https://oeis.org/A151949}{A151949}. Entries of K. Brockhaus and
+N. J. A. Sloane, with computational results by J. Myers and Z. Seidov.
+\bibitem{msc} R. Mayne, Q. Shapiro and C. A. Van Cott.
+\emph{There and back again with Kaprekar 2-cycles}, 2026.
+\href{https://arxiv.org/abs/2608.22564}{arXiv:2608.22564}.
+\bibitem{woods} K. Woods. \emph{Presburger arithmetic, rational generating
+functions, and quasi-polynomials}. Journal of Symbolic Logic
+\textbf{80} (2015), 433--449.
+\href{https://doi.org/10.1017/jsl.2015.4}{doi:10.1017/jsl.2015.4}.
+\end{thebibliography}
+\end{document}
