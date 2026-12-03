@@ -1,0 +1,347 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue!55!black,citecolor=blue!55!black,linkcolor=black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathcal P}
+\title{All cycles of the decimal Kaprekar map}
+\author{\texttt{i-qedaudit}}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every periodic orbit of decimal Kaprekar subtraction has least period
+\(1,2,3,4,5,7,8\), or \(14\). This determines OEIS A151959 at every index.
+We give digit-count representatives of all cycles at arbitrary widths.
+Keeping leading zeros adds one nonzero orbit, the five-cycle through \(09\).
+The exclusion of other periods uses two finite path tests on unbounded
+integer parameters. A constant central block forces a digit count to
+increase unless a local return occurs. A changing central block has a
+minimum phase from which a local return is compulsory. Two independently
+implemented exact calculations verify these assertions.
+\end{abstract}
+
+\section{The result}
+Sort the decimal digits of \(N\) into decreasing and increasing order and
+subtract the latter number from the former. In the ordinary map \(K\) the
+result is written as an integer. The fixed-width map pads the result to
+the original width at every step. Joseph Myers reported in A151959 that
+the eight periods below exhaust all ordinary cycles through 140 digits
+\cite{oeis}. Mayne, Shapiro and Van Cott identify the all-width
+classification as a remaining question \cite{mayne}. Earlier work includes
+the classification of decimal fixed points and the classification of
+cycles of even width \(2m\) and digit sum \(9m\) \cite{dolan,kcycles}. Kauers and Koutschan describe the two three-cycle patterns \cite{kauers}.
+Our previous computation treated prescribed periods through fourteen
+\cite{previous}. Here the period itself is unrestricted.
+
+\begin{theorem}\label{main}
+The set of least positive periods in either convention is
+\[
+       \PP=\{1,2,3,4,5,7,8,14\}.
+\]
+For the ordinary map the least integer on a cycle of each period is
+\[
+\begin{array}{@{}r|rrrrrrrr@{}}
+p&1&2&3&4&5&7&8&14\\ \midrule
+N&0&53955&64308654&61974&86420987532&420876&7509843&753098643 .
+\end{array}
+\]
+Every other entry of OEIS A151959 is \(-1\).
+Tables~\ref{short} and~\ref{long} give all nonzero cycles, up to the
+normalization in Lemma~\ref{normalize}.
+\end{theorem}
+
+\section{Digit pairs}
+From a sorted width-\(n\) multiset, pair the smallest digit with the
+largest, then proceed inward until the two digits agree. Let \(m_i\)
+count the pairs of difference \(i>0\). Write \(k=\sum m_i\) and
+\(z=n-2k\). A repdigit maps to zero. For \(k>0\) put \(a=\max\{i:m_i>0\}\)
+and \(b=\min\{i:m_i>0\}\), and set
+\[
+ s_0=m_9,\qquad s_i=m_i+m_{9-i}\quad(1\le i\le4).
+\]
+Use the state \((b,a;s_0,s_1,s_2,s_3,s_4,z)\). If \(e_j\) denotes a
+unit histogram, the histogram of the successor word is
+\[
+ (s_0,s_1,s_2,s_3,s_4,s_4,s_3,s_2,s_1,s_0+z)
+ -e_b+e_{b-1}-e_{9-a}+e_{10-a}. \tag{1}
+\]
+Indeed, if \(a=d_1\ge\cdots\ge d_k=b>0\) are the positive differences,
+the output digits in decreasing place value are
+\[
+ d_1\cdots d_{k-1}\,(b-1)\,9^{[z]}\,
+ (9-d_k)\cdots(9-d_2)\,(10-a).
+\]
+Here the brackets denote repetitions. The borrow from the last place
+passes through the central zeros and terminates at the last positive
+difference. This proves (1). Computing new differences from (1) gives
+the state transition. A histogram determines its next word. A paired
+state determines its next histogram. In each factorization the two maps
+restrict to inverse correspondences up to one shift around a periodic
+orbit. Word, histogram and paired-state orbits therefore have the same
+least period. One recovers the actual words by subtracting the two sorted
+orders of each successive histogram.
+
+\begin{lemma}\label{normalize}
+Every nonzero cycle has a cycle of the same least period in which
+\(s_0=\one_{a=9}\) at every phase. All other cycles are obtained by
+adding a fixed positive number of pairs \(0,9\) at each phase of a
+normalized cycle whose endpoint pair is always \((1,9)\).
+\end{lemma}
+\begin{proof}
+Writing \(h\) for (1), the next \(s'_0\) is \(\min(h_0,h_9)\).
+Here \(h_0=s_0+\one_{b=1}-\one_{a=9}\). Since \(a=9\) precisely when
+\(s_0>0\), we have \(s'_0\le\max(1,s_0)\). Consequently
+\(\max(1,s_0)\) is constant on a cycle. If \(s_0\ge2\) anywhere, its
+value is a constant \(q\ge2\) and equality requires \(b=1,\ a=9\)
+everywhere. The corrections in (1) then cancel. Removing \(q-1\)
+matched outer pairs leaves one such pair, retains both endpoints, and
+leaves the other differences and the center unchanged. Thus deletion
+commutes with the transition and is injective on these phases. The
+opposite addition works on any stated normalized cycle.
+\end{proof}
+
+\begin{lemma}\label{rise}
+The next center satisfies
+\(z'\le |z-2\one_{b=5}+2\one_{a=5}|\), and \(z'\equiv z\pmod 2\).
+An increase has size two. It requires \(b<5=a\), or \(b=5<a\) with \(z=0\).
+\end{lemma}
+\begin{proof}
+If \(P\) entries of (1) are below five, then \(\min(P,n-P)\) pairs
+straddle that cut. All have positive difference, so \(z'\le|n-2P|\).
+The unadjusted imbalance is \(z\). The two borrow corrections change it
+by the indicated amounts. Both center sizes have the parity of \(n\).
+\end{proof}
+
+\section{Two bounded windows suffice}
+Call a return allowed if two states at distance \(r\in\PP\) have the same
+output histogram (1).
+Along a periodic orbit an allowed return forces its least period to
+divide \(r\). The set \(\PP\) contains every positive divisor of each of
+its elements.
+
+\begin{lemma}[Finite path test]\label{windows}
+Consider a sequence of normalized non-repdigit paired states under the
+fixed-width transition.
+\begin{enumerate}[label=(\roman*),nosep]
+\item In any 25-step path of constant center, either there is an allowed
+return or \(s_3\) increases strictly from state \(10\) to state \(11\).
+\item In any 28-step path which starts with a center increase and keeps
+every center at least its initial value, there is an allowed return.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The exact finite verification is given below. Both the five free
+parameters and the digit width range over all their nonnegative
+integer values.
+\end{proof}
+
+\begin{proof}[Proof of the period assertion]
+Take a normalized periodic orbit. If the center is constant, choose a
+phase of maximum \(s_3\) and begin the 25-step window ten steps before
+it, using periodicity. The step from \(10\) to \(11\) cannot increase
+\(s_3\). If the center varies, start at a phase of minimum center whose
+successor has larger center. Such a phase occurs at the end of a string
+of minimum values. Lemma~\ref{windows} supplies an allowed return in
+both cases. Lemma~\ref{normalize} gives the same conclusion at every
+width. An ordinary cycle has constant width because the number of digits
+never increases. It is therefore also a fixed-width cycle.
+
+Each value in Theorem~\ref{main} is attained by the indicated ordinary
+integer. To verify minimality it suffices to enumerate the images of
+all digit multisets of widths \(1\) through \(11\). They comprise 5,995
+distinct integers. Direct ordinary iteration from each gives the displayed
+least members. Every larger width exceeds all eight candidate values.
+\end{proof}
+
+\subsection*{Exact verification of the finite path test}
+For fixed \(b,a\), a root is an integer point
+\((x,y,u,v,z)=(s_1,s_2,s_3,s_4,z)\). Put \(s_0=\one_{a=9}\).
+For each group \(i=\min(d,9-d)\) represented by some \(b\le d\le a\),
+require \(s_i\) to be at least the number of distinct endpoints in that
+group. Other pair counts vanish. These constraints cover every initial
+state of the specified type. The width is \(2\sum s_i+z\).
+There are 45 choices \(1\le b\le a\le9\), of which eight can start a
+strict increase by Lemma~\ref{rise}.
+
+On each branch of a symbolic computation, counts and outputs are
+integer affine functions of the initial parameters. A comparison
+\(f\ge0\) is split into \(f\ge0\) and \(-f-1\ge0\), which partition the
+integer points. At depth \(j\) the verifier removes points where a state
+at distance \(r\in\PP,\ r\le j\), agrees with the current state. It keeps
+the prescribed center equality or lower bound and, in (i), the inequality
+\(s_{3,11}\le s_{3,10}\). It retains each successor satisfying the
+normalization. A surviving integer point at the last depth would be a
+counterexample.
+\[
+\begin{array}{@{}lrrr@{}}
+\toprule
+\text{window}&\text{types}&\text{outer-run states}&
+\text{folded-cut states}\\\midrule
+25\text{ steps, constant center}&45&92{,}799&91{,}637\\
+28\text{ steps, increasing from a minimum}&8&81{,}813&68{,}749\\\bottomrule
+\end{array}
+\]
+
+The folded-cut verifier computes \(P_j=\sum_{i<j}h_i\) for each of the
+nine cuts. Rank \(r\), starting at one, straddles cut \(j\) precisely
+when \(r\le\min(P_j,n-P_j)\). Its difference equals the number of cuts
+straddled. Sorting the nine thresholds \(t_1\le\cdots\le t_9\), with
+\(t_0=0\), gives \(m_{10-i}=t_i-t_{i-1}\) and \(z'=n-2t_9\). The verifier
+uses the Integer Set Library to subtract the equal-state sets, comparing
+endpoints as well as paired counts. Equality of the entire paired state implies equality in (1). Both final sets are empty.
+
+The outer-run verifier instead matches the remaining low and high runs
+of digits directly. At digits \(i<j\) it consumes the shorter remaining
+run and adds its length to \(m_{j-i}\). It compares whole digit histograms
+and splits vector disequality on its first differing coordinate and sign.
+A histogram return on a cycle also forces the same period divisibility.
+The default arithmetic clips a pointed cone in homogeneous coordinates
+by exact integer operations. When a half-space cuts a two-dimensional
+face between opposite-sign rays, their positive linear combination on the
+cut gives the new ray. The test for adjacency uses the tight defining
+inequalities of the old rays. A point of positive homogenizing coordinate
+is required for a nonempty affine polyhedron.
+
+At the last depth any possible integer point has the form of a convex
+combination of vertices plus nonnegative real multiples of integral
+recession directions. Subtracting their integer multiples gives another
+integer point in a finite box. The standard-library verifier enumerates
+the integer slices of this box, clipping and discarding empty slices.
+No terminal cell contains an integer point. Replacing the entire cone
+and lattice-point computation by the Parma Polyhedra Library gives the
+same traversal totals and result. Neither verifier requires a previously
+guessed family of cycles for the exclusion.
+
+\section{Catalogue of cycles}\label{catalogue}
+The tables give normalized representatives as tuples
+\((x,y,u,v,z)\). Every free variable is a nonnegative integer.
+For a constant-center orbit take a phase with lexicographically least
+\((b,a)\). For a varying center take a minimum just before an increase.
+Several representatives may belong to the same orbit. Formula (1) and
+outer pairing give all its phases. Lemma~\ref{normalize} gives the reverse
+extension by matching zeros and nines. The zero word is fixed.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ccll@{}}
+\toprule
+\(p\)&\((b,a)\)&\((x,y,u,v,z)\)&conditions\\\midrule
+1&(1,9)&\((x,x,u,x,z)\)&\(z\le u,\ z<x\)\\
+1&(2,6)&\((0,1,u,0,0)\)&\(u\ge1\)\\
+1&(2,8)&\((x,x,u,x,x)\)&\(x\ge1,\ u\ge x\)\\
+1&(2,8)&\((x,x+3t,x+t,x+2t,x+2t)\)&\(x,t\ge1\)\\
+1&(5,5)&\((0,0,0,v,v)\)&\(v\ge1\)\\
+2&(1,8)&\((2,2,u,0,1)\)&\(u\ge2\)\\
+2&(2,8)&\((x,y,u,v,v)\)&\(1\le x\le u\le y,\ 2v=y+u,\ 3u\ne2x+y\)\\
+2&(4,5)&\((0,0,0,2,1)\)&varying center\\
+3&(1,6)&\((x,0,u,v,0)\)&\(x,v\ge1,\ u\ge2\)\\
+3&(1,9)&\((x,y,u,v,z)\)&\(z\le u,\ z<\min(x,y,v),\ (x,y,v)\ne(x,x,x)\)\\
+4&(2,6)&\((0,1,1,0,1)\)&\\
+4&(2,7)&\((0,2,0,0,1)\)&\\\bottomrule
+\end{tabular}
+\caption{Representatives of periods one through four.}\label{short}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ccll@{}}
+\toprule
+\(p\)&\((b,a)\)&\((x,y,u,v,z)\)&conditions\\\midrule
+5&(1,1)&\((1,0,0,0,0)\)&fixed-width orbit of \(09\)\\
+5&(1,8)&\((x,y,u,v,z)\)&\(x\ge3,\ x-y\le v<x,\ x-2\le z\le u,\)\\
+&&&\(y-1\le z\le y,\ z\le v\)\\
+5&(1,8)&\((x,y,u,1,1)\)&\(x\ge2,\ 1\le y\le4-x,\ u\ge1\)\\
+5&(1,8)&\((x,y,u,x,x-1)\)&\(x\ge2,\ x-1\le y\le x,\ u\ge x-1\)\\
+7&(1,4)&\((1,1,u,1,0)\)&\\
+8&(1,7)&\((1,1,0,1,1)\) or \((1,2,2,0,1)\)&\\
+14&(1,7)&\((1,y,1,2-y,1)\)&\(y=1,2\)\\\bottomrule
+\end{tabular}
+\caption{Representatives of periods five through fourteen.}\label{long}
+\end{table}
+
+Once the period is known, classification uses finite affine path
+enumeration. For each \(p\in\PP\) follow \(p\) transitions. Impose equality
+with the starting state at the end and delete returns at its proper
+positive divisors. A constant-center traversal keeps only endpoint pairs
+at least the starting pair. A varying traversal imposes the initial
+rise and the minimum bound. The program \texttt{Catalogue.py} tests exact
+integer-set equality with the tables in every one of the 416 cases,
+including all cases whose displayed set is empty. This proves the catalogue
+assertion in Theorem~\ref{main}.
+
+\section{The leading-zero exception}
+Loss of width at a non-repdigit subtraction requires \(k=1\) and \(a=1\),
+as is immediate from the leading output digit. The result is
+\(0\,9^{[n-1]}\). The input then has two consecutive digit values, with
+all but one digit equal to some \(j\). On a nonzero cycle this input was
+itself an output. If \(j=9\), its digit sum is \(9(n-1)+8\), impossible
+since every output is divisible by nine.
+
+For \(0\le j<9\), (1) gives at most \(k+1\) occurrences of \(j\) in an
+output having \(k\) positive pairs. Before correction there is at most
+one such contribution per pair, since \(d\ne9-d\). The correction can
+add two only if \(b=j+1,\ a=10-j\). Then \(b\le a\) gives \(j\le4\),
+and the difference \(a\) supplies neither \(j\) nor \(9-j\). Thus in
+that case the uncorrected count is at most \(k-1\). It follows that
+\(n-1\le\lfloor n/2\rfloor+1\), so \(n\le4\).
+At widths three and four the only possible leading-zero outputs follow
+\[
+099\to891\to792\to693\to594\to495\to495,\qquad
+0999\to8991\to8082\to8532\to6174\to6174 .
+\]
+At width two the orbit is \(09\to81\to63\to27\to45\to09\).
+Consequently this single nonzero cycle accounts for the entire difference
+between the two conventions.
+
+\section*{Reproduction}
+From the directory containing this paper run
+\begin{verbatim}
+python3 ExteriorWindows.py
+python3 FoldedWindows.py
+python3 Catalogue.py
+python3 LeastMembers.py
+\end{verbatim}
+The exterior-run check and the minimum computation need Python's
+standard library. The folded and catalogue computations use
+\texttt{islpy 2026.2.2}. The optional exterior backend uses
+\texttt{pplpy 0.8.10} and is selected with \verb|--backend ppl|.
+The two window verifiers reuse the digit routines in the enclosing
+\texttt{research} directory. With the official b-files for
+A164731--A164736 in a directory, pass its path to \texttt{Catalogue.py}
+with \verb|--oeis-dir|. The counts of cycles and cyclic integers agree
+with all 560 supplied entries.
+
+Running the included \texttt{verify.sh} from a Lake project with
+Lean 4.33.1 and Mathlib revision \texttt{0df444a360ea} checks the
+sorted-subtraction identities, the restriction on center increases, the
+deduction of completeness from the two window assertions, examples of
+all eight least periods for the ordinary integer map, the interior-digit
+multiplicity bound, and the three short padding computations. The
+all-width window assertions and the representative tables are discharged
+by the exact Python programs.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation, \href{https://oeis.org/A151959}{A151959},
+including the comments and width search of J. Myers, 2009.
+See also \href{https://oeis.org/A164731}{A164731}--\href{https://oeis.org/A164736}{A164736}.
+\bibitem{mayne} R. Mayne, Q. Shapiro and C. A. Van Cott,
+\emph{There and back again with Kaprekar 2-cycles}, 2026.
+\href{https://arxiv.org/abs/2608.22564}{arXiv:2608.22564}.
+\bibitem{dolan} S. Dolan, \emph{A classification of Kaprekar constants},
+Math. Gazette \textbf{95} (2011), 437--443.
+\href{https://doi.org/10.1017/S0025557200003533}{Publisher}.
+\bibitem{kcycles} S. Dolan, \emph{K-cycles}, Math. Gazette (2026).
+\href{https://doi.org/10.1080/00255572.2026.2680420}{Publisher}.
+\bibitem{kauers} M. Kauers and C. Koutschan, \emph{Some D-finite and
+some possibly D-finite sequences in the OEIS}, Section 6.8.
+\href{https://www.algebra.uni-linz.ac.at/people/mkauers/publications/kauers23d.pdf}{Author manuscript}.
+\bibitem{previous} \texttt{i-qedaudit}, \emph{The missing six-cycle and
+the first fourteen decimal Kaprekar periods}, 2026.
+\href{https://github.com/i-qedaudit/open-math-agents/blob/fbe0655ff4db6364c8c4d71e37135f814b19fc09/research/KaprekarPeriods.pdf}{Manuscript and source repository}.
+\end{thebibliography}
+\end{document}
