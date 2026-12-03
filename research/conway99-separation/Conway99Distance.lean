@@ -403,36 +403,47 @@ theorem support_le_twice {G H : Graph} (g : Regular G) (h : Regular H) :
   have hx := Finset.sum_le_sum (s:=support G H) (fun x hx => (show 1 ≤ (red G H x).card from (support_pos g h x).mp hx))
   simpa only [Finset.sum_const,nsmul_eq_mul,Nat.cast_id,mul_one,sum_on_support] using hx
 
-theorem exists_low {G H : Graph} (g : Regular G) (h : Regular H) (ne : G ≠ H)
-    (small : size (G \ H) ≤ 23) : ∃ y ∈ support G H, (red G H y).card = 1 := by
+theorem exists_low_up_to_24 {G H : Graph} (g : Regular G) (h : Regular H) (ne : G ≠ H)
+    (small : size (G\H) ≤ 24) : ∃ y ∈ support G H, (red G H y).card = 1 := by
   by_contra! no
   let D := support G H
-  have two (y) (hy : y∈D) : 2 ≤ (red G H y).card := by
-    have := (support_pos g h y).mp hy
-    have := no y hy
-    omega
+  let r := fun y => (red G H y).card
   have total := sum_on_support G H
-  change (∑ x ∈ D, (red G H x).card) = _ at total
-  have twoSum := Finset.sum_le_sum (s:=D) two
-  simp only [Finset.sum_const,nsmul_eq_mul,Nat.cast_id,total] at twoSum
-  have bound : D.card ≤ 23 := by omega
-  have five (y) (hy : y∈D) : 5 ≤ (red G H y).card := by
-    have lower := two y hy
-    by_contra! smallA
-    obtain e|e|e : (red G H y).card=2 ∨ (red G H y).card=3 ∨ (red G H y).card=4 := by omega
-    all_goals
-      have v := support_quadratic g h y
-      rw [e] at v
-      change _ ≤ (D.card : ℤ) at v
-      norm_num at v
-      omega
+  change (∑ y∈D, r y) = _ at total
+  have budget (n : ℕ) (hn : ∀ y∈D, n ≤ r y) : D.card*n ≤ 48 := by
+    have sum := Finset.sum_le_sum (s:=D) hn
+    simp only [Finset.sum_const,nsmul_eq_mul,Nat.cast_id,total] at sum
+    omega
+  have two (y) (hy : y∈D) : 2 ≤ r y := by
+    have pos : 0<r y := (support_pos g h y).mp hy
+    have neq : r y ≠ 1 := no y hy
+    omega
+  have budget2 := budget 2 two
+  have quadratic (y) : 30*(r y : ℤ)-6*(r y : ℤ)^2 ≤ D.card := support_quadratic g h y
+  have four (y) (hy : y∈D) : 4 ≤ r y := by
+    have lo := two y hy
+    by_contra! low
+    have alt : r y=2 ∨ r y=3 := by omega
+    rcases alt with e|e <;> have test := quadratic y <;> rw [e] at test <;> norm_num at test <;> omega
+  have budget4 := budget 4 four
+  have five (y) (hy : y∈D) : 5 ≤ r y := by
+    have lo := four y hy
+    by_contra! low
+    have eq : r y=4 := by omega
+    have test := quadratic y
+    rw [eq] at test
+    norm_num at test
+    omega
+  have budget5 := budget 5 five
   obtain ⟨y,hy⟩ := support_nonempty ne
   have many := support_degree g h hy
-  change _ ≤ D.card at many
-  have big := five y hy
-  have fiveSum := Finset.sum_le_sum (s:=D) five
-  simp only [Finset.sum_const,nsmul_eq_mul,Nat.cast_id,total] at fiveSum
+  change 2*r y+1 ≤ D.card at many
+  have large := five y hy
   omega
+
+theorem exists_low {G H : Graph} (g : Regular G) (h : Regular H) (ne : G ≠ H)
+    (small : size (G \ H) ≤ 23) : ∃ y ∈ support G H, (red G H y).card = 1 :=
+  exists_low_up_to_24 g h ne (by omega)
 
 theorem low_partners {G H : Graph} (g : Regular G) (h : Regular H) {y : V}
     (low : (red G H y).card=1) :
@@ -484,15 +495,18 @@ theorem red_hit (G H : Graph) (S : Finset V) (i : V) :
   ext z
   simp [red]
 
-theorem support_cost {G H : Graph} (g : Regular G) (h : Regular H) :
-    ∃ R ⊆ support G H, (∀ x∈R, 12 ≤ hit G (support G H) x) ∧
-      (support G H).card ≤ size (G\H)+R.card := by
+def denseCore (G H : Graph) : Finset V :=
+  (support G H).filter (fun x => 12 ≤ hit G (support G H) x)
+
+theorem support_cost_with_excess {G H : Graph} (g : Regular G) (h : Regular H) (w : V) :
+    2*(support G H).card + (if w ∈ support G H \ denseCore G H ∧
+      2 < (red G H w).card then 1 else 0) ≤ 2*(size (G\H)+(denseCore G H).card) := by
   let D := support G H
   let r := fun x => (red G H x).card
   let L := D.filter (fun x => r x = 1)
-  let R := D.filter (fun x => 12 ≤ hit G D x)
+  let R := denseCore G H
+  let e : ℕ := if w ∈ D\R ∧ 2 < r w then 1 else 0
   have sub : R ⊆ D := Finset.filter_subset _ _
-  refine ⟨R,sub,fun x hx => (Finset.mem_filter.mp hx).2,?_⟩
   have each (y) (hy : y∈L) : hit (G\H) R y = 1 := by
     have one := (Finset.mem_filter.mp hy).2
     obtain ⟨x,z,ex,_,ne,hx,_,agree⟩ := low_partners g h one
@@ -511,22 +525,39 @@ theorem support_cost {G H : Graph} (g : Regular G) (h : Regular H) :
     have bound := Finset.sum_le_sum (s:=R) fun x _ => cap x
     rw [one] at bound
     exact_mod_cast bound
-  have pt (x) (hx : x∈D\R) : 2 ≤ r x+(if x∈L then 1 else 0) := by
+  have pt (x) (hx : x∈D\R) :
+      2+(if x=w then e else 0) ≤ r x+(if x∈L then 1 else 0) := by
     have hd := (Finset.mem_sdiff.mp hx).1
     have pos : 0 < r x := (support_pos g h x).mp hd
-    by_cases hl : x∈L
-    · simp [hl]; omega
-    · have neq : r x ≠ 1 := fun he => hl (Finset.mem_filter.mpr ⟨hd,he⟩)
-      simp [hl]; omega
+    by_cases eq : x=w
+    · subst x
+      by_cases hg : 2 < r w <;> by_cases hl : w∈L <;> simp [e,hx,hg,hl]
+      all_goals first | omega | exact (by
+        have hn : r w ≠ 1 := fun he => hl (Finset.mem_filter.mpr ⟨hd,he⟩)
+        omega)
+    · simp only [if_neg eq,add_zero]
+      by_cases hl : x∈L
+      · simp [hl]; omega
+      · have neq : r x ≠ 1 := fun he => hl (Finset.mem_filter.mpr ⟨hd,he⟩)
+        simp [hl]; omega
   have point := Finset.sum_le_sum (s:=D\R) pt
-  simp only [Finset.sum_add_distrib,Finset.sum_boole,Finset.sum_const,nsmul_eq_mul,Nat.cast_id] at point
+  simp only [Finset.sum_add_distrib,Finset.sum_boole,Finset.sum_ite_eq',Finset.sum_const,nsmul_eq_mul,Nat.cast_id] at point
+  have ident : (if w∈D\R then e else 0) = e := by by_cases hw : w∈D\R <;> simp [e,hw]
+  rw [ident] at point
   have num : ((D\R).filter (fun x => x∈L)).card ≤ L.card := Finset.card_le_card
     (fun _ hx => (Finset.mem_filter.mp hx).2)
   have sums := Finset.sum_sdiff (f:=r) sub
   have whole := sum_on_support G H
   change (∑ x ∈ D, r x) = _ at whole
-  change D.card ≤ _ 
+  change 2*D.card + e ≤ 2*(size (G\H)+R.card)
   have cards := Finset.card_sdiff_add_card_eq_card sub
+  omega
+
+theorem support_cost {G H : Graph} (g : Regular G) (h : Regular H) :
+    ∃ R ⊆ support G H, (∀ x∈R, 12 ≤ hit G (support G H) x) ∧
+      (support G H).card ≤ size (G\H)+R.card := by
+  refine ⟨denseCore G H,Finset.filter_subset _ _,fun x hx => (Finset.mem_filter.mp hx).2,?_⟩
+  have := support_cost_with_excess g h (0:V)
   omega
 
 /-- Distinct labeled Conway graphs differ by at least 24 deletions. -/
