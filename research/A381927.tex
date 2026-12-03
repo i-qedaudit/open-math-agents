@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!60!black,linkcolor=black]{hyperref}
+\hypersetup{pdftitle={Two repeated terms in OEIS A381927},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\sg}{\sigma}
+\newcommand{\ta}{\tau}
+\newcommand{\K}{19\,804\,679\,294\,400}
+\newcommand{\J}{353\,663\,292\,074\,400}
+\title{Two repeated terms in OEIS A381927}
+\author{\texttt{i-qedaudit}}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The first repeated value in A381927 occurs at indices 15 and 16. A second
+occurs at 19 and 20. Two independent exhaustive searches give the terms
+through index 20. These repetitions refute Felix Huber's strict-increase
+conjecture for the sequence.
+\end{abstract}
+
+For a positive integer \(k\), let \(\ta(k)\) be its number of positive divisors
+and let \(\sg(k)\) be their sum. Define
+\[
+  C(k)=\#\{d\mid k:\sg(d)=\ta(k)\},\qquad
+  a(h)=\min\{k\ge1:C(k)\ge h\}.
+\]
+Huber proposed that \(C(a(h))=h\) for every index, or equivalently that
+\(a(h+1)>a(h)\). The entry gives \(a(1),\ldots,a(6)\).
+\href{https://oeis.org/A381927}{OEIS A381927}.
+
+\begin{theorem}
+\(a(15)=a(16)=\K\), and \(a(19)=a(20)=\J\).
+\end{theorem}
+\begin{proof}
+Write \(K=\K\) and \(J=\J\). The following factorizations give
+\(\ta(K)=8064\) and \(\ta(J)=17280\).
+\[
+\begin{aligned}
+K&=2^6\cdot3^2\cdot5^2\cdot7\cdot11\cdot13\cdot23\cdot31\cdot41\cdot47,\\
+J&=2^5\cdot3^4\cdot5^2\cdot7^2\cdot11\cdot17\cdot19\cdot23\cdot29\cdot47.
+\end{aligned}
+\]
+The sixteen divisors of \(K\) with divisor sum \(8064\) are
+\[
+\begin{array}{rrrrrrrr}
+2730&2820&2976&3036&3220&3666&4030&4186\\
+4305&4324&4485&5005&5781&6355&6601&6721 .
+\end{array}
+\]
+The twenty divisors of \(J\) with divisor sum \(17280\) are
+\[
+\begin{array}{rrrrr}
+5640&6072&6090&6210&6270\\
+6426&6440&8178&8648&8930\\
+9338&9614&10005&10353&10557\\
+10659&11165&11305&14993&15181 .
+\end{array}
+\]
+For the lower bounds, the exhaustive test proved below visits \(841466\)
+search nodes for \(1\le k<K\) at threshold 15 and \(2058873\) nodes for
+\(1\le k<J\) at threshold 19. Both tests return an empty range of qualifying
+integers. Thus \(K\) is the least integer reaching either threshold 15 or 16,
+and \(J\) is the least reaching either 19 or 20.
+\end{proof}
+
+\section*{Excluding every smaller integer}
+Fix a bound \(B\) and a threshold \(h\). If \(p\ge16\) is prime, then
+\((e+1)^4\le16^e\le p^e\). For the six smaller primes, the constants
+\[
+\begin{array}{c|rrrrrr}
+p&2&3&5&7&11&13\\ \hline
+c_p&41&10&4&3&2&2
+\end{array}
+\]
+satisfy \((e+1)^4\le c_p p^e\) for every \(e\ge0\) with \(p^e\le B\).
+The implementation checks each of these finite inequalities. Multiplying
+over the prime powers of \(k\) gives \(\ta(k)^4\le19680 k\).
+Consequently it suffices to test \(t\le\lfloor(19680B)^{1/4}\rfloor\).
+For each such \(t\), form
+\[
+  D_t=\{1\le d\le t:\sg(d)=t\}.
+\]
+This list is complete since \(d\le\sg(d)\). Discard a list if it contains
+fewer than \(h\) elements.
+
+Let \(p_0=2,p_1=3,\ldots\) be the primes. Let \(H_i(r)\) be the least
+positive integer \(m\) with \(\ta(m)=r\) and all prime factors at least \(p_i\).
+\begin{lemma}
+\(H_i(1)=1\), and for \(r>1\)
+\[
+ H_i(r)=\min_{\substack{f\mid r\\f\ge2}}p_i^{f-1}H_{i+1}(r/f).
+\]
+\end{lemma}
+\begin{proof}
+In an admissible factorization with primes \(q_1<\cdots<q_s\), replacing
+them by \(p_i,\ldots,p_{i+s-1}\) preserves all exponents and the divisor
+count, and decreases or preserves the number. Thus a least integer with
+\(r>1\) uses \(p_i\). Its exponent \(f-1\) contributes a factor \(f\) to
+\(r\). Conversely each displayed product has divisor count \(r\).
+\end{proof}
+
+For a fixed \(t\), write a potential integer \(k=P m\), with \(P\) the
+product of the prime powers already assigned. All prime factors of \(m\)
+are at least \(p_i\), and \(\ta(m)=r=t/\ta(P)\). Carry a list of residual
+divisors, initially \(D_t\). Each list entry comes from a distinct original
+\(d\). Equal residuals retain their multiplicity.
+
+Try each possible exponent \(e\) of \(p_i\) in \(m\). These are \(e=0\)
+and \(e=f-1\) for each \(f\ge2\) dividing \(r\), subject to \(P p_i^e\le B\).
+Change \(P\) to \(Pp_i^e\) and \(r\) to \(r'=r/(e+1)\). Discard a residual
+divisor containing more than \(e\) copies of \(p_i\). Strip all \(p_i\)'s
+from each other residual \(d\), producing \(u\). Discard \(u\) if
+\(u>\lfloor B/(Pp_i^e)\rfloor\) or \(\ta(u)>r'\), using the old \(P\)
+in the displayed budget. A divisor of the remaining cofactor satisfies both
+inequalities in the other direction. Every original divisor compatible with
+a given \(k\) therefore survives its unique sequence of exponent choices.
+
+At a node, fewer than \(h\) surviving entries, or \(P H_i(r)>B\), excludes
+a witness. At least \(h\) entries equal to 1 supplies the witness
+\(P H_i(r)\) whenever it lies within the bound. For \(r=1\) only the entries
+equal to 1 divide the remaining cofactor. These rules prove the search by
+exhaustion. The C++ program uses integer comparisons and caps products larger
+than \(B\) at \(B+1\). The cap preserves every comparison with a remaining budget.
+
+\section*{Independent enumeration and the first twenty terms}
+A second implementation enumerates candidate least common multiples. It
+first determines the attainable \(t\) by assigning nonincreasing positive
+exponents to the first primes. Rearranging any exponents in this way
+preserves divisor count and minimizes their product of prime powers.
+
+For each \(t\), process \(D_t\) in order and form the least common multiples
+\(L\) of subsets, beginning with 1. Keep an \(L\) only if some multiple of
+\(L\) up to \(B\) has divisor count \(t\). To find its least such multiple,
+write \(L=\prod p^{b_p}\), try every exponent \(e_p\ge b_p\) for which
+the factors \(e_p+1\) fit the target, and complete the remaining divisor
+count with fresh primes. In a least completion the fresh primes are the
+smallest available, with exponents in nonincreasing order. This follows
+by exchanging two primes or two exponents. All choices use integer arithmetic.
+
+To see completeness, fix a qualifying integer \(k\le B\). At each prefix
+of \(D_t\), the least common multiple of all processed divisors of \(k\)
+divides \(k\), so it has a completion. The number of processed entries
+dividing this least common multiple plus the number of unprocessed entries
+is at least \(h\). This justifies deleting states whose corresponding sum
+is smaller than \(h\). For a fixed \(L\) this upper bound decreases or stays constant as the prefix grows, so discarded states stay discarded. At the last prefix, the least completion of the
+retained \(L\) still contains all the qualifying divisors of \(k\).
+Thus the enumeration reaches every threshold attained by a least \(k\).
+The independent implementations agree at every boundary in the table,
+checking both \(a(h)\) and the interval up to \(a(h)-1\).
+
+\begin{center}
+\small
+\begin{tabular}{r r r|r r r}
+\toprule
+\(h\)&\(a(h)\)&\(C(a(h))\)&\(h\)&\(a(h)\)&\(C(a(h))\)\\
+\midrule
+1&1&1&11&560606189220&11\\
+2&132&2&12&1617540724800&12\\
+3&33660&3&13&2971960437600&13\\
+4&658812&4&14&8211696292800&14\\
+5&14982660&5&15&19804679294400&16\\
+6&119861280&6&16&19804679294400&16\\
+7&167997060&7&17&76024414065600&17\\
+8&7147047600&8&18&114845391460800&18\\
+9&15390698400&9&19&353663292074400&20\\
+10&59638956300&10&20&353663292074400&20\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Reproduction.}
+The C++17 checker takes an inclusive upper bound and a threshold. The
+Python~3 program computes least values with a separate algorithm. From
+the directory containing the two sources, run
+\begin{verbatim}
+c++ -O3 -std=c++17 A381927_verify.cpp -o verify
+./verify 19804679294399 15
+./verify 19804679294400 16
+./verify 353663292074399 19
+./verify 353663292074400 20
+python3 A381927_records.py 120000000 1
+python3 A381927_records.py 1000000000000 7
+python3 A381927_records.py 1000000000000000 12
+\end{verbatim}
+The accompanying Lean file uses the catalog's definition of \(C\) and
+checks the two exact counts, including the displayed witness lists. It also proves the fourth-power bound and the soundness of the exponent search from a valid cofactor bound.
+The two standalone programs check the finite exclusions used for minimality.
+
+\paragraph{Source and scope.}
+The strict-increase statement is the second conjecture in Felix Huber's
+entry of March 12, 2025. The catalog's Lean statement for the same OEIS
+entry concerns the first conjecture, existence of \(a(h)\) for every \(h\).
+A separate submitted proof addresses that first conjecture.
+\href{https://oeis.org/A381927}{OEIS entry} and
+\href{https://github.com/lefttosolve2/open-math-agents/pull/111594}{infinitude submission}.
+\end{document}
