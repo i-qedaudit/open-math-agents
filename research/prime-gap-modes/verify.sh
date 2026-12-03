@@ -6,7 +6,7 @@ trap 'rm -rf "$work"' EXIT
 cp "$root/reductions/OeisA182126.conjecture1.R1.lean" "$work/A182126Native.lean"
 cp "$root"/research/prime-gap-modes/*.lean "$work/"
 cd "$root/.oma/formal-conjectures"
-lake build FormalConjectures.OEIS.182126
+lake build 'FormalConjectures.OEIS.«182126»'
 lake env bash -c '
   set -euo pipefail
   work=$1
