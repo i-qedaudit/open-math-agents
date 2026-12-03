@@ -1,0 +1,683 @@
+import HomePrimeOrbit024
+
+/-! Certified decimal prime-factor splicings for the sequence from 49, OEIS A056938. -/
+namespace HomePrime49
+open OeisA37274
+set_option maxRecDepth 12000
+set_option maxHeartbeats 1600000
+
+theorem pr1601 : Nat.Prime 1601 := by
+  apply PartialOrderPrime.sound (b := 828) (L := [(2, 6)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr2
+
+theorem pr12809 : Nat.Prime 12809 := by
+  apply PartialOrderPrime.sound (b := 256) (L := [(1601, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr1601
+
+theorem pr151 : Nat.Prime 151 := by norm_num1
+
+theorem pr1511 : Nat.Prime 1511 := by
+  apply PartialOrderPrime.sound (b := 1024) (L := [(151, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr151
+
+theorem pr3023 : Nat.Prime 3023 := by
+  apply PartialOrderPrime.sound (b := 4) (L := [(1511, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr1511
+
+theorem pr6047 : Nat.Prime 6047 := by
+  apply PartialOrderPrime.sound (b := 4) (L := [(3023, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr3023
+
+theorem pr326539 : Nat.Prime 326539 := by
+  apply PartialOrderPrime.sound (b := 180199) (L := [(6047, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr6047
+
+theorem pr1306157 : Nat.Prime 1306157 := by
+  apply PartialOrderPrime.sound (b := 16) (L := [(326539, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr326539
+
+theorem pr57470909 : Nat.Prime 57470909 := by
+  apply PartialOrderPrime.sound (b := 53444971) (L := [(1306157, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr1306157
+
+theorem pr829 : Nat.Prime 829 := by norm_num1
+
+theorem pr283 : Nat.Prime 283 := by norm_num1
+
+theorem pr57713323 : Nat.Prime 57713323 := by
+  apply PartialOrderPrime.sound (b := 54013971) (L := [(829, 1), (283, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl
+  · exact pr829
+  · exact pr283
+
+theorem pr50311 : Nat.Prime 50311 := by
+  apply PartialOrderPrime.sound (b := 45543) (L := [(43, 1), (13, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl
+  · exact pr43
+  · exact pr13
+
+theorem pr4490256751 : Nat.Prime 4490256751 := by
+  apply PartialOrderPrime.sound (b := 3594024195) (L := [(50311, 1), (5, 3)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl
+  · exact pr50311
+  · exact pr5
+
+theorem step24 : primeFactorSplice 476734743112036198712947236602187 = 377171280957470909577133234490256751 := by
+  apply splice_cert (f := [3, 7, 7, 17, 12809, 57470909, 57713323, 4490256751]) (by decide +kernel) _ (by decide +kernel) (by decide +kernel)
+  intro q hq
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact pr3
+  · exact pr7
+  · exact pr7
+  · exact pr17
+  · exact pr12809
+  · exact pr57470909
+  · exact pr57713323
+  · exact pr4490256751
+theorem term25 : (primeFactorSplice^[25]) 49 = 377171280957470909577133234490256751 := by
+  exact (congrArg primeFactorSplice term24).trans step24
+
+theorem pr103 : Nat.Prime 103 := by norm_num1
+
+theorem pr43261 : Nat.Prime 43261 := by
+  apply PartialOrderPrime.sound (b := 21242) (L := [(103, 1), (7, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl
+  · exact pr103
+  · exact pr7
+
+theorem pr96818119 : Nat.Prime 96818119 := by
+  apply PartialOrderPrime.sound (b := 69186414) (L := [(43261, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr43261
+
+theorem pr3096049809383 : Nat.Prime 3096049809383 := by
+  apply PartialOrderPrime.sound (b := 761923768476) (L := [(96818119, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr96818119
+
+theorem pr131 : Nat.Prime 131 := by norm_num1
+
+theorem pr1049 : Nat.Prime 1049 := by
+  apply PartialOrderPrime.sound (b := 256) (L := [(131, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr131
+
+theorem pr2099 : Nat.Prime 2099 := by
+  apply PartialOrderPrime.sound (b := 4) (L := [(1049, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr1049
+
+theorem pr157 : Nat.Prime 157 := by norm_num1
+
+theorem pr2502147499541 : Nat.Prime 2502147499541 := by
+  apply PartialOrderPrime.sound (b := 1212250630479) (L := [(2099, 1), (157, 1), (53, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl | rfl
+  · exact pr2099
+  · exact pr157
+  · exact pr53
+
+theorem pr208233719206801103 : Nat.Prime 208233719206801103 := by
+  apply PartialOrderPrime.sound (b := 88103165767448044) (L := [(2502147499541, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr2502147499541
+
+theorem pr121823389214993262890297 : Nat.Prime 121823389214993262890297 := by
+  apply PartialOrderPrime.sound (b := 84397857594619657829223) (L := [(208233719206801103, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr208233719206801103
+
+theorem step25 : primeFactorSplice 377171280957470909577133234490256751 = 3096049809383121823389214993262890297 := by
+  apply splice_cert (f := [3096049809383, 121823389214993262890297]) (by decide +kernel) _ (by decide +kernel) (by decide +kernel)
+  intro q hq
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+  rcases hq with rfl | rfl
+  · exact pr3096049809383
+  · exact pr121823389214993262890297
+theorem term26 : (primeFactorSplice^[26]) 49 = 3096049809383121823389214993262890297 := by
+  exact (congrArg primeFactorSplice term25).trans step25
+
+theorem pr379 : Nat.Prime 379 := by norm_num1
+
+theorem pr149 : Nat.Prime 149 := by norm_num1
+
+theorem pr9239 : Nat.Prime 9239 := by
+  apply PartialOrderPrime.sound (b := 6853) (L := [(149, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr149
+
+theorem pr62363251 : Nat.Prime 62363251 := by
+  apply PartialOrderPrime.sound (b := 15231248) (L := [(9239, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr9239
+
+theorem pr904193 : Nat.Prime 904193 := by
+  apply PartialOrderPrime.sound (b := 770020) (L := [(2, 10)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr2
+
+theorem pr3301 : Nat.Prime 3301 := by
+  apply PartialOrderPrime.sound (b := 3281) (L := [(5, 2), (11, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl
+  · exact pr5
+  · exact pr11
+
+theorem pr10739265598115209 : Nat.Prime 10739265598115209 := by
+  apply PartialOrderPrime.sound (b := 9302766305651750) (L := [(904193, 1), (3301, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl
+  · exact pr904193
+  · exact pr3301
+
+theorem pr18712936424989555929478399 : Nat.Prime 18712936424989555929478399 := by
+  apply PartialOrderPrime.sound (b := 17477102840577206125752275) (L := [(10739265598115209, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr10739265598115209
+
+theorem step26 : primeFactorSplice 3096049809383121823389214993262890297 = 73796236325118712936424989555929478399 := by
+  apply splice_cert (f := [7, 379, 62363251, 18712936424989555929478399]) (by decide +kernel) _ (by decide +kernel) (by decide +kernel)
+  intro q hq
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+  rcases hq with rfl | rfl | rfl | rfl
+  · exact pr7
+  · exact pr379
+  · exact pr62363251
+  · exact pr18712936424989555929478399
+theorem term27 : (primeFactorSplice^[27]) 49 = 73796236325118712936424989555929478399 := by
+  exact (congrArg primeFactorSplice term26).trans step26
+
+theorem pr1181 : Nat.Prime 1181 := by
+  apply PartialOrderPrime.sound (b := 1029) (L := [(59, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr59
+
+theorem pr17293 : Nat.Prime 17293 := by
+  apply PartialOrderPrime.sound (b := 4096) (L := [(131, 1), (11, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl
+  · exact pr131
+  · exact pr11
+
+theorem pr691721 : Nat.Prime 691721 := by
+  apply PartialOrderPrime.sound (b := 346646) (L := [(17293, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr17293
+
+theorem pr145261411 : Nat.Prime 145261411 := by
+  apply PartialOrderPrime.sound (b := 35806377) (L := [(691721, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr691721
+
+theorem pr1297 : Nat.Prime 1297 := by
+  apply PartialOrderPrime.sound (b := 686) (L := [(3, 4)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr3
+
+theorem pr697787 : Nat.Prime 697787 := by
+  apply PartialOrderPrime.sound (b := 659264) (L := [(1297, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr1297
+
+theorem pr55822961 : Nat.Prime 55822961 := by
+  apply PartialOrderPrime.sound (b := 25777979) (L := [(697787, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr697787
+
+theorem pr383 : Nat.Prime 383 := by norm_num1
+
+theorem pr4107904966488569 : Nat.Prime 4107904966488569 := by
+  apply PartialOrderPrime.sound (b := 599190093456887) (L := [(55822961, 1), (383, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl
+  · exact pr55822961
+  · exact pr383
+
+theorem pr33089538087518197265265053 : Nat.Prime 33089538087518197265265053 := by
+  apply PartialOrderPrime.sound (b := 31999953393689634150489631) (L := [(4107904966488569, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr4107904966488569
+
+theorem step27 : primeFactorSplice 73796236325118712936424989555929478399 = 13118114526141133089538087518197265265053 := by
+  apply splice_cert (f := [13, 1181, 145261411, 33089538087518197265265053]) (by decide +kernel) _ (by decide +kernel) (by decide +kernel)
+  intro q hq
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+  rcases hq with rfl | rfl | rfl | rfl
+  · exact pr13
+  · exact pr1181
+  · exact pr145261411
+  · exact pr33089538087518197265265053
+theorem term28 : (primeFactorSplice^[28]) 49 = 13118114526141133089538087518197265265053 := by
+  exact (congrArg primeFactorSplice term27).trans step27
+
+theorem pr521 : Nat.Prime 521 := by norm_num1
+
+theorem pr27210917 : Nat.Prime 27210917 := by
+  apply PartialOrderPrime.sound (b := 2724266) (L := [(563, 1), (281, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl
+  · exact pr563
+  · exact pr281
+
+theorem pr11156475971 : Nat.Prime 11156475971 := by
+  apply PartialOrderPrime.sound (b := 4242647286) (L := [(27210917, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr27210917
+
+theorem pr181 : Nat.Prime 181 := by norm_num1
+
+theorem pr1811 : Nat.Prime 1811 := by
+  apply PartialOrderPrime.sound (b := 1024) (L := [(181, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr181
+
+theorem pr1259 : Nat.Prime 1259 := by
+  apply PartialOrderPrime.sound (b := 870) (L := [(37, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr37
+
+theorem pr8126094637 : Nat.Prime 8126094637 := by
+  apply PartialOrderPrime.sound (b := 5651034135) (L := [(1811, 1), (1259, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl
+  · exact pr1811
+  · exact pr1259
+
+theorem pr3871174476585020222439369523081 : Nat.Prime 3871174476585020222439369523081 := by
+  apply PartialOrderPrime.sound (b := 63471795377316658221176824525) (L := [(11156475971, 1), (8126094637, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl
+  · exact pr11156475971
+  · exact pr8126094637
+
+theorem pr441731977174163487542111577539726749 : Nat.Prime 441731977174163487542111577539726749 := by
+  apply PartialOrderPrime.sound (b := 122919743303466598211884370649228849) (L := [(3871174476585020222439369523081, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr3871174476585020222439369523081
+
+theorem step28 : primeFactorSplice 13118114526141133089538087518197265265053 = 319521441731977174163487542111577539726749 := by
+  apply splice_cert (f := [3, 19, 521, 441731977174163487542111577539726749]) (by decide +kernel) _ (by decide +kernel) (by decide +kernel)
+  intro q hq
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+  rcases hq with rfl | rfl | rfl | rfl
+  · exact pr3
+  · exact pr19
+  · exact pr521
+  · exact pr441731977174163487542111577539726749
+theorem term29 : (primeFactorSplice^[29]) 49 = 319521441731977174163487542111577539726749 := by
+  exact (congrArg primeFactorSplice term28).trans step28
+
+theorem pr61 : Nat.Prime 61 := by norm_num1
+
+theorem pr9140119 : Nat.Prime 9140119 := by
+  apply PartialOrderPrime.sound (b := 3119129) (L := [(113, 1), (61, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl
+  · exact pr113
+  · exact pr61
+
+theorem pr70955548127473 : Nat.Prime 70955548127473 := by
+  apply PartialOrderPrime.sound (b := 36389601973785) (L := [(9140119, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr9140119
+
+theorem pr3187 : Nat.Prime 3187 := by
+  apply PartialOrderPrime.sound (b := 2376) (L := [(59, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr59
+
+theorem pr66729407 : Nat.Prime 66729407 := by
+  apply PartialOrderPrime.sound (b := 9702450) (L := [(3187, 1), (19, 2)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl
+  · exact pr3187
+  · exact pr19
+
+theorem pr612393868228857124280331844499 : Nat.Prime 612393868228857124280331844499 := by
+  apply PartialOrderPrime.sound (b := 316304818752122032497152234425) (L := [(70955548127473, 1), (66729407, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl
+  · exact pr70955548127473
+  · exact pr66729407
+
+theorem pr5415617656474189392601483764603009147911 : Nat.Prime 5415617656474189392601483764603009147911 := by
+  apply PartialOrderPrime.sound (b := 198209478112848736024000871462744899287) (L := [(612393868228857124280331844499, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr612393868228857124280331844499
+
+theorem step29 : primeFactorSplice 319521441731977174163487542111577539726749 = 595415617656474189392601483764603009147911 := by
+  apply splice_cert (f := [59, 5415617656474189392601483764603009147911]) (by decide +kernel) _ (by decide +kernel) (by decide +kernel)
+  intro q hq
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+  rcases hq with rfl | rfl
+  · exact pr59
+  · exact pr5415617656474189392601483764603009147911
+theorem term30 : (primeFactorSplice^[30]) 49 = 595415617656474189392601483764603009147911 := by
+  exact (congrArg primeFactorSplice term29).trans step29
+
+theorem pr421 : Nat.Prime 421 := by norm_num1
+
+theorem pr4211 : Nat.Prime 4211 := by
+  apply PartialOrderPrime.sound (b := 1024) (L := [(421, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr421
+
+theorem pr8423 : Nat.Prime 8423 := by
+  apply PartialOrderPrime.sound (b := 4) (L := [(4211, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr4211
+
+theorem pr1427 : Nat.Prime 1427 := by
+  apply PartialOrderPrime.sound (b := 4) (L := [(31, 1), (23, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl
+  · exact pr31
+  · exact pr23
+
+theorem pr1466957 : Nat.Prime 1466957 := by
+  apply PartialOrderPrime.sound (b := 1432300) (L := [(1427, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr1427
+
+theorem pr221261 : Nat.Prime 221261 := by
+  apply PartialOrderPrime.sound (b := 65024) (L := [(37, 1), (23, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl
+  · exact pr37
+  · exact pr23
+
+theorem pr790344293 : Nat.Prime 790344293 := by
+  apply PartialOrderPrime.sound (b := 660959026) (L := [(221261, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr221261
+
+theorem pr18968263033 : Nat.Prime 18968263033 := by
+  apply PartialOrderPrime.sound (b := 16777216) (L := [(790344293, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr790344293
+
+theorem pr71081 : Nat.Prime 71081 := by
+  apply PartialOrderPrime.sound (b := 12784) (L := [(1777, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr1777
+
+theorem pr426487 : Nat.Prime 426487 := by
+  apply PartialOrderPrime.sound (b := 64) (L := [(71081, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr71081
+
+theorem pr1677799859 : Nat.Prime 1677799859 := by
+  apply PartialOrderPrime.sound (b := 172993986) (L := [(426487, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr426487
+
+theorem pr22063957047785125333341821707 : Nat.Prime 22063957047785125333341821707 := by
+  apply PartialOrderPrime.sound (b := 6728235474229907865076236024) (L := [(18968263033, 1), (1677799859, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl
+  · exact pr18968263033
+  · exact pr1677799859
+
+theorem pr3706744784027901056001426046777 : Nat.Prime 3706744784027901056001426046777 := by
+  apply PartialOrderPrime.sound (b := 3640344226670870473185706704836) (L := [(22063957047785125333341821707, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr22063957047785125333341821707
+
+theorem step30 : primeFactorSplice 595415617656474189392601483764603009147911 = 13842314669573706744784027901056001426046777 := by
+  apply splice_cert (f := [13, 8423, 1466957, 3706744784027901056001426046777]) (by decide +kernel) _ (by decide +kernel) (by decide +kernel)
+  intro q hq
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+  rcases hq with rfl | rfl | rfl | rfl
+  · exact pr13
+  · exact pr8423
+  · exact pr1466957
+  · exact pr3706744784027901056001426046777
+theorem term31 : (primeFactorSplice^[31]) 49 = 13842314669573706744784027901056001426046777 := by
+  exact (congrArg primeFactorSplice term30).trans step30
+
+theorem pr269 : Nat.Prime 269 := by norm_num1
+
+theorem pr2153 : Nat.Prime 2153 := by
+  apply PartialOrderPrime.sound (b := 256) (L := [(269, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr269
+
+theorem pr12919 : Nat.Prime 12919 := by
+  apply PartialOrderPrime.sound (b := 64) (L := [(2153, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr2153
+
+theorem pr9283 : Nat.Prime 9283 := by
+  apply PartialOrderPrime.sound (b := 9109) (L := [(17, 1), (13, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl
+  · exact pr17
+  · exact pr13
+
+theorem pr3119089 : Nat.Prime 3119089 := by
+  apply PartialOrderPrime.sound (b := 875333) (L := [(9283, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr9283
+
+theorem pr2501509379 : Nat.Prime 2501509379 := by
+  apply PartialOrderPrime.sound (b := 2494801572) (L := [(3119089, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr3119089
+
+theorem pr167 : Nat.Prime 167 := by norm_num1
+
+theorem pr2339 : Nat.Prime 2339 := by
+  apply PartialOrderPrime.sound (b := 11) (L := [(167, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr167
+
+theorem pr88883 : Nat.Prime 88883 := by
+  apply PartialOrderPrime.sound (b := 29921) (L := [(2339, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr2339
+
+theorem pr1185165923 : Nat.Prime 1185165923 := by
+  apply PartialOrderPrime.sound (b := 723488661) (L := [(88883, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr88883
+
+theorem pr241773848293 : Nat.Prime 241773848293 := by
+  apply PartialOrderPrime.sound (b := 239993421714) (L := [(1185165923, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr1185165923
+
+theorem pr96709539317201 : Nat.Prime 96709539317201 := by
+  apply PartialOrderPrime.sound (b := 26840059885706) (L := [(241773848293, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr241773848293
+
+theorem pr2251 : Nat.Prime 2251 := by
+  apply PartialOrderPrime.sound (b := 1028) (L := [(5, 3)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr5
+
+theorem pr49523 : Nat.Prime 49523 := by
+  apply PartialOrderPrime.sound (b := 34372) (L := [(2251, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr2251
+
+theorem pr22087259 : Nat.Prime 22087259 := by
+  apply PartialOrderPrime.sound (b := 15811296) (L := [(49523, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr49523
+
+theorem pr2267 : Nat.Prime 2267 := by
+  apply PartialOrderPrime.sound (b := 354) (L := [(103, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr103
+
+theorem pr58943 : Nat.Prime 58943 := by
+  apply PartialOrderPrime.sound (b := 31730) (L := [(2267, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  subst x
+  exact pr2267
+
+theorem pr1476342474406759 : Nat.Prime 1476342474406759 := by
+  apply PartialOrderPrime.sound (b := 362475659940708) (L := [(22087259, 1), (58943, 1)]) (by decide +kernel)
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl
+  · exact pr22087259
+  · exact pr58943
+
+theorem step31 : primeFactorSplice 13842314669573706744784027901056001426046777 = 3129192501509379967095393172011476342474406759 := by
+  apply splice_cert (f := [3, 12919, 2501509379, 96709539317201, 1476342474406759]) (by decide +kernel) _ (by decide +kernel) (by decide +kernel)
+  intro q hq
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+  rcases hq with rfl | rfl | rfl | rfl | rfl
+  · exact pr3
+  · exact pr12919
+  · exact pr2501509379
+  · exact pr96709539317201
+  · exact pr1476342474406759
+theorem term32 : (primeFactorSplice^[32]) 49 = 3129192501509379967095393172011476342474406759 := by
+  exact (congrArg primeFactorSplice term31).trans step31
+
+end HomePrime49
+#print axioms HomePrime49.term32
