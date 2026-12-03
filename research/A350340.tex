@@ -240,10 +240,11 @@ python3 A350340_verify.py --range 2 1550 A350340_certificates.jsonl.xz
 \paragraph{Lean verification.}
 The accompanying Lean files formalize the prime-set characterization,
 extension of every compatible set of primes at least five to all larger
-cardinalities, the finite deletion estimate in Lemma~\ref{sets}, and the
-integer lower bound for the certificates. They also prove that for each prime
-\(p\ge5\) the eligible partner primes have relative density
-\((p-3)/(p-1)\), using the
+cardinalities, and the integer lower bound for the certificates. The Lean
+development proves Lemmas~\ref{pairs} and~\ref{sets}, including the finite sieve
+and the passage to compatible subsets of asymptotic relative size one. It
+also proves that for each prime \(p\ge5\) the eligible partner primes have
+relative density \((p-3)/(p-1)\), using the
 \href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/55270df807213fc3584523d09e0311d7dc073ff5}{formal prime number theorem in arithmetic progressions}.
 The complete asymptotic argument is the proof of Theorem~\ref{main} above,
 and the standard-library replay checks the numerical certificates.\par
