@@ -1,0 +1,334 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue!55!black,linkcolor=black,citecolor=blue!55!black,
+  pdftitle={Regular base-five Kaprekar cycles by width and period},
+  pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\arc}{\mathcal A}
+\newcommand{\cl}[1]{\left[#1\right]}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{Regular base-five Kaprekar cycles by width and period}
+\author{\texttt{i-qedaudit}}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kay and Downes-Ward gave conditions on the digit counts of a base-five
+integer and conjectured that every admissible set of counts occurs on a
+cycle. We prove the conjecture by identifying each admissible histogram
+with a partition of \(n-2\) into three distinct parts. The Kaprekar map
+doubles these parts modulo \(n-2\), up to a common sign. This gives an
+exact count of the regular cycles of each width and least period, and an
+explicit primitive proper cycle of every positive length.
+\end{abstract}
+
+\section{From subtraction to three parts}
+For an integer \(x>0\), let \(K(x)\) be the difference between the decreasing
+and increasing arrangements of its base-five digits. At the next step use
+the ordinary digits of the result. Write \((k_0,k_1,k_2,k_3,k_4)\) for
+the digit counts and \(n=\sum k_i\) for the width. A histogram is
+\emph{regular} if all five counts are positive and \(k_4>k_0\). A cycle
+is regular when each of its histograms is regular.
+
+For a primitive histogram \(k_0=1\). Kay and Downes-Ward conjectured
+that every primitive histogram of odd width satisfying their
+conditions (19) and (20) occurs on a primitive cycle
+\cite[pp.~18--20]{kay}. In the coordinates
+\[
+       (1,a,b,a,c+1),\qquad M=2a+b+c=n-2,
+\]
+these conditions mean
+\begin{equation}\label{eq:good}
+ a\ge2,\qquad b\ge2\ \text{even},\qquad c\ge1\ \text{odd},
+ \qquad a\ \text{even or } c<a .
+\end{equation}
+For odd \(a\), the published inequality \(a>k_4=c+1\) is equivalent
+to \(c<a\), since \(a,c\) are both odd. We call such a triple admissible.
+For odd \(M\ge7\), let \(\sigma(M)\) be the least \(j>0\) with
+\(2^j\equiv\pm1\pmod M\).
+
+\begin{theorem}\label{th:main}
+Each admissible triple occurs as the histogram of exactly one periodic
+integer. Its least period divides \(\sigma(M)\).
+\end{theorem}
+
+The proof uses the six cases of \cite[eqs.~(21), (22)]{kay}.
+Denote the next triple by \(F(a,b,c)=(A,B,C)\). Table~\ref{tab:cases}
+also records the common sign \(\epsilon\) for doubling the three parts.
+
+\begin{center}
+\refstepcounter{table}\label{tab:cases}
+{\small\textbf{Table \thetable.} The successor of an admissible triple.}\par\smallskip
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}clllll@{}}
+\toprule
+& Condition & \(A\) & \(B\) & \(C\) & \(\epsilon\)\\
+\midrule
+I   & \(c<\min(a,b)\)   & \(2c\) & \(2(a-c)\) & \(b-c\) & \(+\)\\
+II  & \(b<c<a\)         & \(b+c\) & \(2(a-c)\) & \(c-b\) & \(-\)\\
+III & \(a<c<b\)         & \(2a\) & \(2(c-a)\) & \(b-c\) & \(+\)\\
+IV  & \(\max(a,b)<c<a+b\) & \(2a+b-c\) & \(2(c-a)\) & \(c-b\) & \(-\)\\
+V   & \(a+b<c<2a+b\)    & \(c-b\) & \(2b\) & \(2a+b-c\) & \(-\)\\
+VI  & \(2a+b<c\)        & \(2a\) & \(2b\) & \(c-2a-b\) & \(+\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\subsection*{Why doubling gives a permutation}
+Assign to \((a,b,c)\) the unordered triple of parts
+\[
+                  \arc(a,b,c)=\{a,\ a+b,\ c\}.
+\]
+It is a partition of \(M\) into distinct positive parts.
+Conversely, for any such partition, the number of odd parts is one or
+three. In the first case, take the two even parts in increasing order as
+\(a,a+b\), and take the odd part as \(c\). In the second, take the odd
+parts in the order \(c<a<a+b\). These rules always give
+\eqref{eq:good} and are inverse to \(\arc\).
+
+Now let \(U\) be an unordered set of three distinct nonzero residues
+modulo \(M\) with sum zero. Its representatives in \(\{1,\ldots,M-1\}\)
+sum to \(M\) or \(2M\). Taking \(-U\) exchanges the two sums. Thus
+each pair \(\cl U=\{U,-U\}\) has a unique representative whose parts
+sum to \(M\). This identifies the partitions above with the pairs
+\(\cl U\).
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Under doubling, at most one part exceeds \(M/2\) before reduction. The
+part \(a+b\) exceeds \(M/2\) precisely when \(c<b\), and \(c\) exceeds
+\(M/2\) precisely when \(c>2a+b\). In either case, subtract \(M\)
+from twice the large part. The three results sum to \(M\). In the
+remaining cases all parts are smaller than \(M/2\), and the positive
+representative is obtained by replacing each part \(r\) by \(M-2r\).
+These are the signs of Table~\ref{tab:cases}. Substitution in each row
+gives \(\{A,A+B,C\}\) as the indicated three results. For example, in
+case IV these parts are \(2a+b-c,\ b+c,\ c-b\), the complements of
+\(2c,\ 2a,\ 2(a+b)\). The output satisfies \eqref{eq:good} in every
+row. Thus \(F\) corresponds to \(\cl U\mapsto\cl{2U}\). Multiplication
+by \(2^{-1}\bmod M\) gives its inverse. Its \(\sigma(M)\)-th iterate is
+the identity.
+
+Sorting discards the original digit order, so a histogram determines one
+integer at the output. For the histograms in Table~\ref{tab:cases} the
+outer digit difference is \(4\), and a further positive difference occurs
+inside it. Hence the output begins with \(4\) and retains width \(n\).
+Taking the output of the unique preceding histogram realizes the given
+histogram on a cycle. Conversely, any periodic integer with this histogram
+must be the output of the preceding histogram on its cycle. Its histogram
+orbit is the cycle of the permutation just found, so that predecessor
+and its integer output are unique. The two least periods agree.
+\end{proof}
+
+\subsection*{An explicit primitive proper cycle of every length}
+Call a primitive triple \emph{proper} if \(\gcd(a,b,c)=1\), as in
+\cite[Definition~9]{kay}. For \(k=1\), \((2,2,1)\) is fixed. For \(k=2\),
+\((2,4,5)\) and \((3,6,1)\) form a two-cycle. For \(k\ge3\), put
+\(M=2^k+1\) and \(Q=2^{k-2}\). The \(k\) triples, in cyclic order, are
+\[
+ \begin{gathered}
+ (2^i,2^i,M-3\cdot2^i)\quad(1\le i\le k-2),\\
+ (2Q-1,2,1),\qquad (2,M-5,1).
+ \end{gathered}
+\]
+Case VI advances until \(i=k-2\). There the first line ends in
+\((Q,Q,Q+1)\), and cases IV, I and I complete the cycle. The triples in
+the first line have distinct first coordinates and \(c\ge3\). The last
+two have \(c=1\) and different first coordinates. Properness follows
+from \(M\) odd and \(2^i\) a power of two, or from \(c=1\). The width is
+\(2^k+3\). Kay and Downes-Ward had already exhibited singular cycles of
+arbitrary length in base five \cite[pp.~16, 26]{kay}. Here every length
+occurs in the primitive proper class. In particular all minima specified
+in OEIS A165047 exist \cite{oeis}.
+
+\newpage
+\section{Reducing regular cycles to the proper case}
+Let \(C^*(q,t)\) denote the number of primitive proper cycles of reduced
+mass \(q\) and least period \(t\). The following reduces every regular
+cycle to this case, including cycles at even width.
+
+\begin{lemma}\label{lem:reduce}
+Each regular cycle of width \(n\) has unique positive integers \(s,d\)
+and is obtained from an admissible proper cycle of odd mass \(q\ge7\)
+by replacing each triple \((a,b,c)\) by the histogram
+\[
+             (s,da,db,da,s+dc),\qquad n=2s+dq .
+\]
+Every such replacement gives a regular cycle of the same least period.
+\end{lemma}
+\begin{proof}
+In a regular cycle the inequality on prefix and suffix counts of
+\cite[Definition~5, Theorem~13]{kay} holds throughout. The digit
+symmetry and the constant zero count follow from Theorems~6 and~12
+there. Write the histograms \((s,a,b,a,s+c)\). The strict prefix and suffix
+inequalities exclude \(c=a,b,a+b,2a+b\). The same strict comparisons thus
+select a row of Table~\ref{tab:cases}.
+
+To see that the row applies at every \(s\), pair smallest and largest
+digits successively. The first \(s\) pairs have difference \(4\).
+The remaining positive differences consist of \(u\) threes, \(v\) twos
+and \(w\) ones, followed by \(z\) central equal digits. The strict
+inequalities give \(u,v,w,z>0\). In the subtraction each difference
+\(j\) contributes the digits \(j\) and \(4-j\), and each central digit
+contributes \(4\). The outermost low digit changes from \(0\) to \(1\),
+and the innermost high digit from \(1\) to \(0\), so the counts are
+\[
+                 (s, u+w, 2v, u+w, s+z).
+\]
+Deleting \(s-1\) outer pairs leaves \(u,v,w,z\) unchanged. Comparing
+the remaining runs gives Table~\ref{tab:cases} with
+\((A,B,C)=(u+w,2v,z)\), also the extension in \cite[Theorem~7]{kay}.
+All six formulas are homogeneous in \(a,b,c\).
+
+Consequently \(d=\gcd(a,b,c)\) divides the gcd at the next step. Going
+round the cycle makes it constant. Divide every triple by \(d\), writing
+\(a,b,c\) again for the reduced coordinates. They follow the same table
+and have gcd one. Their mass \(q=2a+b+c\) is constant, and \(b\) is even
+because the second column of outputs is always even. If \(q\) were even,
+\(c\) would also be even, and every formula for the next \(a\) would
+be even. This contradicts gcd one. Thus \(q\) and \(c\) are odd.
+
+Whenever \(A\) is odd, its row is II, IV or V. In those rows,
+\(A-C\) is respectively \(2b,\ 2(a+b-c),\ 2(c-a-b)\), all positive.
+Going round the cycle gives \(a\) even or \(a>c\) at each member. Now
+\(b\ge2\) by parity, and \(a\ge2\) since an odd \(a\) exceeds \(c\ge1\).
+This proves admissibility and \(q\ge7\). In the reverse direction,
+dilation by \(d\) preserves all strict comparisons and scales the three
+output coordinates. Adding the common offset \(s\) gives the histogram
+displayed in the lemma. The lifted histograms have distinct integer
+outputs along the cycle and their leading digit is \(4\). Reading their
+zero count and gcd recovers \(s,d\), proving uniqueness.
+\end{proof}
+
+Thus the number of regular cycles of least period \(t\) among ordinary
+integers of width \(n\) is
+\begin{equation}\label{eq:width}
+ C(n,t)=\sum_{\substack{s,d\ge1,\ q\ge7\ {\rm odd}\\2s+dq=n}} C^*(q,t).
+\end{equation}
+Kay and Downes-Ward counted members without separating their periods
+\cite[Theorem~15 and pp.~21--22]{kay}. To evaluate \eqref{eq:width} by period
+it remains to determine the stabilizers of the triples.
+
+\newpage
+\section{The possible periods and their multiplicities}
+For an odd \(q\ge7\), write \(\sigma=\sigma(q)\),
+\(\varphi=\varphi(q)\), and
+\(J_2(q)=q^2\prod_{p\mid q,\ p\ {\rm prime}}(1-p^{-2})\).
+Define
+\[
+ P=\frac{J_2(q)-6\varphi}{12},\qquad
+ B_2=
+ \begin{cases}
+ \varphi/2 & 2\mid\sigma\ \text{and }2^\sigma\equiv1\pmod q,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\]
+If \(3\mid\sigma\), choose the sign of \(\lambda=\pm 2^{\sigma/3}\pmod q\)
+so that \(\lambda^3=1\pmod q\). Set \(B_3=\varphi/6\) if this choice is
+defined and \(1+\lambda+\lambda^2=0\pmod q\), and \(B_3=0\) otherwise.
+
+\begin{theorem}\label{th:count}
+Among primitive proper histograms of mass \(q\), there are
+\(P-B_2-B_3\) of least period \(\sigma\), \(B_2\) of least period
+\(\sigma/2\) when \(B_2>0\), and \(B_3\) of least period \(\sigma/3\)
+when \(B_3>0\). These are all the members. Dividing each member count
+by its period gives \(C^*(q,t)\) in \eqref{eq:width}.
+\end{theorem}
+\begin{proof}
+Represent a proper state by \(\cl U\), where \(U=\{x,y,z\}\),
+\(z=-x-y\bmod q\). Properness means \(\gcd(x,y,q)=1\), since the arcs are
+\(a,a+b,c\) and sum to \(q\). There are \(J_2(q)\) ordered pairs
+\((x,y)\) satisfying this gcd condition, by exclusion of primes dividing
+both coordinates. Three zero-coordinate lines and three equal-coordinate
+lines are forbidden. Each contains \(\varphi\) primitive pairs. Their
+intersections have no primitive pairs, since odd \(q\) forces two zero
+coordinates or a zero coordinate with the other two equal to give the
+zero triple, and three equal coordinates force \(3x=0\), incompatible
+with \(x\) a unit and \(q\ge7\). Dividing by the six orderings and two
+signs gives \(P\).
+
+Let \(G=\langle2,-1\rangle\subset(\Z/q\Z)^\times\). Its quotient by
+\(\{\pm1\}\) is cyclic of order \(\sigma\). The stabilizer \(H\) of the
+set \(U\) in \(G\) contains no \(-1\), since negation has no fixed point
+on the nonzero residues and \(|U|=3\). Thus \(H\) is cyclic. Its action
+on \(U\) is faithful by the gcd condition, so \(r=|H|\) is \(1,2\) or
+\(3\). The stabilizer of \(\cl U\) in the quotient is the image of \(H\),
+since any element taking \(U\) to \(-U\) can be multiplied by \(-1\).
+The period is therefore \(\sigma/r\).
+
+For \(r=2\), the unique projective element of order two has lifts
+\(\lambda=\pm2^{\sigma/2}\). They are involutions exactly under the two
+conditions for \(B_2\). Each lift transposes \(x,\lambda x\) and fixes
+the third element \(-(1+\lambda)x\). Properness is equivalent to \(x\)
+being a unit. Conversely every unit gives such a set. The third element
+is nonzero since \(\lambda\ne-1\). Equality with a moved element would
+give \(\lambda=-2\) or \(\lambda^{-1}=-2\), and then \(q\mid3\) since
+\(\lambda^2=1\). For each lift the transposed pair counts the same set
+twice, and negation pairs these sets. The two lifts cannot both fix the
+same set. This gives \(2\varphi/4=B_2\) signed pairs.
+
+For \(r=3\), the unique order-three projective subgroup has a generator
+lifting to the specified \(\lambda\) of order three. Every stabilized
+set has the form \(x\{1,\lambda,\lambda^2\}\) with \(x\) a unit.
+The required sum is zero exactly under the polynomial condition for
+\(B_3\). Three choices of \(x\) and two signs then represent each state.
+The two exceptional stabilizer sizes are disjoint, which gives the
+remaining count at period \(\sigma\).
+\end{proof}
+
+\newpage
+\section*{A composite modulus and reproducibility}
+At \(q=21\), one has \(\sigma=6,\ J_2(21)=384,\ \varphi(21)=12\).
+Both shorter periods occur. The involutions are \(8\) and \(13\), and
+the order-three multiplier is \(4\), with \(1+4+16=21\).
+Theorem~\ref{th:count} gives \(P=26,\ B_2=6,\ B_3=2\). The
+primitive proper cycles at width \(23\) are distributed as follows.
+\[
+\begin{array}{r|rrr}
+ \text{least period}&2&3&6\\ \hline
+ \text{members}&2&6&18\\
+ \text{cycles}&1&2&3
+\end{array}
+\]
+For example, the three parts \(\{1,4,16\}\) are permuted by \(4\)
+and correspond to the admissible coordinates \((4,12,1)\).
+One doubling gives \(\{2,8,11\}\), and the next returns the starting
+partition. At the same width there is also a non-proper primitive
+fixed point, obtained from mass \(7\) with \(d=3,s=1\). Formula
+\eqref{eq:width} includes all offsets and dilations.
+
+The accompanying Lean files verify Theorem~\ref{th:main} for the ordinary
+map on natural numbers, including the positional subtraction used in the
+six cases. They also verify the least periods and widths of the explicit
+family. \code{FiveIndex.lean} gives both directions of the inverse
+and \code{FiveWords.lean} realizes the indices as ordinary numerals.
+\code{FiveArcs.lean} proves the divisibility bound.
+\code{FivePeriods.lean} and \code{FiveResults.lean} give the
+every-period construction and the resulting numerical statements.
+The build uses Lean 4.33.1 and Mathlib commit \code{0df444a360ea}.
+From the corresponding Lake project, run the accompanying \code{verify.sh} to
+rebuild the modules and print their axiom dependencies.
+
+Theorem~\ref{th:count} and Lemma~\ref{lem:reduce} have the proofs above.
+The independent script \code{FiveChecks.py} performs literal
+digit-by-digit subtraction on all \(1{,}370{,}748\) histograms of widths
+\(2\) through \(41\), extracts their regular cycles, and compares every
+period count with \eqref{eq:width}. It also enumerates all \(841{,}535\)
+proper partitions at every odd mass from \(7\) through \(401\), and
+checks the explicit family using individual digits for periods \(3\)
+through \(12\).
+
+\begin{thebibliography}{9}
+\bibitem{kay} A. Kay and K. Downes-Ward, Fixed points and cycles of the Kaprekar
+transformation: 1. Odd bases, \emph{Journal of Integer Sequences}
+\textbf{25} (2022), article 22.6.7.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL25/Kay/kay5.html}{Article and full text}.
+\bibitem{oeis} J. Myers, Smallest member of a cycle of each length for the
+base-five Kaprekar map, \emph{The On-Line Encyclopedia of Integer Sequences},
+entry \href{https://oeis.org/A165047}{A165047}.
+\end{thebibliography}
+\end{document}
