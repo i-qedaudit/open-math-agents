@@ -17,6 +17,12 @@ paths can have unbounded order. Comparisons of their length vectors use Dickson'
 lemma, and the connected fibres are explicit. This includes ladders with any
 prescribed sequence of rung lengths.
 
+Higman's lemma also handles finite vertex labels throughout the subdivided paths.
+An order-preserving embedding of each label word gives connected interval fibres.
+Consequently the ports may be interior vertices, and finitely many exterior
+vertices may each have an arbitrary neighbourhood through all the layers, even
+with unbounded subdivision lengths.
+
 For arbitrary finite layers, the Lean implication uses an explicit finite labelled
 minor theorem. Robertson and Seymour's Graph Minors XXIII, Theorem 1.7, supplies
 this input in the literature. The label of a vertex records the full set of its
@@ -938,3 +944,247 @@ end LinkedStrip.Examples
 #print axioms LinkedStrip.labelled_with_finite_attachments
 #print axioms LinkedStrip.Examples.ladder_proper
 #print axioms LinkedStrip.Examples.attached_ladder
+
+/-! Higman comparisons of coloured subdivided paths. -/
+namespace LinkedStrip.Subdivision
+open SimpleGraph OMA.S_opg_seymours_self_minor_conjecture
+open scoped List
+
+theorem word_sublist_wqo (K : Type) [Finite K] :
+    WellQuasiOrdered (fun x y : List K => x.Sublist y) := by
+  have h : (Set.univ : Set K).PartiallyWellOrderedOn Eq :=
+    Set.partiallyWellOrderedOn_univ_iff.mpr (Finite.wellQuasiOrdered Eq)
+  have ht := Set.PartiallyWellOrderedOn.partiallyWellOrderedOn_sublistForall₂ Eq h
+  intro w
+  obtain ⟨i,j,lt,sub⟩ := ht (fun k => ⟨w k,by simp⟩)
+  change List.SublistForall₂ Eq (w i) (w j) at sub
+  obtain ⟨xs,hx,hs⟩ := List.sublistForall₂_iff.mp sub
+  rw [List.forall₂_eq_eq_eq] at hx
+  exact ⟨i,j,lt,by simpa only [hx] using hs⟩
+
+theorem word_embedding {K : Type} {m n : ℕ} {f : Fin m → K} {g : Fin n → K}
+    (h : (List.ofFn f).Sublist (List.ofFn g)) :
+    ∃ e : Fin m ↪o Fin n, ∀ j, f j = g (e j) := by
+  obtain ⟨t,ht⟩ := List.sublist_iff_exists_fin_orderEmbedding_get_eq.mp h
+  let a : Fin m ≃o Fin (List.ofFn f).length := Fin.castOrderIso (by simp)
+  let b : Fin (List.ofFn g).length ≃o Fin n := Fin.castOrderIso (by simp)
+  refine ⟨(a.toOrderEmbedding.trans t).trans b.toOrderEmbedding,fun j => ?_⟩
+  have eq := ht (a j)
+  calc
+    f j = g ⟨(t (a j)).val,by simpa using (t (a j)).isLt⟩ := by
+      simpa [List.get_eq_getElem,a,b] using eq
+    _ = _ := congrArg g (Fin.ext rfl)
+
+/-- Last source position already selected, using the first position before any
+selection. Its fibres are intervals, and each contains its chosen embedding point. -/
+noncomputable def floorIndex {m n : ℕ} (f : Fin (m+1) ↪o Fin (n+1)) (k : Fin (n+1)) : Fin (m+1) :=
+  (Finset.univ.filter (fun j => f j ≤ k)).sup id
+
+theorem floor_mono {m n : ℕ} (f : Fin (m+1) ↪o Fin (n+1)) : Monotone (floorIndex f) := by
+  intro a b lt
+  exact Finset.sup_mono (fun j hj => Finset.mem_filter.mpr
+    ⟨Finset.mem_univ _,(Finset.mem_filter.mp hj).2.trans lt⟩)
+
+theorem floor_at {m n : ℕ} (f : Fin (m+1) ↪o Fin (n+1)) (j : Fin (m+1)) :
+    floorIndex f (f j)=j := by
+  apply le_antisymm
+  · exact Finset.sup_le (fun k hk => f.le_iff_le.mp (Finset.mem_filter.mp hk).2)
+  · exact Finset.le_sup (f:=id) (by simp)
+
+theorem floor_zero {m n : ℕ} (f : Fin (m+1) ↪o Fin (n+1)) : floorIndex f 0=0 := by
+  apply le_antisymm _ (Fin.zero_le _)
+  rw [← floor_at f 0]
+  exact floor_mono f (Fin.zero_le _)
+
+theorem floor_last {m n : ℕ} (f : Fin (m+1) ↪o Fin (n+1)) :
+    floorIndex f (Fin.last n)=Fin.last m := by
+  apply le_antisymm (Fin.le_last _) _
+  have h := floor_mono f (Fin.le_last (f (Fin.last m)))
+  simpa only [floor_at] using h
+
+theorem floor_cross {m n : ℕ} (f : Fin (m+1) ↪o Fin (n+1)) {a b : Fin (m+1)}
+    (he : a.val+1=b.val) :
+    ∃ u v : Fin (n+1), u.val+1=v.val ∧ floorIndex f u=a ∧ floorIndex f v=b := by
+  have hab : a<b := by change a.val < b.val; omega
+  have hlt := f.strictMono hab
+  change (f a).val < (f b).val at hlt
+  let u : Fin (n+1) := ⟨(f b).val-1,by have := (f b).isLt; omega⟩
+  refine ⟨u,f b,by dsimp [u]; omega,?_,floor_at f b⟩
+  apply le_antisymm
+  · apply Finset.sup_le
+    intro j hj
+    have hj' := (Finset.mem_filter.mp hj).2
+    have ne : f j < f b := by
+      change (f j).val ≤ (f b).val-1 at hj'
+      change (f j).val < (f b).val
+      omega
+    have h := f.lt_iff_lt.mp ne
+    change j.val < b.val at h
+    change j.val ≤ a.val
+    omega
+  · have lt : f a ≤ u := by change (f a).val ≤ (f b).val-1; omega
+    have hl := floor_mono f lt
+    simpa only [floor_at] using hl
+
+variable {W E K : Type} {m n : E → ℕ}
+variable (emb : (e : E) → Fin (m e+1) ↪o Fin (n e+1))
+
+noncomputable def projectVertex : Vert W E n → Vert W E m
+  | .inl x => .inl x
+  | .inr ⟨e,k⟩ => .inr ⟨e,floorIndex (emb e) k⟩
+
+def interval (u : Vert W E m) : Set (Vert W E n) := {z | projectVertex emb z=u}
+
+theorem interval_connected (G : SimpleGraph W) (start finish : E → W) (u : Vert W E m) :
+    ((graph G start finish n).induce (interval emb u)).Connected := by
+  cases u with
+  | inl x =>
+    have he : interval emb (.inl x) = {(.inl x : Vert W E n)} := by
+      ext z
+      rcases z with y|⟨e,k⟩ <;> simp [interval,projectVertex]
+    rw [he]
+    exact singleton_connected _ _
+  | inr u =>
+    rcases u with ⟨e,j⟩
+    let S := interval (W:=W) emb (.inr ⟨e,j⟩)
+    let node (k : Fin (n e+1)) (hk : floorIndex (emb e) k=j) : S :=
+      ⟨.inr ⟨e,k⟩, congrArg (fun t => Sum.inr (Sigma.mk e t)) hk⟩
+    have forward (a : Fin (n e+1)) (ha : floorIndex (emb e) a=j)
+        (k : ℕ) (le : a.val≤k) (hi : k≤n e) (hb : floorIndex (emb e) ⟨k,by omega⟩=j) :
+        ((graph G start finish n).induce S).Reachable (node a ha) (node ⟨k,by omega⟩ hb) := by
+      induction k,le using Nat.le_induction with
+      | base => exact Reachable.rfl
+      | succ k le ih =>
+        let b : Fin (n e+1) := ⟨k,by omega⟩
+        let c : Fin (n e+1) := ⟨k+1,by omega⟩
+        have l : a ≤ b := le
+        have r : b ≤ c := by change k ≤ k+1; omega
+        have low := floor_mono (emb e) l
+        have high := floor_mono (emb e) r
+        have hh : floorIndex (emb e) b=j := le_antisymm (high.trans hb.le) (ha ▸ low)
+        exact (ih (by omega) hh).trans (Adj.reachable (PathAdj.next e b c rfl))
+    have repr (z : S) : ∃ (k : Fin (n e+1)) (hk : floorIndex (emb e) k=j), z=node k hk := by
+      rcases z with ⟨x|⟨f,k⟩,hz⟩
+      · cases (show Sum.inl x = (Sum.inr ⟨e,j⟩ : Vert W E m) from hz)
+      · have eq := Sum.inr.inj (show (Sum.inr ⟨f,floorIndex (emb f) k⟩ : Vert W E m) =
+            .inr ⟨e,j⟩ from hz)
+        obtain rfl : f=e := congrArg Sigma.fst eq
+        exact ⟨k,(Sigma.mk.inj eq).2.eq,rfl⟩
+    rw [SimpleGraph.connected_iff]
+    refine ⟨?_,⟨node (emb e j) (floor_at _ _)⟩⟩
+    intro z w
+    obtain ⟨a,ha,rfl⟩ := repr z
+    obtain ⟨b,hb,rfl⟩ := repr w
+    rcases le_total a b with h|h
+    · exact forward a ha b.val h (Nat.le_of_lt_succ b.isLt) hb
+    · exact (forward b hb a.val h (Nat.le_of_lt_succ a.isLt) ha).symm
+
+theorem interval_edges (G : SimpleGraph W) (start finish : E → W) {u v : Vert W E m}
+    (h : (graph G start finish m).Adj u v) :
+    ∃ a ∈ interval emb u, ∃ b ∈ interval emb v, (graph G start finish n).Adj a b := by
+  have mem (e : E) {a : Fin (n e+1)} {j : Fin (m e+1)} (eq : floorIndex (emb e) a=j) :
+      (.inr ⟨e,a⟩ : Vert W E n) ∈ interval emb (.inr ⟨e,j⟩) :=
+    congrArg (fun t => Sum.inr (Sigma.mk e t)) eq
+  cases h with
+  | core edge => exact ⟨_,rfl,_,rfl,.core edge⟩
+  | enter e => exact ⟨_,rfl,_,mem e (floor_zero _),.enter e⟩
+  | enterRev e => exact ⟨_,mem e (floor_zero _),_,rfl,.enterRev e⟩
+  | exit e => exact ⟨_,mem e (floor_last _),_,rfl,.exit e⟩
+  | exitRev e => exact ⟨_,rfl,_,mem e (floor_last _),.exitRev e⟩
+  | next e x y h =>
+    obtain ⟨a,b,step,ha,hb⟩ := floor_cross (emb e) h
+    exact ⟨_,mem e ha,_,mem e hb,.next e a b step⟩
+  | prev e x y h =>
+    obtain ⟨a,b,step,ha,hb⟩ := floor_cross (emb e) h
+    exact ⟨_,mem e hb,_,mem e ha,.prev e a b step⟩
+
+theorem label_path_model (G : SimpleGraph W) (start finish : E → W)
+    (f : Vert W E m → K) (g : Vert W E n → K) (core_labels : ∀ x, f (.inl x)=g (.inl x))
+    (labels : ∀ e j, f (.inr ⟨e,j⟩)=g (.inr ⟨e,emb e j⟩)) :
+    LabelModel (graph G start finish m) (graph G start finish n) f g := by
+  refine ⟨interval emb,interval_connected emb G start finish,?_,
+    fun _ _ h => interval_edges emb G start finish h,?_⟩
+  · intro x y ne
+    exact Set.disjoint_left.mpr (fun z (hx : projectVertex emb z=x) (hy : projectVertex emb z=y) =>
+      ne (hx.symm.trans hy))
+  · rintro (x|⟨e,j⟩)
+    · exact ⟨.inl x,rfl,core_labels x⟩
+    · exact ⟨.inr ⟨e,emb e j⟩,congrArg (fun t => Sum.inr (Sigma.mk e t)) (floor_at _ _),labels e j⟩
+
+end LinkedStrip.Subdivision
+#print axioms LinkedStrip.Subdivision.word_sublist_wqo
+#print axioms LinkedStrip.Subdivision.label_path_model
+namespace LinkedStrip.Subdivision
+open SimpleGraph OMA.S_opg_seymours_self_minor_conjecture
+
+/-- Arbitrary finite labels, including labels on the interior of every subdivided path.
+Higman's lemma compares the label words on the finitely many paths simultaneously.
+The fibres from `label_path_model` recover the original edges at adjacent interval boundaries. -/
+theorem labelled_subdivisions_wqo {W E K : Type} [Finite W] [Finite E] [Finite K]
+    (shapes : ℕ → SimpleGraph W) (starts ends : ℕ → E → W) (lengths : ℕ → E → ℕ)
+    (lab : (i : ℕ) → Vert W E (lengths i) → K) :
+    WellQuasiOrdered (fun i j => LabelModel (graph (shapes i) (starts i) (ends i) (lengths i))
+      (graph (shapes j) (starts j) (ends j) (lengths j)) (lab i) (lab j)) := by
+  classical
+  let D := SimpleGraph W × (E → W) × (E → W) × (W → K)
+  let data (i : ℕ) : D := ⟨shapes i,starts i,ends i,fun x => lab i (.inl x)⟩
+  let words (i : ℕ) (e : E) := List.ofFn (fun j : Fin (lengths i e+1) => lab i (.inr ⟨e,j⟩))
+  let : IsPreorder (List K) (fun x y => x.Sublist y) :=
+    { refl := List.Sublist.refl, trans := fun _ _ _ ab bc => ab.trans bc }
+  have hwords : WellQuasiOrdered (fun a b : E → List K => ∀ e, (a e).Sublist (b e)) :=
+    WellQuasiOrdered.pi (fun _ => word_sublist_wqo K)
+  have hboth := (Finite.wellQuasiOrdered (α:=D) Eq).prod hwords
+  intro w
+  obtain ⟨a,b,lt,eq,sub⟩ := hboth (fun k => (data (w k),words (w k)))
+  let i := w a
+  let j := w b
+  have hg : shapes i=shapes j := congrArg (fun d : D => d.1) eq
+  have hs : starts i=starts j := congrArg (fun d : D => d.2.1) eq
+  have ht : ends i=ends j := congrArg (fun d : D => d.2.2.1) eq
+  have hc (x : W) : lab i (.inl x)=lab j (.inl x) :=
+    congrFun (congrArg (fun d : D => d.2.2.2) eq) x
+  have hp (e : E) : ∃ f : Fin (lengths i e+1) ↪o Fin (lengths j e+1),
+      ∀ k, lab i (.inr ⟨e,k⟩)=lab j (.inr ⟨e,f k⟩) := word_embedding (sub e)
+  choose emb sameLabels using hp
+  refine ⟨a,b,lt,?_⟩
+  change LabelModel (graph (shapes i) (starts i) (ends i) (lengths i))
+    (graph (shapes j) (starts j) (ends j) (lengths j)) (lab i) (lab j)
+  rw [hg,hs,ht]
+  exact label_path_model emb _ _ _ _ _ hc sameLabels
+
+/-- Both rail ports can be anywhere in a layer. Each exceptional exterior vertex
+may independently touch arbitrary vertices of arbitrarily long subdivided paths. -/
+theorem higman_subdivided_attachments {W E P A : Type} [Finite W] [Finite E] [Finite P] [Nonempty P]
+    (shapes : ℕ → SimpleGraph W) (starts ends : ℕ → E → W) (lengths : ℕ → E → ℕ)
+    (L : Strip P (fun i => Vert W E (lengths i)))
+    (bags : ∀ i, L.bag i = graph (shapes i) (starts i) (ends i) (lengths i))
+    (N : ℕ) (G : SimpleGraph (A ⊕ (Σ i, Vert W E (lengths i)))) (T : Set A) [Finite T]
+    (inner : ∀ x y, G.Adj (.inr x) (.inr y) ↔ L.graph.Adj x y)
+    (boundary : ∀ a ∉ T, ∀ z : Σ i, Vert W E (lengths i), G.Adj (.inl a) (.inr z) → z.1 ≤ N) :
+    ∃ B, IsSelfMinorModel G B ∧ IsProperModel G B := by
+  apply finite_attachments L G T N _ inner boundary
+  intro w
+  obtain ⟨a,b,lt,h⟩ := labelled_subdivisions_wqo shapes starts ends lengths
+    (L.decoratedLabel (traceColor G T)) w
+  refine ⟨a,b,lt,?_⟩
+  change LabelModel (L.bag (w a)) (L.bag (w b)) _ _
+  simpa only [bags] using h
+
+end LinkedStrip.Subdivision
+
+namespace LinkedStrip.Examples
+open SimpleGraph OMA.S_opg_seymours_self_minor_conjecture
+
+/-- Finitely many arbitrary neighbourhoods anywhere on the rungs are permitted. -/
+theorem ladder_with_finite_attachments {A : Type} (lengths : ℕ → ℕ) (N : ℕ)
+    (G : SimpleGraph (A ⊕ (Σ i, LadderLevel lengths i))) (T : Set A) [Finite T]
+    (inner : ∀ x y, G.Adj (.inr x) (.inr y) ↔ (ladder lengths).graph.Adj x y)
+    (boundary : ∀ a ∉ T, ∀ z : Σ i, LadderLevel lengths i, G.Adj (.inl a) (.inr z) → z.1 ≤ N) :
+    ∃ B, IsSelfMinorModel G B ∧ IsProperModel G B :=
+  Subdivision.higman_subdivided_attachments (fun _ => ⊥) (fun _ _ => false) (fun _ _ => true)
+    (fun i _ => lengths i) (ladder lengths) (fun _ => rfl) N G T inner boundary
+
+end LinkedStrip.Examples
+#print axioms LinkedStrip.Subdivision.labelled_subdivisions_wqo
+#print axioms LinkedStrip.Subdivision.higman_subdivided_attachments
+#print axioms LinkedStrip.Examples.ladder_with_finite_attachments
