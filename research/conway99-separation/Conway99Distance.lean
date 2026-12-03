@@ -403,19 +403,19 @@ theorem support_le_twice {G H : Graph} (g : Regular G) (h : Regular H) :
   have hx := Finset.sum_le_sum (s:=support G H) (fun x hx => (show 1 ≤ (red G H x).card from (support_pos g h x).mp hx))
   simpa only [Finset.sum_const,nsmul_eq_mul,Nat.cast_id,mul_one,sum_on_support] using hx
 
-theorem exists_low_up_to_24 {G H : Graph} (g : Regular G) (h : Regular H) (ne : G ≠ H)
-    (small : size (G\H) ≤ 24) : ∃ y ∈ support G H, (red G H y).card = 1 := by
+theorem some_leaf_before_30 {G H : Graph} (g : Regular G) (h : Regular H) (ne : G≠H)
+    (small : size (G\H) ≤ 29) : ∃ y∈support G H, (red G H y).card=1 := by
   by_contra! no
   let D := support G H
   let r := fun y => (red G H y).card
   have total := sum_on_support G H
   change (∑ y∈D, r y) = _ at total
-  have budget (n : ℕ) (hn : ∀ y∈D, n ≤ r y) : D.card*n ≤ 48 := by
+  have budget (n : ℕ) (hn : ∀ y∈D, n ≤ r y) : D.card*n ≤ 58 := by
     have sum := Finset.sum_le_sum (s:=D) hn
     simp only [Finset.sum_const,nsmul_eq_mul,Nat.cast_id,total] at sum
     omega
   have two (y) (hy : y∈D) : 2 ≤ r y := by
-    have pos : 0<r y := (support_pos g h y).mp hy
+    have pos : 0 < r y := (support_pos g h y).mp hy
     have neq : r y ≠ 1 := no y hy
     omega
   have budget2 := budget 2 two
@@ -435,11 +435,24 @@ theorem exists_low_up_to_24 {G H : Graph} (g : Regular G) (h : Regular H) (ne : 
     norm_num at test
     omega
   have budget5 := budget 5 five
+  have exact5 (y) (hy : y∈D) : r y=5 := by
+    have many := support_degree g h hy
+    change 2*r y+1 ≤ D.card at many
+    have lo := five y hy
+    omega
   obtain ⟨y,hy⟩ := support_nonempty ne
   have many := support_degree g h hy
   change 2*r y+1 ≤ D.card at many
-  have large := five y hy
+  have f := exact5 y hy
+  have num : D.card=11 := by omega
+  have odd : ∑ i∈D, r i = 55 := calc
+    _ = ∑ _i∈D,(5:ℕ) := Finset.sum_congr rfl exact5
+    _ = _ := by simp [num]
   omega
+
+theorem exists_low_up_to_24 {G H : Graph} (g : Regular G) (h : Regular H) (ne : G ≠ H)
+    (small : size (G\H) ≤ 24) : ∃ y ∈ support G H, (red G H y).card = 1 :=
+  some_leaf_before_30 g h ne (by omega)
 
 theorem exists_low {G H : Graph} (g : Regular G) (h : Regular H) (ne : G ≠ H)
     (small : size (G \ H) ≤ 23) : ∃ y ∈ support G H, (red G H y).card = 1 :=
@@ -498,15 +511,14 @@ theorem red_hit (G H : Graph) (S : Finset V) (i : V) :
 def denseCore (G H : Graph) : Finset V :=
   (support G H).filter (fun x => 12 ≤ hit G (support G H) x)
 
-theorem support_cost_with_excess {G H : Graph} (g : Regular G) (h : Regular H) (w : V) :
-    2*(support G H).card + (if w ∈ support G H \ denseCore G H ∧
-      2 < (red G H w).card then 1 else 0) ≤ 2*(size (G\H)+(denseCore G H).card) := by
+def leaves (G H : Graph) : Finset V := (support G H).filter fun y => (red G H y).card=1
+
+theorem low_incidence_bound {G H : Graph} (g : Regular G) (h : Regular H) :
+    (leaves G H).card ≤ ∑ x∈denseCore G H, (red G H x).card := by
   let D := support G H
   let r := fun x => (red G H x).card
-  let L := D.filter (fun x => r x = 1)
+  let L := leaves G H
   let R := denseCore G H
-  let e : ℕ := if w ∈ D\R ∧ 2 < r w then 1 else 0
-  have sub : R ⊆ D := Finset.filter_subset _ _
   have each (y) (hy : y∈L) : hit (G\H) R y = 1 := by
     have one := (Finset.mem_filter.mp hy).2
     obtain ⟨x,z,ex,_,ne,hx,_,agree⟩ := low_partners g h one
@@ -525,6 +537,18 @@ theorem support_cost_with_excess {G H : Graph} (g : Regular G) (h : Regular H) (
     have bound := Finset.sum_le_sum (s:=R) fun x _ => cap x
     rw [one] at bound
     exact_mod_cast bound
+  exact lb
+
+theorem support_cost_with_excess {G H : Graph} (g : Regular G) (h : Regular H) (w : V) :
+    2*(support G H).card + (if w ∈ support G H \ denseCore G H ∧
+      2 < (red G H w).card then 1 else 0) ≤ 2*(size (G\H)+(denseCore G H).card) := by
+  let D := support G H
+  let r := fun x => (red G H x).card
+  let L := leaves G H
+  let R := denseCore G H
+  let e : ℕ := if w ∈ D\R ∧ 2 < r w then 1 else 0
+  have sub : R ⊆ D := Finset.filter_subset _ _
+  have lb : L.card ≤ ∑ x∈R, r x := low_incidence_bound g h
   have pt (x) (hx : x∈D\R) :
       2+(if x=w then e else 0) ≤ r x+(if x∈L then 1 else 0) := by
     have hd := (Finset.mem_sdiff.mp hx).1

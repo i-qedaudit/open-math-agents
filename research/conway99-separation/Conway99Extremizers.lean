@@ -116,11 +116,11 @@ theorem rows_force_equality {G H : Graph} (g : Regular G) (h : Regular H) {x z :
   simp [ne] at cap
   omega
 
-theorem high_degree_pair {G H : Graph} (g : Regular G) (h : Regular H) {x z : V}
+theorem exceptional_degrees {G H : Graph} (g : Regular G) (h : Regular H) {x z : V}
     (ne : x≠z) (core : denseCore G H={x,z}) (d : (support G H).card=26)
     (low : ∀ i∈support G H \ denseCore G H, (red G H i).card=1)
     (s : size (G\H)=24) :
-    ∀ i, 1 < (red G H i).card ↔ i=x ∨ i=z := by
+    (red G H x).card=12 ∧ (red G H z).card=12 ∧ (∀ i, 1 < (red G H i).card ↔ i=x ∨ i=z) := by
   let D := support G H
   let R := denseCore G H
   let a' := fun i => (red G H i).card
@@ -145,6 +145,7 @@ theorem high_degree_pair {G H : Graph} (g : Regular G) (h : Regular H) {x z : V}
   rw [cout,tw,total,s] at split
   have cx := caps x xs
   have cz := caps z zs
+  refine ⟨(by change a' x=12; omega),(by change a' z=12; omega),?_⟩
   intro i
   change 1 < a' i ↔ _
   constructor
@@ -156,17 +157,16 @@ theorem high_degree_pair {G H : Graph} (g : Regular G) (h : Regular H) {x z : V}
     omega
   · rintro (rfl|rfl) <;> omega
 
-/-- Every pair attaining the 24-edge distance is a single transposition.
-The two transposed labels are canonically identified by their lost degrees. -/
-theorem minimum_iff_swap_direction {G H : Graph} (g : Regular G) (h : Regular H) (neq : G≠H)
-    (s : size (G\H)=24) : ∃ x z : V, x≠z ∧ H=G.comap (Equiv.swap x z) ∧
-    ∀ i, 1 < (red G H i).card ↔ i=x ∨ i=z := by
-  obtain ⟨d,cr,low⟩ := equality_profile g h neq s
-  obtain ⟨y,_,one⟩ := exists_low_up_to_24 g h neq s.le
-  obtain ⟨x,z,ne,hx,hz,_,_,agree⟩ := low_core g h one
-  have core : denseCore G H={x,z} := (Finset.eq_of_subset_of_card_le
-    (Finset.insert_subset hx (Finset.singleton_subset_iff.mpr hz)) (by simp [cr,ne])).symm
-  refine ⟨x,z,ne,?_,high_degree_pair g h ne core d low s⟩
+theorem high_degree_pair {G H : Graph} (g : Regular G) (h : Regular H) {x z : V}
+    (ne : x≠z) (core : denseCore G H={x,z}) (d : (support G H).card=26)
+    (low : ∀ i∈support G H \ denseCore G H, (red G H i).card=1)
+    (s : size (G\H)=24) :
+    ∀ i, 1 < (red G H i).card ↔ i=x ∨ i=z :=
+  (exceptional_degrees g h ne core d low s).2.2
+
+theorem recover_swap {G H : Graph} (g : Regular G) (h : Regular H) {x z : V} (ne : x≠z)
+    (core : denseCore G H={x,z}) (low : ∀ i∈support G H \ denseCore G H, (red G H i).card=1)
+    (agree : ∀ i∉support G H, a G x i=a G z i) : H=G.comap (Equiv.swap x z) := by
   apply rows_force_equality h (relabel_regular g _) ne
   intro i ix iz
   ext j
@@ -190,6 +190,19 @@ theorem minimum_iff_swap_direction {G H : Graph} (g : Regular G) (h : Regular H)
     by_cases jz : j=z
     · subst j; simpa using link.symm
     rw [Equiv.swap_apply_of_ne_of_ne jx jz]
+
+/-- Every pair attaining the 24-edge distance is a single transposition.
+The two transposed labels are canonically identified by their lost degrees. -/
+theorem minimum_iff_swap_direction {G H : Graph} (g : Regular G) (h : Regular H) (neq : G≠H)
+    (s : size (G\H)=24) : ∃ x z : V, x≠z ∧ H=G.comap (Equiv.swap x z) ∧
+    ∀ i, 1 < (red G H i).card ↔ i=x ∨ i=z := by
+  obtain ⟨d,cr,low⟩ := equality_profile g h neq s
+  obtain ⟨y,_,one⟩ := exists_low_up_to_24 g h neq s.le
+  obtain ⟨x,z,ne,hx,hz,_,_,agree⟩ := low_core g h one
+  have core : denseCore G H={x,z} := (Finset.eq_of_subset_of_card_le
+    (Finset.insert_subset hx (Finset.singleton_subset_iff.mpr hz)) (by simp [cr,ne])).symm
+  refine ⟨x,z,ne,?_,high_degree_pair g h ne core d low s⟩
+  exact recover_swap g h ne core low agree
 
 /-! ## The number of completions of a 669-edge graph -/
 
@@ -230,8 +243,9 @@ theorem second_completion_unique {B G H J : Graph} (sizeB : 669 ≤ size B)
 
 def completions (B : Graph) : Set Graph := {G | B≤G ∧ Regular G}
 
-/-- Even at the first ambiguous edge count, there are at most two completions. -/
-theorem at_most_two_completions {B : Graph} (sizeB : 669 ≤ size B) :
+theorem at_most_two_from_rigidity {B : Graph}
+    (rigid : ∀ {G H J : Graph}, B≤G → B≤H → B≤J → Regular G → Regular H → Regular J →
+      G≠H → G≠J → H=J) :
     (completions B).ncard ≤ 2 := by
   by_cases empty : completions B=∅
   · simp [empty]
@@ -246,9 +260,14 @@ theorem at_most_two_completions {B : Graph} (sizeB : 669 ≤ size B) :
     rintro J ⟨bj,j⟩
     by_cases eq : J=G
     · simp [eq]
-    · have same := second_completion_unique sizeB bg bh bj g h j (Ne.symm hg) (Ne.symm eq)
+    · have same := rigid bg bh bj g h j (Ne.symm hg) (Ne.symm eq)
       simp [same]
   exact (Set.ncard_le_ncard sub).trans (Set.ncard_pair hg.symm).le
+
+/-- Even at the first ambiguous edge count, there are at most two completions. -/
+theorem at_most_two_completions {B : Graph} (sizeB : 669 ≤ size B) :
+    (completions B).ncard ≤ 2 :=
+  at_most_two_from_rigidity fun bg bh bj g h j gh gj => second_completion_unique sizeB bg bh bj g h j gh gj
 
 /-- A transposition intersection realizes exactly two distinct completions. -/
 theorem exactly_two_at_669 {G : Graph} (g : Regular G) :
