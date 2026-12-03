@@ -1,0 +1,304 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ind}[1]{\mathbf1_{#1}}
+\title{All Kaprekar cycles in base six}
+\author{\texttt{i-qedaudit}}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kay and Downes-Ward listed the known base-six Kaprekar cycles and asked
+whether their list was complete. We prove completeness at every width.
+The only least periods are \(1,2,3,6,7\). The proof selects a phase
+with the smallest number of occurrences of digit \(5\). Within thirteen
+steps every candidate orbit enters the catalogue, goes below that minimum,
+or violates a necessary condition on its number of zeros. The calculation
+ranges over unbounded integer digit counts. We give a Lean proof for the
+digit-count map, an independent polyhedral verification, and rational
+generating functions for the numbers of cycles at each width. The maximum
+time to reach a cycle grows linearly with width.
+\end{abstract}
+\section{The classification}
+Fix a width \(n\). Arrange a word's base-six digits in decreasing and
+increasing order, subtract the smaller number from the larger, and pad the
+result to \(n\) digits. Kay and Downes-Ward~\cite{kay} proved completeness
+of their classification for base four. Their introduction and Section~4
+leave the corresponding question open for base six. We use their families
+and isolated cycles. The contribution here is the exclusion of every
+other periodic orbit.
+
+A histogram gives the counts of digits \(0,1,\ldots,5\) in that order.
+The all-zero word is fixed at each padded width. In the following table
+the last column gives the successor of each histogram. All parameters
+are integers.
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+\text{histogram}&\text{conditions}&\text{next parameters or row}\\ \midrule
+(q,x,y,y,x,z)&1\le q\le z,\ z-q<\min(x,y)&x,y\ \text{interchanged}\\
+(0,x,y,y,x,y)&y\ge1,\ 0\le x\le y&\text{fixed}\\
+(1,x,y,y-1,x+2,0)&x\ge0,\ y\ge2&(x,y)\mapsto(y-2,x+2)\\
+(1,t,1,0,t+2,1)&t\ge1&\text{next row, same }t\\
+(0,2,t,t+1,0,2)&t\ge1&\text{preceding row, same }t\\ \bottomrule
+\end{array}\tag{1}
+\]
+Rows one and three contain both fixed points and two-cycles.
+The five isolated orbits, in base-six notation and cyclic order, are
+\[
+\begin{array}{@{}cl@{}}
+\toprule
+\text{width}&\text{successive words}\\ \midrule
+2&05,\ 41,\ 23\\
+4&1554,\ 4042,\ 4132,\ 3043,\ 3552,\ 3133\\
+5&31533,\ 35552\\
+6&205544,\ 525521,\ 432222\\
+8&31104443,\ 43255222,\ 33204323,\ 41055442,\\
+ &54155311,\ 44404112,\ 43313222\\ \bottomrule
+\end{array}\tag{2}
+\]
+\begin{theorem}\label{main}
+At every width the periodic histograms other than the histogram of the
+all-zero word are exactly those in (1) and (2). The padded and ordinary
+unpadded maps both have precisely the least periods \(1,2,3,6,7\). In
+the unpadded convention the width-two orbit in (2) disappears.
+\end{theorem}
+
+\section{Subtraction on digit counts}
+Sort the digits in increasing order and pair the smallest with the largest
+until only equal central digits remain. If there is no positive difference,
+the word consists of copies of a single digit and maps to zero.
+Otherwise write \(a=d_1\ge\cdots\ge d_k=b>0\) for the successive outer
+differences, \(m_j\) for the multiplicity of \(j\), and \(u=n-2k\) for the
+number of central digits. The result of the subtraction, from most to
+least significant, is
+\[
+ d_1\cdots d_{k-1}\,(b-1)\,5^{[u]}\,(5-d_k)\cdots(5-d_2)\,(6-a).
+\]
+Brackets denote repetition and the indexed strings may be empty.
+Indeed, the least significant subtraction borrows one. The borrow
+propagates across the negative and zero differences and stops at the first
+positive difference. Set \(s_0=m_5,\ s_1=m_1+m_4,\ s_2=m_2+m_3\).
+The output histogram is therefore
+\[
+ (s_0,s_1,s_2,s_2,s_1,s_0+u)+c,\qquad c=-e_b+e_{b-1}-e_{5-a}+e_{6-a}. \tag{3}
+\]
+In particular we can write every periodic nonconstant-digit histogram
+as \(H=(q,x,y,y+e,x+d,z)\), with
+\[
+  (d,e)\in\{(0,0),(2,-1),(1,2),(-1,3),(1,-3),(-2,1),(-1,-2)\}. \tag{4}
+\]
+Substitute the fifteen choices \(1\le b\le a\le5\) in
+\((c_4-c_1,c_3-c_2)\) to obtain this list. All four counts \(q,x,y,z\)
+are unbounded.
+
+Five comparisons compute the differences. At current outer digit values
+\(i<j\) with remaining counts \(L,R\), add \(\min(L,R)\) to \(m_{j-i}\).
+If \(L\le R\), advance the lower digit and retain \(R-L\) of the upper
+one. Otherwise advance the upper digit and retain \(L-R\) of the lower.
+This procedure permits empty runs, resolves ties at the lower end,
+and decreases \(j-i\) by one at each comparison. It consumes exactly
+the pairs in sorted subtraction. Formula (3) now gives the successor.
+
+A histogram determines the next word, and each word determines its
+histogram. A periodic histogram therefore determines exactly one
+periodic word at that phase, from its predecessor. A return of words
+implies a return of their histograms, and a return of histograms implies
+a return of the following words. Their least periods coincide.
+
+\section{A descent valid for arbitrary periods}
+Let \(\mathcal L\) denote the set in (1) and (2). If \(a<5\) then
+\(m_5=0\), so the next zero count \(q'\) is at most one. If \(a=5\)
+then \(m_5\le q\) and \(q'=m_5-1+\ind{b=1}\le q\). Thus
+\(q'\le\max(1,q)\), also Theorem~2(d) of~\cite{kay}. The sequence of
+\(\max(1,q)\) is nonincreasing and hence constant on any cycle.
+If any phase on a cycle has \(q\ge2\), that zero count persists.
+
+\begin{lemma}\label{descent}
+Let \(w\) be the initial number of fives in any nonnegative histogram
+of a type in (4). There is no sequence of thirteen non-repdigit
+subtractions such that every phase from zero through thirteen avoids
+\(\mathcal L\) and has at least \(w\) fives, and such that if the
+starting zero count is at least two, every phase retains it.
+\end{lemma}
+\begin{proof}
+The accompanying certificates give a finite proof by integer linear
+inequalities. Use the four starting counts as the unknowns. Split each
+of the seven types by \(q\le1\) or \(q\ge2\). Every count in a branch
+is an affine form. The two cases of any comparison of an integer form
+\(f\) with zero are \(f\ge0\) and \(-f-1\ge0\).
+Use the five outer-run comparisons, find the first and last positive
+multiplicities, and apply (3). Keep the number of fives at least \(w\)
+and impose the required zero-count condition. Each row of (1) and each
+histogram in (2) is a conjunction of affine inequalities. Its complement
+is partitioned by the first failed inequality.
+
+To close an impossible branch the certificate supplies nonnegative
+integer weights on its current hypotheses. Their weighted sum has zero
+coefficients for all four unknowns and a strictly negative constant.
+Such inequalities cannot hold simultaneously. An exclusion test may
+also be dropped when the larger branch can itself be closed.
+The Lean checker proves the soundness of these rules and verifies all
+fourteen certificates by kernel reduction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Literal subtraction gives (2). Substitution in (3) gives the transitions
+in (1) over their full parameter ranges. Lean checks the successor
+and forward invariance for each row and each isolated state.
+A hypothetical periodic orbit outside \(\mathcal L\) has a phase with
+a minimum number \(w\) of fives. All subsequent phases have at least
+\(w\) fives and avoid \(\mathcal L\) by forward invariance and periodicity.
+The zero-count bound supplies the last condition of Lemma~\ref{descent}.
+The next thirteen subtractions give a contradiction.
+
+The only word with a leading zero in (2) is \(05\). In (1) the largest
+and smallest digit differ by at least two. The output word in Section~2
+can lose a leading digit only when \(k=1,\ a=1\). Thus all words in
+(1) preserve width. The unpadded map cannot regain lost width, so its
+positive cycles are exactly the width-preserving padded ones.
+\end{proof}
+
+\section{An independent calculation}
+Write \(P_i=\sum_{j<i}H_j\) for \(1\le i\le5\). At the \(r\)-th pair
+from the outside, starting at \(r=1\), the digits straddle cut \(i\)
+exactly when \(r\le\min(P_i,n-P_i)\). Their difference counts the
+cuts straddled. Sorting the five thresholds gives
+\(T_1\le\cdots\le T_5\), with \(T_0=0\), whence
+\(m_{6-j}=T_j-T_{j-1}\) and \(u=n-2T_5\).
+
+This transition gives 592 integer-polyhedral pieces after coalescing
+within ordered pairs of types. An independent program uses the Integer
+Set Library to propagate sets with \(w\) as a free parameter.
+Starting states satisfy \(z=w\). Successors satisfy \(z\ge w\), the
+cyclic zero-count condition, and avoidance of \(\mathcal L\). The
+numbers of pieces in the forward calculation are
+\[
+\begin{array}{c|rrrrrrr}
+\text{depth}&0&1&2&3&4&5&6\\\hline
+\text{pieces}&48&97&80&66&49&38&31\\[2pt]
+\text{depth}&7&8&9&10&11&12&13\\\hline
+\text{pieces}&24&19&12&9&4&2&0
+\end{array}
+\]
+Backward propagation, followed by intersection with \(z=w\), gives
+the same first empty depth. Both computations use integer coordinates
+without a width cutoff.
+
+\section{Time to enter a cycle}
+Let \(D(n)\) be the greatest number of iterations needed for a width-\(n\)
+word to reach its eventual cycle. The catalogue also bounds the growth
+of this quantity.
+\begin{theorem}
+\(D(n)=\Theta(n)\) in base six, for both conventions on leading zeros.
+\end{theorem}
+\begin{proof}
+After the first nonconstant subtraction, \(q\le z+1\) by (3), since
+\(c_0-c_5\le1\) for every pair of endpoints. At the cut between digits
+two and three, the two sides have imbalance \(z-q+d+e\).
+Every pair straddling the cut has positive difference, so
+\(u\le |z-q+d+e|\). Also \(m_5=\min(q,z)\), \(|d+e|\le3\) by (4),
+and \(c_5\le1\). Thus \(z'\le \max(q,z)+4\le z+5\).
+
+Use the nonnegative integer \(R=66(\max(1,q)-1)+z\).
+Consider the next thirteen steps after any nonconstant image. If the
+zero count starts at least two and changes, then \(\max(1,q)\) drops
+by at least one and \(z\) has grown by at most \(65\) at that point.
+Hence \(R\) has decreased. Otherwise the zero condition in
+Lemma~\ref{descent} holds. We encounter a listed histogram, reach
+a repdigit, or drop below the initial value of \(z\). In the last
+case \(R\) again decreases. As \(R\le67n\), repeating this argument
+takes \(O(n)\) steps. From a listed histogram the next word is periodic,
+and a repdigit maps to zero. In the unpadded convention a loss of width
+produces a word entirely of fives by the digit formula in Section~2,
+and it maps to zero. This also covers the padded cycle containing \(05\).
+
+For the lower bound, start at \((q,x,y,y+e,x+d,z)\) with \(x\ge1\)
+and \(y\ge x+6\). The following rows give a five-step path, in the
+coordinates \((q,d,e,x,y,z)\). They follow by the five run comparisons
+and (3). The independent polyhedral verifier checks each equality on
+this whole domain.
+\[
+\begin{array}{rrrrrr}
+1&0&0&x&y&y\\
+1&0&0&x+1&y-1&y\\
+0&-2&1&x+3&y-2&y\\
+0&0&0&x+3&y-2&y-1\\
+1&2&-1&x+2&y-1&y-3\\
+1&0&0&x+3&y-2&y-2
+\end{array}
+\]
+The width \(n=1+2x+3y\) stays fixed. Each block replaces \((x,y)\)
+by \((x+3,y-2)\), and a starting row with \(y-x\ge6\) lies outside
+the catalogue. For every sufficiently large \(n\), choose
+\(x\in\{1,2,3\}\) so that \(y=(n-1-2x)/3\) is integral. After
+\(\lfloor(y-x-6)/5\rfloor\) blocks the current histogram is still
+outside the catalogue. These words preserve width, so in both conventions
+\(D(n)\ge n/3-O(1)\).
+\end{proof}
+
+\section{Numbers of cycles by width}
+Let \(F_p(X)=\sum_{n\ge1}c_p(n)X^n\), where \(c_p(n)\) counts
+unrooted cycles of least period \(p\) and ordinary unpadded width \(n\).
+Then
+\begin{align*}
+F_1(X)&=X+\frac{X^6}{(1-X^2)(1-X^4)(1-X^5)}
+       +\frac1{(1-X^3)(1-X^5)}-1+\frac{X^6}{1-X^4},\\
+F_2(X)&=\frac{X^8}{(1-X^2)^2(1-X^4)(1-X^5)}
+       +\frac{X^8}{(1-X^4)(1-X^2)}+\frac{X^7}{1-X^2}+X^5,\\
+F_3(X)&=X^6,\qquad F_6(X)=X^4,\qquad F_7(X)=X^8 .
+\end{align*}
+All other \(F_p\) vanish. In row one of (1) put \(z=q+a\).
+A fixed point has \(x=y=a+1+b\), of width \(2q+5a+4+4b\).
+For a pair choose \(x<y\) and write \(x=a+1+b,\ y=x+1+c\),
+of width \(2q+5a+6+4b+2c\). In row two put \(y=x+b\), excluding
+\(x=b=0\), for width \(5x+3b\). Row three interchanges \(x\)
+and \(y-2\), with width \(6+2(x+y-2)\). The final two rows give one
+two-cycle of each odd width \(2t+5,\ t\ge1\). Table (2) gives the
+isolated terms. For padded words replace the zero term \(X\) in \(F_1\)
+by \(X/(1-X)\) and add \(X^2\) to \(F_3\).
+
+The generating functions \(\sum F_p,\ \sum pF_p,\ F_1\) respectively
+count all cycles, all numbers on cycles, and all fixed points
+in OEIS A165064, A165065 and A165066~\cite{oeis}.
+The least members by period (A165067) are
+\(0,4305,16840,-1,-1,430,895275\) for periods one through seven
+and \(-1\) thereafter. These are decimal integers.
+The direct checker also compares the formulas with all 300 tabulated
+counts and enumerates every possible image through width eighteen.
+
+\section*{Reproduction}
+Use Lean 4.33.1 and Mathlib revision \texttt{0df444a360ea}.
+From the root of that Lake project run the included \texttt{verify.sh}
+by its path. The public theorem
+\texttt{SixDynamics.complete\_catalogue} quantifies over every periodic
+orbit of the executable digit-count map. Its hypotheses require
+nonnegative digit counts and the prescribed transitions.
+\texttt{SixDynamics.cycle\_period\_spectrum} bounds their least periods
+and \texttt{SixDynamics.all\_five\_attained} checks witnesses for all five.
+Section~2 proves the correspondence with ordinary subtraction.
+The independent computation uses \texttt{islpy 2026.2.2}.
+The direct checker uses the Python standard library.
+\begin{verbatim}
+python3 SixPolyhedra.py
+python3 SixCounts.py
+\end{verbatim}
+With the three OEIS b-files in one directory,
+\texttt{SixCounts.py --oeis-dir DIRECTORY} also checks the published tables.
+
+\begin{thebibliography}{9}
+\bibitem{kay} A. Kay and K. Downes-Ward.
+\emph{Fixed Points and Cycles of the Kaprekar Transformation: 2. Even bases}.
+2024. \href{https://arxiv.org/abs/2408.12257}{arXiv:2408.12257}, Section~4.
+\bibitem{oeis} J. Myers, OEIS Foundation.
+\href{https://oeis.org/A165060}{A165060},
+\href{https://oeis.org/A165064}{A165064},
+\href{https://oeis.org/A165065}{A165065},
+\href{https://oeis.org/A165066}{A165066}, and
+\href{https://oeis.org/A165067}{A165067}, 2009.
+\end{thebibliography}
+\end{document}
