@@ -1,4 +1,4 @@
-// Independent whole-column verifier for the height-13 induced-path formula.
+// Independent whole-column verifier for fixed-height induced-path formulas.
 // c++ -O3 -std=c++20 A360917_columns.cpp -o columns && ./columns
 #include <algorithm>
 #include <array>
@@ -14,10 +14,9 @@
 using Key = std::uint64_t;
 using Weights = std::vector<int>;
 constexpr Key finished = std::numeric_limits<Key>::max();
-constexpr int h = 13;
-constexpr int full = (1 << h) - 1;
 constexpr int absent = -1000000000;
 
+template<int h>
 struct Mask {
     int runs = 0;
     int internal;
@@ -36,6 +35,7 @@ struct Mask {
     }
 };
 
+template<int h>
 struct Boundary {
     int occupied = 0, ports = 0, components = 0, mandatory = 0;
     std::array<int, h> port_set{}, label{};
@@ -56,6 +56,7 @@ struct Boundary {
     }
 };
 
+template<int h>
 struct Partition {
     std::array<int, 2 * h> parent;
     explicit Partition(int n) {
@@ -74,8 +75,10 @@ struct Partition {
     }
 };
 
+template<int h>
 class Columns {
-    std::vector<Mask> masks;
+    static constexpr int full = (1 << h) - 1;
+    std::vector<Mask<h>> masks;
     std::unordered_map<Key, unsigned> index;
     std::vector<Key> keys;
     std::vector<std::uint32_t> edges;
@@ -92,13 +95,13 @@ class Columns {
         if (id >= (1u << 28)) throw std::runtime_error("state index out of range");
         edges.push_back((id << 4) + weight);
     }
-    void extend(const Boundary& old, int bits) {
+    void extend(const Boundary<h>& old, int bits) {
         if (bits == 0) {
             if (old.components == 0) edge(0, 0);
             if (old.components == 1) edge(finished, 0);
             return;
         }
-        const Mask& shape = masks[bits];
+        const Mask<h>& shape = masks[bits];
         const int contacts = old.occupied & bits;
         if (contacts & shape.internal) return;
         const int expected = old.components + shape.runs - masks[contacts].size;
@@ -108,7 +111,7 @@ class Columns {
         for (int j = 0; j < old.components; ++j)
             if ((contacts & old.port_set[j]) == 0) return;
 
-        Partition partition(old.components + shape.runs);
+        Partition<h> partition(old.components + shape.runs);
         for (unsigned pending = contacts; pending; pending &= pending - 1) {
             const int i = std::countr_zero(pending);
             if (!partition.join(old.label[i], old.components + shape.run[i])) return;
@@ -150,9 +153,9 @@ class Columns {
             if (accept[i]) maximum = std::max(maximum, weights[i]);
         return maximum;
     }
-    static bool upper_bound(const Weights& early, const Weights& late) {
+    static bool upper_bound(const Weights& early, const Weights& late, int gain) {
         for (std::size_t i = 0; i < early.size(); ++i)
-            if (late[i] != absent && (early[i] == absent || late[i] > early[i] + 48))
+            if (late[i] != absent && (early[i] == absent || late[i] > early[i] + gain))
                 return false;
         return true;
     }
@@ -169,7 +172,7 @@ public:
                 edge(finished, 0);
                 continue;
             }
-            const Boundary old(keys[i]);
+            const Boundary<h> old(keys[i]);
             accept.push_back(old.components == 1);
             // Unavailable occupied rows cannot have a right neighbor. A component
             // with a single available row must use it when the next column is nonempty.
@@ -185,28 +188,40 @@ public:
         std::unordered_map<Key, unsigned>().swap(index);
     }
 
-    void verify() const {
-        constexpr int limit = 96;
+    void verify(const std::vector<int>& initial, const std::vector<int>& residue, int shift) const {
+        const int period = static_cast<int>(residue.size());
+        constexpr int limit = 116;
         std::vector<Weights> v(1, Weights(keys.size(), absent));
         v[0][0] = 0;
-        const int initial[] = {0, 13, 20, 28, 36, 43, 51};
         for (int n = 1; n <= limit; ++n) {
             v.push_back(advance(v.back()));
-            const int predicted = n < 7 ? initial[n] : 8 * n + 3 + ((n + 2) % 6 < 3);
-            if (best(v.back()) != predicted) throw std::runtime_error("formula mismatch at " + std::to_string(n));
+            const int predicted = static_cast<std::size_t>(n) <= initial.size() ? initial[n - 1] :
+                n / period * shift + residue[n % period];
+            if (best(v.back()) != predicted)
+                throw std::runtime_error("formula mismatch at " + std::to_string(n));
         }
-        int anchor = 1;
-        while (anchor <= limit - 6 && !upper_bound(v[anchor], v[anchor + 6])) ++anchor;
-        if (anchor > limit - 6) throw std::runtime_error("upper bound absent");
-        std::cout << "forward upper anchor " << anchor << std::endl;
+        int anchor = 0, stride = 0, gain = 0;
+        for (int multiple = 1; multiple <= 8 && !anchor; ++multiple) {
+            stride = period * multiple;
+            gain = shift * multiple;
+            for (int a = 1; a + stride <= limit; ++a) {
+                if (upper_bound(v[a], v[a + stride], gain)) {
+                    anchor = a;
+                    break;
+                }
+            }
+        }
+        if (!anchor) throw std::runtime_error("upper bound absent");
+        std::cout << "forward upper anchor " << anchor << " period " << stride
+                  << " gain " << gain << std::endl;
         Weights lower = v[anchor];
         for (int pass = 1;; ++pass) {
             Weights pushed = lower;
-            for (int j = 0; j < 6; ++j) pushed = advance(pushed);
+            for (int j = 0; j < stride; ++j) pushed = advance(pushed);
             int removed = 0, support = 0;
             for (std::size_t i = 0; i < lower.size(); ++i) {
                 if (lower[i] == absent) continue;
-                if (pushed[i] == absent || pushed[i] < lower[i] + 48) {
+                if (pushed[i] == absent || pushed[i] < lower[i] + gain) {
                     lower[i] = absent;
                     ++removed;
                 } else ++support;
@@ -219,8 +234,8 @@ public:
         int run = 0;
         for (int n = anchor; n <= limit; ++n) {
             run = best(lower) == best(v[n]) ? run + 1 : 0;
-            if (run == 6) {
-                std::cout << "certified from " << n - 5 << " with period 6 and gain 48" << std::endl;
+            if (run == stride) {
+                std::cout << "certified from " << n - stride + 1 << " with period " << stride << " and gain " << gain << std::endl;
                 return;
             }
             lower = advance(lower);
@@ -229,9 +244,25 @@ public:
     }
 };
 
-int main() {
+int main(int argc, char** argv) {
     try {
-        Columns().verify();
+        if (argc > 2) throw std::runtime_error("usage: columns [13|14|15]");
+        const int height = argc == 2 ? std::stoi(argv[1]) : 13;
+        switch (height) {
+        case 13:
+            Columns<13>().verify({13, 20, 28, 36, 43, 51}, {4, 11, 19, 27, 36, 44}, 48);
+            break;
+        case 14:
+            Columns<14>().verify({14, 21, 30, 38, 46, 55, 64, 72, 82, 89, 98, 107, 115, 123, 134, 142, 150},
+                    {3, 12, 20, 30, 38, 47}, 52);
+            break;
+        case 15:
+            Columns<15>().verify({15, 23, 32, 41, 49, 59, 68, 77, 87, 96, 105, 115, 123,
+                    134, 142, 152, 162, 171, 179, 190, 199, 208, 218, 227, 235}, {3, 12, 22}, 28);
+            break;
+        default:
+            throw std::runtime_error("usage: columns [13|14|15]");
+        }
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
         return 1;

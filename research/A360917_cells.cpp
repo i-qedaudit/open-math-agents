@@ -14,8 +14,11 @@ using Key = std::uint64_t;
 using Values = std::vector<int>;
 constexpr Key done = std::numeric_limits<Key>::max();
 constexpr int unreachable = -1000000000;
-constexpr int max_height = 13;
-constexpr Key radix = 30;
+constexpr int max_height = 15;
+// The boundary consists of two vertical segments. At height at most 15
+// their total number of occupied runs is at most 8. Each component meets
+// at least one run, so a canonical symbol is at most 17; 18^15 fits in 64 bits.
+constexpr Key radix = 18;
 using Cells = std::array<int, max_height>;
 
 struct State {
@@ -69,6 +72,8 @@ class Machine {
                 if ((symbol % 2 == 0) && j == row && row + 1 < height) ++live;
                 symbol = 2 * label + symbol % 2;
             }
+            if (static_cast<Key>(symbol) >= radix)
+                throw std::runtime_error("noncanonical frontier digit");
             key = radix * key + static_cast<Key>(symbol);
         }
         if (count < expected) {
@@ -169,6 +174,15 @@ public:
         if (period < 0 || period > limit || (period && (gain < 1 || gain > max_height * limit ||
                 anchor < -1 || anchor > limit - period)))
             throw std::runtime_error("invalid certificate parameters");
+        if (!period) {
+            Values current = terminal;
+            for (int n = 1; n <= limit; ++n) {
+                current = column(current);
+                std::cout << "T " << n << ' ' << current[0] << '\n';
+                if (n % 12 == 0) std::cout.flush();
+            }
+            return;
+        }
         std::vector<Values> history{terminal};
         for (int n = 1; n <= limit; ++n) {
             Values next = column(history.back());
@@ -177,13 +191,25 @@ public:
                 const int residue = n % 6;
                 const int expected = n < 7 ? initial[n] :
                     8 * n + 3 + (residue == 0 || residue == 4 || residue == 5);
-                if (next[0] != expected) throw std::runtime_error("finite prefix disagrees");
+                if (next[0] != expected) throw std::runtime_error("height-13 prefix disagrees");
+            }
+            if (height == 14 && period == 6 && gain == 52) {
+                const std::array<int, 18> initial{0,14,21,30,38,46,55,64,72,82,89,98,107,115,123,134,142,150};
+                const std::array<int, 6> base{159,168,176,186,194,203};
+                const int expected = n < 18 ? initial[n] : base[(n-18)%6] + 52*((n-18)/6);
+                if (next[0] != expected) throw std::runtime_error("height-14 prefix disagrees");
+            }
+            if (height == 15 && period == 6 && gain == 56) {
+                const std::array<int, 26> initial{0,15,23,32,41,49,59,68,77,87,96,105,115,123,
+                    134,142,152,162,171,179,190,199,208,218,227,235};
+                const std::array<int, 3> base{246,255,264};
+                const int expected = n < 26 ? initial[n] : base[(n-26)%3] + 28*((n-26)/3);
+                if (next[0] != expected) throw std::runtime_error("height-15 prefix disagrees");
             }
             std::cout << "T " << n << ' ' << next[0] << '\n';
             history.push_back(std::move(next));
             if (n % 10 == 0) std::cout.flush();
         }
-        if (!period) return;
         if (anchor == -1) {
             for (anchor = 1; anchor + period <= limit; ++anchor) {
                 bool bounded = true;

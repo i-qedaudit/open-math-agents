@@ -1,0 +1,1041 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ind}{\boldsymbol{1}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\lcm}{lcm}
+\title{Eventual formulas for longest induced paths in fixed-height grids}
+\author{\texttt{i-qedaudit}}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every height \(m\), we give bounds depending only on \(m\) for the
+period and the onset of the longest-induced-path sequence in the
+\(m\times n\) grid. Each row of OEIS A360917 has a rational ordinary
+generating function. We determine the full rows for heights 14 and 15.
+The slopes are \(26/3\) and \(28/3\), and the least eventual periods are
+six and three. Two finite-state calculations and explicit attaining paths
+give reproducible certificates.
+\end{abstract}
+
+Let \(T(m,n)\) be the largest number of vertices in an induced path of
+\(P_m\mathbin{\square}P_n\), the rectangular grid with orthogonal edges.
+Equivalently, this is the maximum area of a snake polyomino in the rectangle.
+Blondin Mass\'e and Goupil gave early strip formulas \cite{bg}.
+Niu computed heights through 12 and explicitly raised the problem of
+bounding the periods and their onsets \cite[Section 8]{niu}.
+A subsequent computation settled height 13 \cite{h13}. We address the
+bounds for every height and compute two further rows of
+\href{https://oeis.org/A360917}{OEIS A360917}.
+
+\section{Bounds in terms of the height alone}
+Write \(C_k=\binom{2k}{k}/(k+1)\) for a Catalan number. Set
+\[
+ U_m=1+\sum_{s=0}^{\min(2,m)}\binom{m}{s}C_{m-s+1},\qquad
+ B_m=U_m+3mU_m^2(U_m-1),\qquad
+ P_m=\lcm(1,\ldots,U_m).
+\]
+These universal quantities can be used without first finding the optimal
+path or its actual period.
+\begin{theorem}\label{thm:uniform}
+For every \(m\ge1\) there are integers \(d,A\) with
+\(1\le d\le U_m\) and \(0\le A\le md\), such that for all \(n\ge B_m\),
+\[
+ T(m,n+P_m)=T(m,n)+\frac{A}{d} P_m .
+\]
+The slope \(A/d\) is the maximum cycle mean of the useful column states.
+The least eventual period of \(T(m,n)-(A/d)n\) divides \(P_m\) and
+already holds from \(B_m\). In particular the generating function
+\(\sum_{n\ge1}T(m,n)x^n\) has denominator dividing
+\((1-x)(1-x^{P_m})\) and a presentation with numerator of degree at most
+\(B_m+P_m\).
+\end{theorem}
+Since \(U_m=O(4^m\sqrt m)\) by the Catalan asymptotic, the onset bound is \(O(m^{5/2}64^m)\). Here and below a useful state is one reachable from the empty start and
+from which some accepting state is reachable. A period
+using only the critical circuits is described after the proof.
+
+Read a selection of cells one column at a time. Its processed part is a
+forest of paths. In the last column mark each cell as vacant, saturated
+(occupied with degree two), or available (occupied with degree zero or
+one). Record the partition of the available cells into path components.
+At a complete column an available cell has at most one future neighbor.
+Each component has one or two available rows, until it has none.
+A component with no available row can never meet a later selection.
+If it is the only component, enter the accepting finished state \(D\)
+with only an empty-column loop. Otherwise discard the prefix. A live
+state with one component is also accepting, including a single selected
+vertex. The empty initial state \(e\) can wait with an empty column.
+
+Given the old occupied mask and a new mask, their intersection supplies
+all horizontal edges. The vertical runs of the new mask are paths.
+Join their vertices to the old components at the contact rows. A contact
+at a saturated old vertex, or at a new vertex with two vertical neighbors,
+produces degree three. A join of previously connected pieces produces a
+cycle. Discard both. Every old component must meet a nonempty new column.
+The resulting partition, degrees and new mask determine the next state.
+These tests track all induced edges and exactly the live continuations.
+Every accepted run is an induced path and every induced path has a run,
+including leading or trailing empty columns. An arc carries its number
+of newly selected cells, an integer in \([0,m]\).
+
+\begin{lemma}\label{lem:states}
+There are at most \(U_m\) useful column states.
+\end{lemma}
+\begin{proof}
+A path component has two unused degree slots, counting a singleton twice.
+A component with only one available row can use at most one of the two
+slots in the future. A completed path has only two unused slots in total.
+Thus at most two components have one available row. Choose those \(s\)
+rows. The other available rows belong to pairs. To see that these pairs are
+noncrossing in row order, extend their ends by disjoint short horizontal
+segments to a vertical cut just right of the processed rectangle. Disjoint
+paths in the closed half-plane cannot join alternating endpoints on the cut,
+by the Jordan curve theorem.
+
+On the remaining \(k=m-s\) rows we may record an opening or closing
+parenthesis for paired rows, or one of two horizontal-step colors for vacant
+and saturated rows. A balanced parenthesis string with these two neutral
+symbols uniquely recovers the pairing. To count these words, map them to Dyck words of semilength \(k+1\) by prefixing an up-step, suffixing
+a down-step and encoding the four symbols by \(UU,DD,UD,DU\)
+respectively. At pair boundaries the height is positive and odd, giving
+the inverse by deleting the first and last steps. There are \(C_{k+1}\) such Dyck words. This counts a superset
+of the possible states. Add one for \(D\). The all-vacant encoding includes
+the start.
+\end{proof}
+
+\section{Critical cycles and the onset}
+Consider any finite integer-weighted directed multigraph obtained after
+discarding non-useful states. Write \(N\ge2\) for its number of vertices.
+Assume weights from 0 to \(m\), an initial weight-zero waiting loop, and
+at least one accepting state. Let \(M(n)\) be the maximum weight of an
+accepted length-\(n\) walk whenever one exists. We give the estimates
+for this possibly reducible graph directly. Bounding the length before
+an optimal walk visits a critical vertex and reducing walks modulo a
+cycle length are standard tools in max-plus analysis \cite{cbfn}.
+
+Choose a greatest weight-to-length ratio \(A/d\) among closed walks of
+length 1 through \(N\). The waiting loop supplies a candidate.
+Equivalently, one can maximize over simple cycles by decomposing a closed
+walk. Give each edge of weight \(w\) the new gain \(g=dw-A\).
+All closed walks have nonpositive gain. A longer closed walk can be split
+by erasing a repeated vertex among its first \(N+1\) positions. The chosen
+circuit has gain zero. Call a vertex critical if it supports a positive-length
+zero-gain circuit of length at most \(N\). Write \(W=md-A\).
+
+\begin{lemma}\label{lem:visit}
+Every optimal walk of length \(n\ge B=N+3mN^2(N-1)\) visits a critical
+vertex.
+\end{lemma}
+\begin{proof}
+Use an access path from the initial state to the chosen circuit and an exit
+path to an accepting state. Erasing repetitions makes each shorter than
+\(N\). For \(n\ge2N-2\), take as many copies of the circuit as fit and wait
+at the initial state for the remainder, fewer than \(d\) steps. This gives
+an accepted walk of gain at least \(-H\), where \(H=3(N-1)A\).
+
+A walk missing every critical vertex satisfies
+\[
+ n+N\,g(\text{walk})\le(N-1)+N(N-1)W.
+\]
+For \(n<N\) this follows from the edge upper bound \(W\ge0\).
+Otherwise erase a closed segment among the first \(N+1\) positions.
+It has length at most \(N\) and gain at most \(-1\), since its base
+vertex is noncritical. The left side cannot decrease on erasing it,
+so induction applies. Now \((N-1)W+H=(N-1)(md+2A)\le3mN(N-1)\).
+Putting the gain lower bound into this inequality excludes every optimal
+walk that avoids critical vertices at length \(B\) or larger.
+\end{proof}
+
+\begin{lemma}\label{lem:retime}
+Let a walk pass a vertex \(v\) supporting a zero-gain circuit of
+length \(\ell\le N\). At every length \(t\ge2N^2\) congruent to its length
+modulo \(\ell\), there is a walk with the same endpoints and at least its gain.
+\end{lemma}
+\begin{proof}
+Split the walk at \(v\). On each side, whenever a pair (vertex, position
+modulo \(\ell\)) occurs twice, erase the intervening closed segment.
+This preserves the length residue, preserves the endpoints, and cannot
+decrease gain. Each resulting half has length at most \(N\ell-1\).
+Their total length is at most \(t\) and has the required residue. Fill
+the remaining length by inserting copies of the zero-gain circuit at \(v\).
+\end{proof}
+
+For \(P=\lcm(1,\ldots,N)\) and \(n\ge B\), apply the last two lemmas
+to an optimal walk at \(n\), retiming it to \(n+P\), and then to an
+optimal walk at \(n+P\), retiming it to \(n\). Here \(B\ge2N^2\)
+for \(N\ge2\) and \(m\ge1\). The optimal gains agree, giving
+\(d(M(n+P)-M(n))=AP\). The grid automaton has at least its empty
+and finished states in the useful part, and Lemma~\ref{lem:states}
+gives \(N\le U_m\). This proves the recurrence in
+Theorem~\ref{thm:uniform}. Extending the periodic correction from
+\(B_m\) to a periodic function on all integers shows that its least
+period divides \(P_m\). Conversely any eventual period holds from \(B_m\)
+by shifting both arguments by a sufficiently large multiple of \(P_m\).
+Multiplication by \(1-x^{P_m}\) makes the coefficients eventually
+constant, from degree \(B_m+P_m\). Multiplying by \(1-x\) then gives
+the polynomial asserted in the theorem.
+
+There is a finite expression avoiding iteration up to this common period.
+For each critical \(v\), choose one zero-gain circuit of length \(\ell_v\).
+Let \(H_{v,r}\) be the greatest gain of an accepted walk through \(v\)
+whose length is at most \(2N\ell_v-2\) and is congruent to \(r\bmod\ell_v\).
+Use \(-\infty\) for an empty class. For \(n\ge B\),
+\[
+ dM(n)-An=\max_{v\ {\rm critical}} H_{v,n\bmod\ell_v}.
+\]
+Lemma~\ref{lem:visit} supplies the critical vertex and the two deletions
+in Lemma~\ref{lem:retime} supply the short walk. Conversely each such
+short walk can be padded to \(n\) at its chosen vertex. In particular
+\(\lcm_v \ell_v\) is already a period. All entries on the right can be
+computed from the height before the width is supplied.
+
+\section{Two exact strips}
+\begin{theorem}\label{thm:strips}
+For \(n\ge18\), write \(n=6q+r\), \(0\le r<6\). Then
+\[
+ T(14,n)=52q+c_r,\qquad (c_0,\ldots,c_5)=(3,12,20,30,38,47).
+\]
+For \(n\ge26\), write \(n=3q+r\), \(0\le r<3\). Then
+\[
+ T(15,n)=28q+c_r,\qquad(c_0,c_1,c_2)=(3,12,22).
+\]
+The remaining values, starting at \(n=1\), are
+\[
+\begin{array}{cl}
+14& 14,21,30,38,46,55,64,72,82,89,98,107,115,123,134,142,150,\\[2pt]
+15& 15,23,32,41,49,59,68,77,87,96,105,115,123,134,142,152,\\
+  & 162,171,179,190,199,208,218,227,235.
+\end{array}
+\]
+\end{theorem}
+
+The least eventual period is six for height 14. The slope forces a multiple
+of three, while the gain between residues zero and three is 27, different
+from the three-column mean 26. At height 15 the denominator of the slope
+forces a multiple of three, and three works. At widths 17 and 25 the
+respective formulas overestimate the optimum by one, so both onsets are
+sharp.
+
+We give two separately implemented transfers. The reverse one reads cells
+individually and remembers the degree of each available frontier vertex.
+The forward one reads whole columns using the partition in
+Lemma~\ref{lem:states}. The proof of their grid interpretation and the
+elementary max-plus certificate lemma appear in \cite{h13}.
+The latter says that for monotone, translation-equivariant transfer \(F\),
+\(v_n=F^nv_0\), a vector inequality \(v_{a+p}\le v_a+c\) propagates
+indefinitely. If \(b\le v_a\) also satisfies \(F^p b\ge b+c\), agreement
+of the upper and lower observations on \(p\) consecutive residues proves
+equality at all subsequent lengths by induction. Both verifiers compare
+all coordinates, including impossible states.
+
+\begin{center}
+\small
+\begin{tabular}{rlrrrrr}
+\toprule
+Height & Scan & Boundary states & Anchor & Shift \((p,c)\) & Dropped & Retained\\
+\midrule
+14 & Cells (reverse)    & 1\,530\,596 & 40 & \((6,52)\) & 1 & 1\,294\,783\\
+14 & Columns (forward)  &   916\,369 & 41 & \((6,52)\) & 1\,897 & 914\,472\\
+15 & Cells (reverse)    & 4\,300\,749 & 37 & \((6,56)\) & 1 & 3\,585\,376\\
+15 & Columns (forward)  & 2\,540\,847 & 40 & \((6,56)\) & 3\,329 & 2\,537\,518\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each lower vector stabilizes after one removal pass. At height 15
+the six-column vector certificate supports the three-column scalar formula
+because its six seed values satisfy that formula. The programs check the
+finite prefixes before applying the induction. The two rows also agree with all 31 entries for these heights in the published OEIS b-file. The whole-column graphs
+have \(99\,349\,044\) and \(362\,241\,319\) arcs at heights 14 and 15.
+
+\section{Attaining paths and reproduction}
+Each strip has six explicit families \(L B^k R\) of column masks. The
+block \(B\) contains six columns and has 52 or 56 cells. In residue order
+\(0,\ldots,5\) the base widths \(\lvert L\rvert+\lvert R\rvert\) are
+\[
+  (18,19,26,21,22,23)\quad\hbox{and}\quad (30,37,26,27,28,29).
+\]
+There are also 25 and 36 short attaining paths, respectively. The geometric
+checker builds the actual induced grid graphs and checks that \(LR\)
+is a path, that the two forests \(L\) and \(LB\) have matching frontier
+degrees and component partitions, and that every component has an available
+frontier row. Contracting each prefix tree therefore gives identical seam
+connections before any suffix. Substituting \(LB\) for \(L\) any number
+of times proves attainment for every member of the family.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}{.46\linewidth}\centering
+\setlength{\unitlength}{1.8mm}
+\begin{picture}(24,14)
+\color{black!10}
+\put(0,0){\line(0,1){14}}
+\put(1,0){\line(0,1){14}}
+\put(2,0){\line(0,1){14}}
+\put(3,0){\line(0,1){14}}
+\put(4,0){\line(0,1){14}}
+\put(5,0){\line(0,1){14}}
+\put(6,0){\line(0,1){14}}
+\put(7,0){\line(0,1){14}}
+\put(8,0){\line(0,1){14}}
+\put(9,0){\line(0,1){14}}
+\put(10,0){\line(0,1){14}}
+\put(11,0){\line(0,1){14}}
+\put(12,0){\line(0,1){14}}
+\put(13,0){\line(0,1){14}}
+\put(14,0){\line(0,1){14}}
+\put(15,0){\line(0,1){14}}
+\put(16,0){\line(0,1){14}}
+\put(17,0){\line(0,1){14}}
+\put(18,0){\line(0,1){14}}
+\put(19,0){\line(0,1){14}}
+\put(20,0){\line(0,1){14}}
+\put(21,0){\line(0,1){14}}
+\put(22,0){\line(0,1){14}}
+\put(23,0){\line(0,1){14}}
+\put(24,0){\line(0,1){14}}
+\put(0,0){\line(1,0){24}}
+\put(0,1){\line(1,0){24}}
+\put(0,2){\line(1,0){24}}
+\put(0,3){\line(1,0){24}}
+\put(0,4){\line(1,0){24}}
+\put(0,5){\line(1,0){24}}
+\put(0,6){\line(1,0){24}}
+\put(0,7){\line(1,0){24}}
+\put(0,8){\line(1,0){24}}
+\put(0,9){\line(1,0){24}}
+\put(0,10){\line(1,0){24}}
+\put(0,11){\line(1,0){24}}
+\put(0,12){\line(1,0){24}}
+\put(0,13){\line(1,0){24}}
+\put(0,14){\line(1,0){24}}
+\color{black!70}
+\put(0.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(0.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(0.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(0.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(0.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(0.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(0.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(0.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(0.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(1.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(1.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(1.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(1.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(1.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(1.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(1.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(1.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(1.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(1.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(2.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(2.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(2.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(2.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(2.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(2.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(3.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(3.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(3.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(3.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(3.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(3.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(3.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(3.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(3.04,12.04){\rule{1.65mm}{1.65mm}}
+\color{blue!70!black}
+\put(4.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(4.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(4.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(4.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(4.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(4.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(4.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(4.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{blue!70!black}
+\put(5.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(5.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(5.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(5.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(5.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(5.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(5.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(5.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(5.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(5.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{blue!70!black}
+\put(6.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(6.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(6.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(6.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(6.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(6.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(6.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(6.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{blue!70!black}
+\put(7.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(7.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(7.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(7.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(7.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(7.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(7.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(7.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(7.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(7.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{blue!70!black}
+\put(8.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(8.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(8.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(8.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(8.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(8.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(8.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{blue!70!black}
+\put(9.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(9.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(9.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(9.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(9.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(9.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(9.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(9.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(9.04,12.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(10.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(10.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(10.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(10.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(10.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(10.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(10.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(10.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(11.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(11.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(11.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(11.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(11.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(11.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(11.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(11.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(11.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(11.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(12.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(12.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(12.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(12.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(12.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(12.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(12.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(12.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(13.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(13.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(13.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(13.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(13.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(13.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(13.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(13.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(13.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(13.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(14.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(14.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(14.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(14.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(14.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(14.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(14.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(15.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(15.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(15.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(15.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(15.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(15.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(15.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(15.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(15.04,12.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(16.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(16.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(16.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(16.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(16.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(16.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(16.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(16.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(17.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(17.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(17.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(17.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(17.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(17.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(17.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(17.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(17.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(17.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(18.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(18.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(18.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(18.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(18.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(18.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(18.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(18.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(18.04,12.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(19.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(19.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(19.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(19.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(19.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(19.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(19.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(19.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(19.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(20.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(20.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(20.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(20.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(20.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(20.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(20.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(20.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(20.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(21.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(21.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(21.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(21.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(21.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(21.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(21.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(21.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(22.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(22.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(22.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(22.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(22.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(22.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(22.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(22.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(22.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(23.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(23.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(23.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(23.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(23.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(23.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(23.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(23.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(23.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(23.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(23.04,13.04){\rule{1.65mm}{1.65mm}}
+\end{picture}\par
+\small \(14\times24\), 211 cells
+\end{minipage}
+\hfill
+\begin{minipage}{.46\linewidth}\centering
+\setlength{\unitlength}{1.8mm}
+\begin{picture}(36,15)
+\color{black!10}
+\put(0,0){\line(0,1){15}}
+\put(1,0){\line(0,1){15}}
+\put(2,0){\line(0,1){15}}
+\put(3,0){\line(0,1){15}}
+\put(4,0){\line(0,1){15}}
+\put(5,0){\line(0,1){15}}
+\put(6,0){\line(0,1){15}}
+\put(7,0){\line(0,1){15}}
+\put(8,0){\line(0,1){15}}
+\put(9,0){\line(0,1){15}}
+\put(10,0){\line(0,1){15}}
+\put(11,0){\line(0,1){15}}
+\put(12,0){\line(0,1){15}}
+\put(13,0){\line(0,1){15}}
+\put(14,0){\line(0,1){15}}
+\put(15,0){\line(0,1){15}}
+\put(16,0){\line(0,1){15}}
+\put(17,0){\line(0,1){15}}
+\put(18,0){\line(0,1){15}}
+\put(19,0){\line(0,1){15}}
+\put(20,0){\line(0,1){15}}
+\put(21,0){\line(0,1){15}}
+\put(22,0){\line(0,1){15}}
+\put(23,0){\line(0,1){15}}
+\put(24,0){\line(0,1){15}}
+\put(25,0){\line(0,1){15}}
+\put(26,0){\line(0,1){15}}
+\put(27,0){\line(0,1){15}}
+\put(28,0){\line(0,1){15}}
+\put(29,0){\line(0,1){15}}
+\put(30,0){\line(0,1){15}}
+\put(31,0){\line(0,1){15}}
+\put(32,0){\line(0,1){15}}
+\put(33,0){\line(0,1){15}}
+\put(34,0){\line(0,1){15}}
+\put(35,0){\line(0,1){15}}
+\put(36,0){\line(0,1){15}}
+\put(0,0){\line(1,0){36}}
+\put(0,1){\line(1,0){36}}
+\put(0,2){\line(1,0){36}}
+\put(0,3){\line(1,0){36}}
+\put(0,4){\line(1,0){36}}
+\put(0,5){\line(1,0){36}}
+\put(0,6){\line(1,0){36}}
+\put(0,7){\line(1,0){36}}
+\put(0,8){\line(1,0){36}}
+\put(0,9){\line(1,0){36}}
+\put(0,10){\line(1,0){36}}
+\put(0,11){\line(1,0){36}}
+\put(0,12){\line(1,0){36}}
+\put(0,13){\line(1,0){36}}
+\put(0,14){\line(1,0){36}}
+\put(0,15){\line(1,0){36}}
+\color{black!70}
+\put(0.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(0.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(0.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(0.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(0.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(0.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(0.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(0.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(0.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(0.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(0.04,13.04){\rule{1.65mm}{1.65mm}}
+\put(0.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(1.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(1.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(1.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(1.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(1.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(1.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(1.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(1.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(1.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(2.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(2.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(2.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(2.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(2.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(2.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(2.04,13.04){\rule{1.65mm}{1.65mm}}
+\put(2.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(3.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(3.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(3.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(3.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(3.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(3.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(3.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(3.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(4.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(4.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(4.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(4.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(4.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(4.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(4.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(4.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(4.04,13.04){\rule{1.65mm}{1.65mm}}
+\put(4.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(5.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(5.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(5.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(5.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(5.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(5.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(5.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(5.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(5.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{blue!70!black}
+\put(6.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(6.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(6.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(6.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(6.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(6.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(6.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(6.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(6.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(6.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{blue!70!black}
+\put(7.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(7.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(7.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(7.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(7.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(7.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(7.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(7.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(7.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{blue!70!black}
+\put(8.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(8.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(8.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(8.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(8.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(8.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(8.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(8.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(8.04,13.04){\rule{1.65mm}{1.65mm}}
+\put(8.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{blue!70!black}
+\put(9.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(9.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(9.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(9.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(9.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(9.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(9.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{blue!70!black}
+\put(10.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(10.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(10.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(10.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(10.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(10.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(10.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(10.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(10.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(10.04,13.04){\rule{1.65mm}{1.65mm}}
+\put(10.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{blue!70!black}
+\put(11.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(11.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(11.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(11.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(11.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(11.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(11.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(11.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(11.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(12.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(12.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(12.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(12.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(12.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(12.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(12.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(12.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(12.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(12.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(13.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(13.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(13.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(13.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(13.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(13.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(13.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(13.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(13.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(14.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(14.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(14.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(14.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(14.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(14.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(14.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(14.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(14.04,13.04){\rule{1.65mm}{1.65mm}}
+\put(14.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(15.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(15.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(15.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(15.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(15.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(15.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(15.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(16.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(16.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(16.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(16.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(16.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(16.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(16.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(16.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(16.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(16.04,13.04){\rule{1.65mm}{1.65mm}}
+\put(16.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(17.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(17.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(17.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(17.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(17.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(17.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(17.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(17.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(17.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(18.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(18.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(18.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(18.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(18.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(18.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(18.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(18.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(18.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(18.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(19.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(19.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(19.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(19.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(19.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(19.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(19.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(19.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(19.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(20.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(20.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(20.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(20.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(20.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(20.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(20.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(20.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(20.04,13.04){\rule{1.65mm}{1.65mm}}
+\put(20.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(21.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(21.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(21.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(21.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(21.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(21.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(21.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(22.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(22.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(22.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(22.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(22.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(22.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(22.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(22.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(22.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(22.04,13.04){\rule{1.65mm}{1.65mm}}
+\put(22.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(23.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(23.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(23.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(23.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(23.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(23.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(23.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(23.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(23.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(24.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(24.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(24.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(24.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(24.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(24.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(24.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(24.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(24.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(24.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(25.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(25.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(25.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(25.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(25.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(25.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(25.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(25.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(25.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(26.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(26.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(26.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(26.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(26.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(26.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(26.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(26.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(26.04,13.04){\rule{1.65mm}{1.65mm}}
+\put(26.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(27.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(27.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(27.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(27.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(27.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(27.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(27.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(28.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(28.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(28.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(28.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(28.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(28.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(28.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(28.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(28.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(28.04,13.04){\rule{1.65mm}{1.65mm}}
+\put(28.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(29.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(29.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(29.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(29.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(29.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(29.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(29.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(29.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(29.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(29.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(30.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(30.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(30.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(30.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(30.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(30.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(30.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(30.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(30.04,13.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(31.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(31.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(31.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(31.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(31.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(31.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(31.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(31.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(31.04,13.04){\rule{1.65mm}{1.65mm}}
+\put(31.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(32.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(32.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(32.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(32.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(32.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(32.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(32.04,11.04){\rule{1.65mm}{1.65mm}}
+\put(32.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(32.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(33.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(33.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(33.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(33.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(33.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(33.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(33.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(33.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(33.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(34.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(34.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(34.04,4.04){\rule{1.65mm}{1.65mm}}
+\put(34.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(34.04,7.04){\rule{1.65mm}{1.65mm}}
+\put(34.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(34.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(34.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(34.04,14.04){\rule{1.65mm}{1.65mm}}
+\color{black!70}
+\put(35.04,0.04){\rule{1.65mm}{1.65mm}}
+\put(35.04,1.04){\rule{1.65mm}{1.65mm}}
+\put(35.04,2.04){\rule{1.65mm}{1.65mm}}
+\put(35.04,3.04){\rule{1.65mm}{1.65mm}}
+\put(35.04,5.04){\rule{1.65mm}{1.65mm}}
+\put(35.04,6.04){\rule{1.65mm}{1.65mm}}
+\put(35.04,8.04){\rule{1.65mm}{1.65mm}}
+\put(35.04,9.04){\rule{1.65mm}{1.65mm}}
+\put(35.04,10.04){\rule{1.65mm}{1.65mm}}
+\put(35.04,12.04){\rule{1.65mm}{1.65mm}}
+\put(35.04,13.04){\rule{1.65mm}{1.65mm}}
+\put(35.04,14.04){\rule{1.65mm}{1.65mm}}
+\end{picture}\par
+\small \(15\times36\), 339 cells
+\end{minipage}
+\caption{Optimal paths in the residue-zero families. Inserting another copy of the six blue columns adds 52 cells on the left and 56 on the right.}
+\end{figure}
+
+The following commands reproduce the two independent bounds and the
+geometric checks from the research directory with C++20 and Python 3.
+\begin{verbatim}
+c++ -O3 -std=c++20 A360917_cells.cpp -o cells
+c++ -O3 -std=c++20 A360917_columns.cpp -o columns
+./cells 14 96 6 52 40
+./cells 15 96 6 56 37
+./columns 14
+./columns 15
+python3 A360917_geometry.py 14
+python3 A360917_geometry.py 15
+\end{verbatim}
+
+\texttt{A360917FixedHeight.lean} proves the weighted-graph formula,
+including selection of a maximal short circuit, the onset bound and the
+transfer from normalized to original weights.
+
+\texttt{A360917ExplicitStrips.lean}
+checks the mask transitions for the finite witnesses and proves that its
+frontier recognizer accepts an attaining word at every positive length for
+both heights. Lemma~\ref{lem:states} and the frontier interpretation are
+proved on paper. The two C++ verifiers carry out the large finite upper-bound
+computations. The Lean modules use Lean 4.33.1 and Mathlib
+\href{https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474}{\texttt{0df444a360ea}}.
+With the files in the root of that Lake project, use
+\begin{verbatim}
+lake env lean A360917FixedHeight.lean
+lake env sh -c 'export LEAN_PATH=".:$LEAN_PATH"
+  lean -o A360917.olean A360917.lean &&
+  lean -o A360917Witness.olean A360917Witness.lean &&
+  lean A360917ExplicitStrips.lean'
+\end{verbatim}
+
+\begin{thebibliography}{9}
+\bibitem{bg} A. Blondin Mass\'e and A. Goupil,
+\emph{Snake Polyominoes of Maximal Area in a Rectangle}, 2026.
+\href{https://arxiv.org/abs/2606.13155}{arXiv:2606.13155}.
+\bibitem{niu} T. Niu, \emph{The maximum area of a snake polyomino in a
+\(12\times n\) rectangle}, 2026.
+\href{https://arxiv.org/abs/2611.26640}{arXiv:2611.26640}.
+\bibitem{h13} \texttt{i-qedaudit}, \emph{The longest induced path in a
+\(13\times n\) grid}, 2026.
+\href{https://github.com/i-qedaudit/open-math-agents/tree/eeae79856f1f822a796d750c4451cd7ee41c03a9/research}{Signed manuscript and verification code}.
+\bibitem{cbfn} B. Charron-Bost, M. F\"ugger and T. Nowak,
+\emph{On the Transience of Linear Max-Plus Dynamical Systems}, 2011.
+\href{https://arxiv.org/abs/1111.4600}{arXiv:1111.4600}.
+\end{thebibliography}
+\end{document}
