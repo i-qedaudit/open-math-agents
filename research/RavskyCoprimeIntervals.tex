@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\g}{\gcd}
+\title{The normal order of the width needed to find a coprime pair}
+\author{Prepared for Left to Solve}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Alex Ravsky asked how far one must move two positive integers downwards to
+reach a coprime pair, when only the smaller integer is known. We prove that
+the required width has normal order $\log\log n$. For every fixed relative
+error $\epsilon>0$, at most $O_\epsilon(X/\log\log X)$ integers up to $X$
+fall outside this estimate. We also give an upper bound with leading
+constant one on the scale $\log n/\log\log n$ for all sufficiently large $n$,
+and construct exceptions on the scale $\sqrt{\log n/\log\log n}$.
+\end{abstract}
+
+For $n\ge1$, let $d(n)$ be the least nonnegative integer $e$ such that for
+every integer $t\ge n$ there are positive integers $u,v$ with
+\[
+ n-e\le u\le n,\qquad t-e\le v\le t,\qquad \g(u,v)=1 .
+\]
+This is the function in Ravsky's question \cite{ravsky}. The choice $u=1$
+shows that $d(n)\le n-1$. All logarithms are natural. We write $\omega(m)$
+for the number of distinct prime divisors of $m$.
+
+\begin{theorem}\label{thm:main}
+For every $\epsilon>0$, as $X\to\infty$,
+\[
+ \#\left\{3\le n\le X:
+        \left|\frac{d(n)}{\log\log n}-1\right|>\epsilon\right\}
+ \ll_\epsilon \frac{X}{\log\log X}.
+\]
+In particular $d(n)/\log\log n$ tends to $1$ in natural density.
+\end{theorem}
+
+\begin{theorem}\label{thm:extreme}
+The pointwise upper bound and a lower bound on the exceptional values are
+\[
+ \limsup_{n\to\infty}\frac{d(n)\log\log n}{\log n}\le1,\qquad
+ \limsup_{n\to\infty}d(n)\sqrt{\frac{\log\log n}{\log n}}\ge1 .
+\]
+For every $n\ge3$, one has $d(n)=1$ if and only if at least one of $n-1,n$
+is a prime power.
+\end{theorem}
+
+\section{Intervals with no coprime pair}
+
+Say that a square with lower corner $(a,b)$ and side $h$ is hidden when
+$\g(a+i,b+j)>1$ for all $0\le i,j<h$. A width $e<n$ fails at $n$ if and
+only if there is a hidden square of side $e+1$ with $a=n-e$ and $b\ge a$.
+Indeed, the second interval then ends at $t=b+e$, which ranges over exactly
+the allowed endpoints. Since the property defining $d(n)$ is increasing in
+$e$, failure at $e$ is equivalent to $d(n)>e$.
+
+\begin{lemma}\label{lem:crt}
+If each of $a,\ldots,a+h-1$ has at least $h$ distinct prime divisors
+$\ge h$, there are arbitrarily large $b$ such that the square with lower
+corner $(a,b)$ and side $h$ is hidden. In particular $d(a+h-1)\ge h$ for
+$a,h\ge1$.
+\end{lemma}
+\begin{proof}
+For every row $i$, assign $h$ distinct such divisors $p_{ij}$ to the
+columns $j$. A prime $\ge h$ cannot divide two of the rows since their
+positive difference is less than $h$. The $h^2$ primes are therefore
+distinct. The Chinese remainder theorem gives arbitrarily large $b$
+satisfying $b\equiv-j\pmod{p_{ij}}$ for every $i,j$.
+\end{proof}
+
+\begin{lemma}\label{lem:row}
+For every $\alpha>0$ and all sufficiently large $h$, every hidden square
+of side $h$ with positive coordinates contains a row $m$ for which
+$\omega(m)\ge(1-\alpha)h$. The threshold depends only on $\alpha$.
+\end{lemma}
+\begin{proof}
+Choose an integer $K$ with $1/K<\alpha/2$ and put $Q=K!$.
+In the first interval take all rows $m\equiv1\pmod Q$. Their number $R$ is
+at least $\lfloor h/Q\rfloor$. A prime factor $p$ of such a row exceeds
+$K$. Its multiples occupy at most $1+h/p$ columns if $p\le h$, and at
+most one column if $p>h$. All columns must be covered, so
+\[
+ h\le \omega(m)+h S(m),\qquad
+ S(m)=\sum_{\substack{K<p\le h\\p\mid m}}\frac1p .
+\]
+For a prime $p>K$, the selected rows form $R$ consecutive terms of an
+arithmetic progression of step $Q$ coprime to $p$. At most $1+R/p$ of
+them can be multiples of $p$. Therefore
+\[
+ \frac1R\sum_m S(m)
+ \le\sum_{k>K}\frac1{k^2}+\frac1R\sum_{1\le k\le h}\frac1k
+ \le\frac1K+\frac{1+\log h}{R}<\alpha
+\]
+for all sufficiently large $h$, uniformly in the endpoints. Some selected
+row has $S(m)<\alpha$, as required.
+\end{proof}
+
+\section{Simultaneous control of the prime counts}
+
+\begin{lemma}\label{lem:moment}
+For an integer $X\ge1$ and any finite set $P$ of primes, put
+$W(m)=\sum_{p\in P}\ind_{p\mid m}$ and $\mu=\sum_{p\in P}1/p$. Then
+\[
+ \frac1X\sum_{m=1}^{X}\bigl(W(m)-\mu\bigr)^4
+ \le \mu+3\mu^2+\frac{16|P|^4}{X}.
+\]
+\end{lemma}
+\begin{proof}
+Take independent Bernoulli random variables $B_p$ with means $1/p$.
+For each ordered quadruple of primes in $P$, compare the average of the
+product of the four centered divisibility indicators with the expectation
+of the corresponding product of $B_p-1/p$. Expand both products into
+sixteen terms. In each term the uncentered indicators specify divisibility
+by $D$, the product of the distinct primes that occur as indicators.
+Their average is $\lfloor X/D\rfloor/X$. In the Bernoulli model the
+expectation is $1/D$, including when a prime is repeated. The common
+coefficient has absolute value at most one. The resulting total error in
+the fourth moment is at most $16|P|^4/X$.
+
+In the independent model a prime occurring exactly once gives expectation
+zero. A quadruple with a single prime contributes at most $1/p$, since
+$|B_p-1/p|\le1$ and its variance is at most $1/p$. Two distinct primes
+each occurring twice contribute at most $1/(pq)$. Summing over the three
+pairings bounds their total contribution by $3\mu^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+It suffices to take $X$ integral. Fix $0<\eta<1/10$, put $L=\log\log X$,
+and set
+\[
+ h_-=\lfloor(1-3\eta)L\rfloor,\qquad
+ h_+=\lceil(1+3\eta)L\rceil,\qquad T=\lfloor X^{1/4}\rfloor .
+\]
+Apply Lemma~\ref{lem:moment} to each of the two sets
+$P_1=\{p:p\le T\}$ and $P_2=\{p:h_+\le p\le T\}$.
+Mertens's theorem $\sum_{p\le y}1/p=\log\log y+B+o(1)$ \cite{mertens}
+gives $\mu_1=L+O(1)$. The removed mass is at most $1+\log h_+=o(L)$, so
+$\mu_2=L+o(L)$ as well. Both cardinalities are at most $T$. Hence each
+fourth moment is $O(L^2)$. The fraction of $m\le X$ for which
+$|W_i(m)-\mu_i|>\eta L/2$ for either $i$ is $O_\eta(L^{-2})$, by
+the fourth-power bound. Four primes exceeding $T$ have product larger
+than $X$. Consequently, for all but $O_\eta(X/L^2)$ of the positive
+integers $m\le X$, and for sufficiently large $X$,
+\[
+ (1-\eta)L\le\#\{p\mid m:p\ge h_+\}
+ \le\omega(m)\le(1+\eta)L .                                      \tag{1}
+\]
+
+Restrict to $\sqrt X\le n\le X$. Each exceptional $m$ occurs among
+$n-h_++1,\ldots,n$ for at most $h_+$ choices of $n$. Outside
+$O_\eta(X/L)$ centers, every integer in this interval satisfies (1).
+Each of the last $h_-$ integers thus has enough prime divisors $\ge h_-$
+to apply Lemma~\ref{lem:crt}, giving $d(n)\ge h_-$. If $d(n)\ge h_+$,
+a hidden square of side $h_+$ exists with first interval
+$[n-h_++1,n]$. Use Lemma~\ref{lem:row} with
+$\alpha=\eta/(1+3\eta)$. One row would have at least $(1+2\eta)L$
+distinct prime divisors, contradicting (1). Thus $h_-\le d(n)<h_+$.
+
+On $[\sqrt X,X]$ we have $L-\log 2\le\log\log n\le L$. For a prescribed
+$\epsilon>0$, choose $0<\eta<\min(1/10,\epsilon/10)$ and then take $X$
+large enough to absorb the rounding errors and $\log 2$. The discarded
+integers below $\sqrt X$ also number $O(X/L)$.
+\end{proof}
+
+\section{Pointwise bounds}
+
+\begin{proof}[Proof of Theorem~\ref{thm:extreme}]
+If $m\le n$ has $k$ distinct prime divisors, then $m\ge(k+1)!$, by
+ordering the divisors. The integral estimate
+$\log(k!)\ge k\log k-k+1$ for $k\ge1$ shows that
+\[
+ \max_{1\le m\le n}\omega(m)\le (1+o(1))\frac{\log n}{\log\log n}.
+\]
+Indeed, inserting $k\ge(1+\delta)\log n/\log\log n$ into
+$k\log k-k$ makes it exceed $\log n$ for all sufficiently large $n$,
+for each fixed $\delta>0$. When $h=d(n)$ is large, the width $h-1$
+fails. Applying Lemma~\ref{lem:row} to the resulting square shows that
+$(1-\alpha)h\le\max_{m\le n}\omega(m)$. Let $\alpha$ decrease to zero.
+Bounded values of $h$ contribute zero to the limit along any such subsequence.
+
+For the lower bound on the exceptional values, fix $\delta>0$.
+Mertens's theorem gives
+\[
+ \sum_{h^{2+\delta/2}<p\le h^{2+\delta}}\frac1p
+ \longrightarrow\log\!\left(\frac{2+\delta}{2+\delta/2}\right)>0.
+\]
+Thus the interval contains at least $h^2$ primes for all sufficiently
+large $h$. Choose distinct $p_{ij}$ there for $0\le i,j<h$, and put
+$M=\prod_{i,j}p_{ij}$. The Chinese remainder theorem gives some
+$1\le a\le M$ with $a\equiv-i\pmod{p_{ij}}$. By
+Lemma~\ref{lem:crt}, $n=a+h-1$ satisfies $d(n)\ge h$.
+In particular $n\to\infty$ and $n\le U=h^{(2+\delta)h^2}+h$.
+The function $\log x/\log\log x$ is eventually increasing, and
+\[
+ \frac{\log U}{\log\log U}=(1+\delta/2+o(1))h^2.
+\]
+It follows that the second limsup is at least $(1+\delta/2)^{-1/2}$.
+Letting $\delta$ decrease to zero proves the stated lower bound.
+
+Finally, for $n\ge2$, taking $t=n$ shows that width zero fails. If one of
+$n-1,n$ is a power of a prime $p$, one of any two consecutive partners is
+coprime to that row, and width one works. For $n\ge3$ both rows are at
+least two. If neither is a prime power, each has at least two distinct
+prime factors, and Lemma~\ref{lem:crt} with $h=2$ shows that width one
+fails. This proves the characterization.
+\end{proof}
+
+The two extremal estimates leave the exact growth of
+$\max_{m\le n}d(m)$ open.
+
+\section*{Formal verification}
+The companion Lean files use the original definition
+\texttt{OMA.S\_mse\_447334.d}.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+Exceptional count & \texttt{RavskyDensity.normal\_order\_rate}\\
+Normal order & \texttt{RavskyDensity.normal\_order}\\
+Uniform upper bound & \texttt{RavskyExtremes.pointwise\_upper}\\
+Exceptional lower bound & \texttt{RavskyExceptions.exceptional\_large}\\
+Width one & \texttt{RavskyExtremes.d\_eq\_one\_iff}
+\end{tabular}
+\end{center}
+For each $\epsilon>0$, the exceptional lower bound gives arbitrarily large
+$n$ satisfying
+\[
+  \log n\le(1+\epsilon)d(n)^2\log\log n .
+\]
+
+The formal proof of the density estimate uses one truncated prime count
+and Chebyshev's bound $\pi(h)=o(h)$ to control the loss from removing
+small prime factors. For the exceptional lower bound it uses the same
+prime-counting estimates with cutoff $h^2\lceil\log h\rceil^2$.
+The reciprocal-prime estimate comes from \texttt{Mass377.natMertens} in
+the repository's proof of the Erd\H{o}s 1100 normal-order estimate,
+which credits \texttt{marcusbuffett} and \texttt{senamakel} for the Mertens
+estimates. In the checkout set up as in \texttt{VERIFY.md}, run
+\texttt{python3 research/check\_ravsky.py} to rebuild the proofs,
+audit their axioms, and replay the new modules in Lean's kernel.
+
+\begin{thebibliography}{9}
+\bibitem{ravsky} A. Ravsky, \emph{Asymptotics of the lower approximation
+of a pair of natural numbers by a coprime pair}, Mathematics Stack Exchange,
+2013. \href{https://math.stackexchange.com/questions/447334}{Question 447334}.
+\bibitem{mertens} F. Mertens, \emph{Ein Beitrag zur analytischen
+Zahlentheorie}, Journal f\"ur die reine und angewandte Mathematik
+\textbf{78} (1874), 46--62.
+\href{https://doi.org/10.1515/crll.1874.78.46}{doi:10.1515/crll.1874.78.46}.
+\end{thebibliography}
+\end{document}
