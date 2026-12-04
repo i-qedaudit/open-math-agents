@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Maximum crossword clue counts on rectangles with both sides 2 modulo 4},pdfauthor={i-qedaudit}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\newcommand{\cells}[3]{%
+  \foreach \x/\y in {#3}{\fill[black!86] (\x,\y) rectangle ++(1,1);}
+  \foreach \t in {0,...,#2}{\draw[black!63,line width=.32pt] (\t,0)--(\t,#1);}
+  \foreach \t in {0,...,#1}{\draw[black!63,line width=.32pt] (0,\t)--(#2,\t);}
+  \draw[line width=.7pt] (0,0) rectangle (#2,#1);}
+\begin{document}
+{\LARGE\bfseries Maximum crossword clue counts on rectangles with both sides \(2\) modulo \(4\)\par}
+\medskip
+\href{https://github.com/i-qedaudit}{i-qedaudit}\hfill 5 December 2026
+
+Ferland's Question 4 asks for the maximum number of clues in an \(H\times W\) crossword grid satisfying three structure rules. Each maximal horizontal or vertical white run must contain at least three cells (\emph{Three+}). A half-turn must preserve the colors (\emph{Symmetry}). Any two white cells must be joined by horizontal or vertical steps through white cells (\emph{Connectivity}). Each run contributes one clue, with Across and Down counted separately. Ferland and Pratt previously determined the square maximum for even sides \(n\ge8\). [\href{https://doi.org/10.2478/rmm-2020-0001}{Ferland, \emph{Counting Clues in Crosswords} (2020), Question~4}. \href{https://combinatorialpress.com/article/jcmcc/Volume\%20108/maximal-crossword-grids.pdf}{Ferland and Pratt, \emph{Maximal Crossword Grids} (2019), Theorem~3.1}.]
+
+\textbf{Theorem.} Let \(H,W\ge6\) be independently chosen, with \(H\equiv W\equiv2\pmod4\). The maximum number of clues under the three structure rules is
+\[
+                 \boxed{\displaystyle M(H,W)=\frac{HW-H-W}{2}.}
+\]
+
+\begin{center}
+\begin{minipage}[c]{.41\linewidth}\centering
+\begin{tikzpicture}[x=.345cm,y=-.345cm]\cells{10}{14}{4/0,8/0,4/1,8/1,4/2,8/2,5/3,9/3,3/4,7/4,11/4,12/4,13/4,0/5,1/5,2/5,6/5,10/5,4/6,8/6,5/7,9/7,5/8,9/8,5/9,9/9}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.55\linewidth}\small
+\centering
+\begin{tabular}{@{}crrr@{}}\toprule
+Size & Across & Down & Total\\ \midrule
+\(6\times10\)  & 12 & 10 & 22\\
+\(10\times14\) & 30 & 28 & 58\\
+\(14\times22\) & 70 & 66 & 136\\
+\(22\times38\) & 198 & 190 & 388\\ \bottomrule
+\end{tabular}\par\medskip
+The \(10\times14\) grid shown has three Across entries in every row and two Down entries in every column.
+\end{minipage}
+\end{center}
+
+\textbf{Upper bound.} Write \(H=4a+2\) and \(W=4b+2\). A line with \(q\ge1\) clues uses at least \(3q\) white cells and at least \(q-1\) black separators. Hence each row has at most \(b\) clues, and each column at most \(a\). Summing gives
+\[
+                  M(H,W)\le Hb+Wa=\frac{HW-H-W}{2}.
+\]
+Attaining this bound requires every line to attain its own maximum.
+
+\textbf{Construction for \(a,b\ge2\).} Begin with a core of \(m=4(a-1)+2\) rows and \(n=4(b-1)+2\) columns, indexed from zero. Let \(\pi\) be the permutation of residues modulo four given by
+\[
+                    \pi(0)=2,\quad\pi(1)=3,\quad\pi(2)=1,\quad\pi(3)=0.
+\]
+Color a cell \((i,j)\) black exactly when \(j\equiv\pi(i\bmod4)\pmod4\). Replace each endpoint row by three copies of that row and each endpoint column by three copies of that column. This adds four rows and four columns, giving the required \(H\times W\) board.
+
+\newpage
+{\Large\bfseries The periodic grid attains the bound\par}
+\medskip
+In each core line, consecutive black cells have three white cells between them. A white run reaching either end gains two white cells in the expansion. Three+ follows horizontally and vertically. Both last core indices are \(1\) modulo four. The identity \(\pi(1-i)=1-\pi(i)\) modulo four shows that a half-turn preserves the black cells. Giving opposite endpoints the same number of copies preserves that symmetry.
+
+Fix a row and let \(z\) denote its black residue. A clue starts at its left end if \(z\ne0\). Each core black cell before the final position gives one further start. Those \(n-1=4(b-1)+1\) possible predecessors comprise \(b-1\) full periods followed by residue zero. Thus there are \(b-1+\mathbf{1}_{z=0}\) starts after black cells and \(\mathbf{1}_{z\ne0}\) at the left end, for exactly \(b\) clues. The columns have the same property with \(\pi^{-1}\) and \(a\) in place of \(\pi\) and \(b\). It remains to prove connectivity.
+
+\textbf{A connected tile.} In the \(6\times6\) core tile below, every positive label has an orthogonally adjacent white cell labeled one less. Repetition gives a white path from each cell to the unique zero. The labels are unchanged in any tile beginning four rows or four columns later.
+
+\begin{center}
+\begin{minipage}[c]{.37\linewidth}\centering
+\begin{tikzpicture}[x=.57cm,y=-.57cm]
+\cells{6}{6}{2/0,3/1,1/2,5/2,0/3,4/3,2/4,3/5}
+\foreach \x/\y/\v in {0/0/0,1/0/1,3/0/9,4/0/8,5/0/9,0/1/1,1/1/2,2/1/3,4/1/7,5/1/8,0/2/2,2/2/4,3/2/5,4/2/6,1/3/6,2/3/5,3/3/6,5/3/10,0/4/8,1/4/7,3/4/7,4/4/8,5/4/9,0/5/9,1/5/8,2/5/9,4/5/9,5/5/10}{\node[font=\small\sffamily] at (\x+.5,\y+.5) {\v};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.58\linewidth}\small
+Rows 1 and 2 of the tile have black residues 3 and 1. Every pair of adjacent columns shares a white row in this strip, and the white cells within each column of the strip are connected. Rows 3 and 4 give the same argument with residues 0 and 2. Column 2 joins the strips, and every white segment of the first or last row touches one of them. Coordinates start at zero.
+\end{minipage}
+\end{center}
+
+The translates beginning at \((4u,4v)\), for \(0\le u\le a-2\) and \(0\le v\le b-2\), cover the core. Indeed, successive length-six intervals start four cells apart, and the last ends at the final row or column. Each tile contains its own white origin and also the white cells at local coordinates \((4,0)\) and \((0,4)\). These are the origins of the neighboring tiles below and to the right whenever those tiles exist. All tile origins therefore join the origin of the entire core, and every core white cell belongs to a connected tile.
+
+Expanding the endpoints replaces a white core cell by a white rectangle. This rectangle is connected, and rectangles replacing adjacent white cells share at least one edge. Each core path thus lifts to a path in the expanded board. The board satisfies all three rules and attains \(Hb+Wa\).
+
+\newpage
+{\Large\bfseries Rectangles with a side of six\par}
+\medskip
+Suppose \(a=1\), so \(H=6\), and number the \(W=4b+2\) columns starting at one. Put
+\[
+  P=\{\,4i+s_i:1\le i<b\,\},\qquad
+  s_i=\begin{cases}0&2i\le b,\\1&2i>b.\end{cases}
+\]
+Use \(P\) for the black cells in each of the top three rows, and its reflection \(Q=\{W+1-j:j\in P\}\) for the bottom three. This gives half-turn symmetry. When \(b=1\) the board is entirely white. Otherwise the first and last black marks lie at least three white cells from their respective boundaries. As the offsets \(s_i\) are nondecreasing, consecutive marks are at least four apart. Each row therefore has \(b\) clues, all of length at least three.
+
+\begin{center}
+\begin{tikzpicture}[x=.29cm,y=-.29cm]\cells{6}{22}{3/0,7/0,12/0,16/0,3/1,7/1,12/1,16/1,3/2,7/2,12/2,16/2,5/3,9/3,14/3,18/3,5/4,9/4,14/4,18/4,5/5,9/5,14/5,18/5}\end{tikzpicture}\\[-1pt]
+{\small A \(6\times22\) grid with five Across entries per row and one Down entry per column.}
+\end{center}
+
+In the four-column block starting at \(4i\), the black positions in the top and bottom triples have the following offsets.
+\[
+\begin{array}{c|ccc}
+  & 2i<b & 2i=b & 2i>b\\ \hline
+  \text{top} &0&0&1\\
+  \text{bottom} &2&3&3
+\end{array}
+\]
+The bottom offset is \(3-s_{b-i}\), by reflection. The marks are distinct within each block and at least two cells apart. Successive blocks also leave a gap of at least two between marks. Indeed, if a block ends with a mark at offset \(3\), the following block has its first mark at offset \(1\). Otherwise the earlier block ends at offset \(2\).
+
+Thus every column contains either three or six consecutive white cells, giving exactly one Down clue. In every adjacent pair of columns, at least one column is entirely white. Any white cell of the other column joins it horizontally. Consequently all white cells are connected across the board. The total is \(6b+W\), as required. Transposing covers \(b=1\) for every \(a\). \hfill\(\square\)
+
+\medskip
+\textbf{Verification.} The Lean theorem \texttt{FerlandRectangles.exact\_rectangle} proves the displayed maximum as the greatest attainable score over boards satisfying the three rules. The clean check compiles 18 modules and audits 117 declarations, including 71 theorems in this proof, using Lean 4.33.1. The reported axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The standard-library Python check counts all white runs, tests the half-turn and visits the entire white component on 625 periodic rectangles and 190 six-row examples with their transposes. A separate exhaustive search determines the maximum and its multiplicity at \(6\times6\) and \(6\times10\). It finds 48 maximizing boards with 12 clues and 94 with 22 clues, respectively, counting each coloring in its fixed orientation.
+
+To reproduce, run \texttt{python3 FerlandRectangles.py} from the proof directory. Run its \texttt{verify.sh} with Bash from \texttt{formal-conjectures} at commit \texttt{9097e2f90e66} with the pinned Mathlib cache. Keep the repository's three research directories \texttt{FerlandRectangles}, \texttt{RectangularCrosswords} and \texttt{WeakCrosswordMaximum} side by side.
+\end{document}
