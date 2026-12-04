@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Counting optimal six-row crossword grids},pdfauthor={i-qedaudit}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\board}[1]{\begin{tikzpicture}[x=.34cm,y=-.34cm]
+  \foreach \x/\y in {#1}{\fill[black!88] (\x,\y) rectangle ++(1,1);}
+  \foreach \x in {0,...,18}{\draw[black!44,line width=.22pt] (\x,0)--(\x,6);}
+  \foreach \y in {0,...,6}{\draw[black!44,line width=.22pt] (0,\y)--(18,\y);}
+  \draw[line width=.6pt] (0,0) rectangle (18,6);
+\end{tikzpicture}}
+\begin{document}
+{\LARGE\bfseries Counting optimal six-row crossword grids\par}
+\smallskip
+\href{https://github.com/i-qedaudit}{i-qedaudit}\hfill 5 December 2026
+
+Kevin Ferland asked which black-square counts an American crossword grid can have when its number of clues is as large as possible. Here a clue is one maximal horizontal or vertical white run. Each run has length at least three, the colors are invariant under a half-turn, and the white cells form a single component under side adjacency. We count pictures in fixed row and column coordinates. [\href{https://doi.org/10.2478/rmm-2020-0001}{Ferland, \emph{Counting Clues in Crosswords} (2020), Questions 4 and 5}.]
+
+\textbf{Theorem.} For every \(s\ge0\), write \(W=4s+6\). A clue-optimal \(6\times W\) grid has exactly \(6s+2j\) black squares for some \(j\in\{0,\ldots,8\}\). Every one of those counts occurs. The table gives the number of different optimal pictures at each \(j\).
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Width & \(j=0\) & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & Total\\
+\midrule
+\(6\) & 1&2&5&10&10&8&6&4&2&48\\
+\(10\)& 2&4&10&16&18&18&14&8&4&94\\
+\(14\)& 2&8&20&32&38&34&24&10&4&172\\
+\(4s+6,\ s\ge3\)& 2&8&20&32&40&36&26&12&4&180\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Example.} A \(6\times18\) optimum has \(42\) clues. Its black count can be any even integer between \(18\) and \(34\). The two pictures show the extreme counts.
+\begin{center}
+\begin{minipage}{.48\linewidth}\centering
+\board{3/0,7/0,12/0,3/1,7/1,12/1,3/2,7/2,12/2,5/3,10/3,14/3,5/4,10/4,14/4,5/5,10/5,14/5}\\[-1pt]
+{\small 18 black squares. Two optimal pictures.}
+\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}\centering
+\board{0/0,1/0,5/0,6/0,10/0,14/0,0/1,1/1,5/1,6/1,10/1,14/1,0/2,1/2,5/2,10/2,14/2,3/3,7/3,12/3,16/3,17/3,3/4,7/4,11/4,12/4,16/4,17/4,3/5,7/5,11/5,12/5,16/5,17/5}\\[-1pt]
+{\small 34 black squares. Four optimal pictures.}
+\end{minipage}
+\end{center}
+
+\textbf{Why the black counts stay in that range.}
+The maximum of \(10s+12\) clues is attained by the rectangle construction for sides congruent to two modulo four. It is the sum of the line bounds, so each row has exactly \(s+1\) runs and each column exactly one. A row has at least \(s\) black separators and at most \(s+3\) black cells, since its white runs use at least \(3(s+1)\) cells. [\href{https://github.com/i-qedaudit/open-math-agents/tree/573464aeb79aba9a5becda45d03e917bd8bd6d9b/research/FerlandRectangles}{Rectangle construction and clue bound}.]
+
+Each cut between successive columns has a white edge across it. In a six-cell column the white cells form one interval of length at least three. If the shared row lies in the upper half, both columns are white in row 2. If it lies in the lower half, both are white in row 3, numbering from zero. These middle rows have the same black count \(b\) by rotation. Each has \(W-b-(s+1)\) white horizontal edges, giving \(2(W-b-s-1)\ge W-1\) and hence \(b\le s+2\). The six rows together have at most \(4(s+3)+2(s+2)=6s+16\) black cells. Rotation pairs every black cell with a distinct partner.
+
+\newpage
+{\Large\bfseries Encoding every optimum by its columns\par}
+
+\textbf{Three free cells per row.}
+A row with \(s+1\) white runs needs \(3(s+1)+s=4s+3\) positions for the shortest runs and separators. The remaining three units may enlarge runs, gaps or margins. Number columns from zero. Its \(i\)-th white run, for \(0\le i\le s\), is the half-open interval
+\[
+ [\,4i+a_i,\;4i+3+b_i\,), \qquad
+ 0\le a_0\le b_0\le a_1\le b_1\le\cdots\le a_s\le b_s\le3 .
+\]
+Indeed \(a_i\) is the excess consumed before the run and \(b_i\) is the excess consumed by its end. Conversely the displayed inequalities give runs of length at least three, consecutive runs separated by at least one black cell, and valid end margins.
+
+Set aside a three-column frame at each end. The intervening \(s\) bands each have four columns. In band \(t\), starting at \(3+4t\), the black cells in each row occupy the nonempty interval of offsets \([b_t,a_{t+1}]\). The upper endpoint of each interval is at most the lower endpoint of the next. In the left frame the black cells in a row form a prefix of length \(a_0\), which is at most the first band's lower endpoint. The right frame follows by rotation.
+
+\textbf{Column alphabet and connectivity.}
+Encode a column by its six white bits, with bit \(0\) for the top row. A white interval of length \(3,4,5\) or \(6\) gives one of ten masks
+\[
+ 7,\ 14,\ 28,\ 56,\ 15,\ 30,\ 60,\ 31,\ 62,\ 63.
+\]
+Connectivity is equivalent to each neighboring pair of columns sharing a white row. The necessity follows by cutting the board there. For sufficiency, each single column is connected and successive columns share an edge.
+
+Consider all \(10^3\) frames and \(10^4\) bands. A left frame must have the black prefix property in every row. A band must satisfy the nonempty black interval property in every row, with white overlap between consecutive columns. The tests leave \(84\) frames and \(190\) bands. A legal join \(x\to y\) requires white overlap at the common boundary and the endpoint inequalities in all six rows. There are \(1\,052\) directed joins. The test \(f\to x\) for the first band uses prefix lengths for the left endpoints. Write \(\bar x\) for the band obtained by reversing its four columns and the six bits of each column. Reflection sends \(x\to y\) to \(\bar y\to\bar x\).
+
+\textbf{Unique reconstruction.}
+The \(s\) bands of a symmetric picture read the same backward after reflection. Thus a positive-length word with at least two bands has a unique decomposition \(x\,u\,\bar x\). Its first band, last band and enclosed word are read directly from the picture. An odd middle consists of one of the ten self-reflecting bands. For \(s=0\) the two frames must overlap at the middle seam and the two black margins of each row must sum to at most three.
+
+These conditions suffice. The row inequalities reconstruct the white runs above, each column has one legal run, the overlaps give connectivity, and the forced reflection gives rotation. Conversely every optimum determines precisely these masks. The construction therefore counts each labeled grid once, including at widths six and ten.
+
+\newpage
+{\Large\bfseries A fixed vector counts arbitrarily wide boards\par}
+
+Let \(d(c)\) be the number of black cells in a frame or band. Every band has at least six. Write \(e(x)=d(x)-6\) for the excess in a band. A reflected pair of bands contributes \(e(x)\) to the exponent \(j=(\#\mathrm{black}-6s)/2\). The frame pair contributes \(d(f)\), and a self-reflecting central band \(y\) contributes \(e(y)/2\).
+
+\textbf{Boundary conditions.} With a band \(x\) already chosen on the left, define two polynomials for the innermost connection,
+\[
+ E_x=\mathbf 1_{x\to\bar x},\qquad
+ O_x=\sum_{\substack{y=\bar y\\x\to y}} z^{e(y)/2}.
+\]
+In the odd case the right join follows by reflection. For any vector of polynomials \(U\) indexed by bands, define
+\[
+ (TU)_x=\sum_{x\to y} z^{e(y)}U_y,\qquad
+ R(U)=\sum_{f\to x} z^{d(f)+e(x)}U_x .
+\]
+For \(s=2h\ge2\) the histogram polynomial is \(R(T^{h-1}E)\). For \(s=2h+1\ge3\) it is \(R(T^{h-1}O)\). This follows by peeling off a reflected pair at each step. At \(s=0\), count the qualifying frames by \(d(f)\). At \(s=1\), count \(f\to y=\bar y\) by \(d(f)+e(y)/2\).
+
+\textbf{Finite certificate.} Direct polynomial addition on the \(190\) states gives
+\[
+ TE=TO=V,\qquad TV=V .
+\]
+Every nonzero entry of \(V\) is \(1+2z+2z^2\). Its support consists of the three band words
+\[
+ (7,60,56,63),\qquad (7,62,56,63),\qquad (7,63,56,63)
+\]
+and the three obtained by reversing the six bits in every column, keeping column order fixed. The readouts \(R(V)=R(O)\) give the last row of the table, and \(R(E)\) gives the width-fourteen row. These identities account for every \(s\ge3\).
+
+\textbf{Reproduction.} The Lean theorem \texttt{black\_multiplicity} counts the finite type of actual optimal pictures at each prescribed black count. The theorems \texttt{total\_grids} and \texttt{black\_spectrum} give the totals and all attained counts. From the pinned \texttt{formal-conjectures} checkout \texttt{9097e2f90e66} with Lean 4.33.1 and its mathlib cache, run the supplied \texttt{verify.sh}. It rebuilds 77 modules and audits 488 declarations. The Python checker independently enumerates the column alphabet and transfer polynomials, then compares every generated picture with a separate row-by-row search at all eighteen widths from 6 through 74. [\href{https://github.com/i-qedaudit/open-math-agents/tree/research/six-row-crossword-black-spectrum/research/SixRowBlackSpectrum}{Lean sources, both checkers and paper}.]
+
+\end{document}
