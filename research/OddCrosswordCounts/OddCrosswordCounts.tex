@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Half-turn crossword grids with minimum entry length (n-1)/2},pdfauthor={i-qedaudit}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\Puz}{\operatorname{Puz}}
+\newcommand{\paths}[2]{\binom{#1+#2}{#1}}
+\newcommand{\board}[1]{\begin{tikzpicture}[x=.52cm,y=-.52cm,baseline=(current bounding box.center)]
+  \foreach \line [count=\row from 0] in {#1}{
+    \foreach \bit [count=\col from 0] in \line{
+      \ifnum\bit=0 \fill[black!84] (\col,\row) rectangle ++(1,1);\fi}}
+  \foreach \i in {0,...,5}{
+    \draw[gray!65,thin] (\i,0)--(\i,5);
+    \draw[gray!65,thin] (0,\i)--(5,\i);
+  }
+  \draw[black] (0,0) rectangle (5,5);
+\end{tikzpicture}}
+\begin{document}
+{\LARGE\bfseries Half-turn crossword grids with minimum entry length \(\boldsymbol{(n-1)/2}\)\par}
+\medskip
+\href{https://github.com/i-qedaudit}{i-qedaudit}\hfill 5 December 2026
+
+Let \(\Puz(n,m)\) be the labeled \(n\times n\) grids of black and white squares with half-turn symmetry, connected white cells, a white cell on every side of the board, and minimum length \(m\) for every maximal horizontal or vertical white run. Grid positions are fixed, so reflection can give a different grid. Each white square belongs to an across and a down answer.
+
+Coté, Flesch, Hiebert and Merrill counted these grids for \(m>n/2\) and for even \(n=2m\). We determine the next odd case. [\href{https://doi.org/10.61091/ars167-11}{Original paper, Definitions 1.3 and 2.1, Theorem 6.7 and Table 2}.]
+
+\textbf{Theorem.} Let \(m\ge2\), \(t=\lfloor m/2\rfloor\), and \(k=m-t\). Then
+\[
+\boxed{\displaystyle
+|\Puz(2m+1,m)| =
+ 4(m+1)\binom{2m}{m} - 4\binom{m+t+1}{m+1}
+ +2\binom{2t}{t}+3k^2-4 .}
+\]
+In particular the counts are
+\begin{center}
+\begin{tabular}{r|rrrrr}
+side \(2m+1\) &5&7&9&11&13\\
+minimum length \(m\)&2&3&4&5&6\\
+\midrule
+grids&59&312&1,336&5,971&25,455
+\end{tabular}
+\end{center}
+
+\textbf{The \(5\times5\) discrepancy.} Theorem 7.2 of the original paper gives 57. In its case with all four corners black, the paper counts nine grids with white center and permits turning each center black. There are two additional grids with white center, displayed below. Every white run has length at least two. In each grid, the middle square joins two regions. Turning that square black disconnects them.
+
+\begin{center}
+\board{{0,0,1,1,0},{0,0,1,1,1},{1,1,1,1,1},{1,1,1,0,0},{0,1,1,0,0}}
+\qquad
+\board{{0,1,1,0,0},{1,1,1,0,0},{1,1,1,1,1},{0,0,1,1,1},{0,0,1,1,0}}
+\end{center}
+Enumerating all \(2^{13}=8,192\) half-turn colorings gives the following full breakdown. The headings count black corners in the top row. Half-turn symmetry determines the bottom two corners.
+\begin{center}
+\begin{tabular}{r|rrr|r}
+&0&1&2&total\\\midrule
+white center&4&26&11&41\\
+black center&1&8&9&18\\\midrule
+total&5&34&20&59
+\end{tabular}
+\end{center}
+
+\newpage
+\section*{1. Two diagrams and two axes}
+Index both coordinates by the integers \(-m,\ldots,m\). Full dimension and connectivity imply every row and column contains some white square. An empty interior line would separate white cells on the two opposite sides.
+
+Consider a row or column. A length-\(m\) white interval covering any cell has its left end at most \(1\) and its right end at least \(-1\). Consequently, within either half of the line, white cells form an interval abutting the center. If the center is white and the two white half-lengths are \(a,b\), the line is legal exactly when \(a+b\ge m-1\). If the center is black, each half is entirely white or entirely black. At least one half is white because the line is nonempty.
+
+Remove the two central axes. In any one quadrant, list the cells by their row and column distances \(1,\ldots,m\) from these axes. Whiteness is closed under decreasing either distance. Thus the white squares form a Ferrers diagram, a left-justified sequence of rows of nonincreasing lengths. Write \(A,B\) for the northwest and northeast diagrams. The other two are determined by half-turn symmetry. A diagram in an \(a\times b\) rectangle has \(\binom{a+b}{a}\) possibilities by reading its boundary as a monotone path.
+
+Write \(p,q\) for the bottom-row widths of \(A,B\), and \(r,s\) for their rightmost-column heights, with rows and columns indexed by distance from the axes. Every admissible grid satisfies
+\[
+                         p+q\ge m-1,\qquad r+s\ge m-1 .             \tag{1}
+\]
+For an axis with all its cells white, these outer inequalities enforce the length rule on every corresponding off-center line, by monotonicity. A line whose middle square is black needs the additional half-line condition above.
+
+First suppose the central square is white. On the vertical axis there are \(u\) missing cells at each outer end, and similarly \(v\) on the horizontal axis. Since the central white runs have lengths \(2(m-u)+1\) and \(2(m-v)+1\),
+\[
+                         0\le u,v\le k=\lceil m/2\rceil .
+\]
+In the last \(u\) rows of the two diagrams, each row width must be \(0\) or \(m\) and at least one must be \(m\). The corresponding condition holds in the last \(v\) columns. These conditions and (1) suffice. Indeed all white cells on the axes are linked to the center. In a nonempty quadrant every white cell has a path to the square at distances \((1,1)\), and hence to an axis. The inequalities \(m\ge2\) and \(m-k\ge1\) ensure that the first cells of each arm are white.
+
+If the center is black, both central axes have white arms of length \(m\) on both sides. All their other cells are white by nonemptiness and symmetry. Condition (1) is again sufficient for all lengths. Each nonempty quadrant connects the two adjacent arms, since it contains the square \((1,1)\) in distance coordinates. All four arms are therefore connected exactly when \emph{both} \(A,B\) are nonempty. If one diagram is empty, its opposite is empty too, and the remaining quadrants cannot connect the two opposite pairs of arms around a black center.
+
+\newpage
+\section*{2. Counting the diagram pairs before trimming}
+Let \(S\) be the number of ordered pairs \(A,B\) satisfying (1), and put \(P(x,y)=\binom{x+y}{x}\). If at least one diagram fills its square, the other can be arbitrary. This gives \(2P(m,m)-1\) pairs.
+
+For a nonfull diagram \(A\) both \(p,r<m\). Its first \(p\) columns and first \(r\) rows are full. Outside those strips its last row and column are empty. The remaining free diagram occupies a rectangle of width \(x=m-p-1\) and height \(y=m-r-1\), so it has \(P(x,y)\) possibilities. Conversely, filling those strips around any such diagram and including the empty outer borders reproduces exactly the specified \(p,r\). Write \(x',y'\) for the corresponding parameters of \(B\). For two nonfull diagrams, (1) becomes
+\[
+                  x+x'\le m-1,\qquad y+y'\le m-1 .
+\]
+For fixed \(X=x+x'\) and \(Y=y+y'\), the sum of \(P(x,y)P(x',y')\) is \((X+Y+1)P(X,Y)\). Concatenating the two paths gives a path from \((0,0)\) to \((X,Y)\) with one of its \(X+Y+1\) vertices marked. Splitting at the mark is the inverse.
+
+The elementary rectangular sum is
+\[
+                      \sum_{i<a,\ j<b}P(i,j)=P(a,b)-1 .
+\]
+It follows by applying the hockey-stick identity in one coordinate and then the other. To evaluate the weighted sum, sum over \(j<m\) first:
+\[
+ \sum_{i,j<m}(i+1)P(i,j)=
+ \sum_{i<m}(i+1)\binom{i+m}{i+1}
+ =m\sum_{i<m}\binom{i+m}{m}=m\binom{2m}{m+1}.
+\]
+The analogous sum weighted by \(j+1\) has the same value. Adding both and subtracting the unweighted sum gives the desired weight \(i+j+1\). Together with the full-diagram contribution this gives
+\[
+                        S=P(m,m)+2m\binom{2m}{m+1}.                \tag{2}
+\]
+
+There are \(S\) grids with white center and \(u=v=0\). With black center the count is \(S-4\). To see the correction, if \(A\) is empty, (1) forces the bottom row and rightmost column of \(B\) to have lengths at least \(m-1\). Thus \(B\) is full or missing only its far corner. Either choice is disconnected, and swapping the two diagrams gives the two other excluded pairs. As \(m\ge2\), the four pairs are distinct.
+
+\newpage
+\section*{3. Counting the trims and summing}
+Suppose \(u>0\), \(v=0\), with white center. At least one diagram has a full bottom row, hence is full. If both are full there is one choice. Otherwise fix which one is full. The other diagram's bottom row must be empty, and each of its last \(u\) rows must be empty or full. If all those rows are empty, the rest is an arbitrary \((m-u)\times m\) diagram, with \(P(m,m-u)\) choices. If a band row is full, every row above it is full. The diagram consists of a strip of height \(m-u+1,\ldots,m-1\), giving \(u-1\) more choices. Including the choice of full diagram gives
+\[
+                  T_{u,0}=2P(m,m-u)+2u-1,\qquad T_{0,u}=T_{u,0}.
+\]
+If \(u,v>0\), at least one diagram is again full. In the other diagram each row and column of its outer bands must be empty or full. Any full band row meets the rightmost column, forcing that column to be full. It meets the bottom row, forcing that row, and hence the entire diagram, to be full. The same holds for a full band column. Otherwise all band rows and columns are empty and the remaining diagram is arbitrary. Consequently
+\[
+                         T_{u,v}=1+2P(m-u,m-v).
+\]
+
+Set \(t=m-k\). The preceding cases are disjoint and account for every admissible grid. Writing \(N=|\Puz(2m+1,m)|\), their sum is
+\[
+ N=2S-4+4\sum_{j=t}^{m-1}P(m,j)
+      +2\sum_{i,j=t}^{m-1}P(i,j)+3k^2 .                           \tag{3}
+\]
+The last term uses \(\sum_{u=1}^k(2u-1)=k^2\) for each of the two single-axis cases and one constant for each of the \(k^2\) double-axis cases. Hockey-stick summation and rectangular inclusion--exclusion give
+\[
+\begin{aligned}
+  \sum_{j=t}^{m-1}P(m,j)&=\binom{2m}{m+1}-\binom{m+t}{m+1},\\
+  \sum_{i,j=t}^{m-1}P(i,j)&=P(m,m)-2P(m,t)+P(t,t).
+\end{aligned}
+\]
+Substitute these two identities and (2) in (3). Using \((m+1)\binom{2m}{m+1}=m\binom{2m}{m}\) and Pascal's identity gives the stated closed form.
+
+\textbf{Scope.} This formula determines the full first odd family beyond the half-length threshold for \(m\ge2\). The other entries with \(n>2m+1\) in the original table are separate enumeration problems.
+
+\newpage
+\section*{4. Independent checks}
+The file \texttt{OddCrosswordCounts.py} uses the coloring rules directly for every odd side from 5 through 17. In addition to the five counts on page 1, the search gives 109,248 for side 15 and 460,644 for side 17. It lists all nonempty legal lines of length \(2m+1\), chooses the top \(m\) rows, inserts their reversed partners at the bottom and tries every legal palindromic middle row. At each row choice it discards a branch if some column has no legal completion. Finally a four-neighbor flood fill tests connectivity. Each admissible grid occurs exactly once because it determines the top rows and middle row. This search is independent of the Ferrers-diagram decomposition.
+
+For \(5\times5\) the program also checks every one of the \(8,192\) symmetric colorings. A separate check reconstructs actual boards from every pair of diagrams satisfying (1) for \(m=2,3,4\), tests the original grid rules, and compares every resulting count by center color and axis trim. The finite-sum and closed expressions agree numerically for every \(2\le m\le60\).
+
+\textbf{Lean verification.} The theorem \texttt{OddCrosswordCounts.exact\_count} counts the type of actual boards satisfying the original rules for every \(m\ge2\). A board is a predicate on integer coordinate pairs. The rules bound its white set to \([-m,m]^2\), require a length-\(m\) witness interval in each direction for every white square, impose half-turn symmetry, occupy each of the four edges and connect every pair of white squares by horizontal and vertical white steps. The theorem \texttt{counting\_identity} gives the same result as an equality of natural numbers with all terms nonnegative.
+
+The proof encodes and reconstructs such boards, proves the connectivity test, establishes the diagram and marked-path counts by finite bijections and sums the cases. Separately, \texttt{OddFiveKernel.five\_by\_five} evaluates all 13 free bits using the Lean kernel. Its corner-case count is eleven with white center and nine with black center, and \texttt{two\_missing} certifies the two boards on page 1 and the effect of changing their center.
+
+The Lean sources use Lean 4.33.1 and \href{https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474}{the pinned Mathlib revision}. From the \href{https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53}{formal-conjectures checkout}, run \texttt{bash /path/to/OddCrosswordCounts/verify.sh}. The script recompiles the modules and audits the kernel dependencies of each theorem. The independent integer program runs with \texttt{python3 OddCrosswordCounts.py}.
+
+\textbf{Source.} Ben Coté, Breeann Flesch, Jasmine Hiebert and Leanne Merrill, \emph{Counting crossword puzzle grids with sufficiently long answers}, Ars Combinatoria \textbf{167} (2026), 159--180. Their Theorem 7.2 and Table 4 are on pp.\ 178--179. [\href{https://doi.org/10.61091/ars167-11}{Publisher's text and PDF}.]
+\end{document}
