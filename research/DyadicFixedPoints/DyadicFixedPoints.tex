@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+  pdftitle={Uniqueness of primitive proper Kaprekar fixed points in odd bases},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\K}{K_b}
+\title{Uniqueness of primitive proper Kaprekar fixed points in odd bases}
+\author{\texttt{i-qedaudit}}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+
+For an integer in base \(b\), let \(\K\) subtract its increasing digit
+rearrangement from its decreasing rearrangement. We use the ordinary
+digits of the result. Write \(B=b-1\), and let \(k_j\) be the number of
+copies of digit \(j\). In the terminology of Kay and Downes-Ward, a
+fixed point is regular when every digit occurs and \(k_B>k_0\).
+Put \(s=k_0\) and \(c=k_B-k_0\). A regular fixed point is primitive
+proper when \(s=1\) and \(\gcd(k_1,\ldots,k_{B-1},c)=1\)
+\cite[Definitions 3, 4 and 9]{kay}.
+
+\begin{theorem}\label{dichotomy}
+An odd base \(b\ge3\) has exactly one primitive proper Kaprekar
+fixed point if and only if \(b-1\) is a power of two.
+Every other odd base has infinitely many primitive proper fixed points.
+\end{theorem}
+
+\begin{theorem}\label{uniform}
+For \(B=2^r\), \(r\ge1\), and each pair \(s,c\ge1\), exactly one
+regular fixed integer has \(s\) zeros and \(s+c\) maximum digits.
+Its histogram and width are
+\[
+ (s,\underbrace{2c,\ldots,2c}_{B-1},s+c),
+ \qquad 2s+(2B-1)c .
+\]
+Every regular fixed integer in base \(B+1\) occurs this way.
+\end{theorem}
+
+Thus the unique primitive proper point has width \(2b-1\).
+In bases 17, 33 and 65 its width is 33, 65 and 129, respectively.
+Kay and Downes-Ward proved uniqueness in base 5 and proposed the
+extension to bases congruent to 1 modulo 4 \cite[p.~18]{kay}. The
+earlier orbit description gives infinitely many examples when the odd
+part of \(B\) exceeds one \cite{orbits}. The necessity in
+Theorem~\ref{uniform} treats all positive interior counts, including
+those smaller than \(c\).
+
+\newpage
+\section*{Two increasing rows}
+Let \(b=2m+1\), so \(B=2m\). At a regular fixed point the interior
+counts satisfy \(k_j=k_{B-j}\), and \(k_m=2c\). We recall the
+subtraction argument \cite[Theorem 2]{orbits}. Remove the \(s\) outer
+zero/maximum pairs from the sorted word. In the full subtraction,
+the final borrow reduces the innermost positive gap by one. The other
+outer corrections leave \(s-1\) zeros. Recovering \(s\) zeros forces
+that inner gap to be one. The borrow changes then cancel in the
+histogram. Each positive core gap \(d\) supplies one \(d\) and one
+\(B-d\), and each unpaired central position supplies a maximum.
+There are consequently \(c\) unpaired positions and the interior
+counts are symmetric.
+
+For completeness, write \(w=k_m>0\). The number of core positions
+above \(m\) minus the number at most \(m\) is \(c-w\).
+The unpaired central positions share a single label. If that label
+is at most \(m\), every paired low entry is at most \(m\), so
+\(c-w\le-c\). If it is above \(m\), every paired high entry is above
+\(m\), so \(c-w\ge c\). Thus \(w\ge2c\).
+Let \(A\) be the sorted word on \(1,\ldots,m-1\) with \(k_i\) copies
+of \(i\). Write \(d^h\) for \(h\) copies of a digit. The two increasing
+rows
+\[
+                 U=(A,m^c),\qquad V=(0^c,A)
+\]
+have equal length. The positive pairs are \(U_i,B-V_i\) read from the
+outside in. Every high entry exceeds its partner, and these pairs
+leave \(w-c\) unpaired middle entries. Hence \(w-c=c\).
+
+Let \(H_i=U_i+V_i\), and let \(N(d)\) count the entries \(H_i=d\).
+Each pair supplies the two interior digits \(H_i,B-H_i\). It follows
+that
+\begin{equation}\label{fold}
+                 k_j=N(j)+N(B-j)\qquad(1\le j<B).
+\end{equation}
+
+\begin{lemma}\label{bands}
+For \(0\le t<m\), \(N(2t+1)\le c\). For \(1\le i<m\),
+\[
+ \begin{aligned}
+     k_i\ge c &\ \Longrightarrow\ N(2i)=k_i-c,\\
+     k_i\le c &\ \Longrightarrow\ N(2i)\le c-k_i .
+ \end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(R(x)=\#\{h:H_h\le x\}\), and define \(R_U,R_V\) similarly.
+All three words are increasing in the weak sense. Intersecting or
+uniting their initial segments gives
+\[
+ \min(R_U(x),R_V(y))\le R(x+y),\qquad
+ R(x+y+1)\le\max(R_U(x),R_V(y)).
+\]
+By integrality, where \(U>x\) and \(V>y\)
+their sum is at least \(x+y+2\).
+\newpage
+\noindent
+For \(0\le t<m\), let \(p\) count the entries of \(A\) at most \(t\).
+The ranks in \(U,V\) are \(p,p+c\). Thus \(R(2t)\ge p\) and
+\(R(2t+1)\le p+c\), proving the odd bound.
+For an interior label \(i<m\) let \(p\) count entries of \(A\) strictly
+below \(i\) and set \(q=p+k_i\). Using the rank bounds at
+\((i-1,i-1),(i,i-1),(i,i)\) yields
+\[
+ \min(q,p+c)\le R(2i-1)\le p+c,\qquad
+ q\le R(2i)\le\max(q,p+c).
+\]
+If \(k_i\ge c\), both ranks are determined. If \(k_i\le c\), their
+difference is at most \(p+c-q=c-k_i\). This gives both even bounds.
+\end{proof}
+
+\section*{Propagation under doubling}
+By \eqref{fold}, every odd digit has count at most \(2c\). Write
+\(T_i=N(2i)\) for \(1\le i<m\). Its contribution to an even digit obeys
+\[
+             k_{2i}=T_i+T_{m-i},\qquad k_{m+i}=k_{m-i}.
+\]
+When \(0< k_i\le2c\), Lemma~\ref{bands} gives \(T_i\le c\), with
+equality exactly when \(k_i=2c\). Strict positivity is essential in
+the range \(k_i<c\). We obtain two rules for the preimages \(i,i+m\)
+of \(2i\) under doubling modulo \(B\).
+\begin{enumerate}
+\item If \(k_{2i}>2c\), at least one preimage has count above \(2c\).
+\item If both preimages have counts at most \(2c\) and \(k_{2i}=2c\),
+both have count exactly \(2c\).
+\end{enumerate}
+
+\begin{lemma}\label{support}
+For every regular fixed point, if \(1\le j<B\) and \(k_j>2c\), then
+every power of two dividing \(B\) also divides \(j\).
+\end{lemma}
+\begin{proof}
+Induct on the exponent. Suppose \(2^{h+1}\mid B\). The odd bound forces
+\(j=2i\). By the first rule and the induction hypothesis, \(2^h\)
+divides \(i\) or \(i+m\). It divides \(m=B/2\), so it divides \(i\).
+\end{proof}
+
+Now let \(B=2^r\). Lemma~\ref{support} gives \(k_j\le2c\) on the whole
+interior. If \(k_j<2c\), then \(j\ne m\) because the middle count is
+\(2c\). The doubled residue \(2j\bmod B\) is therefore interior, and the
+second rule forces its count below \(2c\) as well. Iterating \(r\)
+times would keep the digit interior, although \(2^rj\bmod B=0\).
+This proves the asserted uniformity.
+
+\newpage
+\section*{Realization, uniqueness and other odd bases}
+To realize the histogram in Theorem~\ref{uniform}, take the indicated
+digits and perform one sorted subtraction. In the two rows each sum
+\(1,2,\ldots,B-1\) occurs in a single group of exactly \(c\) positions. In particular the largest sum
+\(B-1\) produces a unit inner gap. The subtraction therefore preserves
+the digit histogram and its width, with a leading maximum
+\cite{orbits}. The next subtraction gives the same integer. Since
+every input with these counts has the same sorted subtraction, there
+is just one fixed integer with this histogram. Summing the counts
+gives the width and completes the proof of Theorem~\ref{uniform}.
+For example, the generating function by width, summed over all regular
+fixed points in a fixed base of this form, is
+\[
+                \frac{x^{2B+1}}{(1-x^2)(1-x^{2B-1})}.
+\]
+
+The primitive proper condition for this histogram reduces to
+\(s=c=1\). In any other odd base write \(B=2^r t\), where \(r\ge1\)
+and \(t>1\) is odd. For every \(u\ge0\), use one zero, two maxima,
+\(1+u\) copies of each nonzero interior multiple of \(2^r\), and two
+copies of every other interior digit. The orbit construction
+\cite[Theorem 1]{orbits} realizes these counts. Digit \(2^r\) occurs
+\(1+u\) times, so all these fixed integers are different. Each is
+primitive proper because \(c=1\). This proves Theorem~\ref{dichotomy}.
+
+There is an additional conclusion for arbitrary \(t\). The counts
+\(k_{\ell t}\), \(1\le\ell<2^r\), obey both doubling rules on residues
+modulo \(2^r\). Multiplication by the odd number \(t\) preserves parity,
+the middle label and the two preimages. Applying the same argument
+gives \(k_{\ell t}=2c\) for every such \(\ell\). For example, the counts
+of 5, 10 and 15 are always \(2c\) in base 21.
+
+\section*{Verification}
+Lean verifies Theorems~\ref{dichotomy} and~\ref{uniform} for ordinary
+integers and all exponents. A separate Python program compares the
+classification with integer subtraction on all 345,701 regular
+histograms tested in bases 3, 5, 9, 17 and 33. It also
+tests the row bounds and resulting digit counts on 87,376 vectors.
+
+\begin{thebibliography}{9}\small
+\bibitem{kay} A. Kay and K. Downes-Ward, Fixed points and cycles of the
+Kaprekar transformation: 1. Odd bases, \emph{Journal of Integer Sequences}
+\textbf{25} (2022), Article 22.6.7.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL25/Kay/kay5.pdf}{Journal text}.
+\bibitem{orbits} i-qedaudit, \emph{Orbit parameters for regular Kaprekar
+fixed points in odd bases}, 2026.
+\href{https://github.com/i-qedaudit/open-math-agents/tree/4984b80b584e1c01aae39b5218d7bb7bcaab331e/research/OddBaseFixedOrbits}{Manuscript and Lean sources}.
+\end{thebibliography}
+\end{document}
