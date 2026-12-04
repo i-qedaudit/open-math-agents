@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!55!black,linkcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Binary lunar divisor counts and two oscillating ratios},pdfauthor={i-qedaudit}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\coeff}[1]{[z^{#1}]}
+\newcommand{\dsp}{\displaystyle}
+\begin{document}
+{\LARGE\bfseries Binary lunar divisors of \(2^n-5\) and two oscillating ratios\par}
+\medskip
+\href{https://github.com/i-qedaudit}{i-qedaudit}\hfill 4 December 2026
+
+For a binary integer \(v\), let \(D(v)\) be the number of distinct positive integers \(a\) for which there is a positive \(b\) with binary lunar product \(a\otimes b=v\). In this multiplication the set of positions of the one-bits in the product is the sumset of the corresponding sets for \(a\) and \(b\)~[1,2]. For \(n\ge4\) write
+\[
+ d_0(n)=D(2^n-1),\qquad d_1(n)=D(2^n-3),\qquad d_2(n)=D(2^n-5).
+\]
+The targets have, respectively, all \(n\) bits set, bit 1 missing, and bit 2 missing. Bit positions start at zero. The same divisor counts hold for the reversed binary strings, since reflecting each factor in its own endpoints reflects the sumset.
+
+\textbf{Theorem 1.} The coefficient formula in Section 2 gives \(d_2(n)\) for every \(n\ge4\). Define the positive function
+\[
+ H(x)=\sum_{\ell\in\Z}x2^\ell\exp(-x2^\ell),\qquad x>0.
+\]
+It satisfies \(H(2x)=H(x)\). As \(n\) tends to infinity through all integers,
+\begin{equation}
+ \frac n{2^n}\bigl(d_0(n),d_1(n),d_2(n)\bigr)
+ =
+ \left(H(n),\frac{H(5n)}5,\frac{H(11n)}{11}+\frac{H(21n)}{21}\right)+o(1).
+ \tag{1}\label{asymp}
+\end{equation}
+In particular \(d_2(n)<d_1(n)\) for every sufficiently large \(n\).
+
+For \(n=u2^j\) with \(u\) a fixed positive integer, each entry on the right of~\eqref{asymp} is independent of \(j\). The following intervals contain the indicated limiting ratios.
+\[
+\begin{array}{ccc}
+\toprule
+u&d_1(n)/d_0(n)&d_2(n)/d_0(n)\\
+\midrule
+1 &[0.1999968120729,\,0.1999968120730]&[0.1385260642945,\,0.1385260642946]\\
+3 &[0.2000022188952,\,0.2000022188953]&[0.1385290788904,\,0.1385290788905]\\
+\bottomrule
+\end{array}
+\]
+Neither ratio converges. Equation (51) of Applegate, LeBrun and Sloane~[1] describes an apparent limit of \(1/5\) for the first ratio. The two intervals resolve the discrepancy. Their quantitative estimate in Theorem 23, equation (52), retains an oscillating term, as does their Fourier expansion (59). The factor 5 shifts the oscillation in the numerator relative to the denominator. The two additional shifts in the second ratio come from whether the divisor contains bit 1.
+
+Gross~[2] proved maximality of the full support among supports containing zero. The last inequality in Theorem~1 compares two candidates in the separate question of which odd binary strings have the second-largest divisor count~[1,2]. At \(n=5\) their order is reversed. \(2^5-5=27\) has four divisors and \(2^5-3=29\) has two~[1, Table 6].
+
+\newpage
+\section*{1. Recognizing a divisor from its gaps}
+
+Put \(N=n-1\) and \(S=[0,N]\setminus\{2\}\), using integer intervals throughout. For a candidate divisor with support \(A\) and largest element \(p\), a cofactor must have degree \(m=N-p\). Both sets contain zero, so \(2\notin A\). Enlarge any possible cofactor to
+\[
+ B=\{j\in[0,m]: 2\notin A+j\}.
+\]
+This never introduces the forbidden position. Consequently \(A\) divides \(S\) exactly when \(A+B=S\). This test counts a divisor once even when several cofactors work.
+
+Suppose \(m\ge3\). Write \(e=1\) if \(1\notin A\) and \(e=0\) if \(1\in A\). Then \(B=[0,e]\cup[3,m]\). Each \(a\in A\) covers the head interval \([a,a+e]\) and the body interval \([a+3,a+m]\). Positions 0 and 1 are covered and position 2 is excluded. For consecutive elements \(a<b\) of \(A\), the part between successive bodies that can need head coverage is
+\[
+ [a+m+1,b+2].
+\]
+These intervals account for every unfilled position from 3 through \(N\), since the first body starts at 3 and the last ends at \(N\).
+
+Write \(g=b-a\). If \(g>m+1\), position \(a+m+1\) precedes \(b\) and cannot be covered. For \(g\le m+1\), only \(b,b+1,b+2\) can require head coverage. The resulting rules are
+\[
+\begin{array}{cll}
+\toprule
+g & e=1 & e=0\\
+\midrule
+1,\ldots,m-2 & \text{unrestricted} & \text{unrestricted}\\
+m-1 & \text{next gap 1 or 2} & \text{next gap 2 or next two gaps }1,1\\
+m,\ m+1 & \text{next gap 1 or 2} & \text{next two gaps }1,1\\
+\bottomrule
+\end{array}
+\]
+Indeed \(b+2\) is covered for \(e=1\) precisely when \(b+1\) or \(b+2\) is an anchor. For \(e=0\), each required position itself must be an anchor. A required successor must occur before the gap word ends.
+
+For \(m\ge4\) the gaps 1 and 2 are unrestricted. Read a short gap as one token. For a long gap consume its indicated successor or successors with it. The first long gap and subsequent short digits determine each token uniquely. In the \(e=0\) case the two allowable suffixes begin with different digits. Every concatenation of these tokens satisfies the local rules. The cumulative sums of the gaps recover \(A\), including zero and ending at \(p\).
+
+With \(d=m-1\), the short tokens have weights \(1,\ldots,d-1\), where weight is the sum of the gaps. For \(e=1\) the other tokens are \((g,1),(g,2)\) for \(g=d,d+1,d+2\). For \(e=0\) they are \((d,2),(d,1,1),(d+1,1,1),(d+2,1,1)\). Position 2 must still be excluded at the start of the word. When \(e=1\), starts 1 and 2 are both forbidden. When \(e=0\), the word starts with 1 and the next gap, if present, differs from 1.
+
+\newpage
+\section*{2. Exact generating functions}
+
+For each cofactor degree \(m\) let \(R_m(z)\) count the allowed divisor supports by degree \(p\). For \(m\ge4\), Section 1 gives \(R_m=R_{S,m}+R_{D,m}\), with subscripts \(S,D\) for the single initial anchor 0 and the double initial anchors \(0,1\). The generating function for unrestricted token strings is \(1/(1-T)\). Removing the two excluded first tokens for \(S\) multiplies this by \(1-z-z^2\). For \(D\) the required initial 1 and the forbidden following 1 give \(z(1-z)\).
+
+Use letters \(F,A\) for the corresponding rows for the full target and the target missing bit 1. The following common form also gives the recurrence in Section 3.
+\begin{align}
+ T_{K,d}(z)&=z\sum_{i=0}^{d-2}z^i+z^d E_K(z),&
+ R_{K,m}(z)&=\frac{J_K(z)}{1-T_{K,d}(z)}
+       =\frac{P_K(z)}{1-2z+z^d Q_K(z)},\tag{2}\label{row}\\
+ P_K(z)&=(1-z)J_K(z),& Q_K(z)&=1-(1-z)E_K(z).\notag
+\end{align}
+An empty sum is zero. The first two rows below agree with equations (22) and (32) of~[1] for \(m\ge2\). The last two apply for \(m\ge4\).
+\[
+\begin{array}{cllcc}
+\toprule
+K&J_K(z)&E_K(z)&P_K(1/2)&Q_K(1/2)\\
+\midrule
+F&1&1+z+z^2&1/2&1/8\\
+A&1-z&1+z^2+z^3&1/4&5/16\\
+S&1-z-z^2&z+2z^2+2z^3+z^4&1/8&11/32\\
+D&z(1-z)&2z^2+z^3+z^4&1/8&21/32\\
+\bottomrule
+\end{array}
+\]
+
+For \(d_2\), degree \(m=0\) contributes one divisor at each \(n\ge4\). At \(m=1\) the cofactor is \(\{0,1\}\). The first positive anchor must be 3, and the remaining gaps have sizes 1 or 2. Degree \(m=2\) is impossible since \(0\in A\) and the cofactor would contain 2.
+
+At \(m=3\) a forced gap 2 can itself require a successor. For \(S\), the tokens are \((1)\) and \((g,2,\ldots,2,1)\) for \(g\in\{2,3,4\}\), with any number of intervening 2s. Excluding first gaps 1 and 2 gives \(R_{S,3}\) below. For \(D\), the tokens are \((1)\), any nonempty run of 2s followed by \(1,1\), and \((g,1,1)\) for \(g=3,4\). Apply the required first gap 1 and the forbidden next gap 1 to obtain \(R_{D,3}\). These parsings follow by applying the table each time a 2 continues a forced suffix.
+\[
+ R_{S,3}=\frac{1-z-z^2}{1-z-z^2-z^4-z^5},\qquad
+ R_{D,3}=\frac{z-z^2-z^3+z^4}{1-z-z^2+z^3-z^4-z^5-z^6+z^7+z^8}.
+\]
+As \(n=p+m+1\), the promised generating function is
+\[
+ \sum_{n\ge4}d_2(n)z^n=\frac{z^4}{1-z}+\frac{z^5}{1-z-z^2}
+   +\sum_{m\ge3}z^{m+1}(R_{S,m}+R_{D,m}).
+\]
+Its first twelve coefficients, beginning at \(n=4\), are
+\(2,4,4,5,8,15,26,48,81,147,263,489\).
+
+\newpage
+\section*{3. Coefficients when the cofactor degree grows}
+
+Fix a row \(K\) and abbreviate \(R=R_{K,d+1}\), \(P=P_K\), \(Q=Q_K\), \(T=T_{K,d}\) and \(J=J_K\). Put
+\[
+ v_d(k)=2^{-k}\coeff{k}R,\quad
+ \delta=2^{-d},\quad c_i=2^{-i}\coeff{i}Q,\quad
+ q=\sum_{i=0}^5c_i=Q(1/2),\quad b=P(1/2).
+\]
+For negative \(k\) use \(v_d(k)=0\). In this section \(d\ge7\). Comparing coefficients in~\eqref{row} after substituting \(z/2\) gives \(v_d(6)=b\), since \(\deg P<6\) and \(6<d\), and
+\begin{equation}
+ v_d(k+1)-v_d(k)=-\delta\sum_{i=0}^5c_i v_d(k+1-d-i)\qquad(k\ge6).
+ \tag{3}\label{rec}
+\end{equation}
+
+We first bound these coefficients uniformly in both indices. Write \(r=1-\delta/16\) and \(z_*=1/(2r)\), so \(1/2\le z_*\le 51/100\). Each of the four explicit polynomials satisfies \(Q(z)\ge1/8\) on this interval. For \(F\) use \(Q=z^3\). The polynomials for \(A,S,D\) are \(z-z^2+z^4\), \(1-z-z^2+z^4+z^5\) and \(1-2z^2+z^3+z^5\), respectively. Direct endpoint bounds on these monomials suffice. As \(1-2z_*=-\delta/(16r)\ge-\delta/8\) and \(z_*^d\ge\delta\), identity~\eqref{row} shows \(T(z_*)\le1\).
+
+The coefficients \(t_i=\coeff{i}T(z/2)\) are nonnegative and \(t_0=0\). If \(h_k=\coeff{k}(1-T(z/2))^{-1}\), then \(h_0=1\) and \(h_k=\sum_{i=1}^k t_i h_{k-i}\) for \(k>0\). Induction gives \(0\le h_k\le r^k\), since \(\sum_i t_i r^{-i}\le1\). Multiplying by \(J(z/2)\), a fixed polynomial, gives a constant \(B\), independent of \(d\), such that
+\begin{equation}
+ |v_d(k)|\le B(1-\delta/16)^k.\tag{4}\label{tilt}
+\end{equation}
+
+Let \(W=\sum_i|c_i|\). By~\eqref{rec}, the increments after index 6 have magnitude at most \(\delta BW\). For \(k\ge a=d+12\), each delayed index \(k+1-d-i\) lies between 6 and \(k\). Replacing its value in~\eqref{rec} by \(v_d(k)\) incurs an error bounded by \(a\delta BW\) for that term. Thus
+\[
+ |v_d(k+1)-(1-q\delta)v_d(k)|\le a\delta^2 BW^2.
+\]
+At index \(a\), the error from \(b(1-q\delta)^a\) is at most \(a\delta(BW+|b|q)\), by telescoping the increments and using \(1-(1-q\delta)^a\le aq\delta\). Iteration is stable because \(0\le1-q\delta\le1\). At \(k=n-(d+2)\ge a\), shifting the comparison exponent from \(k\) to \(n\) costs at most \(|b|(d+2)q\delta\). We obtain
+\begin{equation}
+ v_d(n-d-2)=b(1-q\delta)^n+O\big((d+12)\delta(1+n\delta)\big).
+ \tag{5}\label{track}
+\end{equation}
+In particular if \(d,n\to\infty\) and \(n2^{-d}\to x>0\), the left side tends to \(b e^{-qx}\).
+
+\newpage
+\section*{4. Summing over degrees and separating the profiles}
+
+A fixed cofactor degree makes a negligible contribution after multiplication by \(n/2^n\). For each regular row, \(T(1/2)<1\) by~\eqref{row} and \(Q(1/2)>0\). The positivity argument for~\eqref{tilt} therefore works with some fixed \(r<1\) sufficiently close to 1. The same argument applies to the Fibonacci denominators in the exceptional cases. The degree-three denominators have sum of the absolute values of their nonconstant monomials at \(1/2\) at most \(255/256\), so their normalized coefficients also decay geometrically. The degree-zero rows contribute at most one each.
+
+Given any sequence \(n\to\infty\), set \(j=\lfloor\log_2 n\rfloor\). Pass to a subsequence on which \(u_n=n/2^j\to u\in[1,2]\). For each integer \(\ell\), put \(d=j-\ell\) and \(x_n=n2^{-d}=u_n2^\ell\). Along this subsequence the \(d\)-th term of the normalized divisor count tends to
+\[
+ \frac{x_n}4v_d(n-d-2)\ \longrightarrow\
+ \frac{u2^\ell}4\,b\exp(-q u2^\ell)
+\]
+by~\eqref{track}. Set the term to zero for \(d<7\) or \(d+2>n\). By~\eqref{tilt} and \((d+2)2^{-d}\le2\), its magnitude is at most
+\[
+ \frac{B e^{1/8}}4\,x_n e^{-x_n/16}
+ \ \le\ \frac{B e^{1/8}}2\,2^\ell\exp(-2^\ell/16).
+\]
+The last bound is summable over \(\Z\). Dominated convergence gives the limit \(bH(qu)/(4q)\). The same bounds give continuity of \(H\) on every compact subinterval of \((0,\infty)\). Reindexing its absolutely convergent series proves \(H(2x)=H(x)\). The table in Section 2 now yields~\eqref{asymp} along this subsequence. Every subsequence of \(n\to\infty\) has such a further subsequence, so the error tends to zero along all integers.
+
+For the comparison of the two punctured targets, one only needs
+\[
+ 5/4<H(x)<5/3\qquad (x>0).
+\]
+Indeed \(H(x)/x\) decreases term by term. At the nine integers \(8\le s\le16\), direct certified summation gives \(1.44<H(s)<1.45\). For \(s\le x\le s+1\) with \(8\le s\le15\), monotonicity places \(H(x)\) between \(xH(s+1)/(s+1)\) and \(xH(s)/s\). The ratios are bounded by \(8/9\) from below and \(9/8\) from above, respectively. Dyadic periodicity extends these bounds to every positive \(x\). Thus the first-hole profile is above \(1/4\) and the second-hole profile is below \((5/3)(1/11+1/21)=160/693<1/4\). Their uniform gap and~\eqref{asymp} imply the eventual strict inequality in Theorem 1.
+
+The decimal intervals on page 1 use integer arguments \(1,3,5,11,15,21,33,63\). For \(1\le q\le63\), sum \(t e^{-t}\) at \(t=q2^\ell\) for \(-62\le\ell\le7\). The omitted left tail is at most \(q2^{-62}\). On the right \(t\ge256\), and \(te^{-t}\le e^{-t/2}\), giving a total below \(2\cdot2^{-128}\). Outward-rounded interval arithmetic, followed by division by a positive lower bound for \(H(u)\), gives the displayed enclosures. The same algorithm certifies the nine integer grid values.
+
+\newpage
+\section*{5. Verification and sources}
+
+The accompanying Python program uses two independent computations for the coefficient formula. One enumerates the divisor and cofactor supports, forms their sumset, and collects distinct divisors of each degree. The other extracts coefficients from the rational functions. Every degree class for all three targets agrees for \(4\le n\le16\). Testing every possible second-hole divisor against its largest cofactor also verifies every class for \(17\le n\le22\). At \(n=24\) the new formula gives \(143101\) divisors of \(2^{24}-5\).
+
+The Lean development proves the maximal-cofactor test for finite sets and the precise local gap criterion. For every \(m\ge4\), Lean identifies each rational coefficient with the cardinality of the corresponding finite set of actual divisor supports, via the unique token parsing and the weight polynomials. The analytic development starts from the four displayed rational rows and includes the exceptional rows. It proves~\eqref{rec}, the geometric bound, the tracking estimate and the limits after summing over all degrees at every fixed positive integer dyadic phase. It proves the divergence of both ratios for those coefficient sequences. For the new target the proof also reaches the finite set of all divisors directly. Every adjacent gap of an actual divisor has size at most \(m+3\), since a larger gap would leave position \(a+m+3\) uncovered. For \(m<8\), compositions with parts at most 10 thus bound the small rows geometrically. Lean obtains the fixed-phase law for the cardinality of the actual divisor set and proves that \(nd_2(n)/2^n\) itself has no limit. The varying-phase argument and the resulting eventual comparison appear in Sections 3 and 4.
+
+The Lean separator uses rational bounds independent of the decimal calculation. Start at \(t=q2^{-40}\) with \(\max(0,1-t)\le e^{-t}\le1/(1+t)\). Square the interval at each doubling, rounding outwards on the grid \(2^{-90}\). Sum 50 terms. The omitted left tail is at most \(q2^{-40}\). For the right tail use \(te^{-t}\le720/t^5\), obtained from the sixth term of the exponential series, and sum the geometric tail. These rational bounds separate the first pair of limits at \(1/5\) and the second pair at \(138527/1000000\). The Python program supplies the narrower decimal intervals on page 1.
+
+The companion script \texttt{verify.sh} builds the Lean sources in a fresh directory with Lean 4.33.1 and the Mathlib revision pinned by \texttt{formal-conjectures} at \texttt{9097e2f90e66}. It prints the kernel axioms for the public theorems. The numerical checks run with Python's standard library.
+
+\medskip
+\textbf{References}
+
+[1] D. Applegate, M. LeBrun and N. J. A. Sloane, ``Dismal Arithmetic,'' \emph{Journal of Integer Sequences} \textbf{14} (2011), Article 11.9.8. See Theorems 16, 18 and 23, and equations (22), (32), (51), (52) and (59).
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL14/Sloane/carry2.pdf}{Journal PDF}.
+
+[2] G. Gross, ``Maximally Additively Reducible Subsets of the Integers,'' \emph{Journal of Integer Sequences} \textbf{23} (2020), Article 20.10.5.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL23/Gross/gross4.pdf}{Journal PDF}.
+
+[3] OEIS Foundation, \emph{The On-Line Encyclopedia of Integer Sequences}, entry A188288, number of binary lunar divisors of \(2^n-3\).
+\href{https://oeis.org/A188288}{Sequence entry}.
+\end{document}
