@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.91in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!48!black,citecolor=blue!48!black,urlcolor=blue!48!black,
+  pdftitle={The regular fixed points of the base-nine Kaprekar map},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\pair}[3]{(#1,#2)^{#3}}
+\title{The regular fixed points of the base-nine Kaprekar map}
+\author{\texttt{i-qedaudit}}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+
+Let \(K(n)\) subtract the increasing rearrangement of the ordinary base-nine
+digits of \(n\) from their decreasing rearrangement. Let \(k_j\) count
+digit \(j\). Kay and Downes-Ward call the index \((k_0,\ldots,k_8)\)
+\emph{regular} when every digit occurs and \(k_8>k_0\). It is
+\emph{primitive proper} when, in addition, \(k_0=1\) and
+\(\gcd(k_1,\ldots,k_7,k_8-k_0)=1\).
+They proved uniqueness of the primitive proper fixed point in base five
+and proposed the same conclusion in bases \(1\bmod 4\), citing a survey
+in base nine \cite[Definitions 3, 4, 9 and p.~18]{kay}.
+
+\begin{theorem}\label{t}
+The regular fixed points of \(K\) are in bijection with pairs of positive
+integers \((s,c)\). The corresponding fixed point has digit counts
+\[
+             (s,\,2c,\,2c,\,2c,\,2c,\,2c,\,2c,\,2c,\,s+c).
+\]
+For each pair it is obtained by subtracting the two rearrangements of
+these digits. The unique primitive proper fixed point is
+\((\mathtt{87654320876543211})_9=16416600735609280\).
+\end{theorem}
+
+\section*{What a fixed histogram forces}
+Set \(s=k_0\), \(c=k_8-k_0\), and strip \(s\) zeros and \(s\) eights.
+In the remaining sorted word pair the smallest and largest digits, then
+the next smallest and next largest, while their difference is positive.
+Let \(N_d\) denote the number of pairs of difference \(d\), and \(z\) the
+number of digits left in the central constant block. The inner positive
+differences range from 1 to 7. The full word has \(s\) additional outer
+pairs of difference 8.
+
+To see the effect of the borrow, take the list of all positive differences
+from outside to inside, \(d_0=8,\ldots,d_m\). Ordinary subtraction gives
+the digits, most significant first,
+\[
+ d_0,\ldots,d_{m-1},\ d_m-1,\ \underbrace{8,\ldots,8}_{z},\
+       8-d_m,\ldots,8-d_1,\ 9-d_0 .
+\]
+This is the digit subtraction formula \cite[eq.~(14)]{kay}. Regularity
+ensures there is more than one positive pair in the full word. The formula
+has \(s-1\) zeros from the outer complements. The fixed point must retain
+its \(s\) zeros, so \(d_m=1\). The last positive gap then contributes a zero in place of a one, while
+\(9-d_0=1\) contributes a one in place of the outer complementary zero.
+These two changes cancel in the digit counts. After the \(s\) outer pairs are removed,
+each inner difference \(d\) contributes digits \(d,8-d\), and the center
+contributes \(z\) eights. It follows that \(z=c\), and the multiplicities
+of digits 1 through 8 in the remaining word have the form
+\[
+                         (p,q,r,w,r,q,p,c).
+\]
+
+\newpage
+\section*{The central fours and the seven possible differences}
+The excess of digits at least 5 over digits below 5 in the remaining word
+is \(c-w\). For a central digit below 5, every positive pair contains a
+digit below 5, so the total excess is at most \(-z\). For a central digit
+at least 5, every positive pair contains a digit at least 5, so the excess
+is at least \(z\). Thus \(c=z\le |c-w|\). Since \(c,w>0\), this gives
+\(w\ge2c\).
+
+Write \(j^a\) for \(a\) copies of the digit \(j\). The pairs can now be
+read along two equal-length rows, moving from the outside inward,
+\[
+\begin{array}{ll}
+\text{low row}  & 1^p\,2^q\,3^r\,4^c,\\
+\text{high row} & 8^c\,7^p\,6^q\,5^r .
+\end{array}
+\]
+They leave \(w-c\) fours in the middle. Every displayed pair has
+positive difference, so \(w-c=z=c\). In particular \(w=2c\). The
+multiplicities at the fixed point consequently give
+\begin{equation}\label{diff}
+ p=N_1+N_7,\qquad q=N_2+N_6,\qquad
+ r=N_3+N_5,\qquad c=N_4 .
+\end{equation}
+
+Only the first and last runs can give differences 7 and 1. Hence
+\[
+                   p=\min(p,c)+\min(c,r).
+\]
+All three parameters are positive, which forces \(p>c\) and
+\(p=c+\min(c,r)\). Difference 6 then occurs \(p-c\) times at
+\((1,7)\), because the high row has passed all its eights before the
+low row reaches digit 2.
+
+\paragraph{If \(r\ge c\).}
+The last \(c\) low fours meet high fives. The preceding \(r-c\) high
+fives meet low threes. This gives \(N_2=r-c\), so \(p=2c\) and
+\(q=N_2+N_6=r\). The complete pair list now has the runs
+\[
+ \pair{1}{8}{c},\ \pair{1}{7}{c},\ \pair{2}{7}{c},\
+ \pair{2}{6}{r-c},\ \pair{3}{6}{c},\ \pair{3}{5}{r-c},\ \pair{4}{5}{c}.
+\]
+Its only run of difference 4 has length \(r-c\). Equation~\eqref{diff}
+gives \(r-c=c\), hence \(p=q=r=w=2c\).
+
+\paragraph{If \(r<c\).}
+All \(r\) high fives meet low fours. The remaining \(c-r\) low fours meet
+\(\min(q,c-r)\) high sixes, giving all pairs of difference 2. Now
+\(p=c+r\) and \(q=r+\min(q,c-r)\), so \(q=c\). The runs become
+\[
+ \pair{1}{8}{c},\ \pair{1}{7}{r},\ \pair{2}{7}{c},\
+ \pair{3}{6}{r},\ \pair{4}{6}{c-r},\ \pair{4}{5}{r}.
+\]
+They give \(N_4=0\), contrary to \(c>0\). This completes the necessity
+of the stated counts.
+
+\newpage
+\section*{Realization and enumeration}
+Conversely, choose any \(s,c\ge1\) and take the counts in
+Theorem~\ref{t}. In the first case on the preceding page the seven runs
+all have length \(c\). They contribute \(c\) copies of every positive
+difference from 1 through 7. The \(c\) central fours become eights.
+Restoring the outer pairs gives exactly the proposed histogram after one
+subtraction, and the leading digit is 8. Since \(K\) depends only on a
+histogram, applying it again gives the same integer. Every fixed point
+with this histogram must be this first difference. The parameters are
+recovered as \(s=k_0\) and \(c=k_8-k_0\). In the repetition notation
+of the preceding page, put \(R_c=7^c6^c5^c4^c3^c2^c\). The fixed
+integer, read from its most significant digit, is the concatenation
+\[
+              8^s\, R_c\,1^{c-1}\,0\,8^c\,R_c\,1^c\,0^{s-1}\,1 .
+\]
+
+The gcd of the reduced counts is \(c\). Primitivity therefore requires
+\(s=1\), and properness then requires \(c=1\). The explicit subtraction is
+\[
+ (\mathtt{88776655443322110})_9-(\mathtt{01122334455667788})_9
+                         =(\mathtt{87654320876543211})_9 .
+\]
+The fixed integer also appears in the OEIS list of base-nine fixed points
+\cite{oeis}.
+
+A regular fixed point with parameters \((s,c)\) has width \(2s+15c\).
+Consequently, if \(a_n\) counts regular fixed points of width \(n\),
+\[
+ \sum_{n\ge0}a_n x^n
+      = \sum_{s,c\ge1}x^{2s+15c}
+      = \frac{x^{17}}{(1-x^2)(1-x^{15})}.
+\]
+Equivalently \(a_n\) counts the positive \(c\le(n-2)/15\) of the
+same parity as \(n\).
+
+\section*{Verification}
+The accompanying Lean sources derive the two-parameter classification
+for ordinary natural numbers, parameter injectivity, each histogram's
+unique representative, the count at each width, and the explicit primitive
+proper point. The
+formal run calculation merges the three internal cuts of the low row
+with the three cuts of the high row and checks the adjacent run lengths.
+Tied cuts give a run of length zero. The accompanying Python program
+independently checks every regular histogram through width 24 by integer
+subtraction. It finds four fixed points among 505,912 histograms
+and checks 144 parameter pairs up to \(s,c=12\).
+
+\begin{thebibliography}{9}
+\bibitem{kay} A. Kay and K. Downes-Ward, Fixed points and cycles of the
+Kaprekar transformation: 1. Odd bases, \emph{Journal of Integer Sequences}
+\textbf{25} (2022), Article 22.6.7.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL25/Kay/kay5.pdf}{Journal text}.
+\bibitem{oeis} The OEIS Foundation, \emph{The On-Line Encyclopedia of
+Integer Sequences}, \href{https://oeis.org/A165114}{A165114}.
+\end{thebibliography}
+\end{document}
