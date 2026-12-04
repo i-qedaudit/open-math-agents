@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!55!black,linkcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Shortest boomerang returns for almost every prime base},pdfauthor={i-qedaudit}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\prior}{\href{https://github.com/i-qedaudit/open-math-agents/blob/7b17a505effc71184be3283bdfa9bf108fa42f86/research/BoomerangPrimePowers/BoomerangPrimePowers.pdf}{the prime-power paper}}
+\newcommand{\mow}{\href{https://arxiv.org/pdf/1601.03705\#page=3}{Magee, Oh and Winter, equation (1.2)}}
+\newcommand{\code}[1]{\texttt{#1}}
+\begin{document}
+{\LARGE\bfseries Shortest boomerang returns\\for almost every prime base\par}
+\medskip
+\href{https://github.com/i-qedaudit}{i-qedaudit}\hfill 5 December 2026
+
+Start from \(1\) and add \(1/n\). Each later move may add \(1/n\) or take a reciprocal. Write \(a(n)\) for the fewest moves needed to return to \(1\). Call a word \emph{restricted} if the number of additions in each run immediately before a reciprocal is divisible by \(n\). The final run may have any length. For prime powers, Jon E. Schoenfield conjectured in 2015 that a shortest word can always be chosen restricted. The problem and its early computations are recorded in \href{https://oeis.org/A256174}{OEIS A256174}.
+
+\textbf{Theorem 1.}
+Let \(D_5\) consist of the reduced denominators of finite continued fractions
+\([0;a_1,\dots,a_\ell]\), with \(\ell\ge1\) and \(1\le a_i\le5\). For every prime \(p\in D_5\), all three statements hold.
+\begin{enumerate}
+\item For every \(e\ge1\), there is a restricted word attaining \(a(p^e)\).
+\item The Euclidean algorithm on the \(p-1\) pairs \((p,q)\), \(1\le q<p\), gives explicit integers \(A_q,B_q\) for which
+\[
+                 a(p^e)=\min_{1\le q<p}\{A_qp^{e-1}+B_q\}.
+\]
+\item A single \(q_*\) strictly minimizes this expression at every \(e\ge2\). It is the unique minimizer of \(A_q\).
+\end{enumerate}
+Among primes \(p\le X\), the number for which these conclusions fail is \(O(X^{1-\varepsilon})\) for some \(\varepsilon>0\). Thus the proportion of primes satisfying all three conclusions tends to \(1\). The estimate on \(D_5\) used in this last assertion is due to \mow.
+
+\textbf{Theorem 2.} Use \(F_0=0,F_1=1\). If \(p=F_{s+2}\) is prime, then at every \(k\ge0\)
+\[
+                     \boxed{\,a(p^{k+1})=(s p+F_s)p^k+s.\,}
+\]
+One shortest word has exactly \(s\) reciprocals, including at \(k=0\). For example, at \(p=89=F_{11}\) the formula is \(835\cdot 89^k+9\). It gives \(a(89)=844\) and \(a(89^2)=74\,324\).
+
+The argument for Theorem 1 enlarges the allowable growth of a Euclidean prefix by using a sharper bound on the size of a returning word. Theorem 2 follows from a Fibonacci bound that also records the number of runs. Its proof is independent of the estimate on \(D_5\).
+
+\newpage
+\section*{1. A sharper growth bound for a short return}
+Represent a fraction by a pair \((x,y)\) and keep its coordinates without cancellation. In a shortest word, adjacent reciprocals cancel and a final reciprocal at \(1\) can be removed. If \(r_1,\dots,r_h\) are the resulting positive addition runs in chronological order, inserting the reciprocal that fixes the initial value gives the successive maps
+\[
+            (x,y)\longmapsto\bigl((r_i/n)x+y,\,x\bigr),
+             \qquad (x_0,y_0)=(1,1).
+\]
+At a return the final pair is \((\lambda,\lambda)\). There are \(m=\sum_i r_i\) additions and \(h-1\) reciprocals, with \(h\ge2\), so the length \(L=m+h-1\) strictly exceeds \(m\).
+
+We use two results of \prior. First, if \(n=p^e\), then \(\lambda=p^j\) for some integer \(j\ge1\). Indeed, the numerator matrix of the product has determinant of absolute value \(n^{2h}\) and equal row sums \(K=n^h\lambda\). Its determinant is divisible by \(K\), and the increasing coordinate sum gives \(\lambda>1\). Second, if \(\lambda=p\), then all the runs before the last one have \(r_i/n\) integral. A nonintegral prefix coefficient creates a denominator divisible by \(p\) and a first numerator prime to \(p\). Any intervening integral block preserves that unit in the first coordinate because the top-left matrix entry is positive and strictly less than \(p\). The final first coordinate of the prefix is \(p\), which rules out such a coefficient. Full details appear in Lemmas 2 and 4 of \prior.
+
+Write \(\theta=1-1/(2n)\). A single addition sends \((a,b)\) to \((A,b)=(a+b/n,b)\). For the norms \(R=\|(a,b)\|_2\) and \(R'=\|(A,b)\|_2\),
+\[
+  (R'R)^2-b^2(A+a)^2=(Aa-b^2)^2,\qquad
+  (R'-R)(R'+R)=b(A+a)/n .
+\]
+Thus \(R'-R\le R'/(2n)\). Reciprocation preserves the norm. It follows that \(\theta^m\lambda\le1\).
+
+\textbf{Lemma 3.} For \(n\ge100\) and an integer \(C\ge0\),
+\[
+                         m<nC\quad\Longrightarrow\quad\lambda<(7/4)^C .
+\]
+\emph{Proof.} Put \(b=\lceil n/4\rceil\). Then \(4b\le n+3\) and \(b/(2n)\le13/100\). Bernoulli's inequality gives \(\theta^b\ge1-b/(2n)\ge87/100\). Since \(4b\ge n\) and \(0<\theta<1\),
+\[
+                  \theta^n\ge(\theta^b)^4\ge(87/100)^4>4/7 .
+\]
+Consequently \(\theta^m>\theta^{nC}\ge(4/7)^C\). Multiplication by \(\lambda\) proves the claim. \(\square\)
+
+In particular, if \(n=p^e\ge100\) and \((7/4)^C\le p^2\), every normalized returning word with \(L\le nC\) has \(\lambda=p\).
+
+\newpage
+\section*{2. Bounded digits produce a restricted minimum}
+For each \(1\le q<p\), start at \((x,y)=(p,q)\). While \(x>y\), put
+\[
+       u=\left\lfloor (x-1)/y\right\rfloor,\qquad
+       (x,y)\longleftarrow(y,x-uy).
+\]
+The gcd stays \(1\) and \(1\le x-uy\le y\), so the process reaches \((1,1)\). Write \(S_q\) for the sum and \(d_q\) for the number of quotients. Reversing the steps gives positive integral runs, ending at \((p,q)\). With \(t=p^{e-1}\) and \(n=pt\), each run \(u\) contributes \(nu\) additions and one reciprocal. The last \((p-q)t\) additions complete the return. Hence a restricted word attains
+\[
+           P_q(t)=A_q t+B_q,\qquad A_q=pS_q+p-q,\quad B_q=d_q.       \tag{1}
+\]
+The first coordinate increases by at least one at each integral run. Immediately before the last prefix run it equals \(q\), giving \(d_q\le q\). Hence \(P_q(t)\le n(S_q+1)\). If a shortest normalized word has scale \(p\), Section 1 gives an integral prefix. The reverse steps reconstruct it uniquely from its endpoint. Its length is one of (1), so the unrestricted minimum is exactly \(\min_q P_q(t)\).
+
+\textbf{Lemma 4.} If \(p\in D_5\) is prime, some \(1\le q<p\) satisfies \((27/20)^{S_q}\le p\).
+
+\emph{Proof.} Choose a digit expansion for \(q/p\). Processing digits from right to left ordinarily starts at \((1,0)\) and uses \((x,y)\mapsto(ux+y,x)\). Instead start at \((1,1)\) and decrease the terminal digit by \(1\), dropping it if it becomes \(0\). This gives the same endpoint \((p,q)\), because the first state produced by a terminal digit \(a\) from \((1,0)\) is \((a,1)\). The remaining positive digits are at most \(5\), and they are precisely the integral runs just constructed.
+
+For \(0\le y\le x\) and \(1\le u\le5\), one has
+\[
+   (27/20)^u(5x+2y)\le5(ux+y)+2x.
+\]
+Both sides are linear in \(y\). At the two endpoints this amounts to \(5(27/20)^u\le5u+2\) and \(7(27/20)^u\le5u+7\), respectively, each verified for \(u=1,\ldots,5\). Starting from weight \(7\) gives \(7(27/20)^{S_q}\le5p+2q\le7p\). \(\square\)
+
+Suppose \(p\ge100\) and write \(S=S_q\). If \(S<14\), then \((7/4)^{S+1}\le(7/4)^{14}<100^2\). Otherwise \(7/4\le(729/700)^{14}\le(729/700)^S\), so
+\[
+     (7/4)^{S+1}\le\bigl((7/4)(729/700)\bigr)^S=(27/20)^{2S}\le p^2.
+\]
+The word in (1) provides the budget \(L\le n(S+1)\) at every exponent. Lemma 3 therefore forces scale \(p\) for a shortest normalized word, proving the first two assertions of Theorem 1. The checked range \(p<16\,384\) in \prior\ covers all smaller primes.
+
+\newpage
+\section*{3. A fixed minimizer and the count of exceptional primes}
+The slopes \(A_q\) are distinct, because \(A_q\bmod p=p-q\) for \(1\le q<p\). Let \(q_*\) minimize the slope. For \(j\ne q_*\), \(A_j\ge A_{q_*}+1\). If \(t\ge p\), then
+\[
+         A_{q_*}t+d_{q_*}<A_{q_*}t+p\le A_jt\le P_j(t),
+\]
+where \(d_{q_*}\le q_*<p\). This proves the third assertion of Theorem 1. Exponent one is still covered by the minimum in (1).
+
+For a positive integer \(X\) let \(E(X)\) be the set of primes up to \(X\) for which at least one of Theorem 1's three conclusions fails. The proof in Section 2 gives the explicit inclusion
+\[
+                      E(X)\subseteq\{1,\ldots,X\}\setminus D_5.
+\]
+For their set \(D_{\{1,2,3,4,5\}}\), Magee, Oh and Winter give
+\[
+              \#(D_{\{1,2,3,4,5\}}\cap[1,X])=X+O(X^{1-\varepsilon})
+\]
+for some \(\varepsilon>0\). They combine their counting result with the method of Bourgain and Kontorovich and Huang's refinement to the five-digit alphabet. Their set consists of reduced denominators of finite expansions over precisely these digits. The convergent recursion preserves coprimality, so it gives the same \(D_5\) as in Theorem 1. See \mow.
+
+It follows that \(\#E(X)=O(X^{1-\varepsilon})\). Write \(\pi(X)\) for the number of primes through \(X\). Chebyshev's lower bound \(\pi(X)\gg X/\log X\) gives
+\[
+                   0\le\frac{\#E(X)}{\pi(X)}
+                          \ll\frac{\log X}{X^\varepsilon}\longrightarrow0.
+\]
+This proves relative density one among prime bases, simultaneously for all their exponents. The question whether the exceptional set is empty remains open.
+
+\textbf{The boundary of the formal proof.} Lean verifies the continued-fraction denominator in lowest terms, the inclusion above, the count transferred by inclusion, the lower bound on \(\pi(X)\) from Mathlib, and the displayed limit. Only the published estimate on \(D_5\) is supplied as a hypothesis in the density theorem. The pointwise theorem for any prime with a five-digit representation and the Fibonacci-prime theorem have no such hypothesis.
+
+\newpage
+\section*{4. The Fibonacci extremum}
+Let positive integral runs start from \((1,1)\), with endpoint \((x,y)\), sum \(S\), and number \(d\). The first unit of each new quotient sends \((x,y)\) to \((x+y,x)\), incrementing \(d\). Each further unit in that same quotient sends the current pair to \((x+y,y)\) and leaves \(d\) fixed.
+
+\textbf{Lemma 5.} At each stage,
+\[
+       x\le F_{S+2},\qquad y\le F_{S+1},\qquad
+       x+y+S\le F_{S+3}+d.                                         \tag{2}
+\]
+\emph{Proof.} At \(S=d=0\) the claims hold with equality. For either update the new first coordinate is at most \(F_{S+3}\), and the new second coordinate is at most \(F_{S+2}\). To verify the last inequality for a new quotient, add \(x+1\le F_{S+2}+1\) to its old form. The right side becomes \(F_{S+4}+d+1\). To prolong a quotient, add \(y+1\) instead. This needs \(y+1\le F_{S+2}\), which follows from \(y\le F_{S+1}\) and \(F_S\ge1\), as a quotient can only be prolonged when \(S\ge1\). The right side becomes \(F_{S+4}+d\). \(\square\)
+
+\emph{Proof of Theorem 2.} If \(p=F_{s+2}\) is prime then \(s\ge1\). A string of \(s\) unit quotients ends at \((p,q_*)=(F_{s+2},F_{s+1})\). Its slope in (1) is \(A_*=p s+F_s\) and \(d_*=s\). At \(t=1\) it costs \(A_*+s\le p(s+1)\), since \(s\le F_{s+1}\). Also \(2^{s+1}\le F_{s+2}^2\). The latter holds at \(s=1,2\) and follows two indices later from \(F_{s+4}\ge2F_{s+2}\). The base-\(2\) scale criterion in Theorem 5 of \prior\ therefore gives the exact minimum of (1) for this prime at every exponent.
+
+For any competing endpoint \((p,q)\), the first bound in (2) gives \(S_q\ge s\). If \(S_q=s\), the second and third bounds give
+\[
+                     q\le q_*,\qquad q_*-q\ge s-d_q .
+\]
+So \(A_q\ge A_*\) and \(P_q(1)\ge A_*+s\). If \(S_q\ge s+1\), then \(A_q\ge p(s+1)\ge A_*+s\), which gives both inequalities again. For \(t\ge1\), the difference of the two costs equals their difference at \(1\) plus \((t-1)(A_q-A_*)\), hence is nonnegative. The all-ones prefix attains the claimed value. \(\square\)
+
+An attaining word is explicit. At \(n=p^{k+1}\), do \(n\) additions and take a reciprocal, repeating this block \(s\) times. Finish with \(F_s p^k\) additions. This proves the formula for each Fibonacci prime without assuming infinitely many Fibonacci numbers are prime.
+
+\newpage
+\section*{5. Examples and reproducibility}
+The table gives examples of Theorem 2. In each row \(a(p^{k+1})=A p^k+s\) for all \(k\ge0\).
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Fibonacci index & prime \(p\) & \(A\) & \(s\)\\
+\midrule
+11 & 89 & 835 & 9\\
+13 & 233 & 2\,652 & 11\\
+17 & 1\,597 & 24\,565 & 15\\
+23 & 28\,657 & 612\,743 & 21\\
+29 & 514\,229 & 14\,080\,601 & 27\\
+43 & 433\,494\,437 & 17\,938\,852\,058 & 41\\
+47 & 2\,971\,215\,073 & 134\,839\,581\,455 & 45\\
+83 & 99\,194\,853\,094\,755\,497 & 8\,072\,672\,163\,048\,339\,163 & 81\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(P=F_{83}\), Lean checks the primality certificates and proves the formula for every exponent. With \(Q=370\,248\,451\) the factorizations are
+\[
+  P-1=2^3\cdot13\cdot29\cdot211\cdot421\cdot Q,\qquad
+  Q-1=2\cdot3\cdot5^2\cdot11\cdot13\cdot41\cdot421.
+\]
+For each modulus \(M=P,Q\), the residue \(3\) has full order \(M-1\). The calculation checks \(3^{M-1}=1\bmod M\) and \(3^{(M-1)/r}\ne1\bmod M\) for every prime factor \(r\) of \(M-1\). Lucas's criterion gives primality. In particular,
+\[
+               a(P^2)=800\,767\,529\,295\,702\,098\,095\,638\,451\,414\,629\,092 .
+\]
+
+\textbf{Lean verification.} The eight modules in this directory extend the eleven modules accompanying \prior. Keep both directories under \code{research/} in a checkout of this commit. From the pinned \href{https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53}{formal-conjectures checkout}, run \code{bash /path/to/BoomerangPrimeDensity/verify.sh}. The script recompiles all nineteen modules with Lean 4.33.1 and Mathlib at \href{https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474}{\code{0df444a360ea}}, then checks the axiom dependencies of all 47 new theorems. The external density estimate appears as an explicit argument to \code{ZarembaDensity.from\_five\_digit\_estimate}. The Fibonacci formula is \code{ZarembaFibonacci.formula}.
+
+\textbf{Independent computations.} Run \code{python3 BoomerangPrimeDensity.py}. Using exact fractions, it checks all \(97\,655\) continued fractions of lengths \(1\) through \(7\) over the five digits. It verifies (2) on all \(262\,143\) patterns of total weight \(1\) through \(18\). It independently computes the Euclidean prices for all \(1\,229\) primes through \(10\,000\). In this finite range the least-slope candidate also attains the minimum at exponent one. The script checks the table and the two modular certificates.
+
+The original sequence and conjecture are due to Wilson, Hamilton and Schoenfield as recorded in \href{https://oeis.org/A256174}{OEIS A256174}. The separate question about denominators \(b(b+1)\) is the \href{https://lefttosolve.com/p/oeis-a256174}{Left to Solve target for this entry}.
+\end{document}
