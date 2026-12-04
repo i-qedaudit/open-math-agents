@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!55!black,linkcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={The negative endpoint of the 4321, 4231 involution series},pdfauthor={i-qedaudit}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Eh}{\mathcal E_h}
+\newcommand{\Ch}{\mathcal C_h}
+\begin{document}
+{\LARGE\bfseries The negative endpoint of the\\[3pt]
+\(4321,4231\) involution series\par}
+\medskip
+\href{https://github.com/i-qedaudit}{i-qedaudit}\hfill 4 December 2026
+
+Let \(F(x)=\sum_{n\ge0}a_nx^n\), where \(a_n\) counts the permutations of length \(n\) that are their own inverses and avoid both indicated four-term patterns. This is OEIS A399659~[1]. Barnabei, Castronuovo and Silimbani gave a continued fraction for \(F\)~[2, Corollary 8.19]. Soni proved that its continuation has infinitely many real poles accumulating at \(+1/2\)~[3]. We determine the value and the right derivative at the other real endpoint.
+
+\textbf{Theorem.} The germ \(F\) continues analytically along \((-1/2,0]\). Let \(K_\nu\) denote the modified Bessel function of the second kind and put
+\[
+ C=\frac{K_0(2)}{K_1(2)},\qquad L=\frac{2}{2+C},\qquad
+ D=\frac{2}{9}(3L^2+L-1).
+\]
+As \(x\downarrow-1/2\), with \(w=1+2x\),
+\begin{equation}
+                   F(x)=L+D w+O(w^2).                         \tag{1}\label{answer}
+\end{equation}
+In particular, the continuous extension from the right has value \(L\) and right derivative \(2D\). Certified enclosures include
+\[
+\begin{aligned}
+0.710654331876808794386982&<L<0.710654331876808794386983,\\
+0.544774697832279681259266&<2D<0.544774697832279681259267.
+\end{aligned}
+\]
+These are values of the continuation from the origin. The first positive pole lies inside \(|x|=1/2\), so the Taylor series at zero does not reach this endpoint.
+
+The proof writes the continued fraction as a minimum of a positive quadratic form. Its limiting differential equation has a decaying solution given by a Laplace integral. Sampling that solution gives the discrete minimum to fourth order in a mesh parameter. This precision retains the term which becomes the derivative in the original variable.
+
+\section*{1. A positive Jacobi form}
+
+Use
+\[
+ x=-\frac r{1+r^2}=-\frac1{2\cosh(h/2)},\qquad
+ 0<r=e^{-h/2}<1,\qquad q=r^2=e^{-h}.
+\]
+The Jacobi representation of~[2,3] gives \(F(x)=(1-q^2)(H^{-1})_{00}\). The diagonal entries of \(H\) are \(1-q+r\) at zero and \((1-q)^2+r(1+q)q^j\) at \(j\ge1\). The adjacent entries are \(b_j=rq^{j+1}\). Multiplication of coordinate \(j\) by \((-1)^j\) changes these entries to \(-b_j\) and fixes the first coordinate vector.
+
+\newpage
+Set \(d=(1-q)^2\) and \(\alpha=(1-q)(1+r)\). In the new coordinates the form is
+\begin{equation}
+ Q(y)=\alpha y_0^2+d\sum_{j\ge1}y_j^2+
+                    \sum_{j\ge0}b_j(y_{j+1}-y_j)^2.             \tag{2}\label{raw}
+\end{equation}
+Indeed \(1-q+r=\alpha+b_0\), and each later diagonal is \(d+b_{j-1}+b_j\).
+Thus \(H\ge\min(\alpha,d)I>0\) on real \(\ell^2(\mathbb N_0)\). The coefficients define an analytic operator family locally in \(|r|<1\), since the powers of \(r\) and their derivatives converge uniformly in the tail on compact subdisks. Invertibility and local invertibility of \(r\mapsto x\) on \([0,1)\) give the asserted continuation and exclude real poles on this interval.
+
+The minimum of \(Q(y)\) over \(y_0=1\) is \(1/(H^{-1})_{00}\).
+The vector \(H^{-1}e_0/(H^{-1})_{00}\) has trace 1 and is form-orthogonal to every vector with trace zero. This also proves attainment.
+
+For \(t_j=jh\), write \(p(t)=e^{-t}\), \(\delta_h y_j=(y_{j+1}-y_j)/h\) and
+\(\sigma_h=(2\sinh(h/2)/h)^2\). Introduce the symmetric discretization
+\[
+ \Eh(y)=h\sum_{j\ge0} p(t_j+h/2)(\delta_h y_j)^2+
+             \sigma_h h\left(\frac{y_0^2}{2}+\sum_{j\ge1}y_j^2\right),
+ \qquad \Ch=\min_{y\in\ell^2,\,y_0=1}\Eh(y).
+\]
+Multiplying~\eqref{raw} by \(e^h/h\) gives the displayed edge weights and interior masses. At the boundary one uses
+\(e^h\alpha-\sigma_h h^2/2=\sinh h+2\sinh(h/2)\).
+It follows that
+\begin{equation}
+ F(x)=\frac{2\sinh(h)/h}{(\sinh h+2\sinh(h/2))/h+\Ch}.         \tag{3}\label{green}
+\end{equation}
+
+\section*{2. The decaying profile}
+
+For \(z>0\), define the two Laplace integrals
+\[
+ S(z)=\int_0^\infty e^{-v-z/v}\,dv,\qquad
+ T(z)=\int_0^\infty v^{-1}e^{-v-z/v}\,dv .
+\]
+Their derivatives satisfy \(S'=-T\) and \(T'=-S/z\). The latter identity uses \(u=z/v\) in the integral with weight \(v^{-2}\). All differentiations under the integral sign follow by domination on compact subsets of \(z>0\). More explicitly, for integers \(m\ge n\ge0\),
+\[
+ 0<\int_0^\infty v^{-n}e^{-v-z/v}\,dv
+       \le m!(m-n)!\,z^{-m}.
+\]
+This follows from \(e^{z/v}\ge(z/v)^m/m!\). At \(z=1\), \(v=e^a\) and symmetry in \(a\) give \(S(1)=2K_1(2)\) and \(T(1)=2K_0(2)\) by the real integral for \(K_\nu\)~[4].
+
+\newpage
+Put \(U(t)=S(e^t)/S(1)\) and \(V=U'\). Then
+\begin{equation}
+ U(0)=1,\quad V(0)=-C,\quad V'=V+e^tU,\quad (pV)'=U.          \tag{4}\label{ode}
+\end{equation}
+The bounds in §2 imply that \(U,V\) and all their fixed-order derivatives decay faster than \(e^{-mt}\) for each fixed \(m>0\). For higher derivatives this follows inductively from~\eqref{ode}.
+Integrating the derivative of \(pUV\) therefore gives
+\begin{equation}
+       \int_0^\infty(pV^2+U^2)\,dt=C.                          \tag{5}\label{action}
+\end{equation}
+One further moment will be needed. Direct differentiation with~\eqref{ode} gives
+\[
+ \frac{d}{dt}\left[\left(\frac{e^t}{3}+\frac16\right)U^2
+                     -\frac{V^2+UV}{3}\right]=-V^2.
+\]
+Evaluation at zero and at infinity yields
+\begin{equation}
+                 I:=\int_0^\infty V^2\,dt
+                   =\frac12+\frac{C-C^2}{3}.                   \tag{6}\label{moment}
+\end{equation}
+
+\section*{3. Sampling the profile computes the minimum to fourth order}
+
+In this section write \(u_j=U(t_j)\) and use \(\Eh(y,v)\) for the symmetric bilinear form of \(\Eh\). For \(v_0=0\), summation by parts gives
+\[
+ \Eh(u,v)=h\sum_{j\ge1}R_h(t_j)v_j,\qquad
+ R_h(t)=\sigma_hU(t)-\frac{p(t)}{h^2}\big[G_t(h)+G_t(-h)\big],
+\]
+where \(G_t(z)=e^{-z/2}(U(t+z)-U(t))\). The identity first holds for finitely supported \(v\). The coefficient bound below extends it by density to \(\ell^2\).
+
+We have \(G_t(0)=0\) and \(G_t''(0)=U''(t)-U'(t)\). For \(0<h\le1\), \(t\ge h\), the fourth derivative in \(z\) on \([-h,h]\) is bounded by a constant times \(e^{-t}\). Taylor's formula applied at \(h\) and \(-h\) cancels the odd terms. Using \(p(U''-U')=U\) and \(\sigma_h=1+O(h^2)\), we obtain
+\[
+                  |R_h(t_j)|\le A h^2e^{-t_j}\qquad(j\ge1)
+\]
+with \(A\) independent of \(j,h\). The geometric sum \(h\sum_{j\ge1}e^{-2jh}\le1/2\), while \(\Eh(v)\ge h\sum_{j\ge1}v_j^2\) since \(\sigma_h\ge1\). Cauchy--Schwarz gives \(|\Eh(u,v)|\le A h^2\sqrt{\Eh(v)}\), after enlarging \(A\) if necessary. Completing the square in \(\Eh(u+v)\) now gives
+\begin{equation}
+                  \Eh(u)-A^2h^4\le\Ch\le\Eh(u).               \tag{7}\label{res}
+\end{equation}
+The lower estimate holds for every trace-zero perturbation of \(u\), so it controls the shift of the minimizing vector as well as the sampled energy.
+
+\newpage
+\section*{4. The energy coefficient}
+
+Write \(T_h(f)=h(f(0)/2+\sum_{j\ge1}f(jh))\) and
+\(M_h(f)=h\sum_{j\ge0}f((j+1/2)h)\). For the smooth rapidly decaying functions used here,
+\begin{align*}
+ T_h(f)&=\int_0^\infty f(t)\,dt-\tfrac{h^2}{12}f'(0)+O(h^4),\\
+ M_h(f)&=\int_0^\infty f(t)\,dt+\tfrac{h^2}{24}f'(0)+O(h^4).
+\end{align*}
+For the first formula subtract \(\tfrac{h^2}{12}(f'(a+h)-f'(a))\) from the trapezoid on each cell \([a,a+h]\). The corrected rule is exact on cubics. Taylor's theorem bounds its error by a universal constant times \(h^5\sup_{[a,a+h]} |f^{(4)}|\). Summing and telescoping proves the formula. The second follows from \(M_h=2T_{h/2}-T_h\).
+
+At the cell midpoint \(m\),
+\(\delta_h u_j=V(m)+h^2 U'''(m)/24+O(h^4e^{-m})\) uniformly in \(j\). Also \(\sigma_h=1+h^2/12+O(h^4)\). Substitution into the edge and mass sums and use of~\eqref{action} and~\eqref{res} gives
+\[
+ \Ch=C+h^2 C_2+O(h^4),\quad
+ C_2=\frac{(pV^2)'(0)}{24}-\frac{(U^2)'(0)}{12}
+          +\frac1{12}\int_0^\infty (pVU'''+U^2)\,dt .
+\]
+There are two boundary terms because the edges are sampled at midpoints and the masses at nodes. By~\eqref{ode} they have numerators \(C^2-2C\) and \(-2C\), respectively. Differentiating~\eqref{ode} gives \(U'''=(1+e^t)V+2e^tU\), hence
+\[
+ \int_0^\infty(pVU'''+U^2)\,dt=C+I-1,\qquad
+                         C_2=\frac{C^2+14C-3}{72}
+\]
+by~\eqref{moment} and \(\int_0^\infty 2UV\,dt=-1\).
+
+In~\eqref{green}, the numerator is \(2+h^2/3+O(h^4)\), and its explicit boundary term in the denominator is \(2+5h^2/24+O(h^4)\). Division by the denominator, which tends to \(2+C>0\), gives
+\[
+ F(x)=L+\frac{12-2C-C^2}{36(2+C)^2}\,h^2+O(h^4)
+     =L+\frac{3L^2+L-1}{36}\,h^2+O(h^4).
+\]
+Finally \(w=1-\operatorname{sech}(h/2)=h^2/8+O(h^4)\), so \(h^2=8w+O(w^2)\). This proves~\eqref{answer} and the one-sided derivative.
+
+\newpage
+\section*{5. Independent numerical checks}
+
+For a positive edge \(b\) followed by a positive load \(y\), Schur elimination gives the load \(by/(b+y)\) seen from the other end. At site \(J\ge1\) the tail load lies between \(d\) and \(d+b_J\), by dropping its outward edge or grounding the next site. Propagate these bounds backwards by the increasing maps \(y\mapsto d+b_jy/(b_j+y)\). At the root use \(\alpha+b_0y/(b_0+y)\). Taking reciprocals and multiplying by \(1-q^2\) encloses \(F(x)\). At each of \(r=1/2,2/3,3/4\), exact rational determinant ratios reproduce both extreme loads for \(J=1,\ldots,8\).
+
+The Jacobi expansion through degree ten also agrees coefficient by coefficient with a direct enumeration of involutions. A forbidden pattern occurs precisely when two entries between positions \(i<j\) both lie strictly between the values at those positions, with the larger endpoint value on the left.
+
+The table gives rounded values. The accompanying script emits outward-rounded intervals. It uses \(w=(1-r)^2/(1+r^2)\) exactly and a cutoff \(J=8/(1-r)\).
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+\(r\) & \(F(-r/(1+r^2))\) & \((F-L)/w\) \\
+\midrule
+\(3/4\) & 0.721529991260 & 0.2718914846\\
+\(15/16\) & 0.711220599582 & 0.2723747664\\
+\(4095/4096\) & 0.710654339997 & 0.2723873487\\
+\(r\uparrow1\) & 0.710654331877 & 0.2723873489\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We enclose the Bessel constants independently using
+\(K_\nu(2)=\int_0^\infty e^{-2\cosh t}\cosh(\nu t)\,dt\) for \(\nu=0,1\).
+In the complex strip \(|\operatorname{Im}z|\le1\), both integrands have modulus at most one, since \(\cos 1>1/2\) and \(|\cosh z|\le\cosh(\operatorname{Re}z)\). Cauchy's estimate bounds their \(m\)th derivatives on the real line by \(m!\).
+On \([0,6]\) integrate degree-18 interpolants on panels of length \(1/32\) with exact rational weights. The product formula for interpolation error bounds the total error by \(6(1/32)^{19}\). Each remaining tail is at most \(\int_6^\infty e^t e^{-e^t}\,dt=e^{-e^6}<10^{-100}\). Interval arithmetic encloses every evaluation. All computations use the Python standard library.
+
+The Lean proof starts with the infinite continued fraction in §1. It verifies the endpoint expansion and the right derivative in the real variable \(x\). The appendix describes its discrete quadrature argument. The identification of this fraction with the permutation generating function uses the Jacobi representation from [2,3]. Run \texttt{verify.sh} from the pinned \texttt{formal-conjectures} checkout and run \texttt{python3 InvolutionNegativeEndpoint.py} to reproduce the numerical enclosures.
+
+\medskip
+\textbf{References}
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item N. Castronuovo. \href{https://oeis.org/A399659}{OEIS A399659} (2026).
+\item M. Barnabei, N. Castronuovo and M. Silimbani. \emph{Involutions avoiding \(4321\) and another pattern of length four}. \href{https://arxiv.org/html/2609.39952v1}{arXiv:2609.39952v1}.
+\item S. K. Soni. \emph{Infinitely many poles for involutions avoiding \(4321\) and \(4231\)}. \href{https://github.com/sourabhsoni0104/4321/blob/90f216676b232839a63ff72afb653bf83ecc8a5c/output/pdf/involution-poles.pdf}{Research note}, 27 November 2026.
+\item NIST Digital Library of Mathematical Functions. Modified Bessel integral representations, \href{https://dlmf.nist.gov/10.32.E9}{equation 10.32.9}.
+\end{enumerate}
+\newpage
+\section*{Appendix. The quadrature identity checked in Lean}
+
+Write \(P=pUV\), so \(P'=pV^2+U^2\). A second function that accounts for the order-\(h^2\) correction is
+\[
+ Q=\frac{UV}{9}-\frac{pV^2}{24}+\frac{pUV}{12}
+           +\frac{5U^2}{72}-\frac{e^tU^2}{36}+\frac{V^2}{36}.
+\]
+The differential equation~\eqref{ode} gives the identities
+\[
+ Q'=\frac{pVU'''}{12}+\frac{(U^2)''}{8}+\frac{U^2}{12}-\frac{P'''}{24},
+ \qquad P(0)=-C,\qquad Q(0)=-C_2.
+\]
+Both functions and their derivatives tend to zero at infinity.
+
+For a cell with midpoint \(t\), let \(\Delta f=(f(t+h/2)-f(t-h/2))/h\) and
+\(\overline f=(f(t+h/2)+f(t-h/2))/2\). Taylor's formula with bounded remainder gives
+\[
+ \Delta f=f'+h^2 f'''/24+O(h^4e^{-t}),\qquad
+ \overline f=f+h^2 f''/8+O(h^4e^{-t}).
+\]
+The constants can be chosen independently of the cell for each of the functions used here. These functions are built from \(U,V\) by addition, multiplication, multiplication by constants and multiplication by \(e^{kt}\) for integers \(k\). This class is closed under differentiation by~\eqref{ode}, and every member decreases faster than any prescribed exponential. The source files prove these properties by induction.
+
+Using the displayed formulas and \(\sigma_h=1+h^2/12+O(h^4)\), the difference between the cell energy density and a centered difference satisfies
+\[
+ \left|\,p(t)(\Delta U)^2+\sigma_h\overline{U^2}
+                -\Delta P-h^2\Delta Q\,\right|\le A h^4 e^{-t}.
+\]
+Multiplying by \(h\) and summing telescopes the last two terms. The two half masses at each interior node add to its full mass, while the origin contributes a single half mass. Uniform summability of \(h\sum e^{-(j+1/2)h}\) gives
+\(\Eh(u)=-P(0)-h^2Q(0)+O(h^4)\).
+
+For~\eqref{res}, the formal proof uses \(W=e^{-t/2}U\), which satisfies
+\(W''=(e^t+1/4)W\). Its fourth derivative is bounded on \([0,\infty)\) by the Laplace estimates. A centered Taylor bound therefore bounds the interior coefficient \(h R_h\) by a constant times \(h^3e^{-t/2}\). Summing its square and applying the variational estimate proves \(|\Ch-\Eh(u)|=O(h^4)\).
+
+Finally, \(h=2\operatorname{arcosh}((-2x)^{-1})\) recovers the original real coordinate for \(-1/2<x<0\). The theorem \texttt{EndpointTheorem.right\_derivative} concerns the continuous extension of the fraction in this coordinate. Its proof uses the uniform quadratic remainder and the one-sided difference quotient at \(-1/2\).
+\end{document}
