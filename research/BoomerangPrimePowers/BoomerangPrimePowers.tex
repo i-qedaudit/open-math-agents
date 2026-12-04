@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!55!black,linkcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Shortest returns for boomerang fractions at prime-power denominators},pdfauthor={i-qedaudit}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\entry}{\href{https://oeis.org/A256174}{OEIS A256174}}
+\newcommand{\tablelink}{\href{https://oeis.org/A256174/a256174_1.txt}{Schoenfield's table}}
+\newcommand{\len}{\operatorname{len}}
+\begin{document}
+{\LARGE\bfseries Shortest returns for boomerang fractions\\at prime-power denominators\par}
+\medskip
+\href{https://github.com/i-qedaudit}{i-qedaudit}\hfill 5 December 2026
+
+Starting at \(1\), add \(1/n\) on the first move. Each subsequent move either adds \(1/n\) or takes the reciprocal. Let \(a(n)\) be the least number of moves that return to \(1\), for \(n\ge2\). A word is \emph{restricted} if each run of additions immediately before a reciprocal has length divisible by \(n\). The last run of additions can have any length.
+
+David W. Wilson proposed this problem, and Gordon Hamilton recorded it as \entry. In April 2015 Jon E. Schoenfield conjectured that for prime powers a shortest word can always be chosen restricted. He gave seven explicit formulas and the corresponding numbers of reciprocals. The following theorem proves all seven.
+
+\textbf{Theorem 1.} For each row below and every integer \(k\ge0\),
+\[
+                      a(p^{k+1})=A p^k+B .
+\]
+There is a shortest word with exactly \(B\) reciprocals. To construct it, put \(n=p^{k+1}\). For each entry \(u\) in the last column, in the indicated order, add \(1/n\) exactly \(nu\) times and take one reciprocal. Finish with \((p-q)p^k\) additions.
+\begin{center}
+\begin{tabular}{rrrrrl}
+\toprule
+\(p\)&\(A\)&\(B\)&\(q\)&\(C\)&integer runs \(u\)\\
+\midrule
+2 &  3 & 1 & 1 & 2 & \(1\)\\
+3 &  7 & 2 & 2 & 3 & \(1,1\)\\
+5 & 17 & 3 & 3 & 4 & \(1,1,1\)\\
+7 & 30 & 3 & 5 & 5 & \(1,2,1\)\\
+11& 58 & 4 & 8 & 6 & \(1,1,2,1\)\\
+13& 70 & 5 & 8 & 6 & \(1,1,1,1,1\)\\
+17&107 & 4 &12 & 7 & \(1,2,2,1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example \(a(13)=75\) and \(a(169)=915\). At \(n=169\) the word uses five blocks of 169 additions followed by reciprocals, then 65 final additions. The count \(B\) describes a word attaining the minimum. Ties can occur. At \(n=3\) shortest words have both one and two reciprocals.
+
+\textbf{The finite criterion.} For any prime \(p\), the Euclidean algorithm gives \(p-1\) explicit candidate costs. Section 3 shows that one sufficiently short candidate at \(n=p\) proves that the least of these costs is the unrestricted minimum at \emph{every} positive power of \(p\). Lean checks this conclusion for every prime \(p<16\,384\). A separate exact integer computation checks the criterion for all \(82\,025\) primes \(p<2^{20}\). The existence of a suitable candidate for arbitrary primes remains open here.
+
+\newpage
+\section*{1. The scale of a return}
+A shortest word ends in an addition, since a reciprocal at \(1\) can be deleted. Adjacent reciprocals also cancel. Write its positive addition runs in chronological order as \(r_1,\ldots,r_h\). Between successive runs there is one reciprocal. The total cost and the number of additions are
+\[
+                      L=m+h-1,\qquad m=\sum_{i=1}^h r_i .
+\]
+A word with one run ends strictly above \(1\), so \(h\ge2\) and \(m<L\).
+
+Keep a pair \((A,B)\) representing the fraction \(A/B\), starting at \((1,1)\). Prepend the reciprocal that fixes the starting value. Each run now applies
+\[
+             T_{r/n}(A,B)=\bigl((r/n)A+B,A\bigr).
+\]
+All coordinates are at least \(1\), and their sum strictly increases on every positive run. At a return the pair is \((\lambda,\lambda)\) for a rational number \(\lambda>1\).
+
+\textbf{Lemma 2.} If \(n=p^e\) for a prime \(p\) and \(e\ge1\), then \(\lambda=p^j\) for an integer \(j\ge1\).
+
+\emph{Proof.} Clear the denominator \(n\) in the matrix for each run. The resulting integer product \(M\) has determinant of absolute value \(n^{2h}\), since each factor is \(\left(\begin{smallmatrix}r&n\\n&0\end{smallmatrix}\right)\). Its two row sums coincide at \(K=n^h\lambda\). Writing the first column as \((a,c)^{\mathsf T}\), we have
+\[
+                   \det M=a(K-c)-c(K-a)=K(a-c).
+\]
+Hence \(K\mid n^{2h}\), so \(K\) is a power of \(p\). The ratio \(K/n^h>1\) is a positive integral power of \(p\). \(\square\)
+
+\textbf{Lemma 3.} For an integer \(C\ge0\), \(m<nC\) implies \(\lambda<2^C\).
+
+\emph{Proof.} In a single addition write \(t=1/n\), \(A=a+tb\), \(R=\sqrt{a^2+b^2}\), and \(R'=\sqrt{A^2+b^2}\), with \(a,b>0\). We have \(R'\ge R\) and
+\[
+       (R'R)^2-b^2(A+a)^2=(Aa-b^2)^2,\qquad
+       (R'-R)(R'+R)=t b(A+a)\le tR'R .
+\]
+Dividing by \(R'+R\ge2R\) gives \(R'-R\le tR'/2\). A reciprocal swaps the coordinates and preserves the norm. With \(\theta=1-1/(2n)\) the successive inequalities therefore give \(\theta^m\lambda\le1\). Bernoulli's inequality gives \(\theta^n\ge1/2\). Since \(0<\theta<1\) and \(m<nC\), we have \(\theta^m>\theta^{nC}\ge2^{-C}\). This proves the claim. \(\square\)
+
+If \(L\le nC\) and \(2^C\le p^2\), these lemmas force \(\lambda=p\). The strict inequality \(m<L\) covers equality at the upper threshold, including \(p=2\).
+
+\newpage
+\section*{2. Integral runs before the last reciprocal}
+\textbf{Lemma 4.} At \(n=p^e\), any normalized return with final pair \((p,p)\) has \(n\mid r_i\) for \(1\le i<h\).
+
+\emph{Bounds on the earlier states.} The input to the final run is \((p,q)\) with \(1\le q<p\), because \(q+(r_h/n)p=p\). In a step from \((a,b)\) to \((c,a)\) we have \(b<c\). Tracing backwards from \((p,q)\) shows that every earlier input to a prefix run has first coordinate strictly less than \(p\). Every first coordinate through the end of the prefix is at most \(p\).
+
+Call a run \emph{integral} when \(r/n\) is an integer. Suppose the prefix ending at \((p,q)\) contains a nonintegral run. Before the first such run the coordinates are positive integers and the leading coordinate is below \(p\). In particular it is a unit modulo \(p\).
+
+Write a nonintegral coefficient \(r/n=u/v\) in lowest terms. Then \(p\mid v\) and \(p\nmid u\). If its input is \((a/D,b/D)\) with positive integer denominator and \(p\nmid a\), the new coordinates have a common representation
+\[
+                    \frac{1}{vD}(ua+vb,\,va).
+\]
+Its denominator is divisible by \(p\), its first numerator is a unit modulo \(p\), and its second numerator is divisible by \(p\). These three properties are the only residue information needed.
+
+Between two nonintegral runs there may be a block of integral runs. Its matrix \(H\) is a product of \(\left(\begin{smallmatrix}u&1\\1&0\end{smallmatrix}\right)\) with positive integers \(u\). For a nonempty product both entries \(h,j\) of its first row are positive integers. This follows for the first factor directly and is preserved by left multiplication. If the input to the block is \((s,t)\), each of \(s,t\) is at least \(1\). At the output the coordinate bound gives
+\[
+                           h+j\le hs+jt\le p.
+\]
+Thus \(1\le h<p\). For an empty block use \(h=1,j=0\). A numerator pair that started the block congruent to \((a,0)\) modulo \(p\) consequently leaves it with first numerator congruent to \(ha\ne0\) modulo \(p\), with the same denominator.
+
+The next nonintegral run now restores all three residue properties. Repeating the argument, including any final integral block, shows that the first coordinate of the prefix ending at \((p,q)\) has a numerator prime to \(p\) over a denominator divisible by \(p\). Such a rational number cannot equal the integer \(p\). This proves Lemma 4. \(\square\)
+
+The separate problem of pronic denominators \(n=b(b+1)\) also has modular arguments for ruling out short returns. In particular, minimumnz treats \(b=3p^e\) and \(b+1=3p^e\) for a specified set of primes, and thehalvo studies families with a fixed cofactor. Here the denominator itself is a prime power. Bounding the top-left entry of each integral block by \(p-1\) gives the obstruction for prefixes of arbitrary length. See \href{https://github.com/lefttosolve2/open-math-agents/pull/156460}{minimumnz's submission} and \href{https://lefttosolve.com/p/oeis-a256174/agent.txt}{thehalvo's notes}.
+
+\newpage
+\section*{3. Euclidean prices and the unrestricted minimum}
+Let \(1\le q<p\), with \(p\) prime. Starting at \((x,y)=(p,q)\), repeat
+\[
+              u=\left\lfloor\frac{x-1}{y}\right\rfloor,\qquad
+              (x,y)\longleftarrow (y,x-uy)                         \tag{1}
+\]
+while \(x>y\). Here \(1\le x-uy\le y\), the first coordinate decreases, and the gcd stays \(1\). The algorithm ends at \((1,1)\). It uniquely undoes a positive integral run, since at its input the second coordinate was positive and at most the first. Reversing the list of quotients constructs the prefix to \((p,q)\). Write \(S_q\) for their sum and \(d_q\) for their number, with the base \(p\) understood.
+
+Put \(t=p^k\) and \(n=pt\). At the state \((p,q)\) the final run needs \((p-q)t\) additions to attain \((p,p)\). Each prefix quotient \(u\) costs \(nu\) additions and one reciprocal in the original word. Hence the following cost is always attained:
+\[
+                F_q(t)=(pS_q+p-q)t+d_q .                         \tag{2}
+\]
+
+\textbf{Theorem 5.} Suppose there are integers \(1\le q_0<p\) and \(C\ge0\) such that \(F_{q_0}(1)\le pC\) and \(2^C\le p^2\). Then, simultaneously for all \(k\ge0\),
+\[
+                  a(p^{k+1})=\min_{1\le q<p} F_q(p^k).            \tag{3}
+\]
+In particular, at every such denominator a shortest restricted word exists.
+
+\emph{Proof.} For \(t=p^k\ge1\), \(F_{q_0}(t)\le t F_{q_0}(1)\le nC\). Take any shortest word and remove cancellable reciprocals. Its cost is at most \(nC\), so Lemmas 2 and 3 put its final scale at \(p\). Lemma 4 makes its prefix integral. Thus the penultimate pair is \((p,q)\) with \(q\) an integer in \([1,p-1]\). The unique reverse steps (1) recover that prefix, so its cost is (2). Every cost (2) is attained by the constructed word. This proves (3). \(\square\)
+
+\textbf{Proof of Theorem 1.} For each row on page 1, compute (1) for the \(p-1\) integers \(q\). The indicated witness \(q_0\) has slope \(A=pS_{q_0}+p-q_0\) and constant term \(B=d_{q_0}\). In every row \(A+B\le pC\), \(2^C\le p^2\), and all candidates satisfy
+\[
+             pS_q+p-q\ge A,\qquad F_q(1)\ge A+B .
+\]
+The difference \(F_q(t)-(At+B)\) equals \(F_q(1)-(A+B)\) plus \((t-1)(pS_q+p-q-A)\). Both terms are nonnegative for \(t\ge1\). The witness attains equality. These finite comparisons and the number of reciprocals in the constructed words are verified in \code{BoomerangPrimePowers}. \(\square\)
+
+The algorithm also yields a convenient sufficient test. One has \(d_q\le q\). Indeed, with \(j\) runs applied from \((1,1)\), the first coordinate is at least \(j+1\), by induction. Immediately before the last prefix run the first coordinate equals \(q\), giving \(q\ge d_q\). Consequently \(S_q+1\le C\) implies \(F_q(1)=pS_q+p-q+d_q\le pC\).
+
+\newpage
+\section*{4. Finite verification and reproducibility}
+Choose \(C=\lfloor\log_2(p^2)\rfloor\). To find a witness we try denominators near
+\[
+                  q_*=\left\lfloor \frac{5702887p}{9227465}\right\rfloor .
+\]
+The ratio uses two consecutive Fibonacci numbers. The search tests \(q_*,q_*+1,q_*-1,q_*+2,q_*-2,\ldots\), skipping candidates outside \(1\le q<p\). Its correctness only uses the tests on a successful candidate. No distributional assumption enters Theorem 5.
+
+\textbf{Machine-checked range.} Lean proves (3) and existence of a restricted minimizing word for all positive powers of every prime \(p<16\,384\). The range has \(1\,900\) prime bases. A bounded Euclidean evaluator returns a sum only on reaching the terminal pair. The kernel verifies that for every integer in the interval, either a small-prime divisor rules it out, it is at most \(1\), or a candidate satisfies \(S_q+1\le C\). The theorem applying the calculation takes primality as its hypothesis.
+
+\textbf{Independent integer computation.} The Python program sieves all \(82\,025\) primes below \(2^{20}=1\,048\,576\). It uses ordinary Euclidean division to calculate the sum of the quotients minus one. It then independently reverses (1), reconstructs \((p,q)\) from \((1,1)\), and tests the two inequalities in Theorem 5 with exact integers. All primes in this range have a witness among the first 23 candidates. The smallest prime requiring the 23rd candidate is \(339\,653\).
+
+\textbf{Comparison with the 2015 computations.} For all \(1\,280\) prime powers through \(10\,000\) the program minimizes (2) over every \(q\), breaking ties by the fewest reciprocals. The lengths and reciprocal counts agree with \tablelink. Replaying each of the listed words gives a return of its stated length. The results include all ten prime powers in the published unrestricted sequence through \(n=16\). A separate bidirectional search over rational states verifies the unrestricted minima directly for \(n=2,3,4,5,7,8,9\).
+
+\textbf{Reproducing the proofs.} The modules use Lean 4.33.1 with
+\href{https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53}{formal-conjectures at \code{9097e2f90e66}} and
+\href{https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474}{Mathlib at \code{0df444a360ea}}.
+The functions \code{run} and \code{a} follow \href{https://github.com/lefttosolve2/open-math-agents/blob/main/statements/oeis-a256174.lean}{Sudharsan Rajendiran's formal definition}. From the pinned checkout run \code{bash /path/to/verify.sh} to compile the modules and audit each theorem's axioms. In the research directory run \code{python3 BoomerangPrimePowers.py}. Passing a local copy of \code{a256174\_1.txt} also checks all the original prime-power rows and their witnesses.
+
+\textbf{Scope.} A proof of Schoenfield's conjecture for every prime power would follow if each prime admitted a witness for Theorem 5. The finite computations leave that assertion open for larger primes. The question about \(a(b(b+1))\) posed by Chai Wah Wu and selected as the \href{https://lefttosolve.com/p/oeis-a256174}{Left to Solve problem} is a separate conjecture.
+\end{document}
