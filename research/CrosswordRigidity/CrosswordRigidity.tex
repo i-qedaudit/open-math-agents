@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Thirty-two optimal crossword grids},pdfauthor={i-qedaudit}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\board}[2]{\begin{tikzpicture}[x=.285cm,y=-.285cm,baseline=(current bounding box.center)]
+  \foreach \x/\y in {#1}{\fill[black!86] (\x,\y) rectangle ++(1,1);}
+  \ifx\relax#2\relax\else
+    \foreach \x/\y in {#2}{\fill[teal!65!black] (\x,\y) rectangle ++(1,1);}
+  \fi
+  \foreach \t in {0,...,14}{\draw[black!44,line width=.24pt] (\t,0)--(\t,14) (0,\t)--(14,\t);}
+  \draw[line width=.7pt] (0,0) rectangle (14,14);
+\end{tikzpicture}}
+\begin{document}
+{\LARGE\bfseries Thirty-two optimal crossword grids\par}
+\smallskip
+\href{https://github.com/i-qedaudit}{i-qedaudit}\hfill 5 December 2026
+
+An American-style grid assigns one clue to each maximal white run across or down. Every run has length at least three, the colors have half-turn symmetry, and white cells connect through shared sides. Ferland and Pratt asked when the maximum-clue square grid is unique up to symmetry after removing cheater squares. A cheater pair can change color together while preserving all three rules and the clue count. [\href{https://combinatorialpress.com/article/jcmcc/Volume\%20108/maximal-crossword-grids.pdf\#page=11}{Ferland and Pratt, \emph{Maximal Crossword Grids} (2019), pp.\ 53--55, 63}.]
+
+\textbf{Theorem.} Let \(H,W\ge10\) be independently congruent to \(2\) modulo \(4\). Exactly \(\mathbf{32}\) different labeled \(H\times W\) grids attain the maximum of \((HW-H-W)/2\) clues. Every such grid reduces to one of two mirror images by turning black half-turn pairs white, with the grid remaining optimal at each step. For a square this proves the \(n\equiv2\bmod4\) part of Conjecture~7.2. The authors' grid \(G(n)\) uses this repeating pane and its three-cell frame, in one of the two orientations.
+
+\begin{center}
+\begin{minipage}{.48\linewidth}\centering
+\board{4/0,8/0,4/1,8/1,4/2,8/2,5/3,9/3,3/4,7/4,11/4,12/4,13/4,0/5,1/5,2/5,6/5,10/5,4/6,8/6,5/7,9/7,3/8,7/8,11/8,12/8,13/8,0/9,1/9,2/9,6/9,10/9,4/10,8/10,5/11,9/11,5/12,9/12,5/13,9/13}{}\\[4pt]{\small \(14\times14\), 40 black squares.}
+\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}\centering
+\board{4/0,8/0,4/1,8/1,4/2,8/2,5/3,9/3,3/4,7/4,11/4,12/4,13/4,0/5,1/5,2/5,6/5,10/5,4/6,8/6,5/7,9/7,3/8,7/8,11/8,12/8,13/8,0/9,1/9,2/9,6/9,10/9,4/10,8/10,5/11,9/11,5/12,9/12,5/13,9/13}{0/0,12/0,13/0,0/1,13/12,0/13,1/13,13/13}\\[4pt]{\small The eight additions in teal preserve all 84 clues.}
+\end{minipage}
+\end{center}
+
+\textbf{How to draw all 32.} Write \(H=4r+6,\ W=4s+6\). Index cells from zero. For \(0\le i<4r+6\), put \(c_r(i)=\min(\max(i-2,0),4r+1)\), and take the permutation
+\((\pi(0),\pi(1),\pi(2),\pi(3))=(2,3,1,0)\).
+Start with black cells exactly where \(c_s(j)\bmod4=\pi(c_r(i)\bmod4)\).
+Choose one entry from each row of the table. Make the chosen cells and their half-turn partners black, then optionally reflect the entire board left to right. Let \(L=W-1\).
+
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Upper corner & First choice & Second & Third & Fourth\\ \midrule
+Left & \(\varnothing\) & \((0,0)\) & \((0,0),(1,0)\) & \((0,3)\)\\
+Right & \(\varnothing\) & \((0,L)\) & \((0,L),(0,L-1)\) & \((3,L)\)\\
+\bottomrule
+\end{tabular}\end{center}
+
+The least black count is \(M=(HW-36)/4\). At the five possible counts \(M,M+2,M+4,M+6,M+8\), the numbers of boards are \(2,8,12,8,2\). This determines the black-square spectrum in this family for Ferland's Question~5. [\href{https://doi.org/10.2478/rmm-2020-0001}{K.~K. Ferland, \emph{Counting Clues in Crosswords} (2020)}.]
+
+\newpage
+{\Large\bfseries Why every optimum is on the list\par}
+
+\textbf{The three spare cells in a line.} A row of length \(4s+6\) fits at most \(s+1\) words, since \(q\) words require at least \(4q-1\) cells. The construction attains the row and column bounds simultaneously, as shown on page~3. Thus every optimum saturates every line. Its \(i\)-th white run is the integer interval
+\[
+ [\,4i+a_i,\ 4i+3+b_i\,),\qquad
+ 0\le a_0\le b_0\le a_1\le b_1\le\cdots\le a_s\le b_s\le3 .
+\]
+The offsets record the cumulative excess over three cells per word and one black separator per gap.
+
+For length ten keep the whole line. For all larger lengths keep its first seven and last seven positions. The resulting fourteen-cell line still has the required profile. Its first and last runs retain both offsets. Its middle run uses \(a_1\) for its start and \(b_{s-1}\) for its end. Applying this operation in both dimensions gives a projected grid of side lengths ten or fourteen and preserves the half-turn.
+
+\textbf{Four restrictions from connectivity.} In the upper left consider the anchor \((2,2)\). If it is white, a path from it to its rotated partner must leave both the \(3\times3\) corner and the set \(i,j<5,\ i+j\le6\). A first step out of the small corner hits \((i,3)\) or \((3,i)\) for \(0\le i<3\). The larger set has exit cells \((i,5),(5,i)\) for \(0\le i<3\), and \((3,4),(4,3)\). At least one exit in each list is white. Horizontal reflection gives two further restrictions at the upper right. They involve only the retained ends, so they apply to the projection even when deleting central cells could disrupt a path.
+
+\textbf{Finite exclusion.} Represent cells in the upper half by Boolean variables and recover the rest by rotation. For each line impose clauses entailed by the displayed run profile. Add the four corner restrictions and one clause excluding each of the 32 proposed boards. The four resulting formulas are inconsistent. The following certificate sizes include the final contradiction.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Projected size & \(10\times10\) & \(10\times14\) & \(14\times10\) & \(14\times14\)\\ \midrule
+Input clauses & 246 & 343 & 343 & 484\\
+Derived clauses & 82 & 110 & 93 & 121\\ \bottomrule
+\end{tabular}\end{center}
+The Lean proof checks the construction of each formula. To verify each new clause, it assumes all its literals false and follows the supplied list of forced literals to a contradiction. The last clause is empty. Soundness of this procedure and all four certificate evaluations are proved in Lean.
+
+\textbf{Recovering the discarded cells.} At positions \(3+4t,\ldots,6+4t\) each line contains a black cell. Every black offset in one such band is at most every black offset in a later band. Indeed the intervening run starts advance by at least four and each run contains its first three cells. For each proposed pattern, the first and last bands have a common black offset \(d\). Every intervening band must therefore have exactly the one black cell at offset \(d\). First fill each retained row, then fill every column. The projection now determines the entire grid.
+
+\newpage
+{\Large\bfseries Why the listed grids qualify\par}
+
+\textbf{Runs and symmetry.} Keep the first and last four positions of each axis as separate types, and give the remaining positions four types according to their residues. Substituting the construction on page~1 gives just twenty possible masks for a row or column across these twelve types. Every mask has a valid run profile. Explicitly the two end runs have offsets \((a,b)\) and \((e,f)\), and all intermediate runs have \((d,d)\), with \(0\le a\le b\le d\le e\le f\le3\). Checking lengths ten, fourteen and eighteen suffices. Farther than seven cells from both ends, the mask and the run description both repeat every four cells. Each line thus has its maximal number of words. The base permutation respects the half-turn and the added corner cells occur in rotated pairs.
+
+\textbf{White paths.} Cover a ten-cell line by one window. For a longer line use the first eight and the last eight cells, with interior windows of six starting at \(6,10,14,\ldots\) strictly before the last window. Consecutive windows overlap in two positions. Products of row and column windows have sixteen shapes when their end types are distinguished. In local coordinates \((1,1)\) is white in every shape and every design. Each other white cell has a certified adjacent white cell of smaller integer rank. Iteration reaches \((1,1)\). The root of a window also belongs to the preceding window along each available axis. Joining paths through these roots connects the whole grid. The ranks and directions are included in \texttt{RigidityPatch.lean}.
+
+The patterns are distinct already on a \(10\times10\) selection of cells, using the first six and the last four positions in each direction. Those positions have the same coordinate types at every allowed size. This proves the labeled count.
+
+\textbf{Black-square counts and normalization.} Along an axis of length \(10+4t\), six initial and four final positions supply the ten boundary sample types, and each intervening block contributes one of each interior type. In the unaltered board the \(10\times10\) samples have 16 black cells, an interior four-type block against the sample has 10, and two such blocks have four. For dimensions \(10+4u,10+4v\), the total is
+\[
+           16+10u+10v+4uv=\frac{HW-36}{4}.
+\]
+Each corner choice adds \(0,1,2,1\) black pairs, respectively. The count by excess pairs \(\ell\) is the coefficient of \(x^\ell\) in \(2(1+2x+x^2)^2\). An option with two pairs can lose its second pair, then its first. Either one-pair option can lose its pair immediately. Every intermediate grid belongs to the list. The two minimum boards are reflections of each other. \hfill\(\square\)
+
+\textbf{Reproduction.} From the pinned \texttt{formal-conjectures} checkout \texttt{9097e2f90e66} with Lean 4.33.1 and its mathlib cache, run the supplied \texttt{verify.sh}. It rebuilds 45 modules and audits 258 theorem declarations. The numerical checker \texttt{CrosswordRigidity.py} separately enumerates all optimum boards at eight sizes through \(22\times22\) and tests 1,152 constructed grids. At \(34\times34\) the board has 544 clues and between 280 and 288 black cells. [\href{https://github.com/i-qedaudit/open-math-agents/tree/research/crossword-grid-rigidity/research/CrosswordRigidity}{Proof sources and both checkers}.]
+
+\end{document}
