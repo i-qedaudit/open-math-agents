@@ -1,0 +1,252 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue!52!black,linkcolor=black,citecolor=blue!52!black,
+  pdftitle={Every sufficiently large Kaprekar period occurs in each odd base},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rep}[2]{\langle #2\rangle_{#1}}
+\newcommand{\ind}[1]{\mathbf{1}_{#1}}
+\newcommand{\ZZ}{\mathbb Z}
+\title{Every sufficiently large Kaprekar period\\occurs in each odd base}
+\author{\texttt{i-qedaudit}}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix an odd base \(b\ge3\) and write \(b-1=2^v t\) with \(t\) odd.
+For every \(k>v\) we construct a cycle of least period \(k\) and
+width \(t(2^k+1)+2\). Every member has exactly one zero digit and
+at least two copies of the largest digit. This proves the odd-base
+unbounded-period conjecture of Joseph Myers. The construction reduces
+sorted subtraction to a signed difference of positions in a digit word.
+It also gives a way to transport cycles between bases.
+\end{abstract}
+
+\section{The theorem and the digit-count map}
+The ordinary Kaprekar map \(K_b\) arranges the base-\(b\) digits of an integer
+in decreasing and increasing order and subtracts the second number from
+the first. The width at the next step is the length of the ordinary digit
+expansion of the result. Myers conjectured that there are arbitrarily long
+cycles in every fixed odd base. Kay and Downes-Ward state the conjecture
+in precisely this form \cite[p.~26]{kay}. Their singular cycles give
+arbitrary lengths in bases three and five, and their fundamental cycles
+give a group-theoretic construction in bases \(3\bmod4\)
+\cite[pp.~16, 23--25]{kay}.
+
+\begin{theorem}\label{main}
+Let \(b\ge3\) be odd. Write \(b-1=t2^v\) with \(t\) odd. For every
+integer \(k\ge v+1\), the map \(K_b\) has a primitive proper regular
+cycle of least period exactly \(k\). Its width is
+\[
+                         n=t(2^k+1)+2 .
+\]
+The same words form a cycle when the width is retained at every step.
+\end{theorem}
+
+We use digit counts indexed by the digit \(j\). Following
+\cite[Definitions~3, 4 and 9]{kay}, regular means that every digit
+occurs and the largest digit occurs more often than zero. A regular
+histogram is primitive when its zero count is one. It is proper when
+the counts of the interior digits and the count of the largest digit
+minus one have greatest common divisor one.
+
+Write \(B=b-1\). Remove \(s\ge1\) pairs of digits \(0,B\), exhausting
+the zeros, and sort the remaining digits into a word
+\(L_0,\ldots,L_{M-1}\) with values in \(1,\ldots,B\). We call this
+the core. Define
+\[
+        D_i=L_{M-1-i}-L_i,\qquad
+        \rep{B}{d}=1+((d-1)\bmod B)\ \in\{1,\ldots,B\}.
+\]
+Thus a residue of zero has representative \(B\).
+
+\newpage
+\begin{lemma}\label{core}
+If some \(D_i=1\), the histogram after one Kaprekar step consists of
+\(s\) pairs \(0,B\) and the multiset of the \(M\) digits
+\(\rep{B}{D_i}\). The leading digit of the resulting integer is \(B\).
+\end{lemma}
+\begin{proof}
+Pair the extremal digits of the whole sorted word. Its positive
+differences begin with \(s\) copies of \(B\), followed by the positive
+core differences in decreasing order. The innermost positive difference
+is \(1\). A positive difference \(d\) supplies digits \(d,B-d\), and each
+unpaired central place supplies \(B\), with two borrow corrections.
+At the lowest place \(0\) becomes \(1\), and at the innermost high place
+\(1\) becomes \(0\). These two corrections cancel in the counts. The
+outermost high place retains \(B\), since another positive pair lies
+inside it. The core differences occur in opposite pairs, with zero
+at the central places. This gives the stated multiset. This borrow
+calculation is also formula (14) of \cite{kay}.
+\end{proof}
+
+Sorting makes the numerical output depend only on the histogram. A cycle
+of distinct histograms satisfying Lemma~\ref{core} therefore gives a
+cycle of the same least period on ordinary integers. For the integer at
+a particular histogram, take the output of its predecessor. All such
+outputs begin with the largest digit.
+
+\begin{lemma}\label{lift}
+For odd \(t\ge1\), replace the sorted core \(L\) by the concatenation of
+the \(t\) words \(L+jB\) for \(j=0,\ldots,t-1\), adding \(jB\) to each
+digit of the \(j\)-th block. Supply \(s\) outer \(0,tB\) pairs. This
+changes the base from \(B+1\) to \(tB+1\). On the cores of
+Lemma~\ref{core}, taking the next histogram commutes with this
+construction. It preserves least periods on cycles.
+\end{lemma}
+\begin{proof}
+The blocks are already in increasing order. Position \(i\) in block \(j\)
+is paired with position \(M-1-i\) in block \(t-1-j\). Its difference is
+\[
+                    (t-1-2j)B+D_i .
+\]
+The middle block retains every \(D_i\), in particular \(1\). For fixed
+\(i\), as \(j\) varies, \(t-1-2j\) runs once through the residues modulo
+\(t\). The positive representatives of the displayed differences modulo
+\(tB\) are exactly \(\rep{B}{D_i}+\ell B\), \(0\le\ell<t\).
+Lemma~\ref{core} gives the desired equality of histograms. One recovers
+the original core counts by restricting the lifted core to digits
+\(1,\ldots,B\), which proves injectivity and preservation of least period.
+\end{proof}
+
+It remains to construct the cycle for \(B=2^v\). The ordinary
+histograms below have one outer \(0,B\) pair. We write \(h_j\) for the
+core count of digit \(j\), indexed by \(\ZZ/B\ZZ\) with zero written
+as \(B\). For \(e\) a vector of counts on these residues let
+\[
+              (Te)_r=\sum_{-2j\equiv r\pmod B}e_j,\qquad
+              H_j=2-\ind{j=B}.
+\]
+The vector \(H\) has total \(2B-1\).
+
+\newpage
+\section{Moving the excess counts}
+\begin{lemma}\label{tail}
+Suppose \(B\) is even, \(e_j\ge0\), \(e_B=0\), and \(e_j=e_{B-j}\) for
+\(1\le j<B\). A core with counts \(H+e\) satisfies Lemma~\ref{core}.
+Its next core counts are \(H+Te\).
+\end{lemma}
+\begin{proof}
+There is exactly one final digit \(B\). Removing it leaves an increasing
+word whose reversal is its termwise image under \(a\mapsto B-a\), by
+symmetry of the multiplicities. Put \(L_{-1}=0\). In the original word,
+\[
+                       D_i=B-L_{i-1}-L_i
+                          \quad(0\le i<M).
+\]
+At the first occurrence of \(j\) this is \(B+1-2j\), since the previous
+value is \(j-1\). At each other occurrence it is \(B-2j\). In particular
+the first occurrence of \(j=B/2\) gives \(+1\). After reduction modulo
+\(B\), every odd residue occurs twice among the first occurrences.
+For \(r\) even there are two solutions of \(-2j\equiv r\), and each solution
+contributes its repeat count \(h_j-1\). When \(h=H\), this gives two
+at each nonzero even residue and one at zero. With an added \(e\) the
+repeat counts increase by \(Te\). This is exactly \(H+Te\).
+\end{proof}
+
+\begin{lemma}\label{entry}
+For even \(B\) and \(Q\ge2\), take \(Q\) copies of each digit \(1,\ldots,B\)
+and one extra copy of \(B\). The next core is \(H+e\), with
+\[
+   e_r=2(Q-2)\ind{r\ {\rm odd}}
+       +\ind{r=1\bmod B}+\ind{r=-1\bmod B}.
+\]
+Both final indicators contribute when \(B=2\).
+\end{lemma}
+\begin{proof}
+Removing the extra \(B\) now gives a uniform word whose reversal is
+its image under \(a\mapsto B+1-a\). Put \(L_{-1}=1\). Thus
+\(D_i=B+1-L_{i-1}-L_i\), including at position zero. For the first
+occurrence of \(j=2,\ldots,B\) this is \(B+2-2j\). These first
+occurrences give each even residue twice except zero, which appears once.
+The remaining occurrences give \(B+1-2j\) with multiplicity
+\(Q-1+\ind{j=1}+\ind{j=B}\) for each \(j\). Each odd residue has two
+preimages, giving \(2(Q-1)\) copies, with one further copy at each of
+\(1,-1\bmod B\). Two consecutive copies of \(B/2\) give an actual
+difference \(+1\). Lemma~\ref{core} gives the result.
+\end{proof}
+
+\section{Closing the orbit}
+Fix \(B=2^v,\ v\ge1\). Set \(m=k-v\ge1,\ Q=2^m,\ M=BQ+1\).
+For \(1\le i\le m\), define \(U_i\) by
+\[
+     (U_i)_j=2^i\quad(1\le j<B),\qquad
+     (U_i)_B=M-(B-1)2^i.
+\]
+For \(i<m\), \(2^{i+1}\le Q\), so the number of copies of \(B\)
+exceeds the sum of all the other counts. Every digit \(j<B\) is paired
+with \(B\), giving differences \(B-j\) and \(j-B\). This includes
+\(+1\), and the nonzero residues \(j,B-j\) each contribute as
+specified in Lemma~\ref{core}. The next histogram is \(U_{i+1}\).
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{main}]
+At \(i=m\) the histogram \(U_m\) is the uniform word of
+Lemma~\ref{entry} with its extra \(B\). Its next core has counts \(H+e\)
+with \(e\) symmetric, nonzero and supported on odd residues. The next
+\(v\) cores, beginning with this one, have counts
+\[
+                       H+T^j e,\qquad 0\le j<v .
+\]
+Indeed \(T\) preserves symmetry. Each residue in the support of \(T^j e\)
+is \((-2)^j r\bmod 2^v\) for an odd \(r\), so its exact power of two
+dividing it is \(2^j\) for \(j<v\). In particular the count of \(B\)
+remains one and Lemma~\ref{tail} applies at every one of these steps.
+
+At \(j=v\), all of the excess reaches zero modulo \(B\). Its total is
+\(M-(2B-1)=B(Q-2)+2\). Thus \(H+T^v e\) has two copies of each
+nonmaximal digit and \(M-2(B-1)\) copies of \(B\). This is \(U_1\).
+The \(m\) uniform stages are distinct and have at least \(Q+1\) copies
+of \(B\). The other \(v\) stages have one copy of \(B\), with nonempty
+excesses on disjoint sets of residues. The least period is therefore
+\(m+v=k\).
+
+At every stage the counts are positive, and \(s=1\). For \(U_i\), the
+common interior count is a power of two and the last core count is odd.
+For each other stage the last core count is one. Hence the core
+counts have gcd one throughout. The width in base \(2^v+1\) is
+\(M+2=2^k+3\). For \(b-1=t2^v\), Lemma~\ref{lift} repeats the core
+\(t\) times, preserves its gcd and appends the single outer pair. This
+gives width \(t(2^k+1)+2\) and proves the theorem for every odd base.
+\end{proof}
+
+\paragraph{Example.} In base nine, \(v=3\). For \(k=4\), the four
+core histograms in order are
+\[
+\begin{array}{c|rrrrrrrr}
+ &1&2&3&4&5&6&7&8\\\hline
+ U_1&2&2&2&2&2&2&2&3\\
+ H+e&3&2&2&2&2&2&3&1\\
+ H+Te&2&3&2&2&2&3&2&1\\
+ H+T^2e&2&2&2&4&2&2&2&1
+\end{array}
+\]
+Adding the outer pair gives four 19-digit cycle members. In the second
+row the two excess digits are \(1,7\). Multiplication by \(-2\) places
+them at \(6,2\), then together at \(4\), then together at \(8\).
+The same four histograms lifted with \(t=3\) give a 53-digit cycle in
+base 25.
+
+The Lean development uses ordinary base expansions of natural numbers.
+In \texttt{LiftResults.lean}, the theorem \texttt{exact\_period} gives the
+width, least period and primitive proper digit counts throughout the orbit.
+The theorem \texttt{myers} states unboundedness for each odd base. Running \texttt{verify.sh} from the Lean 4.33.1 project with Mathlib
+commit \texttt{0df444a360ea} rebuilds the proof and prints its axioms.
+
+The independent \texttt{LiftChecks.py} verifier subtracts one base digit
+at a time and retains each complete output word. It checks 40,032
+one-step lifts from 5,004 different cores and 920 exact periods in the
+construction of Theorem~\ref{main}. The latter checks cover every odd
+base from 3 through 257 for \(1\le m\le7\), plus further bases of the
+form \(t2^v+1\) for \(9\le v\le14\), \(t=1,3\), \(m=1,2\).
+
+\begin{thebibliography}{9}
+\bibitem{kay} A. Kay and K. Downes-Ward, Fixed points and cycles of the
+Kaprekar transformation: 1. Odd bases, \emph{Journal of Integer Sequences}
+\textbf{25} (2022), article 22.6.7.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL25/Kay/kay5.html}{Article and full text}.
+\end{thebibliography}
+\end{document}
