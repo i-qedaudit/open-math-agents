@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Maximum clue counts for weak crossword grids of side 3 modulo 4},pdfauthor={i-qedaudit}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\num}[1]{\lvert #1\rvert}
+\newcommand{\gridexample}{\begin{tikzpicture}[x=.245cm,y=-.245cm]
+  \foreach \r in {0,...,14}{
+    \pgfmathtruncatemacro{\rowres}{mod(min(max(\r-2,0),10),4)}
+    \pgfmathtruncatemacro{\blackres}{\rowres==0 ? 1 : (\rowres==1 ? 0 : \rowres)}
+    \foreach \c in {0,...,14}{
+      \pgfmathtruncatemacro{\colres}{mod(min(max(\c-2,0),10),4)}
+      \ifnum\colres=\blackres\fill[black!86] (\c,\r) rectangle ++(1,1);\fi}}
+  \foreach \t in {0,...,15}{\draw[black!63,line width=.27pt] (\t,0)--(\t,15);
+    \draw[black!63,line width=.27pt] (0,\t)--(15,\t);}
+  \draw[line width=.65pt] (0,0) rectangle (15,15);
+\end{tikzpicture}}
+\begin{document}
+{\LARGE\bfseries Maximum clue counts for weak crossword grids of side \(3\) modulo \(4\)\par}
+\medskip
+\href{https://github.com/i-qedaudit}{i-qedaudit}\hfill 5 December 2026
+
+An \(n\times n\) grid is colored black and white. A clue is a maximal horizontal or vertical run of white cells. A grid satisfies \emph{Three+} when every clue is at least three cells long. Let \(u(n)\) be the largest number of clues among all grids satisfying Three+. Ferland and Pratt define this relaxed optimization problem in Section 4. Their computation covers odd \(n\le49\). Their constructions \(H_3,H_4\) attain the conjectured value in the family below, so the upper bound proves both are maximal. [\href{https://combinatorialpress.com/article/jcmcc/Volume\%20108/maximal-crossword-grids.pdf}{Ferland and Pratt, \emph{Maximal Crossword Grids} (2019), pp.\ 57--58, 63}.]
+
+\textbf{Theorem (Ferland--Pratt Conjecture 7.3).} For every \(n\ge15\) with \(n\equiv3\pmod4\),
+\[
+             \boxed{\displaystyle u(n)=\frac{n^2-2n+5}{2}.}
+\]
+
+\begin{center}
+\begin{minipage}[c]{.34\linewidth}\centering\gridexample\end{minipage}
+\hspace{.04\linewidth}
+\begin{minipage}[c]{.50\linewidth}
+\begin{tabular}{r|rrrrrr}
+side & 15 & 19 & 23 & 27 & 31 & 51\\
+\midrule
+clues & 100 & 164 & 244 & 340 & 452 & 1,252
+\end{tabular}
+
+\smallskip
+The displayed \(15\times15\) grid has 50 across clues and 50 down clues. Side 51 is the first in this family beyond the paper's computed range.
+\end{minipage}
+\end{center}
+
+\section*{A grid attaining the bound}
+Write \(n=4m-1\), with \(m\ge4\). Take a square of side \(L=4m-5\) indexed from 0. In row \(i\), color column \(j\) black precisely when \(j\bmod4=\pi(i\bmod4)\), where \(\pi\) exchanges 0 and 1 and fixes 2 and 3. Replace the first and last rows by three copies each and do the same to the first and last columns. The result has side \(n\). It is symmetric under transposition because \(\pi\) is an involution.
+
+In a row, write \(b\) for its black residue. Consecutive black sites of the compressed line enclose three white sites. A white run meeting an end covers at least three cells after expansion. The number of clues is the indicator of \(b\ne0\) plus the number of \(h\in\{0,\ldots,L-2\}\) congruent to \(b\) modulo 4. The white cell immediately after each such \(h\) begins a clue. The interval has \(m-2\) full periods and the two extra residues 0 and 1. The row therefore has \(m\) clues for \(b=1\) and \(m-1\) otherwise.
+
+The \(m\)-clue rows have compressed index 0 modulo 4. There are \(m-1\) such indices before expansion, and repeating the first row adds two. By transposition the same count holds for columns. The score is \(2[n(m-1)+(m+1)]=8m(m-1)+4\), the claimed value.
+
+\newpage
+\section*{How much each line must lose}
+Use one-based coordinates for the upper bound. At most \(m\) clues fit on a line of \(4m-1\) cells. Equality uses exactly \(3m\) white cells and \(m-1\) single black separators. Its black set is \(S=\{4,8,\ldots,4m-4\}\). Write \(E=\{1,\ldots,n\}\setminus S\), of size \(3m\). Let \(R,C\) be the sets of \(m\)-clue rows and columns, with sizes \(x,y\). A line with \(k\) clues has \emph{deficit} \(d=m-k\). If \(D\) is the sum of all deficits, the total score is \(2nm-D\). We shall prove \(D\ge6m-4\).
+
+For \(r\in R,c\in C\), the color at \((r,c)\) says \(r\in S\) if and only if \(c\in S\). If both sets are nonempty, they therefore both lie in \(S\), or both lie in \(E\). If both lie in \(S\), every nonmaximal line has deficit at least one, giving
+\[
+ D\ge 2n-x-y\ge 2n-2(m-1)=6m .
+\]
+
+If \(R\) is empty, every row has deficit at least one. Each row indexed by \(S\) contains black cells in all \(y\) columns in \(C\). A line of deficit \(d\) has at least \(3(m-d)\) white cells, so \(y\le m-1+3d\). Put \(e=\max(0,\lceil(y-m-2)/3\rceil)\). In particular each of rows 4, 8 and 12 has deficit at least \(1+e\). Counting the other nonmaximal lines at one gives
+\[
+ D\ge 2n-y+3e\ge 2n-m-2=7m-4 .
+\]
+The case of empty \(C\) follows by transposition.
+
+Now suppose \(R,C\subseteq E\). A column indexed by \(S\) contains \(x\) forced black cells in \(E\). Each of its \(m-d\) white runs contains at least two cells in \(E\), since any three consecutive positions contain at most one in \(S\). Counting positions in \(E\) gives \(x+2(m-d)\le3m\), or \(x\le m+2d\). The corresponding bound in an \(S\)-row is \(y\le m+2d\).
+
+For any count \(q\), put
+\[
+ F(q)=\max\{0,\lceil(q-m-2)/2\rceil\},\qquad H(q)=q-3F(q).
+\]
+Assign a lower bound of one to each nonmaximal line and zero to each maximal line. Add \(F(x)\) to this bound in columns 4, 8 and 12, and \(F(y)\) in rows 4, 8 and 12. All six indices exist because \(m\ge4\), and the preceding inequalities show each assigned bound is valid. Thus the total of the assigned bounds is
+\[
+                     B=2n-H(x)-H(y)\le D.
+\]
+Since \(q\le m+2+2F(q)\), we have \(H(q)\le m+2-F(q)\). Equality \(H(q)=m+2\) requires \(F(q)=0\) and \(q=m+2\).
+
+Suppose \(D\le6m-5\). Then \(H(x)+H(y)\ge2m+3\). Both integers are at most \(m+2\), so one equals \(m+2\). By transposition take \(y=m+2\). Also \(B\ge 2n-2(m+2)=6m-6\). The sum of all excesses over the individual assigned bounds is therefore \emph{at most one}.
+
+\newpage
+\section*{Two columns force two excesses}
+Every \(S\)-row has assigned bound one, since \(F(y)=0\). At most one has deficit greater than one. Choose an \(S\)-row of deficit one, possible since \(\num S=m-1\ge3\). Its \(m-1\) white runs use at least \(3(m-1)\) cells, and its \(m+2\) cells in \(C\) must be black. These counts fill the line exactly. Consequently its black set is exactly \(C\), and all its white runs are triples. The same conclusion holds for every \(S\)-row of deficit one.
+
+As \(C\subseteq E\), all \(m-1\) elements of \(S\) are in the \(m-1\) white triples. Each triple contains at most one, so the \(j\)-th triple contains \(4j\). Its first position has the form \(4j-2+s_j\), where \(s_j\in\{0,1,2\}\). Two successive triples must have a separating black cell, so their first positions differ by at least four. Hence
+\[
+                   0\le s_1\le s_2\le\cdots\le s_{m-1}\le2 .
+\]
+The first triple starts at \(2+s_1\); the last ends at \(4m-4+s_{m-1}\). Thus columns 1 and \(n\) belong to \(C\). Of the first three columns, \(2-s_1\) lie outside \(C\). Of the last three, \(s_{m-1}\) lie outside \(C\). Together there are at least two such columns, and each is in \(E\).
+
+Fix one of these columns. In an \(E\)-row, the two end cells are white because both end columns are maximal. Three+ then makes all three cells at each end white. The chosen column can therefore contain black cells only in \(S\)-rows. Every \(S\)-row of deficit one has black set \(C\), so only the single possible \(S\)-row of greater deficit can provide a black cell. The column contains at most one black cell and hence at most two clues. Its deficit is at least \(m-2\). As a nonmaximal \(E\)-column its assigned bound was one.
+
+The two columns contribute excess at least \(2(m-3)\ge2\), contradicting \(D-B\le1\). This proves \(D\ge6m-4\) and gives the matching upper bound \(2nm-(6m-4)=8m(m-1)+4\).\hfill\(\square\)
+
+\section*{Reproducing the result}
+\texttt{WeakCrosswordMaximum.ferland\_pratt\_7\_3} proves that the stated value is the greatest element of the set of attainable clue counts. A board is a Boolean function of row and column. The definitions inspect the \(n\times n\) square and count the start of each maximal white run in both directions. The expanded grid on page 1 supplies the witness. The boundary argument uses the first three white cells of each clue and the separation of consecutive starts.
+
+From the \texttt{formal-conjectures} checkout at \texttt{9097e2f90e66}, run the supplied \texttt{verify.sh} by its path with Lean 4.33.1 and the pinned Mathlib cache. The script rebuilds the modules and checks the axioms of all 78 theorems. Run \texttt{python3 WeakCrosswordMaximum.py} for an independent enumeration of legal lines at sides 15, 19, 23 and 27 and direct checks of every constructed grid through side 199.
+
+\end{document}
