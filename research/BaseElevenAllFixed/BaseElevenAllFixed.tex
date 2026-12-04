@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[left=.92in,right=.92in,top=.73in,bottom=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,
+ urlcolor=blue!45!black,pdftitle={All fixed points of ordinary Kaprekar subtraction in base eleven},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\A}{\mathrm{A}}
+\newcommand{\rep}[2]{{#1}^{[#2]}}
+\newcommand{\K}{K}
+\title{All fixed points of ordinary Kaprekar subtraction in base eleven}
+\author{\texttt{i-qedaudit}}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the positive base-eleven Kaprekar fixed points outside the regular families.
+There is one at width two, one at each width \(8+4k\) with \(k\ge0\), and one
+at each width \(9t\) with \(t\ge1\). Both progressions contribute at every
+positive multiple of 36. Together with the regular classification, this gives
+all fixed integers and their generating function by digit length. The largest
+width without a positive fixed point is 22. The proof uses 24 digit weights
+to check 3,432 choices of outer interval, inner interval and central digit.
+The multiplicities of the digit pairs are unbounded.
+\end{abstract}
+
+\section{The three special forms}
+
+For a nonnegative integer \(n\), write its ordinary base-eleven expansion,
+using \(\A\) for ten. Let \(\K(n)\) be the descending digit rearrangement
+minus the ascending rearrangement. Width means the number of digits in a
+positive integer. Write \(h_j\) for the multiplicity of digit \(j\).
+Kay and Downes-Ward call a fixed point \emph{regular} if every digit occurs
+and \(h_{10}>h_0\), and \emph{special} otherwise \cite[Definition 3]{kay}.
+They describe special fixed points in several smaller odd bases.
+For base nine a formal classification also gives the generating function
+conjectured in OEIS A165125 \cite{nine}. Here we treat base eleven.
+
+\begin{theorem}\label{th:main}
+The positive special fixed points are \(37_{11}\) and the following two
+families. In the first family \(k\ge0\), and in the second \(t\ge1\).
+The notation \(\rep{d}{s}\) means \(s\) consecutive copies of digit \(d\).
+\begin{align*}
+F_k &= 7\,\rep{6}{k}\,4\,3\,\rep{2}{k}\,1\,\rep{8}{k+1}\,7\,6\,\rep{4}{k+1},\\
+G_t &= \rep{9}{t}\,\rep{7}{t}\,\rep{5}{t}\,\rep{2}{t-1}\,1\,
+       \rep{\A}{t}\,\rep{8}{t}\,\rep{5}{t}\,\rep{3}{t}\,\rep{1}{t-1}\,2 .
+\end{align*}
+Each listed integer occurs once. Their widths are \(2,\ 8+4k,\ 9t\),
+respectively.
+\end{theorem}
+
+For example \(F_0=74318764_{11}\) and \(G_1=9751\A8532_{11}\).
+For \(37_{11}\) the subtraction is \(73_{11}-37_{11}=37_{11}\).
+Zero itself is fixed. In the generating functions below we count positive
+integers.
+
+\section{A balance equation for a fixed histogram}
+
+Pair the outside digits of the sorted word successively while they differ.
+Group consecutive copies of the same pair into one interval \(e=(l,r)\),
+\(l<r\), of multiplicity \(\mu_e\ge1\). The resulting intervals form a
+strictly nested chain \(E\). The unpaired centre consists of \(z\ge0\) copies
+of one digit \(m\). For \(z=0\) record an empty centre. A constant word
+subtracts to zero, so a positive fixed point has a nonempty chain.
+Put \(B=10\), \(p(e)=r-l\), and let \(a,d\) be the outermost and innermost
+positive gaps.
+
+For any integer-valued weight \(f\) on the digits, write
+\[
+ L_f(e)=f(l)+f(r)-f(p(e))-f(B-p(e)),\qquad
+ C_f=f(d-1)-f(d)+f(B+1-a)-f(B-a).
+\]
+A fixed histogram satisfies
+\begin{equation}
+ \sum_{e\in E}\mu_e L_f(e)+z\bigl(f(m)-f(B)\bigr)=C_f. \label{eq:balance}
+\end{equation}
+To see this, each positive gap \(p\) supplies output digits \(p\) and
+\(B-p\), and the equal central digits supply \(z\) copies of \(B\).
+The borrow changes one occurrence of \(d\) to \(d-1\) and one of \(B-a\)
+to \(B+1-a\). This gives \eqref{eq:balance} by summing weights on both sides
+of the subtraction \cite[eq.~(14)]{kay}. Ordinary subtraction drops leading
+zeros. At a positive fixed point the output has the input width, so every
+place contributes to the equality. Conversely, the equations for all
+single-digit indicator weights give equality of the input and output
+histograms. For the zero-free words in Theorem~\ref{th:main} the output
+therefore has full width. Its sorted rearrangements agree with those of
+the original word, so another subtraction reproduces the output. This
+also gives uniqueness of the fixed integer with that histogram.
+
+\section{Checking all nested intervals}
+
+There are 55 intervals within \(\{0,\ldots,10\}\). Choose the outer
+interval \(o\), an inner interval \(i=(u,v)\subseteq o\), and an empty
+centre or a central digit \(m\in[u,v]\). There are
+\(\sum_o\sum_{[u,v]\subseteq o,\,u<v}(v-u+2)=3432\) choices.
+Initially the required intervals are \(R=\{o,i\}\) and the permitted
+intervals are all \(e\) with \(i\subseteq e\subseteq o\).
+
+Let \(H_f=f(m)-f(10)\) if a centre is present, and \(H_f=0\) otherwise.
+Whenever \(L_f\) is nonnegative on the permitted intervals and \(H_f\ge0\),
+the left side of \eqref{eq:balance} is at least
+\(\sum_{e\in R}L_f(e)+H_f\). A strict excess over \(C_f\) excludes the
+choice for every possible multiplicity. At equality, each optional interval
+with \(L_f(e)>0\) must be absent. If optional intervals remain, take one
+and branch on its presence. In the presence branch every remaining interval
+must be comparable to it under inclusion.
+
+Table~\ref{tab:weights} gives the weights in the order tested. Repeat the
+tests after deleting intervals. For a split, choose an optional interval
+with the greatest number of incomparable permitted intervals, breaking
+ties by increasing \((l,r)\). The resulting certificate uses 655 deletions
+of groups of intervals and 79 binary splits. Its 3,504 excluded leaves
+and seven retained leaves exhaust the 3,432 initial choices.
+
+\begin{table}[ht]
+\centering
+\caption{Digit weights on \(0,1,\ldots,9,\A\), in that order. A dot denotes
+zero. The two signs denote \(1\) and \(-1\).}\label{tab:weights}
+\smallskip
+\begin{tabular}{r@{\quad}>{\ttfamily}l@{\qquad}r@{\quad}>{\ttfamily}l@{\qquad}r@{\quad}>{\ttfamily}l@{\qquad}r@{\quad}>{\ttfamily}l}
+0 & +++++.---.. & 6 & -.......... & 12 & .....+..... & 18 & +.......... \\
+1 & ..----..... & 7 & ..-...-..-. & 13 & ...+...-... & 19 & ...-....... \\
+2 & ...--...--. & 8 & ....-...... & 14 & ..---...+.. & 20 & ......++++. \\
+3 & .-......... & 9 & .........-. & 15 & .-.---..-.. & 21 & .+.......-. \\
+4 & ..-....-... & 10 & .-.++.---.. & 16 & ......-.... & 22 & .........+. \\
+5 & ..........- & 11 & .......-... & 17 & ..-........ & 23 & ....+......
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{The seven nested shapes. A two-character word \(lr\) denotes
+the interval with low digit \(l\) and high digit \(r\).}\label{tab:paths}
+\smallskip
+\begin{tabular}{@{}lll@{}}
+\toprule
+Intervals from outside to inside & Centre & Fixed points\\
+\midrule
+\(0\A,\ 1\A,\ 19,\ 29,\ 28,\ 38,\ 37,\ 47,\ 46,\ 56\) & \(5\) & regular\\
+\(0\A,\ 1\A,\ 19,\ 29,\ 38,\ 37,\ 47,\ 56\)            & \(5\) & regular\\
+\(0\A,\ 1\A,\ 19,\ 29,\ 38,\ 37,\ 47,\ 57,\ 56\)       & \(5\) & regular\\
+\(18,\ 28,\ 37,\ 47,\ 46\) & empty & \(F_k,\ k\ge1\)\\
+\(18,\ 37,\ 47,\ 46\) & empty & \(F_0\)\\
+\(1\A,\ 29,\ 38,\ 57\) & \(5\) & \(G_t,\ t\ge1\)\\
+\(37\) & empty & \(37_{11}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:paths} lists the survivors. All digits occur in the first
+three rows. In each, every zero is paired with ten and an additional pair
+\(1\A\) contributes another ten. These rows are regular. For the two
+rows starting with \(18\), apply \eqref{eq:balance} to the indicators
+of \(1,2,3,7\). In the order \(18,28,37,47,46\), the multiplicities
+are \((1,k,1,1,k+1)\). The row omitting \(28\) has \(k=0\).
+For the row \(1\A,29,38,57\), the indicators of \(2,3,9,\A\)
+force all four multiplicities and the central multiplicity to equal
+\(t\). The last row has one copy of \(37\), by the indicator of \(3\).
+Conversely each of these multiplicity assignments satisfies
+\eqref{eq:balance} for all weights. Reading the corrected output digits
+gives Theorem~\ref{th:main}.
+
+\section{Counting every fixed integer}
+
+The regular fixed integers in base eleven are in bijection with
+\(s,c,e\ge1\) \cite{regular}. For \(x_0=\min(c,e)\), their histograms
+have form
+\[
+ (s,\ c+x_0,\ c+e-x_0,\ c+x_0,\ e,\ 2c,\ e,\ c+x_0,\ c+e-x_0,\ c+x_0,\ s+c).
+\]
+One sorted subtraction gives the unique fixed integer. The parameters
+are recovered as \(s=h_0,\ c=h_{10}-h_0,\ e=h_4\).
+Let \(a_w\) be the number of positive fixed integers of width \(w\).
+\begin{theorem}
+The ordinary generating function for positive fixed integers by width is
+\[
+ \sum_{w\ge1}a_w x^w
+  =x^2+\frac{x^8}{1-x^4}+\frac{x^9}{1-x^9}
+    +\frac{x^{17}(1-x^{13})}{(1-x^2)(1-x^4)(1-x^9)(1-x^{15})}.
+\]
+The widths below 23 having a positive fixed point are
+\(2,8,9,12,16,17,18,19,20,21\). Every width from 23 onward occurs.
+\end{theorem}
+\begin{proof}
+The three special forms give the first three terms. A regular triple
+has width \(2s+9c+4e+2\min(c,e)\). With \(e=c+r\), \(r\ge0\),
+this becomes \(2s+15c+4r\). With \(c=e+r\), \(r\ge1\), it becomes
+\(2s+15e+9r\). The regular contribution is consequently
+\[
+ \frac{x^{17}}{(1-x^2)(1-x^{15})}
+ \left(\frac1{1-x^4}+\frac{x^9}{1-x^9}\right).
+\]
+Regular widths are every odd width from 17 and every even width from
+26 \cite{regular}. Taking their union with the three special width
+sets gives the asserted spectrum.
+\end{proof}
+
+\paragraph{Verification.}
+The Lean sources prove the classification and digit expansions for ordinary integers,
+the exact finite count by width and the greatest missing width.
+The certificate generator reproduces the recorded interval decisions.
+A separate Python check sorts and subtracts all 1,352,077 digit histograms
+through width 12 and tests 3,848,170 candidate output words through width 26
+by ordinary subtraction. It finds 18 positive fixed integers through width
+26. It also tests 195 special representatives through width 540 and the
+generating-function coefficients through width 180. The all-width argument
+uses \eqref{eq:balance} and the finite interval certificate.
+
+\begin{thebibliography}{9}
+\bibitem{kay} A.~Kay and K.~Downes-Ward,
+\emph{Fixed Points and Cycles of the Kaprekar Transformation: 1. Odd Bases},
+Journal of Integer Sequences \textbf{25} (2022), Article 22.6.7.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL25/Kay/kay5.html}{Journal article}.
+\bibitem{nine} CydeWeys, \emph{Prove oeis-a165125}, Lean formalization in
+Open Math Agents, pull request 63461.
+\href{https://github.com/lefttosolve2/open-math-agents/pull/63461}{Proof record}.
+\bibitem{regular} i-qedaudit, \emph{Regular Kaprekar fixed points in base eleven},
+signed research manuscript and Lean sources (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/573186589c10e3de3c166dc8c02d39cda82ca97b/research/BaseElevenFixedPoints}{Source and proofs}.
+\end{thebibliography}
+\end{document}
