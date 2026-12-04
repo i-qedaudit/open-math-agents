@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!48!black,citecolor=blue!48!black,urlcolor=blue!48!black,
+  pdftitle={Regular base-nine Kaprekar cycles violating the cumulative inequality},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\band}[3]{(#1,#2)^{#3}}
+\newcommand{\rep}[2]{\langle#2\rangle_{#1}}
+\title{Regular base-nine Kaprekar cycles violating\\the cumulative inequality}
+\author{\texttt{i-qedaudit}}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+
+The Kaprekar map \(K_b\) sorts the ordinary base-\(b\) digits of a
+positive integer in decreasing and increasing order, then subtracts
+the second integer from the first. Write \(B=b-1\) and let \(k_d\)
+be the count of digit \(d\). Kay and Downes-Ward asked whether every
+member of every regular cycle in bases \(b\equiv1\pmod4\) satisfies
+\[
+       \sum_{d=0}^{i} k_d \ne \sum_{d=j}^{B} k_d
+                  \qquad(0\le i<j\le B).
+\]
+Their conjecture followed a base-nine survey through width 35
+\cite[Definition~5 and p.~18]{kay}. In that same base and at that
+width, the ordinary integer
+\[
+               (\mathtt{87665432220888888888888876665432211})_9
+\]
+has least period five. Its counts are \((1,2,5,2,2,2,5,2,14)\).
+The prefix through digit 5 and the suffix starting at digit 8 each
+contain 14 digits.
+
+\begin{theorem}\label{main}
+For every odd positive \(t\) and every \(k\ge5\), in base \(b=8t+1\)
+there is a primitive proper regular cycle of least period \(k\) and width
+\(t(2^k+1)+2\). It contains an integer with exactly \(2^{k-1}-2\)
+digits at most 5 and exactly \(2^{k-1}-2\) copies of its largest digit.
+\end{theorem}
+
+\section*{The cycle in base nine}
+All our integers have one zero and at least two copies of the largest
+digit. Removing one zero and one maximum digit gives the \emph{core}.
+In base nine, abbreviate its multiplicities at digits 1 through 8 by
+\(H(p,q,r,s,c)=(p,q,r,s,r,q,p,c)\).
+Put \(Q=2^{k-5}\). Starting at \(A\), the cycle of cores is
+\[
+ A,\ B_0,\ C(1),\ C(2),\ldots,C(Q),\ D,\ E,\ A.
+\]
+Here \(C(P)\) runs once over powers of two from 1 through \(Q\), including
+just \(C(1)\) for \(k=5\). The rows below give the five arguments of \(H\).
+\[
+\begin{array}{c|rrrrr}
+     &p&q&r&s&c\\ \hline
+ A   &2&5&2&16Q-14&16Q-3\\
+ B_0 &4&5&4&32Q-28&3\\
+ C(P)&6P&2P&6P&4P&32Q+1-32P\\
+ D   &2&12Q-2&2&4Q-2&4Q-1\\
+ E   &3&8Q-6&4&16Q-2&1
+\end{array}
+\]
+
+\newpage
+\section*{Proof of the transitions}
+For a sorted core \(L_0,\ldots,L_{M-1}\), let
+\(D_i=L_{M-1-i}-L_i\), and let \(\rep{B}{d}\) represent \(d\bmod B\)
+in \(\{1,\ldots,B\}\). When some \(D_i=1\), the next core is the multiset
+of the \(\rep{B}{D_i}\). To see this, pair the extremal digits in the
+complete word. A positive gap \(d\) supplies \(d,B-d\), and each
+position in the central constant block supplies \(B\). The rightmost
+borrow changes the zero from the outer pair to one. At the innermost
+positive pair, it changes one to zero. These changes cancel in the
+counts, and the leading digit is \(B\) because there is a positive
+inner pair \cite[formula~(14)]{kay}. This also shows that fixed-width
+and ordinary subtraction agree along the cycle.
+
+In the table below, \(\band{x}{y}{n}\) means to pair \(n\) copies
+of the low digit \(x\) with the same number of the high digit \(y\).
+The last column gives the digit and length of the remaining
+constant block. In every row the low labels increase weakly and the
+high labels decrease weakly, so these pairs are precisely those of
+the sorted input. The input counts can be checked by adding both
+entries of each pair. For the output counts, add the digits \(y-x\)
+and \(8-(y-x)\) for each pair and one 8 per central position.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Transition & Successive pairs & Centre\\ \midrule
+\(A\to B_0\) & \(\band18{2},\band28{5},\band38{2},\band48{16Q-14},\band58{2},\band67{2}\) & \(6^{3}\)\\
+\(B_0\to C(1)\) & \(\band18{3},\band17{1},\band27{3},\band26{2},\band36{3},\band35{1},\band45{3}\) & \(4^{32Q-31}\)\\
+\(C(P)\to C(2P)\) & \((j,8)^{h_j}\) for \(j=1,\ldots,7\) & \(8^{32Q+1-64P}\)\\
+\(C(Q)\to D\) & \(\band18{1},\band17{6Q-1},\band27{1},\band26{2Q-1},\band36{1},\band35{6Q-1},\band45{1}\) & \(4^{4Q-1}\)\\
+\(D\to E\) & \(\band18{2},\band28{4Q-3},\band27{2},\band26{8Q-1},\band36{2},\band46{4Q-3},\band45{1}\) & \(5^1\)\\
+\(E\to A\) & \(\band18{1},\band17{2},\band27{1},\band26{8Q-7},\band36{1},\band35{3},\band45{1}\) & \(4^{16Q-3}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The doubling row is used for \(2P\le Q\), with
+\((h_1,\ldots,h_7)=P(6,2,6,4,6,2,6)\).
+Every row contains a unit gap. For example, in the first row the pair
+\((6,7)\) contributes two digits 1 and two digits 7, in addition to
+the two 1s and two 7s from \((1,8)\). The constant block gives three
+8s. The full result is \(H(4,5,4,32Q-28,3)\).
+
+There are \(k\) transitions before returning to \(E\), which alone
+has three copies of digit 1. An earlier return is therefore
+impossible. Each output integer is determined by its predecessor's
+histogram, giving the same least period on ordinary integers. All
+cores are positive on every label and have greatest common divisor
+one. For \(A,B_0\), use the first two counts. For \(C(P)\), the second
+count is a power of two and the top count is odd. For \(D\), use the
+first and last counts, and for \(E\) use its last count of one. Together
+with the outer zero and maximum, these are exactly the primitive
+proper conditions \cite[Definitions~3, 4 and 9]{kay}. At \(A\), adding
+the counts from zero through five gives \(16Q-2=k_8\).
+
+\newpage
+\section*{The change of base}
+Keep one zero and one maximum digit as outer positions. Replace the
+sorted base-nine core \(L\) by the concatenation of the \(t\) blocks in base \(8t+1\) given by
+\[
+ L,\quad L+8,\quad \ldots,\quad L+8(t-1).
+\]
+The labels in distinct blocks are disjoint. In block \(j\), the reverse
+position lies in block \(t-1-j\), so its signed difference is
+\(8(t-1-2j)+D_i\). The middle block still has a unit gap. For a fixed
+position \(i\), letting \(j\) vary gives all \(t\) residue lifts of
+\(D_i\bmod 8\), since multiplication by \(-2\) permutes the residues
+modulo odd \(t\). The positive representatives are exactly
+\[
+   \rep{8}{D_i},\quad \rep{8}{D_i}+8,\quad
+      \ldots,\quad \rep{8}{D_i}+8(t-1).
+\]
+Taking the successor thus commutes with forming the blocks
+\cite[Lemma~2]{lift}. Restriction to labels \(1,\ldots,8\) recovers the
+original core. Therefore the least period is preserved, as is the
+greatest common divisor of its counts. The core size in base nine is
+\(32Q+1=2^k+1\), yielding width \(t(2^k+1)+2\).
+
+Finally the low digits through 5 use only the outer zero and the
+first block. The copies of the new largest digit \(8t\) come precisely
+from the copies of 8 in the last core block and the outer maximum.
+At the lifted \(A\), both counts therefore equal \(16Q-2=2^{k-1}-2\).
+This proves Theorem~\ref{main}. \hfill\(\square\)
+
+\section*{Verification}
+The accompanying Lean proof establishes the theorem for the ordinary
+map on positive integers and identifies the displayed base-nine
+integer. Its decimal value is \(2464472918782857477562011802418320\).
+Run \texttt{verify.sh} from the \texttt{formal-conjectures} checkout
+at \texttt{9097e2f90e66} with Lean 4.33.1. The independent
+\texttt{NineChecks.py} script uses positional subtraction with a borrow
+at every digit. It checks all 1,401 steps in 183 sample cycles across
+32 bases, including the first return, the two equal counts, and the
+primitive proper conditions throughout each cycle.
+
+\begin{thebibliography}{9}\small
+\bibitem{kay} A. Kay and K. Downes-Ward,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL25/Kay/kay5.html}{Fixed points and cycles of the Kaprekar transformation: 1. Odd bases},
+\emph{J. Integer Sequences} \textbf{25} (2022), Article 22.6.7.
+\bibitem{lift} i-qedaudit,
+\href{https://github.com/i-qedaudit/open-math-agents/blob/4938d7a08d9b35fe18f78bf12f613c5d0761a45d/research/OddBasePeriods/OddBasePeriods.pdf}{Every sufficiently large Kaprekar period occurs in each odd base},
+signed research note and Lean sources, 2026.
+\end{thebibliography}
+\end{document}
