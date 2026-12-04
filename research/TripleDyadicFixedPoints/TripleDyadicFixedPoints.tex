@@ -1,0 +1,214 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+  pdftitle={Regular Kaprekar fixed points in bases three times a power of two plus one},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\K}{K_b}
+\title{Regular Kaprekar fixed points in bases \(3\cdot 2^r+1\)}
+\author{\texttt{i-qedaudit}}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+
+Let \(\K(n)\) subtract the increasing rearrangement of the ordinary
+base-\(b\) digits of \(n\) from their decreasing rearrangement. Write
+\(B=b-1\) and let \(k_j\) be the number of copies of digit \(j\).
+An index is \emph{regular} when every digit occurs and \(k_B>k_0\).
+Set \(s=k_0\) and \(c=k_B-k_0\). A regular fixed point is
+\emph{primitive proper} when \(s=1\) and
+\(\gcd(c,k_1,\ldots,k_{B-1})=1\) \cite[Definitions 3, 4 and 9]{kay}.
+
+\begin{theorem}\label{classification}
+Let \(a=2^r\), \(r\ge1\), and \(B=3a\). The regular fixed integers
+in base \(B+1\) are in bijection with the triples
+\(s,c\ge1,\ u\ge0\). Their digit counts are
+\[
+ k_0=s,\qquad k_B=s+c,\qquad
+ k_j=\begin{cases}
+     c+u,& j=a\text{ or }j=2a,\\
+     2c,&1\le j<B,\ j\notin\{a,2a\}.
+ \end{cases}
+\]
+One sorted subtraction of these digits gives the corresponding fixed
+integer. Its width is \(2s+(2B-3)c+2u\). It is primitive proper
+exactly when \(s=1\) and \(\gcd(c,u)=1\).
+\end{theorem}
+
+In base 7 the shortest regular fixed point is \((65430653211)_7\).
+Its index \((1,2,1,2,1,2,2)\) comes from \(s=c=1,\ u=0\).
+In base 13 the variable interior counts occur at
+4 and 8. Every other interior digit must occur exactly \(2c\) times.
+
+Kay and Downes-Ward give the base-7 family by specializing their
+construction of cycles \cite[eq.~(28) and pp.~24--25]{kay}.
+For general odd bases, the orbit parametrization in \cite{orbits}
+applies when every interior multiplicity is at least \(c\). Theorem
+\ref{classification} proves that every regular fixed integer meets
+that condition when the odd part of \(B\) is three. Its proof uses
+the equality case of a bound on a single odd digit.
+
+\newpage
+\section*{Equality in the odd-digit bound}
+
+First let \(B=2m\). At a regular fixed point,
+\(k_j=k_{B-j}\) for \(1\le j<B\) and \(k_m=2c\)
+\cite[Theorem 2 and its proof]{orbits}. Form the increasing word
+\(A\) with \(k_i\) copies of \(i\) for \(1\le i<m\). In the
+equal-length rows below, exponents denote repetition.
+\[
+                U=(A,m^c),\qquad V=(0^c,A).
+\]
+Let \(N_j\) count the entries equal to \(j\) in their termwise sum.
+The ordinary subtraction formula gives
+\begin{equation}\label{fold}
+             k_j=N_j+N_{B-j}\qquad(1\le j<B).
+\end{equation}
+Indeed, strip \(s\) zero/maximum pairs from the sorted digits. The
+remaining positive paired differences are obtained by subtracting
+\(U\) from the row \(B-V\). Each difference and its complement
+contribute to the interior counts. At a regular fixed point the final
+borrow corrections cancel in the histogram \cite{orbits,dyadic}.
+
+\begin{lemma}\label{row}
+In two increasing integer words, suppose the positions carrying \(x\)
+and \(y\) form intervals \([p,q)\) and \([l,h)\), respectively.
+For an absent value use its insertion position for both endpoints.
+Put \(L=\max(p,l)\), \(R=\min(q,h)\). The multiplicity of \(x+y\) in
+the termwise sum is \(R-L\) when \(L\le R\) and is at most \(L-R\)
+when \(R\le L\).
+\end{lemma}
+\begin{proof}
+At every common position before \(\min(L,R)\), both entries are at
+most their target values and at least one is smaller. At and after
+\(\max(L,R)\), both are at least their target values and at least one
+is larger. When \(L\le R\), each position of \([L,R)\) carries the
+pair \((x,y)\). When \(R\le L\), only the \(L-R\) positions of
+\([R,L)\) can contribute, counting only positions present in both words.
+\end{proof}
+
+Apply the lemma to \(x=t+1\), \(y=t\) for \(1\le t\) and \(t+1<m\).
+Let \(P\) be the number of entries of \(A\) at most \(t\). The two runs
+are \([P,P+k_{t+1})\) and \([P+c-k_t,P+c)\). Writing
+\(H=\min(c,k_t)+\min(c,k_{t+1})\) gives \(R-L=H-c\).
+If \(H\ge c\), then \(N_{2t+1}=H-c\). If \(H<c\), then
+\(N_{2t+1}\le c-H<c\), since both multiplicities are positive.
+As \(H\le2c\), this proves
+\begin{equation}\label{one}
+     N_{2t+1}\le c,\qquad
+     N_{2t+1}=c\ \Longleftrightarrow\ k_t\ge c\text{ and }k_{t+1}\ge c .
+\end{equation}
+
+\newpage
+\section*{Recovering all interior multiplicities}
+
+\begin{theorem}\label{neighbor}
+At any regular fixed point in base \(2m+1\), for
+\(1\le t\) and \(t+1<m\),
+\[
+ k_{2t+1}=2c\quad\Longleftrightarrow\quad
+           \min(k_t,k_{t+1},k_{m-t-1},k_{m-t})\ge c.
+\]
+If \(m\ge3\), all interior counts are at least \(c\) exactly when
+every odd digit \(3,5,\ldots,2m-3\) has multiplicity \(2c\).
+\end{theorem}
+\begin{proof}
+In \eqref{fold} the complement of \(2t+1\) is \(2(m-t-1)+1\).
+Both terms are at most \(c\) by \eqref{one}. Their sum is \(2c\)
+precisely when each equals \(c\), giving the first equivalence.
+The adjacent pairs \(t,t+1\) for \(1\le t\le m-2\) cover
+\(1,\ldots,m-1\). The middle count is \(2c\), and reflection recovers
+the upper half. This gives the second equivalence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{classification}]
+For even \(B=2^r d\) with \(d\) odd, the dyadic subgroup theorem gives
+\(k_j=2c\) for each positive multiple of \(d\) below \(B\)
+\cite[p.~4]{dyadic}. Now \(d=3\) and
+\(m=B/2\) is a multiple of three. Below \(m\), each pair
+\(3h+1,3h+2\), \(h\ge0\), is covered by the odd digit
+\(2(3h+1)+1=6h+3\), a multiple of three. This digit has count \(2c\),
+so Theorem~\ref{neighbor} forces both entries of the pair to have
+count at least \(c\). The remaining lower digits are multiples of
+three. The central count and reflection therefore give
+\(k_j\ge c\) throughout \(1\le j<B\).
+
+The orbit theorem for this range \cite[Theorem 1]{orbits} gives
+count \(2c\) off the multiples of \(a\). At a nonzero interior
+multiple \(ai\) the count is \(c+u_O\), where \(O\) is the orbit of
+\(i\bmod 3\) under doubling and negation. The two nonzero residues
+form one orbit, so there is exactly one free \(u\ge0\). The same
+theorem realizes every such choice by the ordinary subtraction.
+Conversely the digit counts recover the parameters as
+\(k_0,\ k_B-k_0,\ k_a-c\).
+Summing the counts gives the width. Their reduced common divisor is
+\(\gcd(c,c+u,2c)=\gcd(c,u)\), proving the primitivity assertion.
+\end{proof}
+
+In base 11, the histogram
+\[
+               (1,3,2,3,1,4,1,3,2,3,3)
+\]
+gives a regular fixed integer with \(c=2\). Digit 4 occurs once,
+and digit 3 falls short of the bound \(2c\).
+
+\newpage
+\section*{Which widths occur?}
+
+\begin{theorem}\label{widths}
+For \(B=3\cdot2^r\), \(r\ge1\), the widths of primitive proper fixed
+integers form three disjoint progressions. For \(k\ge0\) they are
+\[
+               2B-1+2k,\qquad 4B-2+4k,\qquad 8B-8+4k .
+\]
+\end{theorem}
+\begin{proof}
+Set \(d=2B-3\). By Theorem~\ref{classification} the admissible widths
+are \(2+dc+2u\), where \(c\ge1\) and \(\gcd(c,u)=1\). An odd
+\(c=2h+1\) gives \(d+2+2(dh+u)\), and taking \(c=1\) realizes
+every such width. If \(c\) is even, \(u=2t+1\) is odd. Writing
+\(c=4h+2\) gives \(2d+4+4(dh+t)\), and \(c=4h+4\) gives
+\(4d+4+4(dh+t)\). Taking \(c=2\) or \(c=4\) realizes each
+respective progression because either is coprime to every odd \(u\).
+Substitution of \(d\) gives the stated starts. The three sets consist
+respectively of odd widths, widths \(2\bmod4\) and widths \(0\bmod4\).
+\end{proof}
+
+In base 13 the three starts are 23, 46 and 88. A width can support
+several integers. For width 67 the parameter equation is
+\(21c+2u=65\), whose admissible solutions are
+\((c,u)=(1,22),(3,1)\). There are exactly two primitive proper
+fixed integers of this width.
+
+For all regular fixed integers, the ordinary generating function by
+width counts each parameter triple once.
+\[
+ \sum_{\substack{s,c\ge1\\u\ge0}} x^{2s+(2B-3)c+2u}
+      =\frac{x^{2B-1}}{(1-x^2)^2(1-x^{2B-3})}.
+\]
+
+\paragraph{Verification.}
+The accompanying Lean proofs check Theorems~\ref{classification},
+\ref{neighbor} and~\ref{widths} for all allowed inputs, and
+Lemma~\ref{row} for increasing words of arbitrary lengths. An
+independent Python program compares the classification with literal
+integer subtraction on every regular histogram through widths
+29, 25, 30 and 54 in bases 7, 13, 25 and 49, respectively
+(2,670,907 histograms). The program also checks 87,376 paired-row
+vectors and distinguishes both base-13 points of width 67.
+
+\begin{thebibliography}{9}\small
+\bibitem{kay} A. Kay and K. Downes-Ward, Fixed points and cycles of the
+Kaprekar transformation: 1. Odd bases, \emph{J. Integer Sequences}
+\textbf{25} (2022), Article 22.6.7.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL25/Kay/kay5.pdf}{Journal text}.
+\bibitem{orbits} i-qedaudit, \emph{Orbit parameters for regular Kaprekar
+fixed points in odd bases} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/4984b80b584e1c01aae39b5218d7bb7bcaab331e/research/OddBaseFixedOrbits}{Paper and proofs}.
+\bibitem{dyadic} i-qedaudit, \emph{Uniqueness of primitive proper
+Kaprekar fixed points in odd bases} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/54011444339886126d85a2a4d9f19f2279e1989f/research/DyadicFixedPoints}{Paper and proofs}.
+\end{thebibliography}
+\end{document}
