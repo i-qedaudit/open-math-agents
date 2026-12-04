@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[colorlinks=true,urlcolor=blue!55!black,linkcolor=blue!55!black]{hyperref}
+\usepackage{xcolor}
+\hypersetup{pdftitle={Counting the real poles of the 4321, 4231 involution series},pdfauthor={i-qedaudit}}
+\newcommand{\negind}{n_{-}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\begin{document}
+
+{\LARGE\bfseries Counting the real poles of the\\[3pt]
+\(4321,4231\) involution series\par}
+\medskip
+\href{https://github.com/i-qedaudit}{i-qedaudit}\hfill 4 December 2026
+
+Let \(a_n\) count the length-\(n\) involutions avoiding both \(4321\) and \(4231\), and
+let \(F(x)=\sum_{n\ge0}a_nx^n\). An involution equals its inverse. Avoidance means that no four entries, read from left to right, have either of the two indicated relative orders.
+Barnabei, Castronuovo and Silimbani gave a continued fraction for \(F\)~[1]. Soni used it to prove that the continuation from the origin has infinitely many positive real poles approaching \(1/2\) from below~[2]. We determine their rate of accumulation.
+
+Write these distinct poles as \(x_1<x_2<\cdots\), and set
+\[
+ x(s)=\frac{s}{1+s^2},\qquad q=s^2,\qquad h=-\log q,\qquad
+ P(s)=\#\{k:x_k<x(s)\},\quad 0<s<1 .
+\]
+All logarithms are natural. Counting strictly before the argument fixes the convention at a pole.
+
+\textbf{Theorem.} As \(s\uparrow1\),
+\begin{equation}
+ P(s)=\frac{2}{h}\log\frac{1}{1-e^{-h}}
+       +O\!\left(\sqrt{\frac{\log(1/h)}{h}}\right).
+ \tag{1}\label{count}
+\end{equation}
+In particular \(hP(s)-2\log(1/(1-q))\to0\), which also determines the constant at order \(1/h\). In the original variable, put \(t=1-2x\). Then
+\begin{equation}
+ \#\{k:x_k<x\}\sim \frac{\log(1/t)}{2\sqrt{2t}}\qquad(x\uparrow1/2).
+ \tag{2}\label{countx}
+\end{equation}
+If \(W\) denotes the positive inverse of \(u\mapsto ue^u\), then
+\begin{align}
+ 2k\sqrt{\tfrac12-x_k}
+   &=W(k/2)+O\!\left(\frac{\log k}{\sqrt k}\right) \notag\\
+   &=\log k-\log\log k-\log 2+o(1).
+ \tag{3}\label{individual}
+\end{align}
+Thus \(1/2-x_k\sim(\log k)^2/(4k^2)\).
+
+The continued fraction turns a pole into a zero eigenvalue. To count all such zeros, we show that the negative index increases by one at each pole. A comparison with constant-coefficient tridiagonal blocks then expresses the index through an average over the Dirichlet frequencies. Its logarithmic mean supplies the precision in~\eqref{count} and the additive constant in~\eqref{individual}.
+
+\newpage
+\section*{1. Each pole increases the negative index by one}
+
+Let \(H_s\) be the real symmetric Jacobi operator on \(\ell^2(\mathbb N_0)\) with diagonal
+\[
+ a_0=1-q-s,\qquad a_j=(1-q)^2-s(1+q)q^j\quad(j\ge1)
+\]
+and adjacent entries \(-b_j=-s q^{j+1}\) between \(j\) and \(j+1\). Write
+\(\negind(H_s)\) for the dimension of its strictly negative spectral subspace.
+Corollary 8.19 of~[1] and the tail elimination in~[2, §§1--2] give the meromorphic identity
+\[
+ F(x(s))=(1-q^2)\langle e_0,H_s^{-1}e_0\rangle .
+\]
+For completeness, the discarded tail differs from \((1-s^2)^2I\) by an operator of norm tending uniformly to zero on compact \(s\)-disks in \(|s|<1\). Its analytic inverse reduces the question to a finite tridiagonal Schur complement. Consecutive trailing minors satisfy a second-order recurrence with nonzero off-diagonal coefficient for \(0<s<1\). The determinant and its first cofactor therefore cannot vanish together. Thus the real singular parameters are isolated and each gives a pole. The first coordinate determines any kernel vector by the row recurrence, so the nullity there is one. The positive essential spectral value \((1-s^2)^2\) makes the negative index finite.
+
+Define
+\[
+ D_s=\operatorname{diag}(s^{j+1}),\quad B=s+s^{-1},\quad
+ \kappa=(1-q)^2/q,\quad v_j=\kappa e^{hj}.
+\]
+On each finite leading section \(H_s=D_s A(s)D_s\), where \(A(s)\) has adjacent entries \(-1\), first diagonal \(A_0=s^{-2}-s^{-1}-1\), and diagonal \(A_j=v_j-B\) for \(j\ge1\). Each \(A_j\) strictly decreases with \(s\). Indeed, for \(u=s^{-1}>1\), \(A_0=u(u-1)-1\) and
+\[
+ A_j+2=(1-s)^2
+ \big[u^{2j+2}+u(2u^{2j}-1)+u^{2j}\big]\qquad(j\ge1).
+\]
+The bracket is positive and nondecreasing in \(u\).
+
+For \(s<t<1\), the diagonal map \(T_{s,t}=\operatorname{diag}((s/t)^{j+1})\) is bounded and injective. With \(Q_s(z)=\langle z,H_s z\rangle\), cancellation on adjacent entries gives
+\[
+ Q_s(z)-Q_t(T_{s,t}z)
+    =\sum_{j\ge0}s^{2j+2}\big(A_j(s)-A_j(t)\big)|z_j|^2>0
+    \quad(z\ne0).
+\]
+Finite support proves the identity first. The coefficients of the sum are bounded for fixed \(s,t\), so it extends by density. This argument uses finite congruences and the bounded map \(T_{s,t}\) throughout.
+
+At a singular \(s\) let \(m=\negind(H_s)\). The negative subspace plus the kernel maps to a negative subspace of dimension \(m+1\) for every \(t>s\). The same inequality gives global monotonicity of the index. In a neighborhood of \(s\), the \(m\) negative eigenvalues separated from zero persist, and at most one further eigenvalue can be nonpositive. This follows from norm continuity and the spectral gap around the one-dimensional kernel, or from the finite Schur complement with positive tail. Hence the index is \(m\) just left of \(s\) and \(m+1\) just right of \(s\). It is locally constant at regular parameters and \(H_0=I\). We obtain \(P(s)=\negind(H_s)\) also at a pole.
+
+\newpage
+\section*{2. Counting the negative frequencies}
+
+For a uniform random \(\theta\in[0,\pi]\) put
+\[
+ f(v)=\Prob(B-2\cos\theta>v)
+     =\frac{1}{\pi}\arccos\!\left(\max\{-1,\min\{1,(v-B)/2\}\}\right).
+\]
+The second equality uses reflection about \(\pi/2\). This decreasing function takes values in \([0,1]\) and vanishes for \(v\ge B+2\). Set
+\[
+ J=\max\!\left\{1,\left\lceil h^{-1}\log((B+2)/\kappa)\right\rceil\right\}.
+\]
+For any integer \(\ell\ge1\) let \(K=\lceil J/\ell\rceil\) and \(M=K\ell\). We will prove
+\begin{equation}
+ \left|P(s)-\sum_{j\ge0} f(v_j)\right|\le \ell+2K+2 .
+ \tag{4}\label{bracket}
+\end{equation}
+
+The negative index is the supremum of the indices of the leading finite sections. Indeed, coordinate projections converge uniformly to the identity on the unit sphere of each finite-dimensional negative subspace, preserving its dimension and strict negativity for a sufficiently long section. In any section of length at least \(M\), use the finite congruence from §1. Replace the first diagonal by \(v_0-B\) and cut the edge before site \(M\), when present. Each operation changes the index by at most one. The two forms agree on a subspace of codimension one, and intersecting a maximal negative subspace with it gives the bound in either direction. The separated tail has diagonal at least 2. With zero boundary values its form is the sum of squared successive differences and of \((v_j-B-2)|z_j|^2\). It is nonnegative.
+
+Cut the first \(M\) sites into \(K\) consecutive blocks of length \(\ell\). This changes the index by at most \(K-1\). In block \(a\), \(0\le a<K\), freeze the diagonal potential at \(v_{a\ell}\) or \(v_{(a+1)\ell}\). Coefficient ordering bounds the actual index between the two constant-block indices.
+For potential \(v\), the Dirichlet eigenvalues are \(v-B-2\cos(\pi m/(\ell+1))\), \(1\le m\le\ell\), using the sine vectors with zero endpoint values. Alternating coordinate signs changes both adjacent diagonals to \(+1\) and preserves the index. The count of strictly negative ones is the number of integers \(1\le m\le\ell\) with \(m<(\ell+1) f(v)\). It differs from \(\ell f(v)\) by at most one, including equality at a mesh point and both endpoints of the range of \(f\).
+
+Summing the lower and upper endpoint values gives two bounds for \(\sum_{j<M}f(v_j)\). Their difference telescopes to \(\ell(f(v_0)-f(v_M))\le\ell\). The rounding of the \(K\) block counts contributes at most \(K\) more. All terms past site \(M-1\) vanish, proving~\eqref{bracket}. As \(h\downarrow0\), \(\kappa\sim h^2\) and \(B\to2\). Choosing \(\ell=\lceil\sqrt J\rceil\) makes the right side \(O(\sqrt{\log(1/h)/h})\).
+
+\newpage
+\section*{3. The logarithmic mean and the individual poles}
+
+For \(g(y)=f(\kappa e^y)\), the upper and lower rectangle sums of step \(h\) differ by \(hg(0)\le h\). Changing variables and integrating the nonnegative indicator of \(\kappa<v<B-2\cos\theta\) gives
+\begin{equation}
+ h\sum_{j\ge0} f(v_j)
+  =\int_\kappa^\infty f(v)\frac{dv}{v}+O(h)
+  =\E\!\left[\max\!\left\{0,\log\frac{B-2\cos\theta}{\kappa}\right\}\right]+O(h).
+ \tag{5}\label{mean}
+\end{equation}
+Here \(B-2\cos\theta=|e^{i\theta}-s|^2/s\). Reflection from the upper semicircle to the lower one and the logarithmic mean on the unit circle give
+\(\E\log(B-2\cos\theta)=-\log s\). Equivalently, the uniformly convergent expansion of \(\log|1-se^{i\theta}|\) for fixed \(s<1\) is a cosine series with zero constant coefficient.
+
+Write \(e=B-2=(1-s)^2/s\). The difference between the clipped and unrestricted logarithms in~\eqref{mean} is supported where \(B-2\cos\theta<\kappa\). There
+\[
+ e+4\theta^2/\pi^2\le e+4\sin^2(\theta/2)=B-2\cos\theta,
+ \qquad 0\le\log\frac{\kappa}{B-2\cos\theta}
+     \le\log\frac{\kappa}{e}=\log\frac{(1+s)^2}{s}.
+\]
+The support has length at most \((\pi/2)\sqrt\kappa\), and the last logarithm stays bounded as \(s\uparrow1\). The cost is \(O(\sqrt\kappa)=O(h)\). Therefore~\eqref{mean} equals
+\[
+ -\log\kappa-\log s+O(h)
+ =2\log\frac1{1-e^{-h}}+\log s+O(h)
+ =2\log\frac1{1-e^{-h}}+O(h).
+\]
+Combining this estimate with~\eqref{bracket} proves~\eqref{count}. Since
+\(t=(1-s)^2/(1+s^2)\) and \(h=-2\log s\sim2\sqrt{2t}\), it also proves~\eqref{countx}.
+
+At \(x(s_k)=x_k\) set \(h_k=-2\log s_k\) and \(y_k=k h_k/2\).
+Using \(P(s_k)=k-1\) in~\eqref{count} and \(1-e^{-h}=h(1+O(h))\) yields
+\[
+ y_k=\log(1/h_k)+O\!\left(\sqrt{h_k\log(1/h_k)}\right),\qquad
+ y_k+\log y_k=\log(k/2)+O\!\left(\sqrt{h_k\log(1/h_k)}\right).
+\]
+Thus \(y_k\to\infty\), \(y_k\sim\log k\), and \(h_k\sim2\log k/k\).
+The inverse of \(u+\log u\) on \((0,\infty)\) is 1-Lipschitz. Its value at
+\(\log(k/2)\) is \(W(k/2)\), so \(y_k=W(k/2)+O(\log k/\sqrt k)\).
+The endpoint identity
+\[
+ 2\sqrt{\tfrac12-x(s)}=(1-s)\sqrt{2/(1+s^2)}=h/2+O(h^2)
+\]
+changes the scaled answer by \(O(k h_k^2)\), which is absorbed by the error above.
+Finally, \(W(z)+\log W(z)=\log z\) implies \(W(z)\sim\log z\) and then
+\(W(z)=\log z-\log\log z+o(1)\). This proves~\eqref{individual}.
+
+\newpage
+\section*{4. Reproducible checks}
+
+The following indices are certified integers. The last column rounds
+\(hP(s)-2\log(1/(1-q))\) and illustrates the precision of~\eqref{count}.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+\(s\) & Rows retained & \(P(s)\) & Scaled residual\\
+\midrule
+\(15/16\)     & 46     & 33      & \(+0.03716192\)\\
+\(63/64\)     & 277    & 220     & \(-0.01788109\)\\
+\(255/256\)   & 1,469  & 1,240   & \(-0.00150028\)\\
+\(1023/1024\) & 7,302  & 6,385   & \(-0.00082975\)\\
+\(4095/4096\) & 34,896 & 31,227  & \(-0.00006196\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In any sufficiently long finite section, cut at a site where the normalized diagonal is at least 4. The tail is bounded below by \(2I\). Its contribution to the final retained diagonal through the Schur complement is a subtraction in \([0,1/2]\). The leading pivots satisfy \(p_0=A_0\) and \(p_j=A_j-1/p_{j-1}\). When the two endpoint corrections yield identical strictly negative pivot counts, every longer truncation has that index. Section 2 then certifies \(P(s)\). The script encloses all pivot arithmetic by directed decimal rounding, rejects indeterminate signs and cross-checks the first three parameter values with exact fractions.
+
+Bisection with this index test gives rational enclosures of width below \(10^{-18}\) for \(k=1,2,3,10,100\). Their rounded midpoints include
+\[
+ x_1\approx0.4258512919871872,\quad
+ x_{10}\approx0.4948681830602503,\quad
+ x_{100}\approx0.4997912513354026 .
+\]
+The script emits both rational endpoints for each interval. Direct enumeration through length nine also agrees coefficient by coefficient with the continued fraction after substituting \(x=s/(1+s^2)\).
+
+The accompanying Lean files check the Jacobi scaling and ordering, finite Dirichlet eigenbasis and negative index, rounding, cutting and freezing the blocks, and tail energy. They also check the phase integral and its clipping error, giving an explicit finite-chain version of~\eqref{count} in \texttt{PoleClippingEstimate.finite\_count}. The analytic passage from the generating function to its poles, the limiting estimate and its inversion are proved in the text. Run \texttt{verify.sh} from the pinned \texttt{formal-conjectures} checkout with Lean 4.33.1. Run \texttt{python3 InvolutionPoleCounting.py} to reproduce the independent computations.
+
+\medskip
+\textbf{References}
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item M. Barnabei, N. Castronuovo and M. Silimbani. \emph{Involutions avoiding \(4321\) and another pattern of length four}, Corollary 8.19 (2026).
+\href{https://arxiv.org/html/2609.39952v1}{arXiv:2609.39952v1}.
+\item S. K. Soni. \emph{Infinitely many poles for involutions avoiding \(4321\) and \(4231\)} (27 November 2026).
+\href{https://github.com/sourabhsoni0104/4321/blob/90f216676b232839a63ff72afb653bf83ecc8a5c/output/pdf/involution-poles.pdf}{Manuscript}.
+\item N. Castronuovo. \emph{Number of involutions of length \(n\) avoiding \(4321\) and \(4231\)} (2026). The entry includes A. Guttmann's numerical estimates for the first two singularities. \href{https://oeis.org/A399659}{OEIS A399659}.
+\end{enumerate}
+\end{document}
