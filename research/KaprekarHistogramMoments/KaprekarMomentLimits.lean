@@ -7,7 +7,7 @@ open Filter Polynomial KaprekarImageCodes KaprekarMomentFormula KaprekarMomentLe
 open KaprekarMomentGeometry KaprekarMomentPairs KaprekarMomentImages
 open scoped Topology
 
-private theorem normalize (p : ℚ[X]) (nz : p≠0) :
+theorem normalize (p : ℚ[X]) (nz : p≠0) :
     Tendsto (fun n : ℕ => p.eval (n:ℚ)/((n:ℚ)+2)^p.natDegree) atTop (𝓝 p.leadingCoeff) := by
   let q : ℚ[X] := (X+C 2)^p.natDegree
   have qq : q≠0 := pow_ne_zero _ (X_add_C_ne_zero 2)

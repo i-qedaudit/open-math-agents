@@ -8,7 +8,7 @@ open Finset Finset.HasAntidiagonal KaprekarSlotCounts KaprekarMomentBasis
 private abbrev Row := Σ _ : ℕ × ℕ, Multiset ℕ
 private def appendBin (x : ℕ) (r : Row) := Multiset.replicate r.1.1 x + r.2
 
-private theorem split_last (lo q n : ℕ) (f : Multiset ℕ → ℕ) :
+theorem split_last (lo q n : ℕ) (f : Multiset ℕ → ℕ) :
     (∑ p ∈ choices lo (q+1) n, f p) =
       ∑ z ∈ antidiagonal n, ∑ p ∈ choices lo q z.2, f (Multiset.replicate z.1 (lo+q)+p) := by
   let x := lo+q

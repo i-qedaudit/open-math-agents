@@ -1,0 +1,190 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[left=.96in,right=.96in,top=.80in,bottom=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={How often does a Kaprekar digit histogram have a prescribed size?},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\title{How often does a Kaprekar digit histogram\\have a prescribed size?}
+\author{\texttt{i-qedaudit}}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Sort a base-\(b\) input's digits in ascending and descending order and
+subtract the smaller numeral from the larger. Among the distinct resulting
+values, group those with identical digit counts. We count the groups of each
+prescribed size at every input width. For \(b\ge4\), the proportion of
+singletons tends to \(1/\lfloor b/2\rfloor\). The proportion of groups of
+any fixed size \(v\ge2\) is of order \(1/m\), for half-width \(m\).
+Its leading constant is twice as large for size two as for each larger
+fixed size. We identify the polynomials that give these counts exactly once
+\(m\ge v+1\).
+\end{abstract}
+
+\section{The distribution at a fixed size}
+Fix a base \(b\ge2\) and a width \(w\). Let \(V\) be the set of values of
+one Kaprekar subtraction on \(w\) digits, allowing leading zeroes.
+For each attainable output histogram \(y\), let \(F_y\) be the number
+of distinct values in \(V\) with histogram \(y\). Count either all \(w\)
+output positions or the digits remaining after leading zeroes are discarded,
+with the empty expansion for zero. The counts of classes of each size agree
+for these two conventions and for widths \(2m\) and \(2m+1\) \cite{fibers}.
+Write
+\[
+ m=\lfloor w/2\rfloor,\qquad s=\lfloor b/2\rfloor,\qquad
+ r=\lceil b/2\rceil,\qquad L_v(m)=\#\{y:F_y=v\}.
+\]
+For decimal widths eight and nine, direct subtraction gives the following
+complete distribution among 715 distinct values.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Values in a class \(v\)&1&2&3&4&5&\(>5\)\\
+Histogram classes \(L_v(4)\)&77&146&52&40&6&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}\label{thm}
+For \(b\ge4,\ v\ge1\), a rational polynomial gives \(L_v(m)\) at every
+\(m\ge v+1\). For \(v=1\) its degree is \(r\) and its leading coefficient is
+\(1/r!\). For \(v\ge2\) its degree is \(r-1\) and its leading coefficient is
+\((1+\1_{v=2})/(r-1)!\). If an attainable histogram is chosen uniformly
+and \(F\) denotes its size, then
+\[
+ \lim_{m\to\infty}\Pr(F=1)=\frac1s,\qquad
+ \lim_{m\to\infty}m\Pr(F=v)=\frac{(1+\1_{v=2})r}{s}\quad(v\ge2).
+\]
+Consequently \(\Pr(F>T)\to1-1/s\) for every fixed positive integer \(T\).
+\end{theorem}
+For example, in base ten, one histogram in five is asymptotically a
+singleton. Size two has frequency asymptotic to \(2/m\), and every larger
+fixed size has frequency asymptotic to \(1/m\).
+
+\newpage
+\section{An exact formula at every width}
+The digit-gap parametrization of Kaprekar subtraction is described in
+\cite{nuez}. We use the finer classification by output histogram in
+\cite{fibers}. Each histogram has one of three distinct forms.
+The zero result supplies one singleton. For \(m\ge1\), each \(j=0,\ldots,r-1\)
+supplies a class of size \(\#(\{j+1,b-j\}\cap[1,b-1])\).
+For \(m\ge2\), the remaining classes are indexed by \(1\le A,D\le s\)
+and a multiset \(p\) of at most \(N=m-2\) integers in the interval
+\[
+ G=[\min(A-1,D),r-1],\qquad U=[\max(A-1,D),s-1].
+\]
+Intervals here consist of integers. Write \(n_j\) for the multiplicity
+of \(j\) and let \(P=\prod_{j\in U}(1+n_j)\). The class size is \(P+l+h\),
+where \(l\) and \(h\) are indicators. The indicator \(l\) equals one when
+\(A<b-A,\ D\le A\) and \(\supp(p)\subseteq[D,A]\).
+The indicator \(h\) equals one when \(D<b-D,\ A\le D\) and
+\(\supp(p)\subseteq[A-1,D-1]\).
+
+For fixed \(A,D\), use subscripts \(0,l,h,lh\) to denote the choice
+of conditions to impose. For each choice, form \(J\) by intersecting
+\(G\) with the support intervals of the selected conditions. Set
+\(a=|J\cap U|\) and \(f=|J|-a\). If any selected inequality on \(A,D\)
+fails, set \(K(t)=0\). Otherwise the kernel for this choice is
+\begin{equation}\label{kernel}
+ K(t)=\sum_{\substack{d_1,\ldots,d_a\ge1,\ \prod_i d_i=t\\
+                 E=\sum_i(d_i-1)\le N}}\binom{N-E+f}{f}.
+\end{equation}
+It vanishes for \(t\le0\). With \(a=0\), the empty tuple has product one.
+An empty \(J\) permits the empty multiset.
+
+\begin{lemma}\label{lem}
+For \(m\ge2\), the contribution from \(A,D\) to \(L_v(m)\) is
+\begin{align*}
+ K_0(v)&+K_l(v-1)-K_l(v)+K_h(v-1)-K_h(v)\\
+       &+K_{lh}(v-2)-2K_{lh}(v-1)+K_{lh}(v).
+\end{align*}
+Adding these contributions and the first two forms gives \(L_v(m)\) for
+all \(v\ge1\), with each form present from its indicated half-width.
+\end{lemma}
+\begin{proof}
+Set \(d_i=1+n_j\) in each of the \(a\) selected product positions.
+Fixing these occupancies leaves \(N-E\) places for the \(f\) remaining
+labels. Stars and bars with an unused-capacity variable gives
+\(\binom{N-E+f}{f}\). This proves \eqref{kernel}. For any function \(g\)
+on the positive integers and indicators \(l,h\),
+\[
+ g(P+l+h)=g(P)+(l+h)\Delta g(P)+lh\Delta^2g(P),
+ \qquad \Delta g(P)=g(P+1)-g(P).
+\]
+Apply this identity to \(g(P)=\1_{P=v}\) and sum over the admissible
+multisets. Each indicator restricts the sum to its own window \(J\).
+\end{proof}
+
+For positive factors, \(1+\sum_i(d_i-1)\le\prod_i d_i\), by induction.
+Thus \(N\ge v-1\) removes the cutoff in every term of Lemma~\ref{lem}.
+Each summand becomes a rational polynomial of degree \(f\) in \(N\),
+with leading coefficient \(1/f!\). Translation \(N=m-2\) preserves its
+degree and leading coefficient.
+
+\newpage
+\section{The leading contributions}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+In the unrestricted window the numbers of active and free labels are
+\[
+ a=s-\max(A-1,D),\qquad f=r-\min(A-1,D)-a.
+\]
+For \(v=1\), the exponent \(f=r\) occurs exactly at \(A=1,D=s\).
+There \(a=0\) and the empty factorization contributes.
+For \(v\ge2\), a nonzero unrestricted term requires \(a\ge1\).
+Then \(f=r-1\) requires \(\min(A-1,D)=0\) and \(a=1\), giving exactly
+\(A=1,D=s-1\). The unique one-slot factorization is \((v)\).
+
+When the low condition is selected, \(D\le A<b-A\) and \(J=[D,A]\)
+after intersection with \(G\). Within \(J\), a free label is either below
+\(\max(A-1,D)\) or at least \(s\). Counting these positions gives
+\(f<r-1\). Explicitly, for even \(b\), \(A\le s-1\) and \(f\le
+\max(A-1-D,0)\). For odd \(b\), \(A\le s\) allows at most one additional
+free label. These bounds also cover \(s=2\).
+
+In the high window \(a=0\) and \(f=D-(A-1)\).
+The inequalities \(A\le D<b-D\) give \(f\le r-1\), with equality
+exactly at \(A=1,D=r-1\). Only target one contributes. In
+\(K_h(v-1)-K_h(v)\) this produces a second positive leading term for
+\(v=2\). For \(v=1\) its degree is smaller than \(r\).
+The joint window requires \(A=D\), and its two intervals have empty
+intersection. Its degree is zero. The zero result and the one-gap classes
+are also independent of \(m\) in the stated range. Summing the surviving
+terms gives the claimed degrees and coefficients.
+
+The total number of attainable histograms has degree \(r\) and leading
+coefficient \(s/r!\) \cite{moments}. Dividing gives both limits.
+Summing the probabilities for \(1\le v\le T\) proves the final assertion.
+\end{proof}
+
+\paragraph{Bases two and three.}
+In base two every class is a singleton and \(L_1(m)=m+1\).
+In base three there is one singleton at \(m=0\), and three at \(m=1\).
+For \(m\ge2\), putting \(N=m-2\), the nonzero levels are among
+\[
+ L_1(m)=3+\binom N2,\qquad L_2(m)=2N,\qquad L_3(m)=1.
+\]
+Indeed the sole pair is \(A=D=1\), the unrestricted window has two free
+labels, each one-condition window has one, and the joint window has none.
+Substitution in Lemma~\ref{lem} and Pascal's identity give the formulas.
+
+\paragraph{Verification.}
+The Lean sources prove the formula for actual subtraction, its stable
+polynomial, its leading term, the frequency and cutoff limits, and
+the exceptional bases and decimal table. An independent Python enumeration
+compares 5,164 level counts at 207 base-width pairs using both zero
+conventions. It checks direct subtraction on 300,482 input digit multisets
+and tests 225 eventual degrees and leading coefficients by finite differences.
+
+\begin{thebibliography}{3}\small
+\bibitem{fibers} \texttt{i-qedaudit}, \emph{How many Kaprekar subtraction results can have the same digits?} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/a7e072239ef0161b04ae9a5df943364e21832161/research/KaprekarHistogramFibers}{Manuscript and Lean sources}.
+\bibitem{moments} \texttt{i-qedaudit}, \emph{Collisions and power sums of Kaprekar digit histograms} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/25ef3247a2c11e71e2f9def2be05827da1414c05/research/KaprekarHistogramMoments}{Manuscript and Lean sources}.
+\bibitem{nuez} F.~Nuez, \emph{Symmetries in generalized Kaprekar's routine}, Symmetry \textbf{14} (2022),
+\S3. \href{https://doi.org/10.3390/sym14010037}{Article 37}.
+\end{thebibliography}
+\end{document}

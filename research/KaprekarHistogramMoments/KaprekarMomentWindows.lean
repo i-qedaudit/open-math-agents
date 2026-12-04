@@ -36,7 +36,7 @@ private theorem bounds (b a d j : ℕ) (c : Term) :
   rcases c with ⟨t,u,v⟩
   cases u <;> cases v <;> simp [start,width,stop] <;> omega
 
-private theorem selected_choices {b a d : ℕ} (pd : 1≤d) (lr : lower a d≤rank b)
+theorem selected_choices {b a d : ℕ} (pd : 1≤d) (lr : lower a d≤rank b)
     (c : Term) (n : ℕ) :
     (choices (lower a d) (rank b-lower a d) n).filter (selected a d c) =
       choices (start a d c) (width b a d c) n := by
