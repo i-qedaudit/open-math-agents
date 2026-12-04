@@ -1,0 +1,229 @@
+\documentclass[10pt]{article}
+\linespread{1.04}
+\usepackage[T1]{fontenc}
+\usepackage[left=.95in,right=.95in,top=.80in,bottom=.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Collisions and power sums of Kaprekar digit histograms},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\title{Collisions and power sums of Kaprekar digit histograms}
+\author{\texttt{i-qedaudit}}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Among the 715 distinct decimal results of eight-place Kaprekar subtraction,
+exactly 602 unordered pairs have the same digit multiplicities. We count such
+pairs in every base and width. More generally, every histogram power sum is
+a single polynomial in half-width starting at half-width two. We determine
+its degree and leading coefficient. These coefficients identify the limiting
+distribution of a uniformly chosen histogram's rescaled class size as a
+mixture of a point mass and a product of coordinates of a uniform simplex point.
+\end{abstract}
+
+\section{Which results collide?}
+Arrange the digits of a base-\(b\) input in descending and ascending order
+and subtract the second numeral from the first. Take the set of distinct
+numerical results at a fixed input width \(w\), including the result zero.
+Partition this set by digit histogram. In the ordinary convention inputs are
+integers of width \(w\), outputs drop leading zeros and zero has the empty
+expansion. In the padded convention the input and the result occupy \(w\)
+places. Each experiment below chooses uniformly from its stated finite set.
+
+Put
+\[
+ m=\lfloor w/2\rfloor,\qquad s=\lfloor b/2\rfloor,\qquad
+ r=\lceil b/2\rceil,\qquad h=s-1,\qquad B=b-1=r+h .
+\]
+Write \(F_y\) for the number of distinct results with attainable histogram
+\(y\) and \(S_k(m)=\sum_y F_y^k\). Thus \(S_0\) counts histograms,
+\(S_1=V=\binom{m+B}{B}\) counts values, and \(S_2\) counts ordered
+pairs with the same histogram, including equal values. The multiset of
+the \(F_y\)'s agrees for the two conventions and both widths \(2m\)
+and \(2m+1\) \cite{fibers}.
+
+\begin{theorem}\label{thm:main}
+For each \(b\ge2\) and integer \(k\ge1\), \(S_k(m)\) agrees with a
+rational polynomial for every \(m\ge2\). Its degree and leading coefficient are
+\[
+       D_k=r+kh,\qquad \lambda_k=\frac{(k!)^h}{(r+kh)!}.
+\]
+For \(k=0\) the degree is \(r\) and the leading coefficient is \(s/r!\).
+Equation~\eqref{eq:full} gives the exact values, including \(m=0,1\).
+\end{theorem}
+
+There are \(C_b(m)=(S_2(m)-V)/2\) unordered pairs of distinct results
+that share their digits. The table uses decimal outputs. In the eight-place
+case the chance that two different results match is \(602/255255\), or
+approximately \(0.236\%\).
+\begin{center}
+\begin{tabular}{r r r r r}
+\toprule
+Width & Histograms \(S_0\) & Values \(V\) & Ordered matches \(S_2\) & Distinct pairs \(C_b\)\\
+\midrule
+4 & 31 & 55 & 111 & 28\\
+6 & 116 & 220 & 468 & 124\\
+8 & 321 & 715 & 1,919 & 602\\
+10 & 734 & 2,002 & 7,452 & 2,725\\
+12 & 1,476 & 5,005 & 26,731 & 10,863\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{A binomial formula for all powers}
+The gap between each pair of opposite sorted digits determines the result
+\cite{nuez,fibers}. We use the following exact description of the histograms
+from \cite{fibers}. The flat class has size one. For \(m\ge1\) there are
+single-gap classes indexed by \(0\le j<r\), of sizes
+\[
+ \sigma_j=\bigl|\{j+1,b-j\}\cap\{1,\ldots,b-1\}\bigr|.
+\]
+For \(m\ge2\) each remaining histogram occurs once as \((A,D,\nu)\)
+with \(1\le A,D\le s\). Here \(\nu\) is a multiset in the integer interval
+\(G=[\min(A-1,D),r-1]\), with \(|\nu|\le N=m-2\). Let \(n_j\) be
+the multiplicity of \(j\) in \(\nu\), put \(U=[\max(A-1,D),h]\), and set
+\[
+\begin{aligned}
+ P &= \prod_{j\in U}(1+n_j),\\
+ L &= \1\{A<b-A,\ D\le A,\ \supp\nu\subseteq[D,A]\},\\
+ H &= \1\{D<b-D,\ A\le D,\ \supp\nu\subseteq[A-1,D-1]\}.
+\end{aligned}
+\]
+The size of this histogram class is \(P+L+H\). Empty intervals and
+empty supports have their usual set-theoretic meanings.
+
+For \(t+\ell+u=k\) expand \((P+L+H)^k\). If \(\ell>0\), require
+\(A<b-A\) and \(D\le A\), and intersect \(G\) with \([D,A]\). If \(u>0\),
+require \(D<b-D\) and \(A\le D\), and intersect with \([A-1,D-1]\).
+Omit a summand if a required inequality fails. Let \(J\) be the remaining
+set of labels and put \(q=|J|\), \(a=|J\cap U|\). These rules also
+cover \(J=\varnothing\), when only the empty multiset contributes.
+
+\begin{lemma}\label{lem:bins}
+With \(q\) available labels and \(a\) designated labels, the sum of
+\(\prod_{j=1}^a(n_j+1)^t\) over \(\sum_{j=1}^q n_j\le N\) is
+\[
+ T_{q,a,t}(N)=
+   \sum_{i=0}^{at}[z^i]D_t(z)^a\binom{N+q}{q+i},\qquad
+ D_t(z)=\sum_{e=0}^t e!\,\left\{\begin{matrix}t+1\\ e+1\end{matrix}\right\}z^e .
+\]
+The braces denote Stirling numbers of the second kind. This polynomial
+in \(N\) has degree \(q+at\) and leading coefficient
+\((t!)^a/(q+at)!\).
+\end{lemma}
+\begin{proof}
+In a word of length \(t\) on \(n+1\) letters, mark one extra position with
+a fixed letter. If the word uses \(e\) other letters, choose those \(e\)
+letters, partition the \(t+1\) positions by letter, then assign the \(e\)
+chosen letters to the blocks other than the marked block. Consequently
+\((n+1)^t=\sum_e e!\,{\left\{\begin{smallmatrix}t+1\\e+1\end{smallmatrix}\right\}}
+\binom ne\). A label with binomial weight \(\binom ne\) has generating
+function \(x^e/(1-x)^{e+1}\). Give the unused capacity its own unweighted
+coordinate. Terms of total index \(i\) now have generating function
+\(x^i/(1-x)^{q+i+1}\), whose coefficient of \(x^N\) is
+\(\binom{N+q}{q+i}\), including zero when \(N<i\). At \(i=at\) the
+weight is \((t!)^a\).
+\end{proof}
+
+With \(q,a\) chosen for each summand by the interval rules, the result is
+\begin{equation}\label{eq:full}
+\begin{split}
+ S_k(m)={}&1+\1_{\{m\ge1\}}\sum_{j=0}^{r-1}\sigma_j^k\\
+ &+\1_{\{m\ge2\}}\sum_{A,D=1}^{s}
+       \sum_{\substack{t+\ell+u=k\\\text{required inequalities hold}}}
+       \frac{k!}{t!\ell!u!}\,T_{q,a,t}(m-2).
+\end{split}
+\end{equation}
+The last line is used only when \(m\ge2\). Its evaluation for fixed \(b,k\)
+does not require enumerating inputs, outputs, or their histograms.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The formula follows by summing the expansion over the canonical classes.
+Each summand has \(q\le r\) and \(a\le h\). When \(k>0\) and \(h>0\),
+degree \(r+kh\) requires \(t=k\), \(q=r\), and \(a=h\). The full range
+of \(r\) labels forces \(A=1\), after which the full set of \(h\) active
+labels forces \(D=1\). This unique term has coefficient
+\((k!)^h/(r+kh)!\) at that degree. For \(h=0\), the only endpoint pair
+is \((1,1)\). Base two permits neither extra interval. In base three each
+extra restricts the two available labels to at most one. Again only the
+unrestricted term attains full degree. When \(k=0\), the \(s\) choices with
+\(A=1\) all have \(q=r\), independently of \(D\), and all other choices have
+\(q<r\). Replacing \(N\) by \(m-2\) preserves leading coefficients.
+\end{proof}
+
+\section{Pair probabilities and the limiting distribution}
+\begin{corollary}\label{cor:pairs}
+For two independent uniform draws from the distinct output values, the
+probability of equal histograms is asymptotic to
+\[
+ \kappa_b m^{-r},\qquad \kappa_b=\frac{2^h(B!)^2}{(r+2h)!}.
+\]
+For two different values drawn without replacement, the same asymptotic
+holds for \(b\ge4\). In base two the distinct-pair count is zero.
+In base three it is zero at \(m<2\) and \(2m-1\) at \(m\ge2\).
+The ternary probability without replacement is asymptotic to \(16m^{-3}\).
+\end{corollary}
+\begin{proof}
+With replacement the probability is \(S_2/V^2\), and without replacement
+it is \((S_2-V)/(V^2-V)\) whenever \(V\ge2\). For \(b\ge4\) we have
+\(h>0\), so \(V\) has smaller degree than \(S_2\). Substitution gives the
+constant above. All binary histograms have size one. At \(b=3\), \(m\ge2\),
+the empty middle multiset gives one class of size three. A nonempty middle
+multiset consisting entirely of zeros or entirely of ones gives a class of
+size two for each of the \(N\) possible positive lengths and each of the
+two labels. All other classes have size one. Hence the count is
+\(3+2N=2m-1\). Dividing by \(\binom{\binom{m+2}{2}}{2}\) gives the
+stated rate.
+\end{proof}
+
+\begin{corollary}
+Choose an attainable histogram uniformly and write \(X_m=F_y/m^h\).
+As \(m\to\infty\), \(X_m\) converges in distribution to the following
+mixture. With probability \(1-1/s\) the value is zero. With probability
+\(1/s\) take \(\prod_{j=1}^h Z_j\), where \((Z_1,\ldots,Z_{r+1})\) is uniform
+on the simplex \(\sum Z_j=1,\ Z_j\ge0\). The empty product is one.
+\end{corollary}
+\begin{proof}
+For \(k\ge1\), Theorem~\ref{thm:main} gives
+\[
+  \lim_{m\to\infty}\E X_m^k
+    =\lim_{m\to\infty}\frac{S_k(m)}{S_0(m)m^{kh}}
+    =\frac{r!(k!)^h}{s(r+kh)!}.
+\]
+The multivariate beta integral on the uniform simplex gives
+\(\E\prod_{j=1}^h Z_j^k=r!(k!)^h/(r+kh)!\), also the Dirichlet moment
+formula \cite{dirichlet}. Thus all positive moments agree with those of the
+mixture, and both zeroth moments are one. For \(m\ge2\), the product in
+a many-gap class is at most \(m^h\), with at most two extra lifts. The
+flat and single-gap classes have sizes at most two. Consequently
+\(0\le X_m\le3\) for every \(m\ge2\). Polynomial approximation of
+continuous functions on \([0,3]\) now gives weak convergence.
+\end{proof}
+
+\paragraph{Verification.}
+The accompanying Lean files derive the exact formula from the fibers of
+actual subtraction, verify the leading coefficients, the two sampling
+probabilities and their exceptional cases, and prove convergence for every
+rational polynomial test function together with the uniform support bound.
+The identification with the simplex distribution uses the beta integral and
+the approximation argument above. A separate Python check compares 2,898
+power sums with numerical output values in bases two through twelve, in
+both zero conventions, and tests 66 leading coefficients by finite differences.
+
+\begin{thebibliography}{3}
+\bibitem{fibers} \texttt{i-qedaudit}, \emph{How many Kaprekar subtraction results can
+have the same digits?}, 2026. \href{https://github.com/i-qedaudit/open-math-agents/tree/a7e072239ef0161b04ae9a5df943364e21832161/research/KaprekarHistogramFibers}{Manuscript and Lean source}.
+\bibitem{nuez} F.~Nuez, \emph{Symmetries in generalized Kaprekar's routine},
+Symmetry \textbf{14} (2022), \S3. \href{https://doi.org/10.3390/sym14010037}{Article 37}.
+\bibitem{dirichlet} Z.~Dietz and S.~Sethuraman, \emph{Occupation laws for
+some time-nonhomogeneous Markov chains}, Electronic Journal of Probability
+\textbf{12} (2007), equation (1.1).
+\href{https://doi.org/10.1214/EJP.v12-413}{doi:10.1214/EJP.v12-413}.
+\end{thebibliography}
+\end{document}
