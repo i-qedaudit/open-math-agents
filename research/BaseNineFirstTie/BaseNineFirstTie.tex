@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!40!black,urlcolor=blue!45!black,
+ pdftitle={The first cumulative digit tie on a regular base-nine Kaprekar cycle},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\K}{K_9}
+\newcommand{\W}{\operatorname{width}}
+\newcommand{\F}{\mathcal F}
+\title{The first cumulative digit tie on a regular\\base-nine Kaprekar cycle}
+\author{\texttt{i-qedaudit}}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In base nine, 35 is the least digit width at which a member of a regular
+Kaprekar cycle has equal counts on disjoint initial and terminal digit
+ranges. Exactly one integer of that width has a tie. Its least period
+is five. A finite certificate classifies all 25 periodic cores of
+mass at most 33, including the 101 regular integer cycles and 471
+cycle members of width at most 35. The same tied core yields a regular
+five-cycle at every odd width from 35 onward.
+\end{abstract}
+
+The map \(\K\) subtracts the increasing arrangement of the base-nine
+digits from their decreasing arrangement. Write \(k_d\) for the number
+of copies of digit \(d\). We use Kay and Downes-Ward's definition of a
+regular cycle. Every digit occurs at every member, and \(k_8>k_0\)
+at every member. Fixed points count as cycles of least period one.
+Both 0 and 8 occur, so the leading digits before subtraction are 8 and
+0. Even a borrow leaves the leading digit positive. Hence ordinary
+integer subtraction agrees with fixed-width subtraction on these cycles.
+
+A \emph{tie} at \((i,u)\) means \(0\le i<u\le8\) and
+\(\sum_{d=0}^{i}k_d=\sum_{d=u}^{8}k_d\). Kay and Downes-Ward
+reported a survey through width 35 and conjectured that regular cycles
+in bases congruent to 1 modulo 4 always avoid ties
+\cite[Section 6]{kay}. An earlier certificate exhibited a base-nine
+five-cycle at width 35 \cite{witness}. Here we determine the first
+possible width and exhaust all competing periodic histograms.
+
+\begin{theorem}\label{th:first}
+Among members of regular base-nine cycles of width at most 35, the
+unique integer with a tie is
+\[
+       N=(87665432220888888888888876665432211)_9.
+\]
+Its least period is five. Its only tie is at \((5,8)\), with common
+count 14. Among odd widths, ties occur exactly at the widths \(W\ge35\).
+\end{theorem}
+
+The histogram of \(N\) is \((1,2,5,2,2,2,5,2,14)\).
+Its entries through digit 5 sum to 14, the number of copies of digit
+8. We give the completeness argument below.
+
+\newpage
+\section{The finite core and its successor}
+
+Put \(s=k_0\). Remove \(s\) copies of 0 and \(s\) copies of 8 from
+a histogram. The resulting multiset \(x\) is its \emph{core}.
+The regular-cycle reduction \cite{frame} shows that \(s\) is constant
+along a regular periodic orbit. If \(w_0\le\cdots\le w_{M-1}\) are the
+core digits, set \(D_i=w_{M-1-i}-w_i\). The core of the next member
+consists of the representatives of the \(D_i\) modulo 8 in
+\(\{1,\ldots,8\}\), with 0 represented by 8. A gap equal to 1 must
+occur. In the digit subtraction, the number of zeros can only decrease.
+Equality requires a unit gap and gives precisely this successor rule.
+Periodicity forces equality at every step.
+
+The pairing \(D_{M-1-i}=-D_i\) makes the multiplicities of digits
+\(j\) and \(8-j\) equal for \(1\le j\le7\) at every periodic
+core. Thus the multiplicities of digits 1 through 8 are
+\[
+      (a,b,c,d,c,b,a,t),\qquad M=2(a+b+c)+d+t.
+\]
+Write \(r=(a,b,c,d,t)\). All five coordinates are positive. The width
+is \(M+2s\), so \(W\le35\) implies \(M\le33\). Adding the outer
+multiplicities adds \(s\) to both sides of every possible tie.
+
+\begin{lemma}\label{lem:rank}
+Let \(F(q)=\#\{i:w_i\le q\}\) and \(A_h=\#\{i:D_i\ge h\}\).
+For \(1\le h\le8\),
+\[
+ A_h=\max_{1\le q\le8-h}\min\{F(q),\,M-F(q+h-1)\},
+\]
+where the maximum over the empty set is zero.
+\end{lemma}
+\begin{proof}
+A rank \(i\) has \(D_i\ge h\) precisely when some \(q\) satisfies
+\(w_i\le q\) and \(w_{M-1-i}\ge q+h\). For this \(q\) the two
+conditions restrict \(i\) to initial intervals of respective lengths
+\(F(q)\) and \(M-F(q+h-1)\). Their intersection has the smaller
+length, and their union over all admissible \(q\) has the largest
+of those lengths.
+\end{proof}
+
+Write \(e_j=A_j-A_{j+1}\) for \(1\le j\le7\), the number of
+positive gaps equal to \(j\). The next row has coordinates
+\[
+       (e_1+e_7,\ e_2+e_6,\ e_3+e_5,\ 2e_4,\ M-2A_1).
+\]
+Each positive gap supplies two complementary digits. Each zero
+supplies an 8. We retain an edge only when \(A_1>A_2\) and every
+successor coordinate is positive. The formula and both tests have
+been proved equivalent in Lean to the sorted gap calculation.
+
+\newpage
+\section{Completeness and realization}
+
+There are 22,932 positive rows with \(M\le33\). We allow every
+positive middle count \(d\) in the enumeration. For each \(M\),
+enumerate \(a,b,c\) in increasing order, reserving one copy of
+each remaining digit. For each triple, let \(L=M-2(a+b+c)\) and
+take \(1\le d<L\), with \(t=L-d\). This includes every possible
+row exactly once.
+
+Table~\ref{tab:rows} gives each core cycle by its lexicographically
+least row, with the least period as a superscript. Repeated application
+of the formula on the preceding page gives its other members.
+
+\begin{center}
+\refstepcounter{table}\label{tab:rows}
+{\small Table \thetable. All core cycles of mass at most 33.}\\[0.5em]
+\small
+\begin{tabular}{r@{\qquad}l}
+\toprule
+\(M\)&Least row of each cycle\\
+\midrule
+15&\((2,2,2,2,1)^1\)\\
+17&\((2,2,2,2,3)^4\)\\
+19&\((2,2,2,2,5)^7\)\\
+21&\((2,2,2,2,7)^8,\ (2,2,2,4,5)^3\)\\
+23&\((2,2,2,2,9)^6,\ (2,2,2,6,5)^3,\ (2,5,2,2,3)^2\)\\
+25&\((2,2,2,4,9)^5,\ (2,2,2,10,3)^4\)\\
+27&\((2,2,2,2,13)^7,\ (2,2,2,4,11)^5,\ (2,2,2,10,5)^8\)\\
+29&\((2,2,2,12,5)^8,\ (2,5,2,8,3)^5\)\\
+30&\((4,4,4,4,2)^1\)\\
+31&\((2,2,2,2,17)^5,\ (2,2,2,10,9)^5,\ (2,2,2,12,7)^5\)\\
+33&\((2,2,2,2,19)^5,\ (2,2,2,4,17)^5,\ (2,2,2,12,9)^5,\)\\
+  &\((2,2,2,18,3)^5,\ (2,5,2,2,13)^5,\ (2,6,2,10,3)^5\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To certify completeness, assign each candidate row an integer height
+\(H\) between 0 and 25. The data encode the distance until the row first
+reaches a listed cycle or first leaves the partial map. The kernel
+checks directly that every retained edge \(r\to y\) satisfies
+\[
+    H(y)<H(r)\quad\text{or}\quad H(y)=H(r)\ \text{and }r
+    \text{ belongs to a listed cycle}.
+\]
+Around a periodic orbit the height returns to its initial value, so
+every edge has equal heights and every member is listed. This argument
+uses only the displayed inequalities. The program that found the
+heights plays no part in their justification.
+
+Conversely, fix a listed cycle and \(s\ge1\). For each phase \(r\)
+subtract the two sorted arrangements of the full histogram of its
+predecessor with \(s\) outer pairs. Its output has the full histogram
+of \(r\), by the unit-gap rule. Its next subtraction is the integer at
+the next phase. Distinct rows give distinct integers, so each phase
+has the least period recorded in the table. Any periodic integer with
+the same histogram has the same successor. Taking enough further steps
+to reach a common multiple of both periods identifies the two integers.
+
+\newpage
+\section{Widths and the unique tie}
+
+The catalogue has 25 cycles and 122 distinct rows. A core of mass \(M\)
+gives exactly \(\lfloor(35-M)/2\rfloor\) choices of \(s\ge1\) through
+width 35. Summing once per cycle gives 101 regular cycles, and summing
+once per row gives 471 distinct integers. The counts by width are
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+W&17&19&21&23&25&27&29&31&32&33&34&35\\ \hline
+\#\text{ cycles}&1&2&3&5&8&10&13&15&1&18&1&24 .
+\end{array}
+\]
+All other widths through 35 have count zero.
+
+A row has a tie at \((i,u)\) precisely when \(F(i)+F(u-1)=M\).
+Checking all pairs \(0\le i<u\le8\) on the 122 rows gives a single
+match, at \(r=(2,5,2,2,13)\) and \((i,u)=(5,8)\). Its cycle is
+\[
+\begin{aligned}
+ (2,5,2,2,13)&\longmapsto(4,5,4,4,3)\longmapsto(6,2,6,4,1)\\
+ &\longmapsto(2,10,2,2,3)\longmapsto(3,2,4,14,1)
+ \longmapsto(2,5,2,2,13).
+\end{aligned}
+\]
+Here \(M=33\), so \(W\le35\) forces \(s=1\). Subtraction at the
+predecessor row gives \(N\) in Theorem~\ref{th:first}. At arbitrary
+\(s\ge1\) the same core has the same unique cut, both counts now
+equal to \(s+13\). The resulting widths are \(33+2s\), proving the
+odd-width assertion. The catalogue argument also classifies all
+regular cycles with \(M\le33\) at unrestricted outer multiplicity.
+
+\paragraph{Verification.}
+In the pinned Lean environment, \texttt{verify.sh} rebuilds the proof
+and prints its axiom dependencies. The module \texttt{NineFirstTie}
+proves minimality and uniqueness for ordinary integers.
+\texttt{NineCensusRealization} constructs the cycles and proves their
+least periods. \texttt{NineOddWidths} establishes the result at every
+odd width. The independent checker, \texttt{BaseNineFirstTieChecks.py},
+uses ordinary integer subtraction on all 68,068 framed candidate
+histograms through width 35 to reconstruct their cycles and ties.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{kay} A. Kay and K. Downes-Ward,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL25/Kay/kay5.pdf}{Fixed points and cycles of the Kaprekar transformation: 1. Odd bases},
+\emph{Journal of Integer Sequences} \textbf{25} (2022), article 22.6.7, Section 6 and Appendix E.
+\bibitem{witness} i-qedaudit,
+\href{https://github.com/i-qedaudit/open-math-agents/tree/34cf5b807080b98b25b11ca07b28ea34f7f3753b/research/BaseNineCycles}{Base-nine Kaprekar cycles},
+Lean certificate \texttt{NineResults.explicit35} (2026).
+\bibitem{frame} i-qedaudit,
+\href{https://github.com/i-qedaudit/open-math-agents/tree/a0fe721a23daef64f94a723159819887fb7f0281/research/DyadicCycleInequality}{The cumulative inequality on regular Kaprekar cycles in odd bases},
+Lean module \texttt{RegularCycleCore} (2026).
+\end{thebibliography}
+\end{document}
