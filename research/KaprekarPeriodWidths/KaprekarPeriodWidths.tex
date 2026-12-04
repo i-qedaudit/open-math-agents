@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[left=.94in,right=.94in,top=.82in,bottom=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\hypersetup{pdftitle={Widths and counts of Kaprekar cycles in every base},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\title{Widths and counts of Kaprekar cycles in every base}
+\author{\texttt{i-qedaudit}}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a base and a positive period. As a function of digit length, the number of
+Kaprekar cycles of that least period is eventually quasi-polynomial and has a
+rational generating function. This holds both when subtraction uses ordinary
+integer expansions and when digit strings retain their width. The proof
+represents a subtraction on digit counts by a finite union of translates of
+finitely generated additive monoids. Lean verifies the construction in every
+base, the reduction of both counts to finite-fiber Presburger counting, and
+eventual periodicity of the widths with any prescribed number of cycles.
+\end{abstract}
+
+\section{Counting by digit length}
+Sort the digits of an integer or a word in base \(b\ge2\) in descending and
+ascending order, and subtract the second value from the first. For ordinary
+integers, take the usual expansion of the result, with the empty expansion for
+zero. For fixed-width words, write the result in the original number of places,
+including leading zeros. Kay and Downes-Ward enumerate several classes of
+cycles of this fixed-width map in odd and even bases \cite{odd,even}.
+
+For either convention let \(A_{b,k}(w)\) count states of width \(w\) and
+\emph{least} period \(k\ge1\). Let \(C_{b,k}(w)\) count the distinct cycles
+they form, identifying cyclic rotations. An ordinary step can only decrease
+width or preserve it, so every state in a cycle has the same width.
+A quasi-polynomial agrees with a polynomial on each residue class modulo
+some positive integer.
+
+\begin{theorem}\label{main}
+For each \(b\ge2\) and \(k\ge1\), under either convention, \(A_{b,k}\) and
+\(C_{b,k}\) are eventually quasi-polynomial and their ordinary generating
+functions in \(w\) are rational. For each \(q\ge0\), the widths \(w\)
+with \(C_{b,k}(w)=q\), and the widths with \(C_{b,k}(w)\ge q\), form
+ultimately periodic sets. In particular the widths admitting a cycle of
+least period \(k\) are ultimately periodic.
+\end{theorem}
+
+The base and the least period are fixed while the width varies. The period
+of a set of widths means an integer \(T>0\) for which membership of \(w\)
+and \(w+T\) agrees beyond a threshold. It may depend on \(b,k,q\).
+
+\section{A semilinear subtraction graph}
+Let \(H=\N^b\) be the space of digit histograms, write \(E_j\) for the
+\(j\)-th unit vector, and put \(B=b-1\). In a sorted word, peel unequal
+end digits \((l,r)\) with \(l<r\) until the remaining digits are equal.
+The peeled intervals form a weakly nested list. Their gaps \(g=r-l\)
+are positive. The center consists of \(z\ge0\) copies of a digit \(m\)
+inside every interval. When \(z=0\), any digit inside the last interval
+can serve as \(m\). Conversely any such nested list and center give a
+sorted word by putting the left endpoints before the center and the right
+endpoints after it in reverse order.
+
+Suppose the gap list from outside in is \(g_1,\ldots,g_t\), \(t\ge1\).
+From least to most significant digit, column subtraction gives
+\[
+ b-g_1,\quad (B-g_j)_{j=2}^{t},\quad
+ \underbrace{B,\ldots,B}_{z},\quad g_t-1,\quad(g_j)_{j=t-1,\ldots,1}.
+\]
+The units column borrows once. The low columns and the center pass the
+borrow on, and the first positive high difference absorbs it. For \(t\ge2\)
+the leading digit is \(g_1>0\). For \(t=1\) it is \(g_1-1\). If this is
+zero, the preceding digit is \(B\), including when \(z=0\), so ordinary
+subtraction removes exactly one place.
+
+\begin{lemma}\label{graph}
+For either convention the graph of the map \(J:H\to H\) sending an input
+histogram to its output histogram is semilinear.
+\end{lemma}
+
+\begin{proof}
+A linear set is a translate of a finitely generated additive submonoid.
+A semilinear set is a finite union of linear sets. Work in \(H\times H\)
+with the input and output histograms as the two coordinates. If there are
+no unequal pairs, the input is \(zE_m\). The output is the zero histogram
+for ordinary subtraction and \(zE_0\) for fixed width. This gives finitely
+many rays. For one pair of gap \(g\) the output is
+\(E_{b-g}+E_{g-1}+zE_B\), with the contribution \(E_{g-1}\) omitted
+in the ordinary convention when \(g=1\). The input is \(E_l+E_r+zE_m\),
+again giving finitely many translated rays.
+
+For \(t\ge2\), mark the outermost and innermost intervals and fix \(m\).
+Write \(a=g_1\) and \(d=g_t\). The marked pairs contribute their four
+endpoints to the input and
+\[
+ E_{b-a}+E_{B-d}+E_{d-1}+E_a
+\]
+to the output. Every middle interval \([l,r]\) of gap \(g\) contributes
+\((E_l+E_r,E_g+E_{B-g})\). Each center place contributes \((E_m,E_B)\).
+There are finitely many chains of distinct middle intervals between the
+two marks. In any one chain, each interval can be repeated arbitrarily
+often, including zero times. These repetitions give exactly the additive
+monoid generated by its interval weights. To realize a sum, insert the
+prescribed number of copies in nested order. Add the center ray and the
+fixed weights of the marks. The union over the finite choices is the
+whole graph.
+\end{proof}
+
+\section{Least periods and the counting formula}
+Let \(e\) send a state to its histogram and let \(g\) send a histogram to
+the state obtained by sorting and subtracting once, with the chosen
+convention. The original map is \(F=ge\) and the histogram map is \(J=eg\).
+On the \(k\)-periodic states \(e\) is bijective, with inverse
+\(h\mapsto gJ^{k-1}h\). These maps intertwine the iterations, so the
+bijection preserves least periods. For ordinary inputs, histograms
+of positive width consisting entirely of zero digits map immediately
+to the integer zero, whose histogram is empty.
+
+Semilinear subsets of \(\N^d\) are precisely the Presburger-definable sets.
+The graph of \(J^k\) is definable by quantifying \(k-1\) intermediate
+histograms. Impose \(J^kh=h\) and exclude \(J^jh=h\) for \(1\le j<k\).
+This defines the exact-period set \(P\). Its width fiber
+\[
+ S_w=\{h\in P:\, h_0+\cdots+h_{b-1}=w\}
+\]
+is finite, and \(A_{b,k}(w)=|S_w|\). Woods' counting theorem
+\cite[Theorem~1.10]{woods} gives a rational generating function and a
+piecewise quasi-polynomial for this count. In one parameter the finitely
+many polyhedral pieces give a quasi-polynomial on a terminal ray.
+Each orbit contains \(k\) distinct members of the same width, yielding
+\(A_{b,k}(w)=kC_{b,k}(w)\) and the counting assertions for cycles.
+
+\newpage
+For a direct proof about widths, \(C_{b,k}(w)\ge q\) means that \(S_w\)
+contains \(kq\) pairwise distinct elements. This is a Presburger formula
+with a fixed number of witnesses. Taking the difference of successive
+threshold sets gives \(C_{b,k}(w)=q\). A unary Presburger set is ultimately
+periodic. This proves Theorem~\ref{main}. The period and threshold for
+each such set can also be found effectively by enumerating pairs \((N,T)\),
+\(T>0\), and deciding the Presburger sentence asserting that the predicate
+at \(w\) and \(w+T\) agrees for every \(w\ge N\).
+
+\paragraph{A binary example.}
+In a positive-width binary input let \(t\) be the smaller of the two digit
+counts. For \(t\ge2\), the output histogram is \((t,w-t)\) and is fixed
+under the histogram map. For \(t=1\) the ordinary output contains only
+ones and reaches zero. For \(t=0\) it reaches zero immediately. Thus the
+number of positive ordinary fixed points of width \(w\ge1\) is
+\(\max(0,\lfloor w/2\rfloor-1)\), with generating function
+\(x^4/((1-x)(1-x^2))\). At fixed width, \(t=1\) also contributes a fixed
+point when \(w\ge2\), and the all-zero word supplies one at every width.
+The fixed-width count is \(1+\lfloor w/2\rfloor\). All binary cycles have
+period one under both conventions.
+
+\paragraph{Computing the gap multiplicities.}
+There is a direct way to evaluate the histogram map using only cumulative
+digit counts. Put \(P_j=\sum_{d<j}h_d\) and \(w=P_b\). For \(l<r\) the
+multiplicity of the peeled pair \([l,r]\) is
+\[
+ \max\!\left(0,\,
+ \min(P_{l+1},w-P_r)-\max(P_l,w-P_{r+1})\right).
+\]
+In ascending order \(l\) occupies ranks \((P_l,P_{l+1}]\), and in
+descending order \(r\) occupies ranks \((w-P_{r+1},w-P_r]\).
+At every rank in the intersection the low digit is strictly below its
+mirror, so this rank gives one unequal pair. Summing by gap and using the
+column formula evaluates either transition without constructing a numeral.
+
+\paragraph{Verification.}
+The Lean files prove Lemma~\ref{graph}, semilinearity of the exact-period
+histograms, the finite-fiber Presburger formulas for the actual integer
+and word counts, the factor \(k\) for rotation classes, and both
+multiplicity statements about widths. The generating-function and
+quasi-polynomial conclusions use Woods' published theorem. A separate
+Python check compares cumulative-rank histograms with literal sorted
+subtraction on all 293,909 histograms in bases 2 through 12 of widths
+1 through 8. Across 35 small base-width pairs it also matches every
+integer and word cycle with its histogram cycle, including the cyclic
+order. The binary formulas are checked through width 256.
+
+\begin{thebibliography}{3}
+\bibitem{odd} A. Kay and K. Downes-Ward, \emph{Fixed points and cycles of the
+Kaprekar transformation. 1. Odd bases}, Journal of Integer Sequences
+\textbf{25} (2022), Article 22.6.7. \href{https://cs.uwaterloo.ca/journals/JIS/VOL25/Kay/kay5.html}{Journal article}.
+\bibitem{even} A. Kay and K. Downes-Ward, \emph{Fixed points and cycles of
+the Kaprekar transformation. 2. Even bases}. \href{https://arxiv.org/abs/2408.12257}{arXiv:2408.12257}.
+\bibitem{woods} K. Woods, \emph{Presburger arithmetic, rational generating
+functions, and quasi-polynomials}, Journal of Symbolic Logic \textbf{80}
+(2015), 433--449. \href{https://arxiv.org/abs/1211.0020}{Author's preprint}.
+\end{thebibliography}
+\end{document}
