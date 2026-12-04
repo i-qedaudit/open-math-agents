@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!40!black,urlcolor=blue!45!black,
+ pdftitle={The digit widths admitting a cumulative tie on a regular base-nine Kaprekar cycle},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\K}{K_9}
+\newcommand{\width}{\operatorname{width}}
+\title{The digit widths admitting a cumulative tie\\on a regular base-nine Kaprekar cycle}
+\author{\texttt{i-qedaudit}}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A regular base-nine Kaprekar cycle has a member with a cumulative
+digit-count tie at width \(W\) exactly when \(W\) is odd and \(W\ge35\),
+or \(W\) is even and \(W\ge68\). The last missing width is 66. At the
+first even width there is exactly one tied integer. Its least period is
+five and its tied digit counts are both 27. The even-width lower bound
+follows by halving periodic cores after a finite parity check. We also
+count all 821 members of the 178 regular cycles at even widths through
+68. The proofs use the ordinary integer Kaprekar map.
+\end{abstract}
+
+The map \(\K\) subtracts the increasing arrangement of the digits of a
+base-nine integer from their decreasing arrangement. Its width is the
+length of its ordinary base-nine expansion. Let \(k_d\) be the number
+of occurrences of digit \(d\). A cycle is \emph{regular} if every digit
+occurs and \(k_8>k_0\) at every member. This includes regular fixed
+points. Both 8 and 0 occur, so the leading digit of the difference
+is positive and the fixed-width and ordinary maps agree on such a cycle.
+
+A \emph{tie} at \((i,u)\), \(0\le i<u\le8\), means that the digits
+from 0 through \(i\) occur as often as the digits from \(u\) through 8.
+Kay and Downes-Ward conjectured from a width-35 base-nine survey that
+regular cycles in bases congruent to 1 modulo 4 avoid ties
+\cite[Section 6]{kay}. A previous base-nine classification proved that
+35 is the least width, and that the odd widths admitting ties are
+exactly those from 35 onward \cite{first}.
+
+\begin{theorem}\label{th:width}
+The widths admitting ties are the odd integers from 35 through 65 and
+all integers \(W\ge67\). At even widths through 68 the unique tied
+integer has the base-nine expansion
+\begin{center}\small\textnormal{\texttt{87766665544332222221088888888888888888888888888776666665544332222111}}.\end{center}
+Its unique tie is \((5,8)\), with common count 27 and least period five.
+\end{theorem}
+
+Its histogram in digit order is \((1,4,10,4,4,4,10,4,27)\).
+The first six entries sum to 27. Establishing uniqueness requires control
+of all other regular periodic histograms at these widths.
+
+\newpage
+\section{Dilation and the periodic core}
+
+Let \(s=k_0\). Remove \(s\) zeros and \(s\) eights. On a regular cycle
+\(s\) is invariant, and the remaining core has multiplicities
+\[
+       (a,b,c,d,c,b,a,t)
+\]
+on digits 1 through 8. Each coordinate of the row \(r=(a,b,c,d,t)\)
+is positive. Its mass \(M=2(a+b+c)+d+t\) gives the width \(M+2s\).
+These facts and the successor formula below follow from the
+regular-cycle reduction in \cite{first}.
+
+For the sorted core \(w_0\le\cdots\le w_{M-1}\), let \(e_j\) count the
+positions with \(w_{M-1-i}-w_i=j\), for \(1\le j\le7\), and put
+\(A=\sum_{j=1}^7e_j\). A regular successor has row
+\[
+ (e_1+e_7,\ e_2+e_6,\ e_3+e_5,\ 2e_4,\ M-2A).
+\]
+The partial row map retains this successor when \(e_1>0\) and all five
+output coordinates are positive. Every regular periodic orbit follows
+the retained edges. To test them arithmetically, let \(F(i)\) count core
+digits through digit \(i\). The number \(A_h\) of gaps at least \(h\)
+is the maximum of \(\min(F(z),M-F(z+h-1))\) over
+\(1\le z\le 8-h\), with empty maximum zero. This follows by intersecting
+the initial rank intervals for the two digits at a gap \cite{first}.
+Then \(e_h=A_h-A_{h+1}\).
+
+Multiplying a row by \(q\ge1\) multiplies \(M,F,A_h\), and every
+output coordinate by \(q\). The retained-edge tests are invariant.
+This is the base-nine row form of the dilation in Kay and Downes-Ward's
+Theorem 7 and Corollary 8 \cite{kay}. It also preserves the cuts,
+because a tie is precisely \(F(i)+F(u-1)=M\). Adding the \(s\) outer
+pairs increases each of the two tied counts by \(s\).
+
+The first tied row \(r_*=(2,5,2,2,13)\) has mass 33. Its successors
+before returning are
+\[
+ (4,5,4,4,3),\ (6,2,6,4,1),\ (2,10,2,2,3),\ (3,2,4,14,1).
+\]
+For every \(q,s\ge1\) these five rows, dilated by \(q\) with \(s\)
+outer pairs, give a regular cycle at width \(33q+2s\). At each phase
+the integer is the subtraction at the framed predecessor. The histograms
+are distinct, so the least period is five. Exactly the marked phase
+has a tie, always at \((5,8)\) and with count \(s+13q\). In particular
+\(q=2\) supplies every even width from 68 onward.
+
+\newpage
+\section{Why an even-width tie cannot come earlier}
+
+\begin{lemma}\label{lem:half}
+On a regular periodic orbit of even core mass \(M\le66\), every
+coordinate of every row is even. Dividing the rows by two gives one
+of the 25 previously classified core cycles of mass at most 33.
+\end{lemma}
+\begin{proof}
+Every member has a predecessor, so \(d=2e_4\) is even, and even
+\(M\) forces \(t\) even. Write \(d=2u,\ t=2v,\ M=2H\). The positive
+candidate rows are indexed by
+\[
+       a+b+c+u+v=H,\qquad 5\le H\le33.
+\]
+This gives \(\sum_{H=5}^{33}\binom{H-1}{4}=\binom{33}{5}=237336\)
+candidates. For each, the Lean kernel verifies that within six
+transitions the partial map exits or reaches a row with all coordinates
+even. The direct integer calculation below gives the first such
+transition for the 214404 initially uneven candidates.
+\[
+\begin{array}{c|rrrrrr}
+\text{transitions}&1&2&3&4&5&6\\ \hline
+\text{rows}&105406&86565&20308&2038&86&1
+\end{array}
+\]
+The single six-step row is \((10,1,11,2,12)\). Its sixth successor is
+\((6,8,8,12,2)\).
+
+A regular periodic orbit cannot exit. Once it reaches an all-even row,
+dilation of the halved row shows that its next row is again all even.
+Periodicity carries this property back to the original phase.
+The same dilation identity gives an edge at every halved row, so the
+halved sequence is periodic. The finite descent certificate of
+\cite{first} puts every such sequence of mass at most 33 in its
+catalogue. Conversely, doubling any catalogue cycle and putting back
+any \(s\ge1\) outer pairs realizes it by ordinary integer subtraction.
+\end{proof}
+
+If an even-width tied member has width at most 68, its core mass is even
+and at most 66. Its halved row must have a tie, hence must be \(r_*\) by
+\cite{first}. This forces \(M=66,\ s=1,\ W=68\). A periodic integer is
+unique at a specified histogram. Two integers with that histogram have
+the same successor, and iterating to a common multiple of their periods
+identifies the integers. Subtraction at the doubled predecessor of
+\(r_*\) gives exactly the integer in Theorem~\ref{th:width}. Together
+with the odd-width classification and the construction for all even
+widths \(W\ge68\), this proves the theorem.
+
+\newpage
+\section{The even-width census and its verification}
+
+Label a member by the outer count \(s\) and its halved core row. By
+Lemma~\ref{lem:half} these labels are in bijection with the regular
+periodic integers at even widths through 68 when
+\[
+       s\ge1,\qquad m+s\le34,
+\]
+where \(m\) is the mass of the halved core. A row of mass \(m\)
+therefore contributes \(34-m\) integers. Choosing the first row in
+each catalogue cycle gives one label per ordinary cycle. The 25
+catalogue cycles contain 122 rows. Summing \(34-m\) over all rows
+gives 821 integers, and summing over first rows gives 178 cycles.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+Even width&32&34&36&38&40&42&44&46&48&50\\
+Regular cycles&1&1&2&2&3&3&5&5&8&8\\\midrule
+Even width&52&54&56&58&60&62&64&66&68&\\
+Regular cycles&10&10&13&13&15&16&19&19&25&\\\bottomrule
+\end{tabular}
+\end{center}
+All smaller even widths have zero regular cycles.
+
+\paragraph{Kernel proof.}
+Seven Lean modules check the six-step bound by kernel reduction on
+positive compositions of the half-mass. The Boolean test stops at an
+all-even row or an absent edge. The supplied Python generator reproduces
+all seven case splits. The file \texttt{NineEvenCensus.lean} proves the
+bijection and evaluates both cardinalities. The exact width statement
+is \texttt{NineWidthSpectrum.spectrum}.
+
+\paragraph{Independent computation.}
+The accompanying Python checker constructs all positive compositions
+and performs base-nine integer subtraction on their framed histograms.
+It computes periodic orbits independently and matches them to the
+doubled catalogue. There are
+\(\sum_{H=5}^{33}(34-H)\binom{H-1}{4}=\binom{34}{6}=1344904\)
+framed histograms. It checks every periodic integer, its successor,
+and all pairs of cumulative counts. From the pinned formal-conjectures
+checkout, invoke the supplied \texttt{verify.sh} by path to rebuild the
+Lean proof.
+Running \texttt{BaseNineWidthSpectrumChecks.py} with Python 3 repeats
+the integer census.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{kay} A. Kay and K. Downes-Ward,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL25/Kay/kay5.pdf}{Fixed points and cycles of the Kaprekar transformation: 1. Odd bases},
+\emph{Journal of Integer Sequences} \textbf{25} (2022), article 22.6.7, Sections 4 and 6.
+\bibitem{first} i-qedaudit,
+\href{https://github.com/i-qedaudit/open-math-agents/tree/9e6f61911a8ed223cf68cc23bfe49b09c3d7caf5/research/BaseNineFirstTie}{The first cumulative digit tie on a regular base-nine Kaprekar cycle},
+paper and Lean certificates (2026).
+\end{thebibliography}
+\end{document}
