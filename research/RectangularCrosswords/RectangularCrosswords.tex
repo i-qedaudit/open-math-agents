@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Maximum clue counts for rectangular crossword grids with a minimum entry length},pdfauthor={i-qedaudit}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\gridexample}{\begin{tikzpicture}[x=.167cm,y=-.167cm]
+  \foreach \r in {0,...,23}{
+    \pgfmathtruncatemacro{\rowres}{mod(min(max(\r-3,0),17),5)}
+    \pgfmathtruncatemacro{\blackres}{\rowres==0 ? 1 : (\rowres==1 ? 0 : \rowres)}
+    \foreach \c in {0,...,28}{
+      \pgfmathtruncatemacro{\colres}{mod(min(max(\c-3,0),22),5)}
+      \ifnum\colres=\blackres\fill[black!86] (\c,\r) rectangle ++(1,1);\fi}}
+  \foreach \t in {0,...,29}{\draw[black!55,line width=.22pt] (\t,0)--(\t,24);}
+  \foreach \t in {0,...,24}{\draw[black!55,line width=.22pt] (0,\t)--(29,\t);}
+  \draw[line width=.6pt] (0,0) rectangle (29,24);
+\end{tikzpicture}}
+\begin{document}
+{\LARGE\bfseries Maximum clue counts for rectangular crossword grids with a minimum entry length\par}
+\medskip
+\href{https://github.com/i-qedaudit}{i-qedaudit}\hfill 5 December 2026
+
+A clue is a maximal horizontal or vertical run of white cells in a black-and-white grid. An \(H\times W\) grid is admissible if every such run has length at least \(k\). Across and Down contribute separately to the clue count, including when they share a starting cell. Write \(M_k(H,W)\) for the largest possible count.
+
+\textbf{Theorem.} Let \(k\ge3\) and let \(a,b\ge k+1\) be independently chosen integers. Set \(H=(k+1)a-1\) and \(W=(k+1)b-1\). Then
+\[
+ \boxed{\displaystyle M_k(H,W)=\frac{2(H+1)(W+1)}{k+1}-H-W+2k-4.}
+\]
+The same formula holds for \(k=2\) and \(a,b\ge5\).
+
+\begin{center}
+\begin{minipage}[c]{.34\linewidth}\centering\gridexample\end{minipage}\hfill
+\begin{minipage}[c]{.62\linewidth}
+{\small\centering
+\begin{tabular}{@{}rcrrr@{}}\toprule
+Minimum & Grid & Across & Down & Total\\ \midrule
+2 & \(14\times20\) & 89 & 87 & 176\\
+3 & \(15\times19\) & 65 & 63 & 128\\
+4 & \(24\times29\) & 127 & 124 & 251\\
+5 & \(35\times41\) & 219 & 215 & 434\\ \bottomrule
+\end{tabular}\par}
+\smallskip
+{\small The illustrated grid attains \(251\). Its seven rows with six Across clues and eight columns with five Down clues account for the excess above five per row and four per column.\par}
+\end{minipage}
+\end{center}
+
+Ferland and Pratt studied this length-only condition for square grids with \(k=3\). On squares of side \(n\equiv3\pmod4\), \(n\ge15\), the theorem gives \((n^2-2n+5)/2\), their Conjecture 7.3. Ferland's separate rectangular Question 4 also requires the American-style structure rules, including symmetry and connectedness. The bound proved here applies to that smaller class for \(k=3\) in these dimensions. [\href{https://combinatorialpress.com/article/jcmcc/Volume\%20108/maximal-crossword-grids.pdf}{Ferland and Pratt, 2019, pp.~57--58, 63}. \href{https://doi.org/10.2478/rmm-2020-0001}{Ferland, 2020, Question~4}.]
+
+\textbf{Construction.} Put \(p=k+1\). Start with a rectangle of \(p(a-2)+3\) rows and \(p(b-2)+3\) columns, indexed from zero. Let \(\pi\) swap \(0\) and \(1\) and fix the other residues modulo \(p\). Color \((i,j)\) black exactly when \(j\bmod p=\pi(i\bmod p)\). Replace the first and last rows by \(k\) copies each, and do the same for the first and last columns. This gives \(H\) rows and \(W\) columns. In each compressed line, consecutive blacks have \(k\) whites between them. A white run touching an end gains \(k-1\) cells there. Thus the expanded grid is admissible.
+
+In a row with black residue \(z\), one clue starts at the left end if \(z\ne0\), and another follows each compressed black before the last position. The possible predecessor positions contain \(b-2\) full periods followed by residues \(0,1\). The row has \(b\) clues if \(z=1\), and \(b-1\) otherwise. The compressed row indices giving \(z=1\) are the \(a-1\) indices of residue zero. Expanding the first row gives \(a+k-2\) such rows. Since \(\pi\) is an involution, there are likewise \(b+k-2\) columns with \(a\) clues and all others have \(a-1\). The total is
+\[
+       H(b-1)+W(a-1)+(a+k-2)+(b+k-2)=2pab-p(a+b)+2k-2,
+\]
+which is the claimed value.
+
+\newpage
+{\Large\bfseries Bounding the loss from the line maxima\par}
+\medskip
+Use one-based coordinates for the upper bound. A row with \(q\ge1\) clues needs at least \(kq+(q-1)\) cells. Hence every row has at most \(b\) clues. Equality forces \(b\) runs of length \(k\), each consecutive pair separated by one black and with both ends white. Its black cells are exactly the \(b-1\) column indices divisible by \(p\). Call this set \(S_C\) and its complement \(E_C\), of size \(kb\). Define \(S_R,E_R\) the same way among row indices. A column with \(a\) clues is black exactly on \(S_R\).
+
+Write \(R,C\) for the sets of rows and columns with their maximum clue counts and \(x=|R|, y=|C|\). The \emph{deficit} of a row is \(b\) minus its clue count, and that of a column is \(a\) minus its clue count. Their sum \(D\) is the number of clues lost from \(Hb+Wa\). Proving the upper bound amounts to showing
+\begin{equation}
+                     D\ge k(a+b)-2k+2.                    \label{goal}
+\end{equation}
+Every line outside \(R\) or \(C\) has deficit at least one. Thus \(D\ge H+W-x-y\).
+
+\textbf{Empty sets and intersections.} Suppose \(R\) is empty. Every row in \(S_R\) contains the \(y\) black cells forced by \(C\). If such a row has deficit \(d\), it also has at least \(k(b-d)\) white cells. Hence \(y\le b-1+kd\). Let \(1+f\) be the smallest deficit on \(S_R\). At least \(k\) rows belong to \(S_R\), so \(D\ge H+W-y+kf\ge H+W-b-k+1\). This exceeds the right side of \eqref{goal} by \(a+k-3\). The case \(C=\varnothing\) follows by transposition.
+
+If both sets are nonempty, for every \(i\in R,j\in C\) the cell at their intersection is black exactly when \(j\in S_C\), and exactly when \(i\in S_R\). Thus either \(R\subseteq S_R,\ C\subseteq S_C\), or \(R\subseteq E_R,\ C\subseteq E_C\). In the first case \(x+y\le a+b-2\), giving \(D\ge k(a+b)\). We may assume the second case throughout the rest of the proof.
+
+\textbf{Deficits on the separator lines.} Every column in \(S_C\) contains the \(x\) forced black cells in \(R\subseteq E_R\). Every run of \(k\) consecutive cells contains at most one index in \(S_R\). A column of deficit \(d\) has \(a-d\) disjoint white runs and therefore uses at least \((k-1)(a-d)\) cells in \(E_R\) for white cells. Consequently,
+\[
+        x+(k-1)(a-d)\le ka,\qquad x\le a+(k-1)d.
+\]
+Let \(1+e\) be the minimum column deficit on \(S_C\), and \(1+f\) the minimum row deficit on \(S_R\). These lines are all nonmaximal. The inequality and its transpose give
+\begin{equation}
+               x-ke\le a+k-1-e,\qquad y-kf\le b+k-1-f.          \label{peak}
+\end{equation}
+Assign one unit of deficit to each nonmaximal line. To \(k\) columns of \(S_C\) assign \(e\) further units each, and to \(k\) rows of \(S_R\) assign \(f\) further units each. There are enough lines to choose from since \(a-1,b-1\ge k\). The total assigned is
+\[
+                  B=H+W-(x-ke)-(y-kf)\le D.
+\]
+
+Suppose \eqref{goal} fails. Since \(D\le k(a+b)-2k+1\), we have \((x-ke)+(y-kf)\ge a+b+2k-3\). The sum of the two individual maxima in \eqref{peak} is \(a+b+2k-2\). At least one term attains its maximum. After transposing if necessary we have
+\[
+          y=b+k-1,\qquad f=0,\qquad D-B\le1.
+\]
+The last inequality follows from \(B\ge H+W-(a+b+2k-2)=k(a+b)-2k\). We now exhibit at least two units of deficit beyond the assigned total.
+
+\newpage
+{\Large\bfseries The forced pattern at the boundary\par}
+\medskip
+Since \(f=0\), every row in \(S_R\) was assigned one unit. At most one of those rows can have deficit greater than one, and at least one has deficit exactly one. Each such row has \(b-1\) runs and contains the \(y=b+k-1\) black cells forced by \(C\). Together these account for all \(W\) cells because
+\[
+                   k(b-1)+(b+k-1)=W.
+\]
+Every run therefore has exactly \(k\) white cells, and the black set is precisely \(C\).
+
+Fix one of these rows. Every index in \(S_C\) is white since \(C\subseteq E_C\). There are \(b-1\) such indices, and each of the \(b-1\) white runs contains at most one of them. In order, the \(j\)-th run contains \(pj\), for \(1\le j\le b-1\). Its starting position has the form
+\[
+                  pj-(k-1)+s_j,\qquad 0\le s_j\le k-1.
+\]
+Consecutive starts differ by at least \(p\), so \(s_1\le\cdots\le s_{b-1}\). The first run starts at \(2+s_1\), and the last ends at \(W-k+s_{b-1}\). Thus the two endpoint columns \(1,W\) belong to \(C\). In the first \(k\) and last \(k\) positions of this row there are altogether
+\[
+                     (k-1-s_1)+s_{b-1}\ \ge\ k-1
+\]
+white cells. Their column indices belong to \(E_C\setminus C\).
+
+In every row in \(E_R\), the endpoint cells are white because columns \(1,W\) attain the maximum. Admissibility forces its first and last \(k\) cells to be white. Each deficit-one row of \(S_R\) is white throughout the columns just identified since its black set is \(C\). Only the one possible higher-deficit row of \(S_R\) can be black in those columns. Each of the at least \(k-1\) columns therefore contains at most one black cell and has at most two clues. Its deficit is at least \(a-2\). It lies outside \(S_C\) and received just one unit, so
+\[
+                      D-B\ \ge\ (k-1)(a-3)\ \ge\ 2.
+\]
+For \(k\ge3\) the last step uses \(a\ge k+1\). For \(k=2\) it uses \(a\ge5\). The hypotheses on \(b\) allow the same argument after transposition. This contradicts \(D-B\le1\), proves \eqref{goal}, and establishes the theorem. \hfill\(\square\)
+
+\medskip
+\textbf{Formal proof and reproducibility.} The theorem
+\texttt{RectangularCrosswords.exact\_rectangle} proves that the displayed integer is the greatest element of the set of attainable scores. The proof supplies an explicit grid and a universal upper bound. All 17 Lean modules, including three shared with the square-grid proof, compile with Lean 4.33.1. The checker audits 117 declarations, including 87 theorems in the rectangular proof. The only axioms reported are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+To reproduce the check, keep the repository's \texttt{RectangularCrosswords} and \texttt{WeakCrosswordMaximum} directories side by side under \texttt{research}. In a checkout of \texttt{formal-conjectures} at \texttt{9097e2f90e66} with its Mathlib cache, run the rectangular directory's \texttt{verify.sh} with Bash. Running \texttt{python3 RectangularCrosswords.py} in that directory independently enumerates eight families of admissible lines and counts every Across and Down entry in 45 constructed grids for \(2\le k\le10\).
+\end{document}
