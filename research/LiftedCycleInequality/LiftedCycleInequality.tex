@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!48!black,citecolor=blue!48!black,urlcolor=blue!48!black,
+  pdftitle={Equal cumulative digit counts on Kaprekar cycles},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\title{Equal cumulative digit counts on Kaprekar cycles}
+\author{\texttt{i-qedaudit}}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+For the ordinary base-\(b\) Kaprekar map \(K_b\), write the digits of an
+integer in decreasing and increasing order and subtract the second
+number from the first. Each new integer supplies its own base-\(b\)
+expansion. Put \(B=b-1\) and let \(k_d\) count digit \(d\).
+Kay and Downes-Ward asked whether all members of regular cycles in
+bases \(b\equiv1\pmod4\) satisfy their inequality condition
+\cite[Definition~5 and p.~18]{kay}. We call \((i,u)\) a \emph{tie} if
+\begin{equation}\label{tie}
+    0\le i<u\le B,\qquad \sum_{d=0}^i k_d=\sum_{d=u}^B k_d .
+\end{equation}
+The condition says that there are no ties. A regular histogram contains
+every digit and has \(k_B>k_0\). Removing all \(s=k_0\) zeros and the same
+number of maximum digits leaves the \emph{core}
+\(x=(x_1,\ldots,x_B)\), with positive counts. A regular histogram is
+primitive proper if \(s=1\) and \(\gcd(x_1,\ldots,x_B)=1\).
+
+Our first result counts the ties produced by a change of base. Given
+\(t\ge1\), copy the core counts onto each of the \(t\) consecutive
+blocks of \(B\) labels. Add an equal positive number of zeros and
+maximum digits to obtain a histogram in base \(tB+1\). We call this
+histogram the lift. The two outer counts added here may differ from
+the number of pairs removed in the original base.
+
+\begin{theorem}\label{law}
+Let \(D\) be the number of ties before lifting, and let \(M=\sum_d x_d\).
+Set \(E=1\) if a prefix of the core has mass \(M/2\), and set \(E=0\)
+otherwise. The number of ties in the lift is
+\[
+                 D_t=tD+\fl{t/2}(1-E).
+\]
+In particular, integer division of \(D_t\) by \(t\) recovers \(D\).
+\end{theorem}
+
+On a known family of cycles covering every sufficiently large least
+period in every odd base, this formula gives the endpoints and masses
+of every tie at every member. In base \(8t+1\) with \(t\) odd, it also
+distinguishes two primitive proper cycles of equal width and least
+period for each \(k\ge5\). Explicit cycles in bases 17 and 33 show
+that the journal's proposed condition fails there even though all
+regular fixed points in those two bases satisfy it.
+
+\newpage
+\section*{Complementary cuts in a repeated block}
+Write \(f(0)=0\), \(f(a)=x_1+\cdots+x_a\) for \(1\le a\le B\), and
+write \(j=u-1\). The two outer contributions to \eqref{tie} cancel,
+so a tie is equivalent to
+\[
+             0\le i\le j<B,\qquad f(i)+f(j)=M.
+\]
+Positivity of the core counts gives \(0<f(a)<M\) for \(0<a<B\).
+In a lift, write \(i=pB+a,\ j=qB+c\) with \(0\le a,c<B\). Its
+corresponding cumulative masses are \(pM+f(a)\) and \(qM+f(c)\).
+Their sum must be \(tM\).
+
+If a residue vanishes, the equation forces both residues to vanish.
+In that case the complete list in the coordinates \((i,j)\) is
+\begin{equation}\label{boundaries}
+                (rB,(t-r)B),\qquad 1\le r\le\fl{t/2}.
+\end{equation}
+For two nonzero residues, \(0<f(a)+f(c)<2M\). It follows that
+\[
+                   p+q=t-1,\qquad f(a)+f(c)=M.
+\]
+When \(p<q\), each choice \(0\le p<\fl{t/2}\) pairs with \(q=t-1-p\),
+and either order of \(a,c\) is allowed. When \(p=q\), \(t\) is odd,
+\(p=(t-1)/2\), and \(a\le c\) is required. The quotient and remainder
+of each endpoint by \(B\) distinguish all the resulting pairs.
+
+\begin{proof}[Proof of Theorem~\ref{law}]
+Strict increase of \(f\) allows at most one diagonal \(a=c\), present
+exactly when \(E=1\). There are \(2D-E\) ordered complementary pairs.
+With \(g=\fl{t/2}\), the boundary, unequal-block, and middle-block
+cases above contribute \(g,\ g(2D-E)\), and \((t-2g)D\), respectively.
+Their sum is \(tD+g(1-E)\). The latter summand lies in \([0,t)\).
+\end{proof}
+
+For example, the positive core \((1,1)\) has \(D=1\) and \(E=1\).
+With two blocks, the equal-mass pairs \((i,u)\) are \((1,4)\) and
+\((2,3)\). The core \((2,1)\) has \(D=0\) and \(E=0\).
+With two blocks its only pair is \((2,3)\). Both examples allow any
+common number of added zeros and maximum digits.
+
+\newpage
+\section*{Every member of the all-period construction}
+\begin{theorem}\label{first}
+Write \(b-1=tB\) with \(B=2^v,\ v\ge1\), and \(t\) odd. For each
+\(k>v\) there is a primitive proper regular cycle of least period
+\(k\) and width \(t(2^k+1)+2\). At every member the complete list
+of ties, in the endpoints of \eqref{tie}, is
+\[
+       (rB,(t-r)B+1),\qquad 1\le r\le (t-1)/2.
+\]
+The common count in the \(r\)-th pair is \(1+r(2^k+1)\).
+\end{theorem}
+
+\begin{proof}
+Start in base \(B+1\) with core counts \(2\) at \(1,\ldots,B-1\)
+and \(2^k+1-2(B-1)\) at \(B\). Add one zero and one maximum and apply
+ordinary sorted subtraction once to select the first integer. The
+cycle theorem of \cite{periods} gives least period \(k\), constant
+core mass \(M=2^k+1\), and primitive proper regularity. Its odd-block
+lifting theorem gives the same least period and the stated width in
+base \(tB+1\). At each integer the core is the lift of the corresponding
+base-\((B+1)\) core. We show that every one of the latter has \(D=0\).
+
+During the uniform stages every interior count is a power of two divisible by two
+and \(M\) is odd. Each \(f(i)\) for \(0\le i<B\) is even, so two
+such numbers cannot sum to \(M\). During the remaining stages the core
+is symmetric on \(1,\ldots,B-1\), every interior count is at least
+two, and \(x_B=1\). These assertions follow from the stage and tail
+formulas in \cite{periods}, where the tail adds a nonnegative symmetric
+multiset on the interior to the baseline counts \((2,\ldots,2,1)\).
+For a symmetric interior and arbitrary \(x_B\), reflection gives
+\begin{equation}\label{reflected}
+              M-f(j)=x_B+f(B-1-j),\qquad 0\le j<B .
+\end{equation}
+A tie would give two prefix masses differing by one. Here two
+distinct prefix masses differ by at least two. This exhausts the
+cycle. The only lifted ties are therefore \eqref{boundaries}, and
+each indicated range contains one outer digit and \(r\) whole
+blocks.
+\end{proof}
+
+For \(b=13,\ k=3\), the construction gives width 29. Its successive
+base-13 expansions, with \(\mathtt{A},\mathtt{B},\mathtt{C}\)
+representing 10, 11 and 12, are
+\[
+\begin{array}{l}
+ \mathtt{CBBA9876553320CBA997765432111}\\
+ \mathtt{CBAA9876653220CBAA97665432211}\\
+ \mathtt{CBA9888765320CCCBA97654443211}.
+\end{array}
+\]
+In each expansion \(0,\ldots,4\) and \(9,\ldots,12\) occur ten
+times each in total. No other disjoint end ranges have equal counts.
+
+\newpage
+\section*{Two cycles with the same width and period}
+\begin{theorem}\label{two}
+For odd \(t\ge1\) and \(k\ge5\), the base \(8t+1\) has at least two
+disjoint primitive proper cycles of width \(t(2^k+1)+2\) and least
+period \(k\). Write \(g=(t-1)/2\). One cycle has \(g\) ties at every
+member. The other has \(g\) ties at \(k-1\) members and \(g+t\) ties
+at the remaining member.
+\end{theorem}
+
+\begin{proof}
+Take \(B=8\) in Theorem~\ref{first}. For the other cycle use
+\cite{nine}. Write \(Q=2^{k-5}\) and encode the eight core counts as
+\(H(p,q,r,s,c)=(p,q,r,s,r,q,p,c)\).
+The successive base-nine cores are \(A,B_0,C(1),C(2),\ldots,
+C(Q),F,G\), returning to \(A\), with parameters
+\[
+\begin{array}{c|rrrrr}
+& p&q&r&s&c\\ \hline
+ A&2&5&2&16Q-14&16Q-3\\
+ B_0&4&5&4&32Q-28&3\\
+ C(P)&6P&2P&6P&4P&32Q+1-32P\\
+ F&2&12Q-2&2&4Q-2&4Q-1\\
+ G&3&8Q-6&4&16Q-2&1 .
+\end{array}
+\]
+At \(B_0\) and \(G\) each interior count exceeds \(c\), ruling out
+the prefix difference \(c\) in \eqref{reflected}. At \(C(P)\) and
+\(F\) each interior count is even and \(c\) is odd.
+
+At \(A\) put \(a=7-j\). An admissible tie requires
+\(f(i)-f(a)=c\) with \(a<i\) and \(a+i\le7\). An interval missing
+digit 4 has mass at most 9, whereas \(c\ge13\). After removing digit
+4, the required mass is \(c-s=11\). On either side of 4 the available
+masses next to it are \(0,2,7,9\). Only \(9+2\) and \(2+9\) give 11.
+The latter has \(a=2,\ i=7\) and fails \(a+i\le7\). The former gives
+\(a=0,\ i=5\), hence the unique tie \((i,u)=(5,8)\).
+
+Every core in the table has odd mass \(32Q+1\), hence \(E=0\). The
+lifted tie counts follow from Theorem~\ref{law}. Both cycles have the
+claimed width and least period by their constructions. The exceptional
+member has more ties than any member of the first cycle. If the
+cycles met, iterating the common member would reach this exceptional
+integer in both cycles, an impossibility.
+\end{proof}
+
+\newpage
+\section*{Counterexamples in bases 17 and 33}
+Every regular fixed point in a base \(2^v+1\) satisfies the inequality
+\cite{fixed}. The following two regular cycles in such bases contain
+ties. Phases start at zero. Each initial core has count two at every
+interior digit except those listed, and one zero and one maximum are
+added to obtain its ordinary digit histogram.
+\begin{center}
+\begin{tabular}{@{}cclcc@{}}
+\toprule
+Base& \(x_{b-1}\)& Exceptional interior counts & Width & Period\\
+\midrule
+17 &5& \(x_2=x_{14}=8,\ x_6=x_{10}=5\) &55&25\\
+33 &3& \(x_4=x_{28}=11,\ x_{12}=x_{20}=3,\ x_{16}=10\) &95&16\\
+\bottomrule
+\end{tabular}
+\end{center}
+For clarity, the initial integers are displayed below with groups of
+digits separated by spaces. The letters \(\mathtt A,\ldots,\mathtt W\)
+denote \(10,\ldots,32\).
+\begin{center}\small
+\begin{tabular}{@{}cl@{}}
+17 & \texttt{GFEEEDCBAA 9876665432 22220GGGGG FEEEEEDCBA AA98766543 22211}\\[3pt]
+33 & \texttt{WVUTSSSSSS SSRQPONMLK KJIHGGGGGF EDCBA98765 444320WWWV}\\
+   & \texttt{UTSSSRQPON MLKJIHGGGG GFEDCCBA98 7654444444 43211}
+\end{tabular}
+\end{center}
+In base 17 the ranges \(0,\ldots,6\) and \(11,\ldots,16\) each have
+mass 22. The inequality fails precisely at phases 0 and 11 modulo
+25. In base 33 the ranges \(0,\ldots,12\) and \(21,\ldots,32\) each
+have mass 35. Phase 0 is the only failure modulo 16.
+
+The finite certificates list the successive ordinary integers. For
+each row the Lean kernel checks sorted subtraction against the next
+row, including the return to the first. No intermediate row equals
+the first. For each row it checks the width, the positive core counts,
+their gcd, and the digit ranges. Induction identifies iteration with
+the row of index \(j\bmod k\). Thus period, width and primitive proper
+regularity hold for the ordinary integer cycles.
+
+The accompanying Python check independently subtracts ordinary
+integers. It checks all 149,676 ties of 19,674 lifted count vectors,
+every phase in 120 constructed cycles, 20 pairs of cycles with
+matching width and period, and the two explicit examples.
+
+\begin{thebibliography}{9}\small
+\bibitem{kay} A. Kay and K. Downes-Ward, Fixed points and cycles of the
+Kaprekar transformation: 1. Odd bases, \emph{J. Integer Sequences}
+\textbf{25} (2022), Article 22.6.7.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL25/Kay/kay5.pdf}{Journal text}.
+\bibitem{periods} i-qedaudit, \emph{Every sufficiently large Kaprekar
+period occurs in each odd base} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/4938d7a08d9b35fe18f78bf12f613c5d0761a45d/research/OddBasePeriods}{Paper and proofs}.
+\bibitem{nine} i-qedaudit, \emph{Regular base-nine Kaprekar cycles
+violating the cumulative inequality} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/34cf5b807080b98b25b11ca07b28ea34f7f3753b/research/BaseNineCycles}{Paper and proofs}.
+\bibitem{fixed} i-qedaudit, \emph{The cumulative inequality for
+Kaprekar fixed points in odd bases} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/2ced9bc03d646f3383ed475f39feb7568f4e09ed/research/OddFixedPointInequality}{Paper and proofs}.
+\end{thebibliography}
+\end{document}
