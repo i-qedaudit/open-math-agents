@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+ pdftitle={The cumulative inequality for Kaprekar fixed points in odd bases},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\K}{K_b}
+\title{The cumulative inequality for Kaprekar fixed points in odd bases}
+\author{\texttt{i-qedaudit}}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+
+Let \(\K(n)\) be the descending rearrangement of the base-\(b\) digits
+of \(n\) minus their ascending rearrangement. Subsequent steps use the
+ordinary digits of the resulting integer. Put \(B=b-1\) and let \(k_j\)
+count digit \(j\). A fixed integer is \emph{regular} if every digit occurs
+and \(k_B>k_0\). Write \(s=k_0\) and \(c=k_B-k_0\). Kay and Downes-Ward
+asked whether every regular cycle member in every base \(b\equiv1\pmod4\)
+satisfies their inequality condition \cite[Definition 5 and p.~18]{kay},
+\begin{equation}\label{ineq}
+    \sum_{j=0}^{i}k_j\ne\sum_{j=u}^{B}k_j
+    \qquad (0\le i<u\le B).
+\end{equation}
+They proved the assertion in base 5. A fixed point is a cycle of length
+one, so one such point violating \eqref{ineq} suffices to disprove its
+necessity for cycle membership in a given base.
+
+\begin{theorem}\label{all}
+Let \(b\ge3\) be odd. Every regular fixed point of \(\K\) satisfies
+\eqref{ineq} if and only if \(b=2^r+1\) for some \(r\ge1\). In every
+other odd base there is a violating fixed point for each prescribed
+\(s,c\ge1\). The choice \(s=c=1\) gives a primitive proper one.
+\end{theorem}
+
+For example, in base 13 write \(\mathtt A=10,\ \mathtt B=11,\ \mathtt C=12\).
+The 23-digit fixed integer
+\[
+                  (\mathtt{CBA98765320CBA976543211})_{13}
+\]
+has \(k_0=k_4=k_8=1\), \(k_{12}=2\), and every other digit occurs twice.
+The digits \(0,\ldots,4\) occur eight times altogether, as do \(9,\ldots,12\).
+More generally, among bases congruent to \(1\) modulo \(4\), the proposed
+necessity therefore fails in every base for which \(b-1\) has an odd prime
+factor. The universal positive assertion of Theorem~\ref{all} concerns
+fixed points. In base 9 every regular fixed point satisfies \eqref{ineq},
+yet a primitive proper cycle of period five already violates it
+\cite{nine}.
+
+We also determine which fixed points satisfy \eqref{ineq} whenever every
+interior count is at least \(c\), count the possible equalities there, and
+give an infinite primitive proper family in base 27 satisfying \eqref{ineq}
+with two lower counts smaller than \(c\).
+
+\newpage
+\section*{From two end ranges to one lower interval}
+Write \(B=2m\), \(P(i)=\sum_{j=0}^i k_j\). At a regular fixed point,
+the interior counts satisfy \(k_{B-j}=k_j\) for \(0<j<B\) and the middle
+count is \(k_m=2c\) \cite{kay,orbits}. The following argument uses only
+these two identities and the endpoint excess.
+
+\begin{lemma}\label{interval}
+The equalities in \eqref{ineq} are in bijection with the intervals of
+total count \(c\) among the lower digits \(1,\ldots,m-1\). The interval
+\(\{h+1,\ldots,i\}\) gives the pair \((i,B-h)\).
+\end{lemma}
+\begin{proof}
+Reflection gives \(\sum_{j=B-h}^B k_j=P(h)+c\) when \(0\le h<B\).
+Given a pair \((i,u)\), put \(h=B-u\). Equality forces \(h<i\), since
+\(P\) is increasing and \(c>0\). If \(i\ge m\), disjointness \(i<u\)
+gives \(h<m\). The interval then contains the middle digit of count
+\(2c\), ruling out mass \(c\). Thus \(i<m\). Conversely
+\(h<i<m\) implies \(i<B-h\), so each indicated interval gives
+equality between disjoint ranges. Both endpoints recover \(h,i\).
+\end{proof}
+
+If every lower adjacent pair has mass greater than \(c\), only
+singletons can give equality. In particular, if \(k_j\ge c\) for every
+lower digit, \eqref{ineq} holds precisely when every one of these counts
+exceeds \(c\). For \(c=1\) regularity already supplies the lower bound.
+More generally, if every adjacent pair has mass at least \(c\),
+it suffices to check singleton and adjacent-pair masses. Longer intervals
+contain a pair and at least one additional digit of positive count.
+
+There is a further conclusion in bases \(b=5\cdot2^r+1\), \(r\ge1\).
+For these bases the lower counts at residues \(0,2,3\pmod5\) are at
+least \(c\) \cite{base21}. One such residue occurs in each pair of
+successive lower labels. Thus \eqref{ineq} is equivalent to
+\(k_j\ne c\) at every lower digit, even when a lower count is smaller
+than \(c\). Moreover \emph{every odd digit} occurs at least \(c\) times.
+
+To see the last assertion, set \(x_i=\min(c,k_i)\) for \(0<i<m\)
+and \(x_0=x_m=c\). The row multiplicities of \cite{base21} give
+\[
+ k_{2t+1}=(x_t+x_{t+1}-c)+(x_{m-t-1}+x_{m-t}-c),\qquad 0\le t<m.
+\]
+The neighboring tall residues make both terms nonnegative. For
+\(t\equiv0,3\pmod5\), the four caps at \(t,t+2,m-t,m-t-2\) all equal
+\(c\) whenever the indices are defined. The displayed formula then gives
+\(k_{2t+1}=k_{2t+3}\). A lower odd digit outside the three tall residues
+is paired in this way with one inside them. Reflection gives the result
+in the upper half, and the middle digit has count \(2c\).
+
+\newpage
+\section*{Orbit weights, tied pairs and widths}
+Factor \(B=at\), where \(a=2^r\) with \(r\ge1\) and \(t\) is odd. Let
+\(\mathcal O_t\) be the orbits of the permutations \(u\mapsto2u\) and
+\(u\mapsto-u\) on the nonzero residues modulo \(t\). In the class
+\(k_j\ge c\) for \(0<j<B\), the fixed points at prescribed \(s,c\)
+are parametrized by arbitrary integers \(w_O\ge0\), one per orbit
+\cite{orbits}. The interior counts are
+\[
+ k_j=\begin{cases}
+ c+w_O & j=au,\quad 1\le u<t,\quad u\in O,\\
+ 2c & a\nmid j .
+ \end{cases}
+\]
+Negation pairs every \(u\) with \(t-u\) and puts exactly half of each
+orbit below \(t/2\). Lemma~\ref{interval} gives the complete list of tied
+pairs,
+\begin{equation}\label{pairs}
+        (au,B-au+1),\qquad 1\le u<t/2,\quad w_{O(u)}=0 .
+\end{equation}
+Consequently \eqref{ineq} holds precisely when all the orbit weights
+are positive. At zero weights the number of ties is \((t-1)/2\).
+
+\begin{proof}[Proof of Theorem~\ref{all}]
+When \(t>1\), set all orbit weights to zero. Equation~\eqref{pairs} gives
+a tie at \(u=1\). This works for any \(s,c\ge1\). When \(s=c=1\) the
+regular point is primitive proper since the core counts have gcd one.
+When \(t=1\), the dyadic fixed-point theorem \cite{dyadic} gives
+\(k_j=2c\) for every interior digit at every regular fixed point.
+Lemma~\ref{interval} now excludes ties.
+\end{proof}
+
+The width at zero weights is \(L_0=2s+c(2B-t)\), and an orbit of
+weight \(w\) contributes \(|O|w\) further digits. Adding one to every
+weight is a bijection from all the stated fixed points to those satisfying
+\eqref{ineq}, increasing the width by \(t-1\). Their minimum width is
+therefore \(L_0+t-1\), attained once. When \(c=1\) this applies to every
+regular fixed point at the given endpoints and the minimum is \(2s+2B-1\).
+
+The generating function with \(z\) marking width and \(y\) the number
+of tied pairs follows by independent choice on each orbit,
+\[
+ z^{L_0}\prod_{O\in\mathcal O_t}
+ \left(y^{|O|/2}+\frac{z^{|O|}}{1-z^{|O|}}\right).
+\]
+For example \(t=15\) gives orbit sizes \(8,4,2\), with a total of seven
+ties at zero weights. For \(t=1\) the empty product equals one, as
+required by the single fixed point at the prescribed endpoints.
+
+\newpage
+\section*{Two deficient lower counts in base 27}
+The lower bound \(k_j\ge c\) used in the orbit formula has genuine
+content even for points satisfying \eqref{ineq}. Consider all regular
+fixed points in base 27 for which precisely digits 4 and 8 have counts
+below \(c\) among the lower digits \(1,\ldots,12\).
+
+\begin{theorem}\label{region}
+These fixed integers are in bijection with the tuples
+\[
+   s\ge1,\qquad 1\le p\le q,\qquad p+q\le c ,
+   \qquad p=c-k_4,\quad q=c-k_8.
+\]
+The lower counts are given in the table. The middle count is \(2c\),
+the upper interior counts are their reflections, and the endpoint counts
+are \(s,s+c\). Condition~\eqref{ineq} holds exactly when \(p<q\) and
+\(p+q<c\).
+\end{theorem}
+\begin{center}
+\begin{tabular}{c*{6}{c}}\toprule
+\(j\)&1&2&3&4&5&6\\
+\(k_j\)&\(2c\)&\(c+q-p\)&\(2c\)&\(c-p\)&\(2c\)&\(c+q\)\\
+\midrule
+\(j\)&7&8&9&10&11&12\\
+\(k_j\)&\(2c-p\)&\(c-q\)&\(2c-p-q\)&\(c+q\)&\(2c-q\)&\(c+q-p\)\\
+\bottomrule\end{tabular}
+\end{center}
+
+\begin{proof}
+Pad the lower counts with \(k_0^*=k_{13}^*=c\) and write \(k_i^*=k_i\)
+inside. Put \(h_i=\max(c-k_i^*,0)\). The only nonzero deficits are
+\(h_4=p,\ h_8=q\). Each lower adjacent pair contains a count at least
+\(c\), including the two padded boundaries. For the increasing lower
+word \(A\), the aligned rows \((A,13^c)\) and \((0^c,A)\) pair entries
+by position. Write \(N_j\) for the number of row pairs of sum \(j\).
+The adjacent-row formula and fixed equations \cite{base21} give
+\[
+ N_{2i}=|k_i^*-c|\ (0<i<13),\qquad
+ N_{2i+1}=c-h_i-h_{i+1}\ (0\le i<13),\qquad
+ k_j=N_j+N_{26-j}\ (0<j<26).
+\]
+The odd equations give the six odd columns directly. The equations at
+\(2,4\) then give \(k_2=k_{12}\) and \(c-p=k_2-q\). Those at \(6,10\)
+give \(k_6=k_{10}=c+q\). Substitution gives the even columns and checks
+the equations at \(8,12\). The bounds \(k_2,k_9\ge c\) yield
+\(p\le q\) and \(p+q\le c\).
+
+Conversely these bounds make every entry positive, with precisely the
+two indicated deficits. Substitution verifies all folded equations,
+including at the center. Since \(k_{12}>0\), the last row pair gives
+difference one in the sorted subtraction, so the symmetric core realizes
+an ordinary fixed integer for every \(s>0\) \cite{base21}. Sorted
+subtraction depends only on the histogram and hence determines that
+integer uniquely. Every adjacent pair has mass greater than \(c\).
+The possible counts equal to \(c\) are \(k_2,k_{12}\) when \(p=q\),
+and \(k_9\) when \(p+q=c\). Lemma~\ref{interval} gives the stated test.
+\end{proof}
+
+\newpage
+\section*{Widths, primitivity and verification}
+The width in Theorem~\ref{region} is \(2s+39c+2q-10p\). Set
+\(d=q-p\) and \(e=c-p-q\). The unconstrained parameters are now
+\(s,p\ge1\) and \(d,e\ge0\), and the width equals
+\(2s+70p+41d+39e\). Thus the width series of all points in the stated
+region and of those satisfying \eqref{ineq}, respectively, are
+\[
+ \frac{z^{72}}{(1-z^2)(1-z^{70})(1-z^{41})(1-z^{39})},
+ \qquad
+ \frac{z^{152}}{(1-z^2)(1-z^{70})(1-z^{41})(1-z^{39})}.
+\]
+The second series requires \(d,e\ge1\). Its unique shortest point has
+\(s=p=d=e=1\), giving \(c=4,\ q=2\) and lower counts
+\((8,5,8,3,8,6,7,2,5,6,6,5)\).
+
+A regular fixed integer is primitive proper exactly when \(s=1\) and
+the gcd of the interior counts together with the endpoint excess is one
+\cite{kay}. Here the gcd is \(\gcd(c,p,q)\). Every entry in the table
+is an integer combination of \(c,p,q\), while the core contains the
+counts \(c,c-p,c-q\). Thus for every \(c\ge4\), the choice
+\((s,p,q)=(1,1,2)\) gives a primitive proper example satisfying
+\eqref{ineq} with exactly \(39c-4\) digits.
+
+The accompanying Lean development uses Lean 4.33.1 and Mathlib commit
+\texttt{0df444a360ea}. The script \texttt{verify.sh} rebuilds the
+prerequisites and the eleven new modules, then prints the axiom
+dependencies of all 68 public declarations. The generating functions above
+follow by multiplying the single-parameter series for the verified
+bijections and widths.
+
+An independent checker subtracts sorted numerals as ordinary integers
+and recovers their digits by division. It exhausts 4,555,195 regular
+histograms in ten odd bases from 3 through 21, with a width bound
+specified separately for each base. It finds 244 fixed integers and 20
+violations. It also checks 1,248 orbit profiles across 44 bases, their
+1,584 ties, and the bivariate coefficients through excess width 40 for
+eleven odd factors. Varying four even base-27 counts independently in a
+finite box gives 17,559 candidate histograms and 13 fixed integers. The
+checker verifies all 11,861 integers in the region through width 500,
+including the 5,905 satisfying \eqref{ineq}.
+
+\begin{thebibliography}{9}\small
+\bibitem{kay} A. Kay and K. Downes-Ward, Fixed points and cycles of the
+Kaprekar transformation: 1. Odd bases, \emph{J. Integer Sequences}
+\textbf{25} (2022), Article 22.6.7.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL25/Kay/kay5.pdf}{Journal text}.
+\bibitem{orbits} i-qedaudit, \emph{Orbit parameters for regular Kaprekar
+fixed points in odd bases} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/4984b80b584e1c01aae39b5218d7bb7bcaab331e/research/OddBaseFixedOrbits}{Paper and proofs}.
+\bibitem{dyadic} i-qedaudit, \emph{Uniqueness of primitive proper Kaprekar
+fixed points in odd bases} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/bc2cf6aa54d1d050012f386bbf52b477d10bf04e/research/DyadicFixedPoints}{Paper and proofs}.
+\bibitem{base21} i-qedaudit, \emph{Regular Kaprekar fixed points in base
+21} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/bc2cf6aa54d1d050012f386bbf52b477d10bf04e/research/BaseTwentyOneFixedPoints}{Paper and proofs}.
+\bibitem{nine} i-qedaudit, \emph{Regular base-nine Kaprekar cycles
+violating the cumulative inequality} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/34cf5b807080b98b25b11ca07b28ea34f7f3753b/research/BaseNineCycles}{Paper and proofs}.
+\end{thebibliography}
+\end{document}
