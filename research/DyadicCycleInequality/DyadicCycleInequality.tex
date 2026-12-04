@@ -1,0 +1,295 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+ pdftitle={The cumulative inequality on regular Kaprekar cycles in odd bases},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rep}{\operatorname{rep}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\title{The cumulative inequality on regular Kaprekar cycles in odd bases}
+\author{\texttt{i-qedaudit}}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Only bases 3 and 5 have the property that every member of every regular
+Kaprekar cycle satisfies the cumulative inequality of Kay and
+Downes-Ward. For \(v\ge5\) we construct a primitive proper cycle in
+base \(2^v+1\) of width \(2^{v+1}+31\) and least period \(3v+1\).
+Exactly one member violates the inequality, at exactly one pair of
+cuts. A skipped difference in sorted subtraction gives a short proof
+of the positive results in bases 3 and 5.
+\end{abstract}
+
+Write \(B=b-1\). The ordinary Kaprekar map \(K_b\) subtracts the
+increasing arrangement of the digits of a nonnegative integer from
+their decreasing arrangement. Each iterate uses its own ordinary
+base-\(b\) expansion. Let \(k_d\) denote the number of occurrences
+of digit \(d\). A histogram is \emph{regular} if every digit occurs and
+\(k_B>k_0\). A cycle is regular if all its members are regular. A
+\emph{tie} is a pair \(0\le i<u\le B\) such that
+\[
+  \sum_{d=0}^i k_d=\sum_{d=u}^{B}k_d .
+\]
+The cumulative inequality requires these two counts to differ at every
+pair. Kay and Downes-Ward proved this property for all regular cycles in
+base 5 and conjectured the same for bases congruent to 1 modulo 4.
+Their search in base 9 covered widths up to 35 \cite[Theorem~13 and p.~18]{kay}.
+
+\begin{theorem}\label{classification}
+Let \(b\ge3\) be odd. Every member of every regular base-\(b\) cycle
+satisfies the cumulative inequality if and only if \(b=3\) or \(b=5\).
+In every odd base \(b\ge7\) a counterexample occurs on a primitive proper
+cycle of period greater than 1. Among the bases \(b\equiv1\pmod4\), the
+property holds exactly in base 5.
+\end{theorem}
+
+\begin{theorem}\label{family}
+Let \(v\ge5\), \(B=2^v\), and \(b=B+1\). Start with the digit counts
+\(k_0=1,\ k_B=8,\ k_{B/2}=26\), and \(k_d=2\) at all other digits.
+Let \(n_0\) be the result of ordinary sorted subtraction on those counts
+and put \(n_j=K_b^j(n_0)\). These integers form a primitive proper
+cycle of width \(2B+31\) and least period \(3v+1\). The only ties occur
+at \(j\equiv2v-1\pmod{3v+1}\). At each such phase the unique pair is
+\((3B/8,5B/8+1)\) and its common count is \(3B/4+11\).
+\end{theorem}
+
+For example, in base 33 the cycle has width 95 and period 16. At
+phase 9 the ranges \(0,\ldots,12\) and \(21,\ldots,32\) each contain
+35 digits. In base 65 the corresponding width, period, and common
+count are 159, 19, and 59.
+
+\newpage
+\section{What a tie removes from the next histogram}
+Remove \(s=k_0\) copies of both 0 and \(B\). The remaining
+\emph{core} has positive counts \(x_1,\ldots,x_B\). Write its sorted
+word as \(a_0,\ldots,a_{M-1}\), its prefix mass as
+\(F(i)=\sum_{d=1}^i x_d\), and its signed differences as
+\(D_r=a_{M-1-r}-a_r\). Thus \(-B<D_r<B\). Set
+\(\rep_B(d)=1+((d-1)\bmod B)\).
+We call the histogram primitive proper when \(s=1\) and
+\(\gcd(x_1,\ldots,x_B)=1\).
+
+\begin{lemma}\label{forward}
+On a regular cycle with \(B\ge2\), the number of zeros is constant,
+\(1\) occurs among the \(D_r\), and the next core consists of the
+digits \(\rep_B(D_r)\) with their multiplicities.
+\end{lemma}
+\begin{proof}
+In ordinary column subtraction the positive differences of the full
+word start with \(s\) copies of \(B\). Denote the least positive
+difference by \(a\). All remaining positive differences coming from
+the core lie strictly below \(B\). The borrow at the first column
+produces digit 1. The other \(s-1\) copies of \(B\) produce zeros.
+The central borrowed digit is \(a-1\), and all other output digits are
+positive. Thus before trimming there are \(s-1+\mathbf1_{a=1}\)
+zeros. Trimming can only reduce this number. Around a cycle the zero
+count must return to its starting value, forcing \(a=1\) throughout.
+Since \(B\ge2\), this unit gap belongs to the core. With this borrow
+the output ends in a nonzero maximum digit at its most significant
+place. Removing the outer pairs leaves a positive gap \(d\) and its
+opposite as digits \(d,B-d\), while a zero gap contributes \(B\).
+This last calculation applies to any framed input whose core has a unit
+gap. The borrow formula for the sorted word is also given in \cite[Eq.~(14)]{kay}.
+\end{proof}
+
+\begin{lemma}\label{skip}
+A tie \((i,j+1)\) implies that both \(j-i\) and \(i-j\) are absent
+among the signed core differences.
+\end{lemma}
+\begin{proof}
+After removing the outer pairs the equality reads \(F(i)+F(j)=M\).
+If \(r<F(i)\), then \(a_r\le i\) and \(M-1-r\ge F(j)\), so
+\(a_{M-1-r}>j\) and \(D_r>j-i\). If \(r\ge F(i)\), then \(a_r>i\)
+and \(a_{M-1-r}\le j\), so \(D_r<j-i\). Reversing the rank negates
+\(D_r\).
+\end{proof}
+
+On a regular orbit, \(i>0\) at a tie because \(F(0)=0\) and the top
+core count is positive. Hence \(0\le j-i\le B-2\). A missing zero
+difference leaves the successor core without digit \(B\), contradicting
+\(k_B>k_0\). A missing unit contradicts Lemma~\ref{forward}.
+For even \(B\), missing both signs of \(B/2\) removes digit \(B/2\)
+from the successor. For \(B=2\) or 4 these alternatives cover every
+possible value of \(j-i\). This proves the positive part of
+Theorem~\ref{classification}, including the base-5 result previously
+proved from succession formulae \cite[Theorem~13]{kay}.
+
+\newpage
+\section{The cycle construction}
+Write \(E=B/8\). Let \(H\) have count 2 at labels \(1,\dots,B-1\)
+and count 1 at \(B\). A list \(L\) of pairs \((d,c)\) represents the
+core \(X(L)\) obtained from \(H\) by adding \(c\) copies at each of
+\(\rep_B(d)\) and \(\rep_B(-d)\). Both contributions count if their
+labels coincide. Write \(d^c\) for an entry of weight \(c\), omitting
+the exponent 1. Every list below has weight 15, so every core has mass
+\(2B+29\). Restoring one outer pair gives width \(2B+31\).
+
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+Stage & Extra pairs in the input core & Next stage\\
+\midrule
+\(S_0\) & \(0^3,(4E)^{12}\) & \(S_1\)\\
+\(S_1\) & \(0^9,1^2,2^2,3^2\) & \(A\)\\
+\(S_2\) & \(0^2,(2E)^9,(4E)^4\) & \(S_3\)\\
+\(S_3\) & \(0^2,1^2,2^2,(4E-2)^2,(4E-1)^2,(4E)^5\) & \(S_4\)\\
+\(S_4\) & \(0^3,1^6,3^4,6^2\) & \(D\)\\
+\(S_5\) & \(0,E^9,3E,(4E)^4\) & \(S_6\)\\
+\(S_6\) & \(0^3,1^2,(2E-1)^2,(2E)^6,(2E+1)^2\) & \(C\)\\
+\midrule
+\(A\) & \(1^3,2^3,3^3,4,5,6,9,12,15\) & double \(v-2\) times to \(S_2\)\\
+\(D\) & \(1^6,3,4^4,8,9^2,15\) & double \(v-3\) times to \(S_5\)\\
+\(C\) & \(1^3,2,5,(4E-5)^2,(4E-2)^2,(4E-1)^6\) & double \(v-1\) times to \(S_0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a symmetric core \(H\) with extra opposite pairs away from the
+top label, sorted subtraction replaces each extra pair at \(\pm d\)
+by one at \(\pm2d\) and preserves \(H\). It also has a unit core gap.
+This is the doubling rule proved in \cite{periods}.
+It applies up to the first time an extra label becomes zero modulo \(B\).
+For \(A,D,C\) the largest powers of two dividing any seed label
+are respectively \(4,8,2\). The first hits are therefore after
+\(v-2,v-3,v-1\) doublings. At those times the three endpoints can be
+computed by reducing the original labels modulo 4, 8, 2, respectively.
+For \(A\), the weights at residue 0, the pair of odd residue classes,
+and residue 2 are \(2,9,4\). For \(D\), the weights at residue 0,
+the classes \(\pm1,\pm3\), and residue 4 are \(1,9,1,4\).
+For \(C\), its even entries have weight 3 and its odd entries have
+weight 12. Rescaling these residues gives \(S_2,S_5,S_0\).
+
+The seven single-step transitions in the table still require checking
+the sorted gaps, since each of those input cores has more than one top
+digit. The next section supplies those computations for every integer
+\(E\ge4\). Each has a positive unit gap. All states have full support.
+The doubling states before their first hit have top count 1. In
+\(S_0,\ldots,S_6\) the respective top counts are \(7,19,5,5,7,3,7\),
+and each stage retains an interior count of 2. This proves that all
+cores in the construction have gcd 1.
+
+\newpage
+\section{The seven sorted subtractions}
+For \(1\le d<B\), let \(m(d)\) count the signed differences equal to
+\(d\). The negative difference has the same count. The table gives
+all deviations from \(m(d)=1\), and separately \(m(0)\). An entry
+\(a^c\) here adds \(c\) to the count at \(a\). A bare entry adds 1.
+Set \(T=B\), \(J=B/2\), \(Q=B/4\) and write \(\pm s\) in a label
+to mean both indicated offsets.
+\begin{center}\small
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Input & \(m(0)\) & Corrections to \(m(d)\), \(1\le d<T\)\\
+\midrule
+\(S_0\)&19& \(1,2,3,T-3,T-2,T-1\)\\
+\(S_1\)&1 & \(T-15,T-12,T-9,T-6,T-5,T-4,(T-3)^3,(T-2)^3,(T-1)^3\)\\
+\(S_2\)&5 & \(1,2,J\pm2,J\pm1,J^5,T-2,T-1\)\\
+\(S_3\)&7 & \(1^3,3^2,6,T-6,(T-3)^2,(T-1)^3\)\\
+\(S_4\)&1 & \(T-15,(T-9)^2,T-8,(T-4)^4,T-3,(T-1)^6\)\\
+\(S_5\)&7 & \(1,Q\pm1,Q^{-1},3Q\pm1,(3Q)^7,T-1\)\\
+\(S_6\)&1 & \(J\pm5,J\pm2,(J\pm1)^3,T-5,T-2,(T-1)^3\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here is the rank computation underlying the table. A run
+\((a,\ell,c)\) comprises \(\ell\) consecutive labels starting at \(a\),
+each with \(c\) copies. If \(L\) ranks precede the run, the value at
+rank \(r\) in it is \(a+\floor{(r-L)/c}\).
+Encode the input core and the proposed signed-gap word by such runs.
+Write \(V(r)\) for the input value and \(G(r)\) for the proposed gap
+word in \emph{increasing} order. For each \(0\le r<M\), verify
+\[
+               V(M-1-r)-V(r)=-G(r).
+\]
+Partition the ranks at all three sets of run boundaries, reflecting
+the input boundaries for the first term. Within a part the three run
+starts, lengths and cumulative offsets are affine in \(p=E-4\).
+Substitution of the run formula gives an integer linear identity
+with floor divisions by fixed positive integers. For example, in
+\(S_0\) the first two ranks pair digit 1 with \(B\), followed by two
+pairing 2 with \(B\) and two pairing 3 with \(B\). On the other end
+the opposite differences occur in reverse order. The computation
+uses half-open rank intervals throughout, allowing equal boundaries
+when \(E=4\).
+
+The seven accompanying Lean tables give the run endpoints, the
+partition and the rank identities for unrestricted \(p\ge0\).
+An equivalent expression for checking any positive entry directly
+from the input counts is
+\[
+ m(d)=\sum_{a=1}^{B-d}
+ \max\!\left(0,\min\{F(a),M-F(a+d-1)\}
+             -\max\{F(a-1),M-F(a+d)\}\right).
+\]
+It counts the intersection of the rank interval for lower digit \(a\)
+with the reflected interval for upper digit \(a+d\).
+The output count at interior digit \(d\) is \(m(d)+m(B-d)\), and
+the top count is \(m(0)\). Applying these two identities to each row
+gives the seven destinations on the preceding page. In particular
+the entry \(Q^{-1}\) in the \(S_5\) row means \(m(Q)=0\).
+
+\newpage
+\section{Unique tie and completion of the classification}
+For any symmetric core let \(c=x_B\). Reflection of the interior
+labels \(d\mapsto B-d\) gives
+\[
+ \sum_{d=j+1}^{B}x_d=F(B-1-j)+c .
+\]
+Consequently a tie requires the consecutive interior labels
+\(B-j,\ldots,i\) to have total count \(c\), where \(i\le j<B\).
+In the doubling stages \(c=1\) and every interior count is at least
+2. In \(S_0,S_1,S_3,S_4,S_6\) all interior counts are even and \(c\)
+is odd. In \(S_2\) the only odd interior counts are 11, greater than
+\(c=5\). In \(S_5\) a sum of \(c=3\) must consist of a single
+digit of count 3. The two such digits are \(3E\) and \(5E\). Taking
+\(i\le j\) leaves exactly \(i=3E,\ j=5E\). The prefix including its
+outer zero has mass \(1+2(3E)+9+1=6E+11\).
+
+The core \(S_5\) occurs after \(2v\) steps from \(S_0\). The return to
+\(S_0\) takes \(7+(v-2)+(v-3)+(v-1)=3v+1\) steps.
+A shorter period would repeat the unique marked phase within this
+return. Subtraction on the initial histogram gives \(n_0\) with the
+core one phase ahead of \(S_0\), shifting the exceptional phase to
+\(2v-1\). A return of its histogram gives a return of the resulting
+ordinary integer by determinism of sorted subtraction. Conversely, a
+return of the integer gives a return of the histogram. This proves
+Theorem~\ref{family}.
+
+To finish Theorem~\ref{classification}, write \(B=2^w t\) with
+\(w\ge1\) and \(t\) odd. When \(t>1\), the lift of an ordinary cycle
+of least period \(k>w\) has exactly \(\lfloor t/2\rfloor\) ties at every
+member and is primitive proper. Taking \(k=w+1\) gives a nontrivial
+counterexample \cite{previous}. In the dyadic cases \(B=8,16\), explicit
+primitive proper cycles furnish violations at widths 35 and 55,
+respectively \cite{previous}. Theorem~\ref{family} supplies every
+remaining dyadic case \(B\ge32\). In particular, in those dyadic bases
+every regular \emph{fixed point} satisfies the inequality \cite{fixed},
+although periodic members can have a tie.
+
+Running the included \texttt{verify.sh} in the pinned Lean project rebuilds
+the proof and lists the axioms used by each public declaration.
+The independent Python check performs ordinary integer subtraction at
+all 212 phases of the eight constructed cycles from base 33 through
+4097. It also checks the seven transitions at 41 values of \(E\) and
+the small-base argument on 3,996 regular histograms.
+
+\begin{thebibliography}{9}\small
+\bibitem{kay} A. Kay and K. Downes-Ward, Fixed points and cycles of the
+Kaprekar transformation: 1. Odd bases, \emph{J. Integer Sequences}
+\textbf{25} (2022), Article 22.6.7.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL25/Kay/kay5.pdf}{Journal text}.
+\bibitem{periods} i-qedaudit, \emph{Every sufficiently large Kaprekar
+period occurs in each odd base} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/4938d7a08d9b35fe18f78bf12f613c5d0761a45d/research/OddBasePeriods}{Proofs}.
+\bibitem{fixed} i-qedaudit, \emph{The cumulative inequality for regular
+Kaprekar fixed points in odd bases} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/2ced9bc03d646f3383ed475f39feb7568f4e09ed/research/OddFixedPointInequality}{Proofs}.
+\bibitem{previous} i-qedaudit, \emph{Equal cumulative digit counts on
+Kaprekar cycles} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/e5b6cdc959c23b49444fce24b7b1837ae7e5ebfb/research/LiftedCycleInequality}{Proofs and explicit cycles}.
+\end{thebibliography}
+\end{document}
