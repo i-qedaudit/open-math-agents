@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={The same least decimal 0/1 multiple three away from a power of ten},pdfauthor={i-qedaudit}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+{\LARGE\bfseries The same least decimal 0/1 multiple\\[2pt] three away from a power of ten\par}
+\smallskip
+\href{https://github.com/i-qedaudit}{i-qedaudit}\hfill 5 December 2026
+
+Write $a(n)$ for the least positive multiple of $n$ whose decimal digits all belong to $\{0,1\}$. David Radcliffe asks whether $a(10^k-1)$ exceeds every earlier value. We determine exact values on two families near powers of ten. [\href{https://oeis.org/A004290}{OEIS A004290}.]
+
+\textbf{Theorem.} Let $h\ge1$, $B=10^h$, and
+\[
+                  X=(B^2-9)\frac{B^2-1}{9}.
+\]
+Among the positive decimal 0/1 numbers below $B^4$, exactly one is divisible by either $B-3$ or $B+3$. It is $X$, and it is divisible by both. Consequently
+\[
+             a(B-3)=a(B+3)=a(B^2-9)=X .
+\]
+More generally, if $n$ divides $X$ and either $B-3$ or $B+3$ divides $n$, then $a(n)=X$. In decimal, $X$ consists of $2h-1$ ones, followed by $2h$ zeros and a final one. For $h=2$ the moduli are $97$ and $103$, and the common value is $11\,100\,001$.
+
+\textbf{Four rows of digits.}
+Pad a candidate below $B^4$ with leading zeros and divide it into four $h$-digit rows. Write its value as $x=A+BC+B^2D+B^3E$, starting with the least significant row $A$. For $z=3$ or $-3$, divisibility by $B-z$ implies
+\[
+       S=A+zC+z^2D+z^3E=q(B-z)
+\]
+for some integer $q$. Every row lies between $0$ and $(B-1)/9$. For $z=3$ this bounds $S$ between $0$ and $40(B-1)/9$, so $0\le q\le5$ since $B\ge10$. For $z=-3$ the bounds are $-30(B-1)/9$ and $10(B-1)/9$, giving $-3\le q\le1$.
+
+Read the rows together from right to left. If the four bits at position $i$ are $a,c,d,e$, write $m_i=a+2c+4d+8e$ and $w_z(m_i)=a+zc+z^2d+z^3e$. Start with $s_0=zq$. At each column the next carry is forced,
+\[
+                    s_{i+1}=\frac{s_i+w_z(m_i)}{10}.
+\]
+Each carry must be an integer, and the final carry must be $q$. Indeed after $i$ columns the numerator $zq+\sum_{j<i}10^j w_z(m_j)$ is divisible by $10^i$, with quotient $s_i$. At $i=h$ the original equation says the numerator is $Bq$.
+
+\newpage
+{\Large\bfseries Which carries can finish?\par}
+The table gives the possible first carries, then a set closed under every subsequent legal move. To check a move, insert each of the sixteen four-bit masks in the displayed carry rule.
+\begin{center}
+\begin{tabular}{@{}rrll@{}}
+\toprule
+$z$ & $q$ & First carries & Closed set containing them\\
+\midrule
+$3$ & $0$ & $0,1,3,4$ & $0,1,3,4$\\
+ & $1$ & $3,4$ & $3,4$\\
+ & $2$ & $1$ & $1,4$\\
+ & $3$ & $1,4$ & $1,4$\\
+ & $4$ & $4$ & $4$\\
+ & $5$ & none & empty\\
+\addlinespace
+$-3$ & $-3$ & $-2,1$ & $-2,1$\\
+ & $-2$ & $-2$ & $-2$\\
+ & $-1$ & $0,1$ & $-3,-2,0,1$\\
+ & $0$ & $-3,-2,0,1$ & $-3,-2,0,1$\\
+ & $1$ & $-3,-2$ & $-3,-2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $q=0$ the nonzero carries in the corresponding row form a closed set themselves. The only way to end at zero is to stay there, which requires mask $0$ at every column.
+
+The only remaining terminal cases are $(z,q)=(3,4)$ and $(-3,-2)$. In each case the first mask is $9$, and at every subsequent column the only legal mask is $12$. Thus $A=1$, $C=0$, $D=R-1$, and $E=R$, where $R=(B-1)/9$. Substitution gives
+\[
+ x=1+B^2(R-1)+B^3R
+   =\frac{(B^2-9)(B^2-1)}{9}.
+\]
+The displayed form is divisible by $(B-3)(B+3)$, and its four rows give the stated decimal digits. This proves uniqueness and all the formulas.
+
+\textbf{The record comparison.} For $k\ge h$, put $T=10^k$. A positive 0/1 number below $T^4$ cannot be divisible by $T-1$. Its four width-$k$ rows have a positive sum at most $4(T-1)/9$, which is less than $T-1$. Since $T\equiv1\bmod(T-1)$, divisibility of the number would force divisibility of that sum. A positive admissible multiple exists, for instance $\sum_{j=0}^{T-2}T^j$. Hence every $n$ in the theorem satisfies $a(n)=X<B^4\le T^4\le a(T-1)$. This establishes the record comparison on these families. The unrestricted conjecture remains open.
+
+\textbf{Verification.} The five Lean modules verify the theorem and the strict record comparison using the pinned definition of $a(n)$. Run \texttt{verify.sh} in the matching formal-conjectures checkout to reproduce the axiom report. The companion script independently searches remainders in increasing order of word length and then lexicographic order. It checks both minima for $h=1,\ldots,6$ and enumerates every decimal 0/1 number of at most $4h$ digits for $h=1,\ldots,4$.
+\end{document}
