@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[left=.92in,right=.92in,top=.78in,bottom=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={How many Kaprekar subtraction results can have the same digits?},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\title{How many Kaprekar subtraction results\\can have the same digits?}
+\author{\texttt{i-qedaudit}}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a specified base and input width, we count how many distinct values of a
+Kaprekar subtraction realize each attainable digit histogram. We determine
+the largest such number for every base and width. From base eight and width
+ten onward the maximum is a product of balanced integer factors. The full
+distribution of class sizes agrees between the ordinary and fixed-width
+conventions and between each even width and the next odd width.
+\end{abstract}
+
+\section{The largest class}
+Sort the digits of a base-\(b\) input into descending and ascending order,
+then subtract the second numeral from the first. Group the distinct
+results according to the multiplicities of their digits. Let \(H_b(w)\)
+be the largest class at input width \(w\). For ordinary subtraction the
+input is an integer of exactly \(w\) digits and the output drops leading
+zeros. Zero has the empty ordinary expansion. For fixed-width subtraction
+the input and output each retain \(w\) places.
+
+Put \(m=\lfloor w/2\rfloor\) and \(h=\lfloor b/2\rfloor-1\). For
+\(k\ge1\), write \(N=kq+t\), \(0\le t<k\), and define
+\[
+ P_k(N)=(q+1)^{k-t}(q+2)^t .
+\]
+\begin{theorem}\label{maximum}
+Both conventions have the following maximum.
+\begin{itemize}
+\item For \(m=0\) or \(b=2\), \(H_b(w)=1\). At \(m=1\), the maximum is
+\(1\) in base three and \(2\) in every base \(b\ge4\).
+\item For \(m\ge2\) the base-three maximum is \(3\). For \(m\ge2\) and
+\(b\ge4\), put \(N=m-2\). Then
+\[
+ H_b(w)=\max\bigl\{3,\;P_h(N),\;1+P_{\min(2,h)}(N)\bigr\}.
+\]
+\item For \(b\ge8\) and \(w\ge10\), \(H_b(w)=P_h(m-2)\).
+\end{itemize}
+\end{theorem}
+For instance, exactly five distinct eight-digit decimal results have the
+digits of \(22108878\). The class consists of
+\[
+ 22108878,\quad 82108872,\quad 87108822,\quad 88208712,\quad 88708212 .
+\]
+There are 715 distinct results and 321 histogram classes at this width.
+
+\newpage
+\section{Counting the values of one histogram}
+Write \(B=b-1\), \(s=\lfloor b/2\rfloor\), \(r=\lceil b/2\rceil\).
+Pair the smallest and largest remaining input digits until the center is
+constant. Let \(g_1\ge\cdots\ge g_j>0\) be the successive differences.
+Any such list in \([1,B]\) with \(j\le m\) is realized by nested pairs
+\((0,g_i)\) around \(w-2j\) zeros. A nonzero digit can be moved to the
+leading place for an ordinary input. An empty list is realized by any
+constant input. Nuez gives the digit-gap description in decimal
+\cite[Sec.~3]{nuez}. In any base, low-to-high column subtraction yields
+\[
+ b-g_1,\ B-g_2,\ldots,B-g_j,\quad
+ \underbrace{B,\ldots,B}_{w-2j},\ g_j-1,\ g_{j-1},\ldots,g_1 .
+\]
+Consequently each distinct gap list gives a distinct value. The units
+digit recovers \(g_1\) and is positive in every nonflat case. Subtracting
+each of the next \(m-1\) digits from \(B\) recovers the remaining gaps
+followed by zeros. The flat case gives zero.
+
+We use the one-to-one description of the resulting histograms from
+\cite{image}. Write \(E_i\) for one digit \(i\), \(F_i=E_i+E_{B-i}\),
+and \(f(p)=\min(p,B-p)\). The flat histogram has one value. When \(j=1\)
+the histogram label is \(i=f(g_1-1)\). Its class has size
+\[
+ \#\bigl(\{i+1,b-i\}\cap[1,B]\bigr).
+\]
+This includes the ordinary output from \(g_1=1\), which loses a leading zero.
+
+For \(j\ge2\) let \(u=g_1\), \(v=g_j\), and put \(A=\min(u,b-u)\) and
+\(D=\min(v,b-v)\). Map every middle gap through \(f\) to form the multiset
+\(S\). The histogram is uniquely specified by \((A,D,S)\), with
+\(1\le A,D\le s\), \( |S|\le m-2\), and
+\(\supp S\subseteq[\min(A-1,D),r-1]\). Every such choice occurs. Its
+digits consist of the marks \(E_A+E_{b-A}+E_{D-1}+E_{B-D}\), one \(F_i\)
+for each letter of \(S\), and \(w-4-2|S|\) copies of \(B\). The uniqueness
+statement includes separation from the flat and single-gap histograms.
+
+\begin{theorem}\label{fiber}
+Put \(n_i=\operatorname{mult}_S(i)\) and \(T=\max(A-1,D)\). The number
+of distinct results in this class is
+\[
+ \prod_{i=T}^{h}(1+n_i)+\varepsilon_{\rm low}+\varepsilon_{\rm high}.
+\]
+The low contribution is \(1\) when \(A<b-A\), \(D\le A\) and
+\(\supp S\subseteq[D,A]\). The high contribution is \(1\) when
+\(D<b-D\), \(A\le D\) and \(\supp S\subseteq[A-1,D-1]\).
+Each contribution is zero otherwise.
+\end{theorem}
+The code set and its weights depend only on \(b,m\). This proves equality
+of the complete class-size distributions at widths \(2m\) and \(2m+1\)
+and under both conventions.
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{fiber}]
+The largest interval for the raw middle gaps uses endpoints \(u=b-A\),
+\(v=D\). A folded letter \(i\) can lift to \(i\) or \(B-i\). At least one
+lies in \([D,b-A]\) by admissibility. Both distinct choices occur exactly
+for \(T\le i\le h\). For \(n_i\) copies, choosing how many lift to \(i\)
+gives \(1+n_i\) possibilities. Sorting the lifted gaps gives exactly
+one raw list per choice.
+
+The remaining distinct endpoint pairs have either \(u=A,v=D\) or
+\(u=b-A,v=b-D\). In the first case the interval lies on the increasing
+side of \(f\) and in the second on the decreasing side. The folded ranges
+are exactly those in the two support tests. Either interval contributes
+one list when its test succeeds. The strict inequalities remove repeated
+endpoint choices at half the base. A pair \(u=A,v=b-D\) with \(v\le u\)
+can only duplicate the broad pair at \(A=D=b/2\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{maximum}]
+Among \(k\) nonnegative integers summing to at most \(N\), the largest
+product of one plus each integer is \(P_k(N)\). Increasing an entry uses
+any slack. If two entries differ by at least two, transferring one unit
+from the larger to the smaller increases their product after adding one
+to each. At a maximum the entries are therefore \(q\) and \(q+1\), with
+exactly \(t\) entries of the latter size.
+
+First suppose \(b\ge4\) and \(m\ge2\). If the high contribution in
+Theorem~\ref{fiber} is present, all occupied letters are below \(D\), so
+the product is \(1\) and the class size is at most \(3\). If only the
+low contribution is present, an occupied index in the product has to
+belong to \(\{A-1,A\}\). There are at most \(\min(2,h)\) such indices.
+With neither contribution present the product uses at most \(h\)
+indices. These bounds also cover the flat and single-gap classes.
+
+All three candidates can be attained or exceeded. Take \(A=D=1\),
+\(S\) empty, to obtain \(3\). With the same endpoints, distribute \(N\)
+letters as evenly as possible over \(1,\ldots,h\) to obtain at least
+\(P_h(N)\). Finally put \(k=\min(2,h)\), choose \(A=k,D=1\), and
+distribute \(N\) letters evenly over \(1,\ldots,k\). The product is
+\(P_k(N)\), and the low contribution is present. The upper and lower
+bounds now coincide.
+
+In base two there is just one positive gap value and every class has
+one result. In base three the product is empty and the flat and
+single-gap classes have size one. Three endpoint choices are available
+as soon as two positive gaps fit. At \(m=0\) and \(m=1\) in any base,
+the flat and single-gap formulas give the stated answers.
+
+When \(h\ge3\) and \(N\ge3\), some entry of an optimal two-bin allocation
+is at least \(2\). Moving one unit from it into a third, empty bin
+strictly increases the product. Thus \(P_h(N)\ge 1+P_2(N)\ge3\),
+which proves the last assertion.
+\end{proof}
+
+\newpage
+\section{The mean and the growth rate}
+The number of distinct results equals the number of gap lists. Padding
+a list to length \(m\) with zeros identifies it with a multiset of \(m\)
+letters in \(\{0,\ldots,B\}\). Hence the number of values is
+\(\binom{m+B}{B}\) in both conventions. Let \(I_b(w)\) denote the number
+of attainable histogram classes. The arithmetic mean of the class sizes
+is exactly
+\[
+ \frac{\binom{m+B}{B}}{I_b(w)} .
+\]
+The denominator for \(m\ge2\) is given by the binomial formula of
+\cite{image},
+\[
+ I_b(w)=1+r+s\binom{m-2+r}{r}
+       +\sum_{\ell=1}^{s-1}2(s-\ell)\binom{m-2+r-\ell}{r-\ell}.
+\]
+Since \(B-r=h\), the mean is asymptotic to
+\(\dfrac{r!}{s B!}m^h\) for fixed \(b\). For \(h\ge1\),
+Theorem~\ref{maximum} gives \(H_b(w)\sim(m/h)^h\). In particular the
+ratio of the maximum to the mean tends to
+\[
+ \frac{s\,B!}{h^h\,r!}\qquad (b\ge4).
+\]
+
+For a fixed \(h\ge3\) the exact large-width maximum is a polynomial on
+each residue class of \(m-2\) modulo \(h\), since \(q=(m-2-t)/h\)
+in the definition of \(P_h\). Some initial decimal maxima are
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+\toprule
+\(m\)&0&1&2&3&4&5&6&7&8&9&10&11&12\\
+\(H_{10}(2m)\)&1&2&3&3&5&8&16&24&36&54&81&108&144\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Verification.}
+The Lean development proves the bijection with actual subtraction
+results, the fiber-size formula, the sharp maximum in every base and
+width, the large-width simplification, the total and mean, and the
+distribution identities. A separate implementation checks class sizes
+both by splitting gap multiplicities and by enumerating distinct
+numerical results. It compares 157,700 class sizes and every maximum
+over 207 base-width pairs. Direct subtraction on 300,482 sorted input
+histograms supplies a further check. The companion verification script
+rebuilds the proofs using Lean 4.33.1 and the pinned mathlib checkout.
+
+\begin{thebibliography}{2}
+\bibitem{nuez} F. Nuez, \emph{Symmetries in generalized Kaprekar's routine},
+Symmetry \textbf{14} (2022), Article 37.
+\href{https://doi.org/10.3390/sym14010037}{Journal article}.
+\bibitem{image} \texttt{i-qedaudit}, \emph{Counting the digit histograms in
+the image of Kaprekar subtraction} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/ebf25db4c42eec7ee793b696d4297be473ad2835/research/KaprekarImageCounts}{Manuscript and Lean proof}.
+\end{thebibliography}
+\end{document}
