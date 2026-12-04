@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!50!black,linkcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={The census of optimal six-row crosswords},pdfauthor={i-qedaudit}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+{\LARGE\bfseries The census of optimal six-row crosswords\par}
+\smallskip
+\href{https://github.com/i-qedaudit}{i-qedaudit}\hfill 5 December 2026
+
+A crossword here is a black-and-white rectangle invariant under a half-turn. Its white cells form one component under side adjacency, and every maximal white run, horizontal or vertical, has length at least three. Each such run gives one clue. We count colorings in fixed coordinates. Kevin Ferland asked for the possible numbers of black cells among grids maximizing the number of clues. Two previous results cover six-row widths congruent to one or two modulo four. The following distributions cover the remaining widths. [\href{https://doi.org/10.2478/rmm-2020-0001}{Ferland, \emph{Counting Clues in Crosswords}, Questions 4 and 5}.]
+
+\textbf{Theorem.} For \(k\ge0\) the following table gives the total number of clue-optimal pictures and the complete support of their black-square counts. Each even integer in the indicated interval occurs.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule Width & Maximum clues & Optimal pictures & Black squares\\
+\midrule
+\(23+4k\) & \(53+10k\) & \(3\,362+1\,080k\) & \(24+6k,\ldots,46+6k\)\\
+\(32+4k\) & \(74+10k\) & \(24\,730+5\,400k\) & \(36+6k,\ldots,62+6k\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+More precisely, at two-cell increments above the minimum, the multiplicities are \(P_j+kD_j\). A blank entry lies outside the support.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Width \(23+4k\)} & \multicolumn{2}{c}{Width \(32+4k\)}\\
+\(j\) & \(P_j\) & \(D_j\) & \(P_j\) & \(D_j\)\\
+\midrule
+0&10&2&14&2\\
+1&48&12&92&16\\
+2&144&40&356&68\\
+3&304&90&956&194\\
+4&488&152&1958&412\\
+5&618&200&3170&684\\
+6&626&210&4156&914\\
+7&520&176&4472&996\\
+8&344&116&3964&888\\
+9&178&58&2882&642\\
+10&66&20&1676&368\\
+11&16&4&752&160\\
+12&&&238&48\\
+13&&&44&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Comparison across all four residues.} At widths \(13,17,21,\ldots\) there are exactly \(36\) maximizers. At widths \(18,22,26,\ldots\) there are exactly \(180\). The other two classes grow linearly. For example there are \(2\,290\) winners at width \(19\), \(36\) at width \(20\), \(36\) at width \(21\), and \(180\) at width \(22\). [\href{https://github.com/i-qedaudit/open-math-agents/commit/32a516c88120194f14f727d3a7cb0b0155813a29}{Width one modulo four}.
+\href{https://github.com/i-qedaudit/open-math-agents/commit/40e9240cdde5fbc7701c66448b622af93b97a81a}{Width two modulo four}.]
+
+\newpage
+{\Large\bfseries Smaller widths and the geometric encoding\par}
+The complete initial values follow. In the final column, the first multiplicity belongs to the minimum black count \(b\). Successive entries correspond to \(b+2,b+4,\ldots\).
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+Width & Clues & Pictures & \(b\) & Multiplicities\\
+\midrule
+3&9&1&0&1\\
+7&15&1&2&1\\
+11&23&460&6&6, 12, 28, 52, 70, 76, 72, 60, 42, 26, 12, 4\\
+15&33&1296&12&6, 24, 64, 128, 194, 236, 230, 188, 126, 66, 26, 8\\
+19&43&2290&18&8, 36, 104, 214, 336, 418, 418, 346, 230, 122, 46, 12\\
+\addlinespace
+4&10&7&0&1, 2, 2, 2\\
+8&18&10&4&2, 4, 2, 2\\
+12&28&18&10&4, 6, 4, 4\\
+16&36&18&14&4, 6, 4, 4\\
+20&46&36&20&8, 12, 8, 8\\
+24&54&13974&24&18, 72, 228, 576, 1134, 1802, 2328, 2480, 2190, 1600, 942, 434, 142, 28\\
+28&64&19402&30&28, 100, 304, 778, 1546, 2486, 3242, 3476, 3076, 2240, 1308, 592, 190, 36\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Folded words.} In height six, a nonempty column is a single white interval of length at least three. Two such intervals would require at least seven cells. With bit zero at the top, the possible masks are \(7,14,28,56,15,30,60,31,62,63\). An empty column has mask zero. Read the left half from the edge toward the center. The board is determined by this word and, at odd width, a central mask in \(\{0,30,63\}\).
+
+A path crossing a vertical cut needs a pair of adjacent white cells. Conversely, in a string of nonempty interval columns with white overlap across every cut, every white cell connects to every other. Thus empty exterior columns may precede the first occupied column of the left half. From then on each new column must overlap its predecessor. At the center one also checks overlap with the reflected half or the central column. These tests include the all-black board, of score zero.
+
+After a left prefix, store \(s_i\in\{0,1,2,3\}\), the length of the unfinished white suffix in row \(i\), capped at three. Initially all six ages are zero. Appending a mask \(m\) requires \(s_i\in\{0,3\}\) wherever its bit is black. Update \(s_i\) to zero on black bits and to \(\min(3,s_i+1)\) on white bits. For an even closing, the unfinished rows facing one another have lengths \(s_i,s_{5-i}\). Their sum must be zero or at least three. For an odd closing a white central bit requires \(s_i+1+s_{5-i}\ge3\). A black central bit closes both suffixes separately.
+
+Every completed interior run is tested when its first following black cell arrives. The seam tests cover every remaining run, and reversal preserves run lengths. Each accepted prefix and center therefore describes exactly one legal coloring. Reading its actual columns recovers the unique choices.
+
+\newpage
+{\Large\bfseries Why the finite certificate proves every width\par}
+Let \(A(s)\) be the six bits marking nonzero ages. Give a move to a nonempty \(m\) the score \(2+d(A(s),m)\), where \(d\) is Hamming distance. Its black-pair increment is \(6-|m|\), with \(|m|\) the number of white bits. An exterior zero move has score zero and six black pairs. Each nonempty pair of columns contributes two Down clues. The total number of changes in a row, with black sentinels at both ends, is twice its Across clue count. Reflection pairs up the changes contributed in the two halves. At the even seam add \(d(A,\bar A)/2\), where the bar reverses the six bits. At an odd nonempty center add \(1+d(A,m)\) and \((6-|m|)/2\) black pairs. The empty odd center on the empty state adds zero clues and three black pairs.
+
+For a state \(s\), let \(H_t(s)\) be the best score attainable with \(t\) left columns still to read and a center of fixed parity. Let \(F_t(s;z)\) count all best completions, by black pairs. An impossible state has no height and polynomial zero. At \(t=0\) use the allowed closings. For each move \(e\) to \(s'\) with increments \(g_e,b_e\), take the largest \(g_e+H_t(s')\) and sum \(z^{b_e}F_t(s';z)\) over exactly those moves attaining it. Labels preserve multiplicities, even when two moves reach the same state.
+
+The graph has 234 states reachable from the empty state, 906 moves and respectively 90 and 181 even and odd closings over these states. At each of the indicated three layers the full state table is checked, coefficient by coefficient. For even widths use \(t=15\) and for odd widths \(t=10\). Write \(F_t\) for the vector of polynomials. At every state the three heights increase by ten per step of two, and
+\[
+                  z^6 F_t+F_{t+4}=2z^3 F_{t+2}.
+\]
+These statements propagate by one layer. Adding ten to every available destination height leaves the set of maximizing moves at a fixed source unchanged. For each of those moves, multiply its destination identity by \(z^{b_e}\), then sum. This recovers the displayed identity at the source for \(t+1\).
+
+In particular, along either parity of \(t\) the coefficient sequence, translated by three black pairs per step of two, has zero second difference. Equivalently, after removing the common monomial, each coefficient equals its first value plus \(k\) times its first difference. Reading the empty state at half-widths \(11,13\) for odd boards and \(16,18\) for even boards gives the two columns of values and differences on page one. The finite initial layers yield page two. All entries in the base histograms are positive, so the displayed supports have no missing even count.
+
+\textbf{Independent enumeration.} A second program chooses the top three horizontal white masks \(A\subseteq B\subseteq C\). The bottom half is forced by rotation. Writing \(C^*\) for horizontal reversal, \(C\setminus C^*\) forces all three upper cells to be white. On \(C\cap C^*\) at least one of \(B,B^*\) must be white. These conditions are sufficient for the vertical minimum. Occupied columns must form an interval, and an upper-only triple cannot adjoin a lower-only triple. Summing horizontal runs and occupied columns gives the clue count directly. This independent row enumeration reproduces every histogram in the two remaining residue classes through width 56.
+
+\textbf{Formal statement.} In \texttt{SixRowCensus.lean}, the theorem \texttt{every\_width} gives the exact maximum, the total number of maximizing pictures and every black-square multiplicity for each width \(n\ge3\). Its proof uses Lean 4.33.1. The supplied script rebuilds the dependency graph and checks the axioms. [\href{https://github.com/i-qedaudit/open-math-agents/tree/research/six-row-crossword-census/research/SixRowCensus}{Proof, source and independent enumerators}.]
+
+\end{document}
