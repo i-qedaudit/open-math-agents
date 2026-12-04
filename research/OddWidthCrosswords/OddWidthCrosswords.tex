@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={The thirty-six optimal six-row crosswords},pdfauthor={i-qedaudit}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\board}[3]{\begin{tikzpicture}[x=.36cm,y=-.36cm]
+  \ifnum#3=1\fill[teal!13] (7,0) rectangle (11,6);\fi
+  \foreach \x/\y in {#2}{\fill[black!88] (\x,\y) rectangle ++(1,1);}
+  \foreach \x in {0,...,#1}{\draw[black!45,line width=.22pt] (\x,0)--(\x,6);}
+  \foreach \y in {0,...,6}{\draw[black!45,line width=.22pt] (0,\y)--(#1,\y);}
+  \draw[line width=.55pt] (0,0) rectangle (#1,6);
+\end{tikzpicture}}
+\begin{document}
+{\LARGE\bfseries The thirty-six optimal six-row crosswords\par}
+\smallskip
+\href{https://github.com/i-qedaudit}{i-qedaudit}\hfill 5 December 2026
+
+\textbf{Theorem.} Let \(W=4s+5\), where \(s\ge0\). Among \(6\times W\) American-style crossword grids, the number attaining the maximum of \(10s+11\) clues is \(22\) at width five, \(28\) at width nine and \(\mathbf{36}\) at every width \(13,17,21,\ldots\). At every width, the possible black counts are precisely \(6s+2j\) for \(0\le j\le6\). Their multiplicities are
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule Width & \(j=0\) & 1 & 2 & 3 & 4 & 5 & 6 & Total\\
+\midrule
+\(5\)&1&2&5&6&4&2&2&22\\
+\(9\)&2&4&6&6&6&2&2&28\\
+\(4s+5,\ s\ge2\)&2&4&8&8&8&4&2&36\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here each maximal horizontal or vertical white run gives one clue. Every run has length at least three, the set of white cells is connected by side adjacency, and the coloring is invariant under a half-turn. Coordinates are fixed when counting pictures. This answers the black-square question of Ferland for these rectangles. The maximum clue formula for six rows supplies the starting point. [\href{https://doi.org/10.2478/rmm-2020-0001}{Ferland, \emph{Counting Clues in Crosswords} (2020), Questions 4 and 5}. \href{https://github.com/i-qedaudit/open-math-agents/tree/c9b2b3021e05e58db1347cfc083fec40f028f739/research/SixRowCrosswords}{Six-row clue bound and construction}.]
+
+\textbf{Extending a winner.} The two grids below use the same end data. Every increase of four in width adds another copy of the shaded section, with six more black cells. This extension gives a bijection between the winning grids at any two consecutive widths \(4s+5\) and \(4s+9\) once \(s\ge2\).
+\begin{center}
+\begin{minipage}{.42\linewidth}\centering
+\board{13}{4/0,5/0,9/0,4/1,5/1,9/1,5/2,9/2,3/3,7/3,3/4,7/4,8/4,3/5,7/5,8/5}{0}\\[-1pt]
+{\small Width 13, 31 clues, 16 black cells.}
+\end{minipage}\hfill
+\begin{minipage}{.54\linewidth}\centering
+\board{17}{4/0,5/0,9/0,13/0,4/1,5/1,9/1,13/1,5/2,9/2,13/2,3/3,7/3,11/3,3/4,7/4,11/4,12/4,3/5,7/5,11/5,12/5}{1}\\[-1pt]
+{\small Width 17, 41 clues, 22 black cells.}
+\end{minipage}
+\end{center}
+
+\textbf{Why whole columns are white.}
+The optimum saturates the bound of \(s+1\) across clues per row and one down clue per column. The shortest possible row with \(s+1\) white runs and \(s\) separators uses \(4s+3\) cells. The remaining two cells may enlarge a run, a black gap or either margin. Numbering from zero, the white runs are exactly the intervals
+\[
+ [\,4i+a_i,\;4i+3+b_i\,),\qquad
+ 0\le a_0\le b_0\le a_1\le b_1\le\cdots\le a_s\le b_s\le2 .
+\]
+Here \(a_i\) and \(b_i\) count the extra cells used before and through the \(i\)-th run. Every row is therefore white in columns \(4i+2\), for \(0\le i\le s\). These all-white columns separate \(s\) three-column bands, leaving a two-column frame at either end.
+
+\newpage
+{\Large\bfseries The two names that determine the grid\par}
+
+Represent a column by its six white bits, with bit zero at the top. It is one interval of length at least three, so the ten possible masks are \(7,14,28,56,15,30,60,31,62,63\). Each column is connected. Consequently white connectivity holds exactly when every adjacent pair of columns shares a white row.
+
+\textbf{Local tests.} In each row the black cells of the first frame form a prefix of length \(a_0\). Band \(t\) contains a nonempty interval of black offsets \([b_t,a_{t+1}]\) in \(\{0,1,2\}\). For successive bands require every black offset in the first to be at most every black offset in the second, row by row. At the initial join require the frame prefix length to be at most the first band's least black offset. These conditions reconstruct the displayed runs on page one. White overlap is automatic next to an all-white column and must be tested inside each band. The prefix condition implies overlap inside the left frame.
+
+Checking the \(10^2\) frame pairs and \(10^3\) band triples leaves 35 possible left frames, 16 bands and 18 directed joins. Let \(\bar x\) reverse the columns of a band or frame and reverse the bits of each column. Among the 16 bands only six have a successor. The table lists three of these. The others reverse the six bits of every column while keeping column order fixed.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+First band \(x\) & Unique successor having a successor & Eligible frames & Black cells in \(x\)\\
+\midrule
+\((7,60,56)\)&\((7,63,56)\)&4&8\\
+\((7,62,56)\)&\((7,63,56)\)&4&7\\
+\((7,63,56)\)&\((7,63,56)\)&10&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+Denote the middle-column replacement in the second table column by \(c(x)\). Each of \(x\to\bar x,\ x\to c(x),\ c(x)\to c(x),\ c(x)\to\bar x\) passes the join test. Thus, for \(s\ge2\), the first band and left frame force the entire picture. Its bands are \(x\), then \(s-2\) copies of \(c(x)\), then \(\bar x\). Insert the all-white columns and use the reflected frame on the right. The frame and first band can be read back from fixed positions, giving \(2(4+4+10)=36\) distinct pictures.
+
+\textbf{Counting the black pairs.} Write \(d(u)\) for the black cells in a frame or band. The repeated band has exactly six. For \(s\ge2\) the exponent \(j\) in the table on page one is \(d(f)+d(x)-6\). For each four-frame entry above the frame counts are \(0,1,2,3\), once each. The ten-frame entry has multiplicities \(1,1,2,2,2,1,1\) at counts \(0,\ldots,6\). At \(s=1\) use a single self-reflecting band, with \(j=d(f)+(d(x)-6)/2\). At \(s=0\) the two frame margins in each row must sum to at most two, and \(j=d(f)\).
+
+\textbf{Verification.} The supplied \texttt{verify.sh} checks the Lean theorems \texttt{classification}, \texttt{total\_grids}, \texttt{black\_multiplicity} and \texttt{black\_spectrum} on actual bounded grids. It builds 93 modules and audits 587 declarations using Lean 4.33.1 in \texttt{formal-conjectures} at \texttt{9097e2f90e66}. The independent Python row search checks the entire set of pictures at all 22 widths from five through 89. [\href{https://github.com/i-qedaudit/open-math-agents/tree/research/six-row-crosswords-one-modulo-four/research/OddWidthCrosswords}{Proof files, paper and checkers}.]
+\end{document}
