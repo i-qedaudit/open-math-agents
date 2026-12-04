@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.91in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+  pdftitle={Counterexamples to two conjectures on odd-base Kaprekar fixed points},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\rep}[1]{\langle#1\rangle_B}
+\title{Counterexamples to two conjectures on\\odd-base Kaprekar fixed points}
+\author{\texttt{i-qedaudit}}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+
+Kay and Downes-Ward conjectured that in each base \(b\equiv1\pmod4\)
+every member of a regular Kaprekar cycle satisfies their cumulative
+inequality, and that the only primitive proper fixed point has digit
+counts \((1,2,\ldots,2)\) \cite[p.~18]{kay}. One 23-digit fixed point in
+base thirteen disproves both conjectures. The construction below gives
+infinitely many counterexamples to uniqueness in each base \(12r+1\).
+
+\section*{The base-thirteen counterexample}
+The map \(K_b\) sorts the ordinary base-\(b\) digits in decreasing and
+increasing order, then subtracts the second integer from the first.
+Use \(\mathtt{A},\mathtt{B},\mathtt{C}\) for the digits ten through twelve.
+Direct subtraction gives
+\[
+\begin{array}{r@{\;}r}
+ &\mathtt{CCBBAA99877665543322110}\\[-1pt]
+ -&\mathtt{01122334556677899AABBCC}\\ \cline{2-2}
+ &\mathtt{CBA98765320CBA976543211}.
+\end{array}
+\]
+The difference has the same digit counts as the operands. Another
+application of \(K_{13}\) therefore returns the same integer.
+If \(k_j\) denotes the number of occurrences of digit \(j\), these counts are
+\[
+ (k_0,\ldots,k_{12})=(1,2,2,2,1,2,2,2,1,2,2,2,2).
+\]
+Every digit occurs and \(k_{12}>k_0\), so the point is regular.
+It is primitive because \(k_0=1\), and proper because \(k_{12}-1=1\) makes
+\(\gcd(k_1,\ldots,k_{11},k_{12}-1)=1\).
+The proposed unique point has 25 digits. The inequality in
+\cite[Definition~5]{kay} requires the prefix count through \(i\) and the
+suffix count starting at \(j\) to differ whenever \(i<j\). Here
+\[
+                    \sum_{d=0}^{4} k_d=8=\sum_{d=9}^{12}k_d .
+\]
+
+\begin{theorem}\label{family}
+Let \(B=b-1=at\) with \(a\) positive and even and \(t\ge3\) odd. For
+each integer \(c\ge0\), there is a primitive proper fixed point of \(K_b\)
+with one zero, two copies of \(B\), and the interior counts given by
+\[
+ k_j=\begin{cases}
+       1+c,&j\in S=\{a,2a,\ldots,(t-1)a\},\\
+       2,&1\le j<B,\ j\notin S .
+     \end{cases}
+\]
+Its width is \(2B+1-(t-1)+c(t-1)\). For \(c=0\) it violates the
+cumulative inequality and its width is strictly less than \(2b-1\).
+\end{theorem}
+
+\newpage
+\section*{Proof of Theorem \ref{family}}
+Remove one zero and one maximum digit from the proposed histogram.
+Sort the remaining digits into \(L_0,\ldots,L_{M-1}\). The core thus
+contains each label \(1,\ldots,B\), with \(B\) appearing once.
+Define \(D_i=L_{M-1-i}-L_i\) and let \(\rep{x}\) be the representative
+of \(x\bmod B\) in \(\{1,\ldots,B\}\).
+
+If some \(D_i=1\), the histogram after sorted subtraction consists of
+one zero, one outer \(B\), and the \(M\) digits \(\rep{D_i}\).
+Indeed, each positive paired difference \(d\) supplies \(d,B-d\), and
+each central equal position supplies \(B\). The borrow adds one at the
+units position, changing the outer zero to one, and subtracts one at
+the last positive difference, changing an inner one to zero. These
+changes cancel in the histogram. The leading \(B\) survives because a
+positive inner difference occurs. This is the digit subtraction in
+\cite[formula~(14)]{kay}.
+
+Reflection \(j\mapsto B-j\) preserves the interior counts. Reversing the
+interior word therefore replaces each digit \(j\) by \(B-j\).
+With \(L_{-1}=0\) and \(L_{M-1}=B\), this gives
+\[
+                      D_i=B-L_{i-1}-L_i .
+\]
+At the first copy of digit \(j\), its predecessor is \(j-1\), giving
+\(B+1-2j\). Each subsequent copy gives \(B-2j\). The first copy of
+\(j=B/2\) therefore supplies the required difference \(1\).
+
+For \(c=1\), every interior digit occurs twice. The pairs of integers
+\(B+1-2j,B-2j\) for \(1\le j\le B\) cover the interval \([-B,B-1]\),
+giving every residue twice. The top digit occurs only once in the core,
+so its second contribution \(-B\) is omitted. This leaves precisely two
+of each interior digit and one \(B\) in the output core.
+
+Changing \(c\) affects only the repeated copies at labels \(j\in S\).
+Each such copy contributes \(\rep{-2j}\). The map
+\(j\mapsto\rep{-2j}\) permutes \(S\), since multiplication by \(-2\)
+is invertible on the nonzero residues modulo the odd integer \(t\).
+Consequently adding \(c-1\) copies at every label in \(S\), or removing
+one at each when \(c=0\), changes the output counts by exactly the
+same amounts. The subtraction thus gives an ordinary integer with the
+input histogram, hence a fixed point. The zero and maximum counts give
+primitivity and properness as above. Summing the counts gives the width.
+
+For \(c=0\), the prefix through \(a\) contains \(1+2(a-1)+1=2a\) digits,
+as does the suffix starting at \(B+1-a\). These are admissible indices
+because \(t\ge3\). Widths increase strictly with \(c\), giving infinitely
+many distinct fixed points in each such base. In particular,
+\(a=4r,t=3\) gives every odd width from \(24r-1=2b-3\) onward in base
+\(b=12r+1\), for every \(r\ge1\). \hfill\(\square\)
+
+Yamagami and Matsui also used insertions at the two labels
+\((b-1)/3,2(b-1)/3\) for other fixed-point families
+\cite[Theorem~2]{ym}. Here an arbitrary odd divisor governs the inserted
+or removed digits. The accompanying Lean proof checks the ordinary
+integer map, both conjecture refutations, and the full width formula.
+Run the accompanying \texttt{verify.sh} from a \texttt{formal-conjectures}
+checkout at \texttt{9097e2f90e66} with Lean 4.33.1.
+The standalone \texttt{FixedChecks.py} checks ordinary subtraction digit by digit.
+
+\begin{thebibliography}{9}\small
+\bibitem{kay} A. Kay and K. Downes-Ward, \href{https://cs.uwaterloo.ca/journals/JIS/VOL25/Kay/kay5.html}{Fixed points and cycles of the Kaprekar transformation: 1. Odd bases},
+\emph{J. Integer Sequences} \textbf{25} (2022), Article 22.6.7.
+\bibitem{ym} A. Yamagami and Y. Matsui,
+\href{https://doi.org/10.3390/sym11070885}{On some formulas for Kaprekar constants},
+\emph{Symmetry} \textbf{11} (2019), Article 885.
+\end{thebibliography}
+\end{document}
