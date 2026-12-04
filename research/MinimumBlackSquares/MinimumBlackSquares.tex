@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={The fewest black squares in a maximum-clue crossword},pdfauthor={i-qedaudit}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\board}[5]{\begin{tikzpicture}[x=#3cm,y=-#3cm,baseline=(current bounding box.center)]
+  \foreach \x/\y in {#4}{\fill[black!85] (\x,\y) rectangle ++(1,1);}
+  \foreach \t in {0,...,#2}{\draw[black!48,line width=.24pt] (\t,0)--(\t,#1);}
+  \foreach \t in {0,...,#1}{\draw[black!48,line width=.24pt] (0,\t)--(#2,\t);}
+  #5
+  \draw[line width=.75pt] (0,0) rectangle (#2,#1);
+\end{tikzpicture}}
+\begin{document}
+{\LARGE\bfseries The fewest black squares in a maximum-clue crossword\par}
+\medskip
+\href{https://github.com/i-qedaudit}{i-qedaudit}\hfill 5 December 2026
+
+How many black cells must remain when a crossword has as many clues as possible? Ferland posed this question for square American-style grids. We count every maximal horizontal or vertical white run as one clue. Its length must be at least three, the board must have half-turn symmetry, and white cells must be connected by steps through shared sides. [\href{https://doi.org/10.2478/rmm-2020-0001}{K.~K. Ferland, \emph{Counting Clues in Crosswords} (2020), Question~5}.]
+
+\textbf{Theorem.} Suppose \(H,W\ge6\) and both dimensions are congruent to \(2\) modulo \(4\). Among all \(H\times W\) grids with the maximum possible number of clues, the least number of black squares is
+\[
+               \boxed{\displaystyle\frac{HW-36}{4}}.
+\]
+In particular the least number for an \(n\times n\) grid is \((n^2-36)/4\) throughout this residue class. At side lengths \(6,10,14,18,22\) the values are respectively \(0,16,40,72,112\).
+
+\begin{center}
+\begin{minipage}{.50\linewidth}\centering
+\board{14}{14}{.28}{4/0,8/0,4/1,8/1,4/2,8/2,5/3,9/3,3/4,7/4,11/4,12/4,13/4,0/5,1/5,2/5,6/5,10/5,4/6,8/6,5/7,9/7,3/8,7/8,11/8,12/8,13/8,0/9,1/9,2/9,6/9,10/9,4/10,8/10,5/11,9/11,5/12,9/12,5/13,9/13}{\foreach \t in {3,7,11}{\draw[teal!75!black,line width=.8pt] (\t,0)--(\t,14) (0,\t)--(14,\t);}}
+\\[3pt]{\small \(14\times14\). The grid attains 84 clues with 40 black squares.}
+\end{minipage}\hfill
+\begin{minipage}{.46\linewidth}\centering
+\board{6}{10}{.38}{3/0,3/1,3/2,6/3,6/4,6/5}{\foreach \t in {3,7}{\draw[teal!75!black,line width=.8pt] (\t,0)--(\t,6);}\draw[teal!75!black,line width=.8pt] (0,3)--(10,3);}
+\\[3pt]{\small \(6\times10\). The grid attains 22 clues with six black squares.}
+\end{minipage}
+\end{center}
+
+\textbf{The lower bound.} Write \(H=4r+6\) and \(W=4s+6\), where \(r,s\ge0\). Each row has at most \(s+1\) clues, since \(q\) clues require at least \(3q+(q-1)\) cells. Each column similarly has at most \(r+1\). The constructions below attain both bounds simultaneously. Thus every maximizer has exactly \(s+1\) white runs in every row and \(r+1\) in every column.
+
+Index the positions of a row from zero. If \(f_0,\ldots,f_s\) are its successive run starts, then \(f_{i+1}\ge f_i+4\) and \(f_s+3\le4s+6\). Applying these inequalities first from the left and then from the right gives
+\[
+                       4i\le f_i\le4i+3.
+\]
+For each \(0\le t<s\), the black cell just before \(f_{t+1}\) lies in the four-column band \(3+4t,\ldots,6+4t\). Those bands account for at least \(Hs\) black cells. Six columns remain outside them, three at either end. In each such column the identical argument in the vertical direction supplies at least \(r\) further black cells. All the cells counted are distinct, so the board has at least \(Hs+6r=(HW-36)/4\) black squares.
+
+\newpage
+{\Large\bfseries Attaining the bound\par}
+The following constructions attain the line bounds and satisfy all three rules. Their validity as maximum-clue boards also has an independent Lean proof. [\href{https://github.com/i-qedaudit/open-math-agents/blob/54cd4316355ba95ec09f70c117ef873ada55b92c/research/FerlandRectangles/FerlandRectangles.pdf}{Rectangular construction and connectivity proof}. The square clue maximum was established in \href{https://combinatorialpress.com/jcmcc-articles/volume-108/maximal-crossword-grids/}{K.~K. Ferland and R.~W. Pratt, \emph{Maximal Crossword Grids}, Theorem 3.1}.]
+
+\textbf{Both dimensions at least ten.} Define \(\kappa_t(i)=\min\{\max(i-2,0),4t+1\}\) and the permutation \(\pi(0),\pi(1),\pi(2),\pi(3)=2,3,1,0\). Color the cell \((i,j)\) black precisely when
+\[
+             \kappa_s(j)\bmod4=\pi\bigl(\kappa_r(i)\bmod4\bigr).
+\]
+This takes a period-four pattern and makes three copies of each outermost row and column. Its interior black cells in a fixed line recur every four positions, and the tripled endpoints give every end run length at least three. The half-turn preserves the colors because \(\pi(1-x)\equiv1-\pi(x)\pmod4\). Before tripling, the board is covered by overlapping translates of its connected \(6\times6\) tile, spaced four cells apart. Neighboring tiles share white cells, and repeating boundary rows and columns preserves this connectivity.
+
+Each row contains one black cell in each four-column band. Indeed, on columns \(j=3+4t+d\), with \(0\le d<4\), the clipped coordinates are \(1+4t+d\) and cover the four residues once. Each of these \(s\) black cells separates two white runs, giving \(s+1\) Across clues. The four-row bands give the analogous column result.
+
+Now count the cells outside all four-column bands. In each of the six remaining columns, the permutation gives exactly one black cell per four-row band. At the corners both clipped coordinates are \(0\) or \(1\) modulo four. Their row phases are \(2\) or \(3\), so all four \(3\times3\) corners are white. The black count is exactly \(Hs+6r\).
+
+\textbf{A dimension of six.} For \(H=6\), use three identical top rows, putting black cells at the zero-based columns
+\[
+                 4i-1+\mathbf1_{\,2i>s+1},\qquad 1\le i\le s.
+\]
+Rotate these three rows to form the bottom half. Every row has \(s\) separated black cells and \(s+1\) white runs of length at least three. The upper and lower black columns have offsets in \(\{0,1\}\) and \(\{2,3\}\) relative to their four-column bands. The reflected pattern puts every upper mark at distance at least two from every lower mark. Each column therefore has one white interval of length three or six, and consecutive columns share a white row. This proves connectivity, the half-turn is built in, and the count is \(6s\). Transposition covers \(W=6\). \hfill\(\square\)
+
+\textbf{Independent enumeration.} Exhausting the connected half-turn grids at square sizes \(10,14,18,22\) gives the following distribution for each size in fixed orientation. The table lists the excess over the proved minimum \(B_{\min}\).
+\[
+\begin{array}{c|rrrrr}
+ B-B_{\min}&0&2&4&6&8\\\hline
+ \text{number of boards}&2&8&12&8&2
+\end{array}
+\]
+The search enumerates saturated rows from their three spare cells, tests column prefixes against all saturated column patterns, and checks connectivity on each surviving board. At \(6\times6\) it finds 48 maximizers with black counts from zero through sixteen in steps of two.
+
+{\small\raggedright\textbf{Reproduction.} With the research directories in their repository locations, run this proof's \texttt{verify.sh} from the pinned \texttt{formal-conjectures} checkout \texttt{9097e2f90e66}. It checks 22 Lean modules and audits 147 declarations. Running \texttt{python3 MinimumBlackSquares.py} checks 361 witness grids and reproduces the finite counts above.\par}
+\end{document}
