@@ -1,0 +1,259 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+ pdftitle={Regular Kaprekar fixed points in base 21},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\title{Regular Kaprekar fixed points in base 21}
+\author{\texttt{i-qedaudit}}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+
+Let \(K_b(n)\) subtract the ascending rearrangement of the base-\(b\)
+digits of \(n\) from the descending rearrangement. Each iteration takes
+the ordinary digits of its integer input. Put \(B=b-1\), and write \(k_j\)
+for the multiplicity of digit \(j\). A fixed point is \emph{regular} if
+every digit occurs and \(k_B>k_0\). Write \(s=k_0\) and \(c=k_B-k_0\).
+It is \emph{primitive proper} if \(s=1\) and
+\(\gcd(c,k_1,\ldots,k_{B-1})=1\) \cite[Definitions 3, 4 and 9]{kay}.
+
+\begin{theorem}\label{main}
+The regular fixed integers in base 21 are in bijection with positive
+integer triples \((s,c,e)\). Here \(e=k_4\). Put \(p=\max(c-e,0)\) and
+\(q=2c-p\). The lower nine multiplicities are
+\[
+       (k_1,\ldots,k_9)=(2c,q,2c,e,2c,q,q,e+p,q).
+\]
+The middle digit occurs \(2c\) times, \(k_{20-i}=k_i\) for \(1\le i<10\),
+and \(k_{20}=s+c\). One sorted subtraction on this multiset recovers
+the corresponding integer. Its width is \(2s+31c+4e-6p\). It is
+primitive proper precisely when \(s=1\) and \(\gcd(c,e)=1\).
+\end{theorem}
+
+Kay and Downes-Ward asked whether, in every base \(b\equiv1\pmod4\),
+regular cycle members satisfy their cumulative inequality, and whether
+a specific fixed point is the only primitive proper one
+\cite[p.~18]{kay}. In base 21 the inequality holds at a regular fixed
+integer precisely when \(e>c\). In particular \(s=e=1\) gives a
+primitive proper fixed point with exactly one four for every \(c\ge1\).
+The shortest member, at \(c=1\), has 37 digits. With
+\(\mathtt A=10,\ldots,\mathtt K=20\), it is
+\[
+        (\mathtt{KJIHGFEDBA98765320KJIHFEDCBA976543211})_{21}.
+\]
+Its counts through digit 8 and from digit 13 through 20 both sum to
+15. The fixed point with two copies of every interior digit in (17)
+of \cite{kay} occurs instead at \(s=c=1,\ e=2\) and has width 41.
+
+\newpage
+\section*{A local formula for the digit counts}
+Consider any odd base \(2m+1\), \(m\ge2\). At a regular fixed integer the
+interior counts are symmetric and \(k_m=2c\). Form the increasing word
+\(A\) with \(k_i\) copies of each \(i=1,\ldots,m-1\), and let
+\[
+     U=(A,m^c),\qquad V=(0^c,A),\qquad
+     N_j=\#\{h:U_h+V_h=j\}.
+\]
+Exponents on word entries denote repetition. Pair the lower row \(U\)
+with the complements \(2m-V\) in the subtraction. After the outer
+zero/maximum pairs and the central run are accounted for, each row sum
+contributes to itself and its complement. This gives the fixed equations
+\begin{equation}\label{fold}
+             k_j=N_j+N_{2m-j}\qquad(1\le j<2m).
+\end{equation}
+The sorted subtraction and its final borrow are proved in
+\cite{orbits,triple,eleven}. Given the proposed symmetric core,
+\eqref{fold} is also sufficient for this core to reproduce its
+multiset. When \(k_{m-1},c>0\), the last row pair is \((m,m-1)\),
+so a positive difference of one occurs. The ordinary integer
+construction then works for every \(s>0\) \cite{eleven}.
+
+\begin{theorem}\label{local}
+Pad the lower multiplicities by \(a_0=a_m=c\), and set
+\(a_i=k_i\) for \(0<i<m\). If \(a_i+a_{i+1}\ge c\) for all \(0\le i<m\),
+then the row multiplicities are
+\[
+\begin{aligned}
+    N_{2i}   &= |a_i-c| &&(0<i<m),\\
+    N_{2i+1} &= \min(c,a_i)+\min(c,a_{i+1})-c &&(0\le i<m).
+\end{aligned}
+\]
+Every regular fixed integer in every base \(5\cdot2^r+1,\ r\ge1\),
+satisfies the adjacent inequalities.
+\end{theorem}
+
+For \(a_i\ge c\), the copies of \(i\) in the two rows overlap in
+\(a_i-c\) positions. For \(a_i<c\), the interval between these runs has
+length \(c-a_i\). The neighboring counts make it an interval of pairs
+\((i+1,i-1)\), all with sum \(2i\). Monotonicity excludes additional
+occurrences of the same sum. For odd sums the aligned runs of
+\((i+1,i)\) overlap in \(\min(c,a_i)+\min(c,a_{i+1})-c\) positions.
+The padding gives the initial and terminal counts directly.
+
+For the last assertion take \(m=5\cdot2^{r-1}\). The subgroup count in
+\cite{triple} gives \(k_j=2c\) for every interior multiple of 5.
+If \(j\equiv2\pmod5\), the odd digit \(2j+1\) is such a multiple.
+The bound \(N_{2j+1}\le c\) and its equality case give
+\(k_j,k_{j+1}\ge c\) whenever these are lower digits.
+Thus among the lower digits only residues 1 and 4 can be short.
+They are nonconsecutive, and the padded endpoints cover the two outer pairs.
+
+\newpage
+\section*{Solving the fixed equations in base 21}
+Set \(m=10\). The count at digit 5 is \(2c\), hence both odd summands
+\(N_5,N_{15}\) in \eqref{fold} are \(c\). The equality case just used gives
+\[
+             k_2,k_3,k_7,k_8\ge c,\qquad k_5=2c.
+\]
+The endpoint formula \(k_1=c+\min(c,k_9)>c\) follows by folding
+\(N_1=\min(c,k_1)\) and \(N_{19}=\min(c,k_9)\), using positivity.
+Put \(e=k_4\). By the odd part of Theorem~\ref{local},
+\[
+        N_7=N_9=\min(c,e),\qquad
+        N_{11}=N_{13}=\min(c,k_6).
+\]
+Folding shows \(k_7=k_9\), so \(k_9\ge c\) and \(k_1=2c\).
+Likewise \(N_3=N_{17}=c\), whence \(k_3=2c\). The even counts give
+\[
+     k_6=(k_3-c)+(k_7-c)=k_7,\qquad
+     k_2=(k_1-c)+(k_9-c)=k_9 .
+\]
+It follows that \(k_6\ge c\) and
+\(k_9=\min(c,e)+c=q\). Finally
+\(e=k_4=(k_2-c)+(k_8-c)\) determines \(k_8=e+p\).
+
+Conversely, fill \(A\) with the stated nine multiplicities. They
+satisfy the hypotheses of Theorem~\ref{local}. Substituting them into
+its two formulas gives \eqref{fold} at every interior digit, including
+the middle. The terminal lower count \(q\ge c>0\) supplies the unit
+difference. Thus the ordinary integer exists. Sorted subtraction
+depends only on the input multiset, so two fixed integers with the
+same multiset coincide. The counts at \(0,4,20\) recover the parameters.
+A common divisor of \(c,e\) divides \(p,q,e+p\) and every other core
+count. Conversely the core includes both \(c\) and \(e\), proving the
+primitivity criterion.
+
+\begin{theorem}\label{ineq}
+A regular base-21 fixed point satisfies the cumulative inequality of
+Kay and Downes-Ward if and only if \(k_4>k_{20}-k_0\).
+\end{theorem}
+Their condition requires \(\sum_{j=0}^i k_j\ne\sum_{j=t}^{20}k_j\)
+whenever \(0\le i<t\le20\) \cite[Definition 5]{kay}.
+Writing \(P(i)=\sum_{j=0}^i k_j\), reflection makes the right side
+\(P(20-t)+c\). If \(e\le c\), then \(k_8=e+p=c\), so equality holds at
+\(i=8,t=13\). If \(e>c\), every interior count exceeds \(c\).
+For \(i\le20-t\), \(P(i)\le P(20-t)\). For \(i>20-t\), the very
+first added digit makes \(P(i)>P(20-t)+c\). This proves both directions.
+
+\newpage
+\section*{Enumeration by width}
+The lower word has length \(14c+2e-3p\). Adding its reflection,
+the middle and both endpoints gives the width in Theorem~\ref{main}.
+The two regions in parameter space have linear width formulas
+\[
+\begin{array}{c|c|c}
+ \text{parameters} & \text{width}&\text{range}\\ \midrule
+ e=c+t & 2s+35c+4t & c\ge1,\ t\ge0\\
+ c=e+t & 2s+35e+25t & e\ge1,\ t\ge1 .
+\end{array}
+\]
+The second line begins at \(t=1\) to count the common boundary once.
+Summing one geometric series for each parameter yields the ordinary
+generating function for the number of regular fixed integers by width,
+\[
+ \frac{x^{37}}{(1-x^2)(1-x^{35})(1-x^4)}
+ +\frac{x^{62}}{(1-x^2)(1-x^{35})(1-x^{25})}
+ =\frac{x^{37}(1-x^{29})}{(1-x^2)(1-x^{35})(1-x^4)(1-x^{25})}.
+\]
+The attained odd widths start at 37 and the even widths at 62, with
+no further gaps in either parity. Indeed \(s\) adds any multiple of two.
+The lower bounds follow from the displayed forms, and the triples
+\((1,1,1)\) and \((1,2,1)\) attain their respective endpoints.
+
+\begin{theorem}\label{width}
+An integer \(w\) is the width of a primitive proper fixed point in
+base 21 if and only if
+\[
+    w=2+35k+4t \quad\hbox{or}\quad w=2+35k+25t,
+    \qquad k\ge1,\quad t\ge0,\quad \gcd(k,t)=1 .
+\]
+There are exactly 142 missing positive widths. The greatest is 488.
+\end{theorem}
+The two representations follow on setting \(s=1\) and observing
+\(\gcd(k,k+t)=\gcd(k,t)\). One may now allow \(t=0\) in both
+representations, since the question concerns existence.
+
+For the infinite assertion put \(L=w-2\). We show \(L=35k+4t\) with
+\(\gcd(k,t)=1\) for every \(L\ge1330\). If \(L\equiv3\pmod4\), use
+\(k=1\). If \(L\equiv0,2,4\pmod8\), use \(k=4,2,8\), respectively.
+In those even cases \(t=(L-35k)/4\) is odd. The other residues use
+the following observation.
+\[
+\begin{gathered}
+ M\ge665\quad\Longrightarrow\quad
+ \exists u>0:\quad u\equiv3\pmod4,\quad 35u\le M,\quad \gcd(u,M)=1 .
+\end{gathered}
+\]
+For \(L\equiv1\pmod4\), apply this with \(M=L\) and put
+\(k=u,\ t=(L-35u)/4\). Every common divisor of \(u,t\) divides \(L\).
+For \(L\equiv6\pmod8\), apply it with \(M=L/2\) and put
+\(k=2u,\ t=(M-35u)/2\). Now \(t\) is odd, and every common divisor
+of \(u,t\) divides \(M\).
+
+\newpage
+\section*{Coprime witnesses and finite verification}
+To prove the observation, use any of \(7,11,19\) that does not divide
+\(M\). Each is prime, is 3 modulo 4 and is at most \(665/35\).
+In the remaining case \(M=1463v\) with \(1463=7\cdot11\cdot19\) and
+\(v\ge1\). Consider the four candidates
+\[
+                    u_i=4iv-1,\qquad 1\le i\le4 .
+\]
+They are positive and 3 modulo 4, and \(35u_i\le560v<1463v\).
+Each is coprime to \(v\). For each \(p\in\{7,11,19\}\), if
+\(p\mid v\) no candidate vanishes modulo \(p\). Otherwise the four
+values are distinct modulo \(p\), since \(p>4\). Thus the three primes
+can exclude at most three indices. A surviving \(u_i\) is coprime to
+\(M\). The formal proof certifies the same finite choice for every
+residue of \(v\) modulo 1463.
+
+For any smaller width a direct decision procedure tries
+\(1\le k\le\floor{w/35}\) and \(a\in\{4,25\}\). For each pair it
+forms \(t=\max(w-2-35k,0)\mathbin{\mathrm{div}}a\), checks
+\(2+35k+at=w\), and tests \(\gcd(k,t)=1\). The Lean proof shows that
+the Boolean result is equivalent to the representation in
+Theorem~\ref{width}. The kernel checks that every width from 489 to
+1331 passes and that exactly 142 positive widths through 488 fail.
+The six greatest failures are \(368,392,416,440,464,488\).
+
+An independent Python check performed ordinary base-21 subtraction on
+all 942,952 regular histograms of width at most 29. A second check used
+786,432 symmetric histograms with \(s=1,\ 1\le c\le3,\ k_{10}=2c\)
+and \(1\le k_i\le4\) for \(1\le i<10\). It found eight fixed
+integers, including one with \(e<c\). It also checked the local formulas
+on 264,806 neighboring-run vectors across eight odd bases, the counting
+series through width 1600, and primitive witnesses at each of the
+1458 attained positive widths in that range. The accompanying
+\texttt{verify.sh} rebuilds the Lean proofs and checks the axioms of all
+43 public theorems.
+
+\begin{thebibliography}{9}\small
+\bibitem{kay} A. Kay and K. Downes-Ward, Fixed points and cycles of the
+Kaprekar transformation: 1. Odd bases, \emph{J. Integer Sequences}
+\textbf{25} (2022), Article 22.6.7.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL25/Kay/kay5.pdf}{Journal text}.
+\bibitem{orbits} i-qedaudit, \emph{Orbit parameters for regular Kaprekar
+fixed points in odd bases} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/4984b80b584e1c01aae39b5218d7bb7bcaab331e/research/OddBaseFixedOrbits}{Paper and proofs}.
+\bibitem{triple} i-qedaudit, \emph{Regular Kaprekar fixed points in bases
+\(3\cdot2^r+1\)} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/2ae5c2c0926dbf2b43d593d2bdd9b84d595b4f56/research/TripleDyadicFixedPoints}{Paper and proofs}.
+\bibitem{eleven} i-qedaudit, \emph{Regular Kaprekar fixed points in base
+eleven} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/573186589c10e3de3c166dc8c02d39cda82ca97b/research/BaseElevenFixedPoints}{Paper and proofs}.
+\end{thebibliography}
+\end{document}
