@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!55!black,linkcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={An all-order expansion for the negative endpoint of the involution series},pdfauthor={i-qedaudit}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Ch}{\mathcal C_h}
+\newcommand{\Oh}{\mathcal O}
+\newcommand{\D}{\mathcal D}
+\begin{document}
+{\LARGE\bfseries An all-order expansion for the negative endpoint of the involution series\par}
+\medskip
+\href{https://github.com/i-qedaudit}{i-qedaudit}\hfill 4 December 2026
+
+Let \(F(x)\) be the generating function of involutions that avoid both \(4321\) and \(4231\), continued from the origin along the negative real axis. Its coefficients form OEIS A399659~[1]. Barnabei, Castronuovo and Silimbani derived the underlying continued fraction~[2]. The preceding note~[3] evaluated \(L=F(-1/2+)\) and its first right derivative. Here we determine the asymptotic expansion to every finite order.
+
+\textbf{Theorem.} Set \(C=K_0(2)/K_1(2)\), \(L=2/(2+C)\), and \(w=1+2x\). There is a single sequence of explicitly computable polynomials \(P_n(X)\in\Q[X]\) such that, for each integer \(N\ge0\),
+\begin{equation}
+ F(x)=\sum_{n=0}^{N}P_n(L)w^n+O_N(w^{N+1})
+ \qquad (x\downarrow-1/2).
+ \tag{1}\label{result}
+\end{equation}
+The construction gives \(\deg P_n=n+1\) and leading coefficient \((2/3)^n\). In particular,
+\[
+\begin{aligned}
+ P_0(X)&=X,\\
+ P_1(X)&=(6X^2+2X-2)/9,\\
+ P_2(X)&=(3600X^3-11385X^2+21416X-10808)/8100 .
+\end{aligned}
+\]
+The quadratic coefficient satisfies
+\[
+ \big|P_2(L)+0.0057214000190813147879105\big|<5\cdot10^{-25}.
+\]
+Formula~\eqref{result} is a one-sided Poincaré expansion. Its remainder constant can depend on \(N\).
+
+The proof constructs a trial solution to the interior difference equation, then evaluates a single boundary current. Normalizing the trial solution only at the end keeps every trace and current affine in \(C\). This accounts for the rational polynomials and their exact degrees.
+
+\section*{1. The mesh and its ground state}
+
+Use \(y=h^2\), \(h>0\), \(x=-1/(2\cosh(h/2))\), and \(t_j=jh\). Write \(p(t)=e^{-t}\), \(s=e^t\), \(\sigma_h=(2\sinh(h/2)/h)^2\), \(m=\sigma_hh\), and \(a_j=e^{-(t_j+h/2)}/h\). By the Jacobi representation~[2,3],
+\begin{equation}
+ F(x)=\frac{\nu(h)}{\beta(h)+\Ch},\qquad
+ \nu(h)=2\sinh(h)/h,\qquad
+ \beta(h)=(\sinh h+2\sinh(h/2))/h .
+ \tag{2}\label{green}
+\end{equation}
+
+\newpage
+Here \(\Ch\) is the minimum of the quadratic form
+\[
+ \sum_{j\ge0}a_j(u_{j+1}-u_j)^2
+        +m\left(u_0^2/2+\sum_{j\ge1}u_j^2\right)
+\]
+over square-summable real sequences with \(u_0=1\). Its minimizing sequence \(g\) satisfies \(g_0=1,\ 0<g_j\le1\), and the interior equations
+\[
+ r_j(g)=0,\qquad r_j(u)=m u_{j+1}
+       +a_j(u_{j+1}-u_j)-a_{j+1}(u_{j+2}-u_{j+1})\quad(j\ge0).
+\]
+For example, with positive tail admittances \(Y_{j+1}\) the recurrence \(g_{j+1}=a_jg_j/(a_j+Y_{j+1})\) gives the asserted bound, and \(\Ch=m/2+a_0(1-g_1)\).
+
+\textbf{Boundary estimate.} If \(u_j\to0\), then
+\begin{equation}
+ \left|\,\Ch u_0-\left(\frac m2 u_0-a_0(u_1-u_0)\right)\right|
+            \le \sum_{j\ge0}|r_j(u)|
+ \tag{3}\label{boundary}
+\end{equation}
+whenever the right side is finite. Indeed, put \(B_j=a_j(u_{j+1}g_j-u_jg_{j+1})\). Subtraction of the two interior equations gives
+\(g_{j+1}r_j(u)-u_{j+1}r_j(g)=B_j-B_{j+1}\).
+The sum telescopes, \(B_j\to0\), and \(B_0\) is the signed error on the left of~\eqref{boundary}.
+
+\section*{2. A polynomial space for all interior corrections}
+
+The decaying solution at mesh size zero is
+\[
+ U(t)=\frac{S(e^t)}{S(1)},\qquad
+ S(z)=\int_0^\infty e^{-v-z/v}\,dv,\qquad V=U'.
+\]
+The profile identities from~[3] give \(V'=V+sU,\ U(0)=1,\ V(0)=-C\). For every nonnegative integer \(d\), \(|U(t)|+|V(t)|\le M_d e^{-dt}\). These bounds follow from \(e^{z/v}\ge (z/v)^d/d!\) in the integral and its derivative, with one more power as needed.
+
+Consider pairs \(a,b\in\Q[s]\), evaluated as \(a(s)U(t)+b(s)V(t)\). Differentiation gives an operator \(D\) on pairs by the displayed profile equations. Write \(S_*=D-\tfrac12 I\). For each \(k\ge0\) define \(n=2k+2\) and
+\begin{equation}
+ A_k f=\frac{2}{n!}\left(f-\frac{S_*^{\,n} f-(-1/2)^n f}{s}\right).
+ \tag{4}\label{ak}
+\end{equation}
+Every \(A_k\) takes polynomial pairs to polynomial pairs. To see the divisibility by \(s\), on the constant coefficients of a pair \(D\) acts as \(T(a,b)=(0,a+b)\). Thus \(T^2=T\) and \((T-\tfrac12 I)^2=\tfrac14 I\). For even \(n\) the numerator of the quotient has zero constant terms in both components. This argument is purely algebraic and does not evaluate \(U\) at \(s=0\).
+
+\newpage
+The leading operator is \(A_0 f=f-s^{-1}(D^2-D)f\). Writing \(u_j=s^jU,\ v_j=s^jV\), direct differentiation gives
+\[
+ A_0u_j=-j(j-1)u_{j-1}-2jv_{j-1},\qquad
+ A_0v_j=-(1+2j)u_j-j(j+1)v_{j-1},
+\]
+where terms with zero coefficient are omitted. In particular \(A_0U=0\). A rational linear right inverse \(R\) on pairs can be constructed without integration. Set \(Ru_0=-v_0,\ Rv_0=-u_1/2\). For \(j\ge1\) take
+\[
+ Ru_j=-\frac{v_j+j(j+1)Rv_{j-1}}{1+2j},\qquad
+ Rv_j=-\frac{u_{j+1}+j(j+1)Ru_j}{2(j+1)} .
+\]
+Induction gives \(A_0R f=f\). These choices set the free coefficient of \(u_0\) equal to zero.
+
+Define \(Y_0=U\) and, for \(n\ge1\), put
+\begin{equation}
+ Y_n=-R\sum_{j=0}^{n-1}A_{n-j}Y_j,\qquad
+ u^{[N]}(t,h)=\sum_{n=0}^{N}h^{2n}Y_n(t).
+ \tag{5}\label{ansatz}
+\end{equation}
+All pairs \(Y_n\) have rational coefficients. The first correction is
+\(Y_1=-sU/18+(1/24-s/36)V\). In~\eqref{ansatz} the value at zero is
+\(1+O(h^2)\). We will use the boundary estimate with exactly this trace.
+
+\section*{3. Uniform error on the whole half-line}
+
+For a fixed pair \(f\), set
+\[
+ J(t,z;f)=e^{-z/2}(f(t+z)-f(t)),\qquad
+ H(t,z;f)=e^z f(t)-e^{-t}J(t,z;f).
+\]
+The symmetric difference \(G_h f(t)=H(t,h;f)+H(t,-h;f)-2H(t,0;f)\) satisfies
+\(G_h f(t_{j+1})=h\,r_j((f(t_i))_{i\ge0})\) exactly. The \(n\)th derivative of \(J\) in \(z\) is
+\[
+ e^{-z/2}\big((S_*^{\,n}f)(t+z)-(-1/2)^n f(t)\big).
+\]
+For \(|z|\le1\), \(t\ge0\), derivatives of each fixed order of \(J\) and \(H\) are bounded by \(M e^{-t}\), where \(M\) may depend on the pair and the order. Indeed \(S_*^{\,n}f\) is another polynomial pair, and the decay from §2 absorbs each power of \(s\). The estimates also apply when \(t=0\) and \(z<0\).
+
+At \(z=\pm h\) the odd Taylor terms of \(H\) cancel in \(G_h\), and~\eqref{ak} gives
+\[
+ G_h f(t)=\sum_{k=0}^{M}h^{2k+2}A_k f(t)
+               +O_M(h^{2M+4}e^{-t})\qquad(0<h\le1).
+\]
+
+\newpage
+Apply this with \(M=N-j\) to each \(h^{2j}Y_j\). At order \(2m+2\) the coefficient is \(\sum_{j=0}^m A_{m-j}Y_j\), which vanishes by~\eqref{ansatz}, including \(m=0\). Consequently
+\[
+ |G_h u^{[N]}(t,h)|\le A_N h^{2N+4}e^{-t}.
+\]
+At strictly positive mesh nodes, divide by \(h\) and sum using
+\(h\sum_{i\ge1}e^{-ih}=h/(e^h-1)\le1\). Estimate~\eqref{boundary} then bounds the error in the trace times \(\Ch\) by \(A_Nh^{2N+2}\).
+
+At zero use also the symmetric equation, where the trial function is defined on both sides. With \(u=u^{[N]}(\cdot,h)\), the boundary expression on the left of~\eqref{boundary} can be written
+\[
+ \frac{m}{2}u(0)-a_0(u(h)-u(0))
+ =\frac{J(0,-h;u)-J(0,h;u)}{2h}+\frac{G_hu(0)}{2h}.
+\]
+The last term is \(O_N(h^{2N+3})\). In the first term only odd Taylor coefficients of \(J\) survive. Define
+\[
+ B_k f=-\frac{(S_*^{\,2k+1}-(-1/2)^{2k+1}I)f}{(2k+1)!},\qquad
+ T_n=Y_n(0),\qquad \Phi_n=\sum_{j=0}^n (B_{n-j}Y_j)(0).
+\]
+Taylor's theorem through degree \(2(N-j)+2\) bounds the error of the antisymmetric quotient for \(Y_j\) by \(O(h^{2(N-j)+2})\). We have proved
+\begin{equation}
+ \Ch\sum_{n=0}^N T_ny^n-\sum_{n=0}^N\Phi_ny^n=O_N(y^{N+1}).
+ \tag{6}\label{flux}
+\end{equation}
+In particular \(T_0=1,\Phi_0=C\). Both \(T_n\) and \(\Phi_n\) belong to \(\Q+\Q C\), because the trace of \(a(s)U+b(s)V\) is \(a(1)-b(1)C\).
+
+\section*{4. The physical coordinate and the coefficient polynomials}
+
+For a trace \(a-bC\) define its scaled polynomial \(aX-b(2-2X)\), whose value at \(X=L\) is \(L(a-bC)\). Applying this rule coefficientwise gives formal series \(T^*(y,X)\) and \(\Phi^*(y,X)\). Each coefficient is affine in \(X\). Use the rational series
+\[
+ \nu(y)=\sum_{k\ge0}\frac{2y^k}{(2k+1)!},\qquad
+ \beta(y)=\sum_{k\ge0}\frac{(1+4^{-k})y^k}{(2k+1)!},\qquad
+ W(y)=1-\left(\sum_{k\ge0}\frac{y^k}{4^k(2k)!}\right)^{-1}.
+\]
+For real \(h>0\) near zero, \(W(h^2)=1-\operatorname{sech}(h/2)=w\). Write \(G=\nu T^*\), \(H=\beta T^*+\Phi^*\), so \(G(0,X)=2X\) and \(H(0,X)=2\).
+
+\newpage
+Since \(W(y)=y/8+O(y^2)\), the following triangular recurrence determines \(P_n\) over \(\Q[X]\):
+\begin{equation}
+ P_n(X)=\frac{8^n}{2}[y^n]\!
+ \left(G(y,X)-H(y,X)\sum_{j<n}P_j(X)W(y)^j\right).
+ \tag{7}\label{poly}
+\end{equation}
+At each degree it cancels the next coefficient of \(G-H\sum P_jW^j\), without changing preceding coefficients. To justify substitution in the actual fraction, fix \(N\) and truncate throughout at degree \(N\). Equations~\eqref{green} and~\eqref{flux} show that \(F H-G=O_N(y^{N+1})\) after evaluation at \(X=L\). Indeed \(F\) is bounded near the endpoint, because \(\beta(h)\ge2\), \(\Ch>0\) and \(\nu(h)\to2\) in~\eqref{green}. Multiplication and addition of finitely many truncated expansions preserve their remainders. As \(H(0,L)=2\), division is valid for positive \(y\) small enough, and \(y^{N+1}=O(w^{N+1})\). This proves~\eqref{result} for the same polynomials at every order.
+
+The degree assertion also follows from~\eqref{poly}. Write \(H_1(X)=[y]H(y,X)\). Inserting \(Y_0,Y_1\) in the boundary formula gives
+\[
+ T_1=-\frac1{18}-\frac C{72},\qquad
+ \Phi_1=-\frac1{24}+\frac5{36}C,\qquad
+ H_1(X)=\frac29-\frac X6 .
+\]
+For verification, \(H_1=2T_1^*+(5/24)X+\Phi_1^*\). In~\eqref{poly} all coefficients of \(H,G\) are affine. For \(n\ge1\) the only possible contribution to degree \(n+1\) comes from the linear term of \(H_1\) times \(P_{n-1}\) and the coefficient \(8^{1-n}\) of \(y^{n-1}\) in \(W^{n-1}\). The coefficient of \(y^0\) in \(H\) is constant in \(X\), and terms with \(j<n-1\) have degree at most \(n\). Therefore the highest coefficient is multiplied by \(2/3\) at each step, starting with \(P_0=X\).
+
+\section*{5. Computing and checking the quadratic term}
+
+As a separate way to reproduce the low-order arithmetic, first divide the two unscaled boundary series in~\eqref{flux}. Through the second correction this gives \(\Ch=C+C_2y+C_4y^2+O(y^3)\), where
+\[
+ C_2=\frac{C^2+14C-3}{72},\qquad
+ C_4=\frac{17}{43200}+\frac{151C}{25920}
+       +\frac{1009C^2}{86400}+\frac{C^3}{5184}.
+\]
+In~\eqref{green} the \(y^2\) coefficients of \(\nu,\beta\) are \(1/60,17/1920\). Since \(y=8w+(20/3)w^2+O(w^3)\), substituting these constants yields the cubic polynomial \(P_2\) in the theorem.
+
+\newpage
+The accompanying Python program implements~\eqref{ak},~\eqref{ansatz} and~\eqref{poly} in exact rational arithmetic. It independently tests the result with the positive continued fraction and outward-rounded Bessel integrals of~[3]. For the table, let \(r=e^{-h/2}\), so \(x=-r/(1+r^2)\) and \(w=(1-r)^2/(1+r^2)\). The entry in column \(k\) is the rounded value of
+\[
+ R_k(r)=\frac{F(x)-\sum_{j<k}P_j(L)w^j}{w^k}.
+\]
+\begin{center}
+\begin{tabular}{rlll}
+\toprule
+\(r\)&\(R_2(r)\)&\(R_4(r)\)&\(R_6(r)\)\\
+\midrule
+\(7/8\)&\(-0.0071414874\)&\(-0.2010449801\)&\(0.0974037711\)\\
+\(31/32\)&\(-0.0058013957\)&\(-0.2000165942\)&\(0.0933370489\)\\
+\(255/256\)&\(-0.0057226155\)&\(-0.1999550329\)&\(0.0930993477\)\\
+\(r\to1^-\)&\(-0.0057214000\)&\(-0.1999540821\)&\(0.0930956816\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The calculation uses degree-28 interpolation on panels of length \(1/64\) for the Bessel constants. The interpolation error bound and positive tail estimate are those in~[3, §5]. The continued fraction uses terminal admittance bounds at row \(16/(1-r)\). These computations test finite positive meshes independently of the derivation of the coefficient recurrence.
+
+\textbf{Formal verification.} The Lean proof starts with the infinite Jacobi fraction in~[2,3]. The identification with the involution generating function uses Corollary~8.19 of~[2]. In \texttt{EdgeTheorem.lean}, the theorem \texttt{all\_orders} proves~\eqref{result} in the real variable \(x\), and \texttt{polynomial\_shape} gives the degree and leading coefficient for every \(n\). The theorem \texttt{quadratic} in \texttt{EdgeCoefficients.lean} evaluates \(P_2(X)\) at every real \(X\).
+
+Keep this directory beside the companion directory \texttt{InvolutionNegativeEndpoint} from~[3]. From the \texttt{formal-conjectures} checkout at commit \texttt{9097e2f90e66} with its pinned mathlib cache, run this directory's \texttt{verify.sh} using Bash. It builds both sets of Lean sources in a temporary directory and checks the axioms of the new public theorems. Run \texttt{python3 InvolutionEndpointExpansion.py} here to reproduce the exact coefficient checks and numerical enclosures in Python's standard library.
+
+\medskip
+\textbf{References}
+\begin{enumerate}
+\item N. Castronuovo. \href{https://oeis.org/A399659}{OEIS A399659}. Involutions avoiding \(4321\) and \(4231\).
+\item M. Barnabei, N. Castronuovo and M. Silimbani. \emph{Involutions avoiding \(4321\) and another pattern of length four}. \href{https://arxiv.org/html/2609.39952v1}{arXiv:2609.39952v1}, Corollary 8.19.
+\item i-qedaudit. \emph{The negative endpoint of the \(4321,4231\) involution series}. \href{https://github.com/i-qedaudit/open-math-agents/tree/8e3cbe560ea1b0aaf6750792406a949b52d2cff2/research/InvolutionNegativeEndpoint}{Manuscript, Lean formalization, and verification code}, 4 December 2026.
+\end{enumerate}
+\end{document}
