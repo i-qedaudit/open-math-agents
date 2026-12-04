@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.91in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!46!black,citecolor=blue!46!black,urlcolor=blue!46!black,
+  pdftitle={Orbit parameters for regular Kaprekar fixed points in odd bases},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\K}{K_b}
+\newcommand{\Z}{\mathbb Z}
+\title{Orbit parameters for regular Kaprekar fixed points in odd bases}
+\author{\texttt{i-qedaudit}}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+
+In odd base \(b=B+1\ge3\), let \(\K(n)\) subtract the increasing
+rearrangement of the ordinary digits of \(n\) from their decreasing
+rearrangement. Let \(k_j\) count digit \(j\). A regular index has every
+\(k_j>0\) and \(k_B>k_0\). Write \(s=k_0\) and \(c=k_B-k_0\).
+Kay and Downes-Ward proved uniqueness of the primitive proper fixed
+point in base five and asked about its extension to higher bases.
+A regular index is primitive proper when \(s=1\) and
+\(\gcd(k_1,\ldots,k_{B-1},c)=1\) \cite[Definitions 3, 4, 9 and p.~18]{kay}.
+A construction in bases such as thirteen already gives families of
+primitive proper fixed points \cite{family}. We give an exhaustive
+classification for \(c=1\) in every odd base and a larger class for \(c>1\).
+
+Factor \(B=at\) with \(a\) a power of two and \(t\) odd. The nonzero
+residues modulo \(t\) split into orbits under multiplication by \(2\)
+and by \(-1\). Let \(\mathcal O(r)\) be the orbit of \(r\).
+
+\begin{theorem}\label{class}
+Fix \(s,c\ge1\). For every orbit \(O\), independently choose an integer
+\(u_O\ge0\). The regular fixed points with \(k_0=s\), \(k_B=s+c\) and
+\(k_j\ge c\) for \(1\le j<B\) are in bijection with these choices.
+Their interior counts are
+\[
+  k_j=\begin{cases}
+      2c,& a\nmid j,\\
+      c+u_{\mathcal O(j/a)},& a\mid j.
+  \end{cases}
+\]
+Each integer is obtained by one sorted subtraction on the indicated digits.
+Its width is
+\[
+            2s+c(2B-t)+\sum_{O}|O|u_O .
+\]
+\end{theorem}
+Every regular fixed point with \(k_B=k_0+1\) meets the hypothesis.
+If \(B\) is a power of two, \(t=1\) and there are no orbit parameters.
+For each \(s\ge1\) this gives a unique regular fixed point with \(s\)
+zeros and \(s+1\) maxima. The next identity also applies to fixed points
+having interior counts below \(c\).
+
+\begin{theorem}\label{middle}
+In every regular fixed point of odd base \(b=2m+1\), the middle digit
+has multiplicity \(k_m=2(k_{2m}-k_0)\).
+\end{theorem}
+
+\newpage
+\section*{The central digit and the borrow}
+Strip \(s\) zero/maximum pairs from the sorted digit list to obtain the
+core, whose counts are supported on \(1,\ldots,B\) and whose maximum
+occurs \(c\) times. Pair the least and greatest remaining digits while
+their difference is positive. Let \(z\) be the length of the central
+constant block. In the full list let \(d_0=B,\ldots,d_\ell\) be the
+positive pair differences in decreasing order, including the \(s\)
+outer differences \(B\). Ordinary subtraction gives the digits
+\[
+ d_0,\ldots,d_{\ell-1},\ d_\ell-1,\;
+ \underbrace{B,\ldots,B}_{z},\
+ B-d_\ell,\ldots,B-d_1,\ b-d_0
+\]
+in decreasing order of place value \cite[eq.~(14)]{kay}. There are
+\(s-1\) zeros from the outer complementary differences. At a fixed
+point \(s\) zeros must survive, which forces \(d_\ell=1\). The two
+borrow corrections \(1\mapsto0\) and \(0\mapsto1\) now cancel in the
+histogram. Consequently each inner positive difference \(d\) supplies
+one \(d\) and one \(B-d\), and the central block supplies \(z\) maxima.
+
+Thus \(z=c\) and the interior counts are symmetric under
+\(j\mapsto B-j\). Write \(w=k_m\). The number of core digits above
+\(m\) minus the number at most \(m\) is \(c-w\). If the central digit
+is at most \(m\), every paired low digit is at most \(m\), giving
+\(c-w\le-z\). If the central digit exceeds \(m\), every paired high
+digit exceeds \(m\), giving \(c-w\ge z\). Hence \(c\le|c-w|\), and
+\(w>0\) implies \(w\ge2c\).
+
+Let \(A\) be the sorted list of core digits below \(m\). To pair its two
+ends, use the following two equal-length rows, read from the outside
+in. Superscripts on individual digits denote repetition.
+\[
+\begin{array}{c|ll}
+\text{low}  & A & m^c\\
+\text{high} & B^c & (B-j)_{j\in A}
+\end{array}
+\]
+Every high digit exceeds its partner. The unpaired digits are \(w-c\)
+copies of \(m\), so \(w-c=z=c\). This proves Theorem~\ref{middle}.
+
+\section*{The step on multiplicities}
+Return to the hypotheses of Theorem~\ref{class}. Let \(I\) contain one
+copy of each of \(1,\ldots,B-1\), and \(D\) one copy of each of
+\(1,\ldots,B\). The core multiset is \(x=cD+e\), where \(e\) consists
+of the interior copies left after removing \(c\) of each label. At a
+fixed point \(e\) is invariant under reflection. We next compute the
+successor of any such symmetric core.
+
+\newpage
+Let \(L_0,\ldots,L_{M-1}\) be its sorted entries and set
+\(L_{-c}=\cdots=L_{-1}=0\). The last \(c\) entries of the core are maxima, and reflection reverses
+the preceding interior word. Therefore
+\[
+        L_{M-1-i}-L_i=B-L_{i-c}-L_i\qquad(0\le i<M).
+\]
+For the first \(c\) copies of label \(j\), the predecessor at distance
+\(c\) has label \(j-1\). The remaining \(e_j\) copies have predecessor
+\(j\). In particular the first copy of \(B/2\) gives difference 1.
+The borrow calculation thus works for every \(s\ge1\), and the leading
+maximum survives. If \([u]\) denotes the representative of \(u\bmod B\)
+in \(1,\ldots,B\), the new core consists of the representatives of
+these signed differences. Put
+\[
+     P=\{[B+1-2j]\mid 1\le j\le B\}\quad\text{as a multiset},
+     \qquad \tau(j)=[-2j].
+\]
+For a multiset \(m'\), write \(Tm'\) for its image under \(\tau\),
+including multiplicities. The new core is \(cP+Te\).
+
+The two progressions \(B+1-2j,B-2j\), \(1\le j\le B\), together cover
+every integer from \(-B\) to \(B-1\). Reducing modulo \(B\) gives two
+copies of \(D\). Omitting \(j=B\) from the second progression removes
+one maximum. It follows that \(P+TI=D+I\), and fixedness is equivalent to
+\[
+                 Te+cI=e+T(cI).
+\]
+This is stationarity of the signed multiplicity function
+\(\delta=e-cI\).
+
+\section*{Solving the stationarity equation}
+Write \(\delta=\delta^+-\delta^-\) for its positive and negative parts.
+Both are separately stationary. Indeed, at every \(j\) with
+\(\delta^+_j>0\) the equation gives
+\((T\delta^+)_j=\delta^+_j+(T\delta^-)_j\ge\delta^+_j\).
+The same inequality holds at the remaining \(j\) by nonnegativity.
+The total masses coincide, so \(T\delta^+=\delta^+\), and the equation
+then gives \(T\delta^-=\delta^-\).
+
+Write \(a=2^v\). Applying \(T^v\) places every residue among the
+multiples of \(a\). Both signed parts must therefore vanish off these
+multiples. They also vanish at the maximum, because \(e\) and \(I\)
+have only interior labels. At each interior \(j\) with \(a\nmid j\)
+we now have \(e_j=c\) and hence \(k_j=2c\).
+
+On the nonzero multiples \(ar\), \(1\le r<t\), \(\tau\) acts as the
+permutation \(r\mapsto-2r\bmod t\). Stationarity makes \(e_{ar}\)
+constant along this permutation, and reflection makes it constant under
+negation as well. These permutations generate the stated orbits. Their
+common values \(u_O=e_{ar}\) are arbitrary nonnegative integers.
+
+\newpage
+Conversely, assign the orbit values as in the theorem. Then \(e\) is
+reflection-symmetric, and \(\delta\) is supported on those orbits and
+constant on each one. Thus \(T\delta=\delta\). The subtraction produces
+the same full histogram and preserves its width. The next subtraction
+gives the same integer, since the map depends only on the histogram.
+Every fixed integer with that histogram must be this difference. This
+proves the bijection in Theorem~\ref{class}.
+
+\section*{Enumeration and examples}
+There are \(B-t\) interior labels outside the nonzero multiples of \(a\)
+and \(t-1\) inside. Summing the multiplicities gives the width formula.
+For fixed \(b,s,c\), the generating function for the number of fixed
+points of each width in Theorem~\ref{class} is therefore
+\[
+            x^{2s+c(2B-t)}\prod_O(1-x^{|O|})^{-1}.
+\]
+There is one point of minimum width, obtained by setting all \(u_O=0\).
+For \(s=c=1\) all the points are primitive proper because \(c\) is one
+of the entries in the defining gcd.
+
+In base thirteen \(B=4\cdot3\). The digits 4 and 8 constitute one
+orbit. With \(s=c=1\), their common count may be any positive integer,
+and every other interior digit occurs twice. There is one such fixed
+point at each odd width starting at 23.
+
+In base sixty-one \(B=4\cdot15\). The three orbits modulo 15 have
+sizes 2, 4 and 8. With \(s=c=1\), the widths are
+\(107+2u+4v+8w\). At width 115 there are four choices, hence four
+distinct fixed points having one zero and two maxima. The hypothesis
+on the interior counts matters for \(c>1\). For example, direct integer
+subtraction fixes the base-eleven histogram
+\((1,3,2,3,1,4,1,3,2,3,3)\). Here \(c=2\) and \(k_4=1\).
+
+\section*{Verification}
+Lean proves the ordinary-integer classification, the bijection with
+arbitrary functions on the orbit quotient, the exact width, and both
+theorems for their full parameter ranges. A separate Python program
+compares the classification with literal sorted subtraction on
+201,032 eligible histograms from six small odd bases. It also checks
+912 independent choices of orbit weights across 32 odd bases.
+
+\begin{thebibliography}{9}\small
+\bibitem{kay} A. Kay and K. Downes-Ward, Fixed points and cycles of the
+Kaprekar transformation: 1. Odd bases, \emph{Journal of Integer Sequences}
+\textbf{25} (2022), Article 22.6.7.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL25/Kay/kay5.pdf}{Journal text}.
+\bibitem{family} i-qedaudit, \emph{Counterexamples to two conjectures on odd-base
+Kaprekar fixed points}, 2026.
+\href{https://github.com/i-qedaudit/open-math-agents/tree/538c09ee159e91eb68ea8e16d83564d8103607b4/research/PrimitiveFixedPoints}{Manuscript and Lean sources}.
+\end{thebibliography}
+\end{document}
