@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Maximum clue counts in six-row crossword grids},pdfauthor={i-qedaudit}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\newcommand{\puzzle}[3]{\begin{tikzpicture}[x=#2cm,y=-#2cm,baseline=(current bounding box.center)]
+  \foreach \x/\y in {#3}{\fill[black!86] (\x,\y) rectangle ++(1,1);}
+  \foreach \t in {0,...,#1}{\draw[black!55,line width=.27pt] (\t,0)--(\t,6);}
+  \foreach \t in {0,...,6}{\draw[black!55,line width=.27pt] (0,\t)--(#1,\t);}
+  \draw[line width=.65pt] (0,0) rectangle (#1,6);
+\end{tikzpicture}}
+\begin{document}
+{\LARGE\bfseries Maximum clue counts in six-row crossword grids\par}
+\medskip
+\href{https://github.com/i-qedaudit}{i-qedaudit}\hfill 5 December 2026
+
+Ferland's Question 4 asks for the maximum number of clues in a rectangular black-and-white grid satisfying the American-style structure rules. Every maximal horizontal or vertical white run has length at least three, a half-turn preserves the colors, and any two white cells are joined by horizontal or vertical white steps. Each run counts as one clue. Write \(M(6,n)\) for the maximum over grids with six rows and \(n\) columns. [\href{https://doi.org/10.2478/rmm-2020-0001}{K.~K. Ferland, \emph{Counting Clues in Crosswords} (2020), Question~4}.]
+
+\textbf{Theorem.} For every integer \(n\ge3\),
+\[
+        \boxed{\displaystyle M(6,n)=n+6\left\lfloor\frac{n-1}{4}\right\rfloor+e(n).}
+\]
+The correction \(e(n)\) is zero except at the seven widths in the table. Transposition gives the same maximum for an \(n\times6\) grid.
+\[
+\begin{array}{c|rrrrrrr}
+ n       &3&4&7&8&12&16&20\\ \hline
+ e(n)    &6&6&2&4&4&2&2\\
+ M(6,n)  &9&10&15&18&28&36&46
+\end{array}
+\]
+
+\begin{center}
+\begin{minipage}[t]{.48\linewidth}\centering
+\puzzle{20}{.28}{3/0,7/0,11/0,15/0,19/0,3/1,7/1,11/1,15/1,19/1,3/2,7/2,19/2,0/3,12/3,16/3,0/4,4/4,8/4,12/4,16/4,0/5,4/5,8/5,12/5,16/5}\\[-1pt]
+{\small Width 20. The grid attains 46 clues, with 26 Across and 20 Down.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\centering
+\puzzle{21}{.28}{3/0,7/0,11/0,15/0,3/1,7/1,11/1,15/1,3/2,7/2,11/2,15/2,5/3,9/3,13/3,17/3,5/4,9/4,13/4,17/4,5/5,9/5,13/5,17/5}\\[-1pt]
+{\small Width 21. Each row has five entries, for 30 Across and 21 Down.}
+\end{minipage}
+\end{center}
+
+\textbf{Bounds from one line.} A row with \(q\ge1\) clues needs at least \(3q\) whites and \(q-1\) intervening blacks. Hence its capacity is \(\lfloor(n+1)/4\rfloor\). An occupied column of height six consists of a single white interval of length at least three, since two such intervals and a separator need seven cells. Thus there are at most \(n\) Down clues. Half-turn symmetry pairs rows \(1,6\), \(2,5\), and \(3,4\). Paired rows have the same number of clues, so the total Across count \(A\) is even.
+
+For \(n=4b+1\) or \(4b+2\), these line bounds already give \(M(6,n)\le n+6b\). Two facts about the middle rows give the sharper bounds needed in the other residue classes. First, in any occupied column a black cell in row 3 forces the white interval to be exactly rows \(4,5,6\). A black in row 4 similarly forces rows \(1,2,3\) white. Second, if there are white cells on both sides of the cut between adjacent columns, some row is white in both columns. Indeed a connecting white path must cross that cut.
+
+\newpage
+{\Large\bfseries Width divisible by four\par}
+\medskip
+Let \(n=4b\), \(b\ge1\). A row is \emph{saturated} if it has the full \(b\) clues. If every row has at most \(b-1\), then \(A\le6b-6\). Suppose some row is saturated. Its half-turn partner is also saturated, giving one such row in the upper half and one in the lower half.
+
+\textbf{Where a saturated row can be black.} Number columns from one. The start \(s_j\) of the \(j\)-th white run, \(1\le j\le b\), satisfies
+\[
+       4j-3\le s_j\le4j-2.
+\]
+In fact \(s_1\ge1,\ s_b\le4b-2\) and consecutive starts are at least four apart. The first three cells of the \(j\)-th run therefore include columns \(4j-2,4j-1\), whichever start occurs. For \(j<b\), the black immediately before \(s_{j+1}\) is in one of the two columns
+\[
+                         P_j=\{4j,4j+1\}.
+\]
+Every interior position outside the \(P_j\) is white in both saturated rows. Its column contains a single white interval joining those two rows, so both central cells are white there.
+
+\textbf{At most one central black per pair.} Fix \(P_j\). A saturated row has white cells on both sides of the pair, so a white path crosses between the two columns. In particular both columns are occupied. Each of the two saturated rows has a black somewhere in the pair. There are four cells of interest, in rows 3 and 4 of the two columns.
+
+A single column cannot have both of its central cells black. If row 3 were black in both columns, both columns would have their entire bottom triple white. This would make the saturated lower row white in both columns, contradicting its required black. The same argument in the upper half excludes two blacks in row 4. Finally, central blacks in opposite rows and different columns would force the white intervals to be disjoint triples. Then no white path could cross the cut between those columns. These exhaust the ways of putting two central blacks in \(P_j\).
+
+There are \(b-1\) such pairs. The two middle rows together have at most \(b-1\) interior black cells, so their total number of clues is at most \(b+1\). Here each row contributes at most one plus its number of interior black cells, because every gap between consecutive clues uses a different interior black. The other four rows contribute at most \(4b\). Consequently \(6b-A\ge b-1\). The deficit \(6b-A\) is even, giving \(6b-A\ge2\lfloor b/2\rfloor\) in the saturated case. Together with the first case we have
+\[
+                     M(6,4b)\le4b+6b-\min\{6,2\lfloor b/2\rfloor\}.
+\]
+
+For example, when \(b=5\) a saturated row forces the two middle rows to have at most six clues altogether. Even if each of the other four rows attains five, the Across total can reach only 26. The width-20 example on page 1 reaches this bound.
+
+\newpage
+{\Large\bfseries Width three modulo four and the uniform construction\par}
+\medskip
+Let \(n=4b+3\). At \(b=0\) the all-white grid gives \(6+3=9\), the line bound. Assume \(b\ge1\). If no row has the full \(b+1\) clues then \(A\le6b\). A row that reaches \(b+1\) has exactly \(3(b+1)\) white cells and \(b\) single black separators. Its blacks are precisely columns \(4,8,\ldots,4b\). Its reflected partner has exactly the same black columns.
+
+At any of these separator columns, a saturated row has white cells to its left and right. Connectivity makes the column occupied. The two saturated rows put a black in each half of that column. Its row-3 cell cannot be black because that would force the bottom three cells white, and its row-4 cell cannot be black because that would force the upper three white. At every other column the single white interval joins the two saturated rows and contains both central cells. Thus rows 3 and 4 are entirely white and give one clue each.
+
+Only the outer pair \(1,6\) can be saturated. At a separator, blacks in rows \(2,5\) would leave intervals of lengths at most two, and blacks in rows \(3,4\) would do the same. Therefore the Across count in the saturated case is at most \(2(b+1)+2b+2=4b+4\). We obtain
+\[
+      M(6,4b+3)\le 4b+3+\max\{6b,4b+4\}.
+\]
+The maximum on the right uses \(4b+4\) for \(b=1\) and equals \(6b\) for \(b\ge2\). Combining all four residue classes gives exactly the upper bound on page 1.
+
+\textbf{A construction for every \(n\ge5\).} Set \(m=\lfloor(n-1)/4\rfloor\). Start with \(6\) rows and \(4m+1\) columns. In each of the first three rows place black cells at \(4i\) for \(1\le i<m\). Reflect this upper half through a half-turn to fill the lower half. Its marks occur at \(4i+2\) for \(1\le i<m\). Each row has \(m\) clues with lengths at least three. The two mark sets are disjoint, so every column has three or six consecutive whites. The combined marks are at least two columns apart. Every adjacent pair of columns therefore includes an entirely white column, and its neighbor contains whites that join it horizontally. All white cells are connected.
+
+The middle column \(2m+1\) is entirely white. Replace it by \(n-4m\) identical copies, a number between one and four. This preserves the half-turn, keeps the white runs connected and of sufficient length, and leaves the Across counts unchanged. Each added column contributes one Down clue. The resulting grid has \(n+6m\) clues. This attains the upper bound at every width with \(e(n)=0\).
+
+\begin{center}
+\puzzle{28}{.235}{3/0,7/0,11/0,18/0,22/0,3/1,7/1,11/1,18/1,22/1,3/2,7/2,11/2,18/2,22/2,5/3,9/3,16/3,20/3,24/3,5/4,9/4,16/4,20/4,24/4,5/5,9/5,16/5,20/5,24/5}\\[1pt]
+{\small At width 28 the central white column of the width-25 grid has four copies.\\
+Both boards have 36 Across clues. The larger board has 28 Down clues, for 64 total.}
+\end{center}
+
+\newpage
+{\Large\bfseries Attaining the exceptional counts\par}
+\medskip
+At \(n=3,4\), the all-white board gives \(n+6\). At \(n=7\), mark only the middle cell of the outer two rows. Each has two entries, the other four rows have one apiece, and all seven columns are occupied, giving 15 clues. The width-20 example is on page 1. The remaining three boards below show all their cells. In each board the white cells of every column form one interval, and adjacent intervals meet in a white row. Counts in the right column include every Down entry.
+\begin{center}\small
+\begin{tabular}{@{}c@{\hspace{9mm}}c@{}}
+\puzzle{8}{.235}{3/0,7/0,3/1,7/1,7/2,0/3,0/4,4/4,0/5,4/5} & \(\begin{gathered}6\times8\\10+8=18\end{gathered}\)\\\noalign{\vskip 7pt}
+\puzzle{12}{.235}{3/0,7/0,11/0,3/1,7/1,11/1,3/2,11/2,0/3,8/3,0/4,4/4,8/4,0/5,4/5,8/5} & \(\begin{gathered}6\times12\\16+12=28\end{gathered}\)\\\noalign{\vskip 7pt}
+\puzzle{16}{.235}{3/0,7/0,11/0,12/0,3/1,7/1,11/1,11/2,4/3,4/4,8/4,12/4,3/5,4/5,8/5,12/5} & \(\begin{gathered}6\times16\\20+16=36\end{gathered}\)
+\end{tabular}
+\end{center}
+These seven grids attain their respective upper bounds, completing the proof. \hfill\(\square\)
+
+\textbf{Formal verification.} The declaration \texttt{SixRowCrosswords.exact\_six\_rows} proves that the formula is the greatest element of the set of attainable scores at every \(n\ge3\). Its transposed version covers six columns. Lean checks the seven exceptional witnesses by testing their cells, their adjacent-column intersections, and their clue counts. The reproducible build uses Lean 4.33.1, compiles 24 modules, and audits 131 declarations including 69 theorems in the six-row proof. The only reported axioms are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\textbf{Independent enumeration.} A standard-library Python check grows symmetric boards from the left edge to the midpoint, remembering the last three column masks. When a white run ends, the last two preceding cells must also be white. Nonempty neighboring columns must share a white cell. The program tests the center join and allows equal black padding at the two ends. It agrees with the formula and checks an attaining grid for every width from 3 through 161. A separate search chooses the first three rows and reflects them to determine the other three. It exhausts all boards through width 12, finding, for example, a unique width-7 maximizer and 18 width-12 maximizers in fixed orientation.
+
+{\raggedright To reproduce the results, keep the research folders in their repository locations. From the \texttt{formal-conjectures} checkout at \texttt{9097e2f90e66} with its Mathlib cache, run the six-row proof's \texttt{verify.sh} with Bash. In the proof folder, run \texttt{python3 SixRowCrosswords.py} for the enumerations.\par}
+\end{document}
