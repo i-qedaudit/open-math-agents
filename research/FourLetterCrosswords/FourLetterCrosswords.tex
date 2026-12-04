@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,tikz}
+\usepackage[colorlinks=true,urlcolor=blue!50!black,linkcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Maximum-clue crosswords at multiples of five},pdfauthor={i-qedaudit}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\source}{\href{https://arxiv.org/pdf/2611.03364}{Isham and Schnitzer}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\drawboard}[2]{
+  \begin{tikzpicture}[x=#2cm,y=-#2cm]
+  \pgfmathtruncatemacro{\last}{#1-1}
+  \foreach \i in {0,...,\last}{
+    \foreach \j in {0,...,\last}{
+      \pgfmathtruncatemacro{\ri}{min(max(\i-3,0),#1-7)}
+      \pgfmathtruncatemacro{\cj}{min(max(\j-3,0),#1-7)}
+      \pgfmathtruncatemacro{\markcell}{mod(\cj-2*\ri-1+5*#1,5)}
+      \ifnum\markcell=0 \fill[black!87] (\j,\i) rectangle ++(1,1);\fi
+    }}
+  \foreach \i in {0,...,#1}{
+    \draw[gray!62,very thin] (\i,0)--(\i,#1);
+    \draw[gray!62,very thin] (0,\i)--(#1,\i);
+  }
+  \draw[black,thin] (0,0) rectangle (#1,#1);
+  \end{tikzpicture}}
+\begin{document}
+{\LARGE\bfseries Maximum-clue crosswords at multiples of five\par}
+\medskip
+\href{https://github.com/i-qedaudit}{i-qedaudit}\hfill 5 December 2026
+
+An across or down clue is a maximal consecutive run of white squares in a row or a column. Suppose all such runs have at least four letters. In an American-style grid, the white squares are linked by horizontal and vertical steps, and the pattern has \(180^\circ\) rotational symmetry. Let \(M_4(n)\) denote the largest possible total number of clues in an \(n\times n\) grid with these properties.
+
+\textbf{Theorem.} For every integer \(m\ge2\),
+\[
+  \boxed{\displaystyle M_4(5m)=10m^2-6m+8.}
+\]
+The same maximum holds if connectivity and rotational symmetry are both dropped.
+
+This proves Conjecture 1.4 of \source. For \(5\mid n\) and \(n>30\), their formula is \(\tfrac25(n^2-3n+20)\). Their construction already gives the required lower bound, and their computations include \(n=10,15,20,25,30\). We prove the matching upper bound by comparing rows that attain their individual maximum with the columns where their separators must lie. Section 4 gives an explicit attaining grid, including a direct proof of connectivity.
+
+\begin{center}
+\begin{tabular}{cc}
+\drawboard{15}{0.35} & \drawboard{35}{0.15}\\
+\(\displaystyle 15\times15,\quad 80\text{ clues}\) &
+\(\displaystyle 35\times35,\quad 456\text{ clues}\)
+\end{tabular}
+\end{center}
+\medskip
+At the first four sizes covered by the open conjecture, the exact counts are
+\[
+ M_4(35)=456,\quad M_4(40)=600,\quad M_4(45)=764,\quad M_4(50)=948 .
+\]
+
+\newpage
+\section*{1. Where a maximal line needs a separator}
+Use indices \(0,\ldots,5m-1\) in both directions. A \emph{line} is one row or one column. If it has \(c\) clues, they use at least \(4c\) white cells, and successive clues require at least one black separator. Hence \(c\le m\). Set \(d=m-c\), its \emph{deficit}. A line is \emph{maximal} if \(d=0\).
+
+If the line is maximal, index its clue starts in order as \(s_0,\ldots,s_{m-1}\). Each clue has at least four cells and successive starts differ by at least five. Counting the required space before and after \(s_j\) gives
+\[
+                              5j\le s_j\le 5j+1 .
+\]
+In particular the cells \(5j+1,5j+2,5j+3\) are white. Immediately before \(s_{j+1}\) there is a black separator. Thus a maximal line has a black cell in each of the disjoint pairs
+\[
+             P_j=\{5j+4,5j+5\},\qquad 0\le j<m-1 .
+\]
+Let \(M\) consist of the \(3m\) indices congruent to \(1,2,3\bmod 5\), and let \(E\) be its complement. All of \(M\) is white in a maximal line, and \(P_j\subset E\).
+
+\begin{center}
+\begin{tikzpicture}[x=0.48cm,y=0.58cm]
+\foreach \x in {0,...,19}{
+  \pgfmathtruncatemacro{\res}{mod(\x,5)}
+  \ifnum\res>0\ifnum\res<4\fill[teal!18] (\x,0) rectangle ++(1,1);\fi\fi
+  \draw[gray] (\x,0) rectangle ++(1,1);
+  \node[font=\scriptsize] at (\x+0.5,0.5) {\x};
+}
+\foreach \x in {4,9,14}{\draw[very thick,blue!55!black] (\x,-0.10)--(\x,-0.30)--++(2,0)--++(0,0.20);}
+\foreach \x in {1,18}{\draw[red!70!black] (\x+0.22,0.11)--++(0.56,0.78);}
+\end{tikzpicture}
+
+{\small For \(m=4\), shading marks \(M\), brackets mark the three separator pairs,
+and the strokes mark the two indices removed to form \(T\).}
+\end{center}
+
+\section*{2. Black cells a column can supply}
+Delete the two indices \(1,5m-2\) from \(M\) and denote the remaining \(3m-2\) indices by \(T\). Every four consecutive cells contain at least two members of \(T\). Away from the deleted indices, four consecutive residues contain at least two of \(1,2,3\). A four-cell interval meeting index \(1\) starts at \(0\) or \(1\), so still contains \(2,3\). The other end follows by reflection.
+
+The first four white cells of each clue therefore use at least two indices of \(T\). These contributions are disjoint. A line with \(c=m-d\) clues has at most \(3m-2-2c=m+2d-2\) black cells in \(T\). If \(d\ge1\), this is at most \(md\), since \((m-2)(d-1)\ge0\). If \(d=0\), all of \(M\) is white. In all cases,
+\[
+                 \#\{\text{black cells at indices in }T\}\le md.  \tag{1}
+\]
+
+\newpage
+\section*{3. Charging maximal rows to column deficits}
+Let \(x\) count the maximal rows with indices in \(M\), and let \(y\) count those with indices in \(T\). We have \(x\le y+2\) and \(x\le3m\). Write \(D_{C,E}\) for the sum of the deficits of columns indexed by \(E\).
+
+For a pair \(P_j=\{a,b\}\), every one of the \(y\) rows contains a black cell in column \(a\) or \(b\). Counting black cells in those columns at indices in \(T\) and applying (1) gives
+\[
+                            y\le m(d_a+d_b).
+\]
+If \(y>km\), each pair contributes at least \(k+1\) units of column deficit. Since there are \(m-1\) disjoint pairs, all contained in \(E\), it follows that
+\[
+                             x\le D_{C,E}+4.                        \tag{2}
+\]
+For completeness, the four possibilities are
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Range & upper bound on \(x\) & lower bound on \(D_{C,E}\) & upper bound on \(x-D_{C,E}\)\\
+\midrule
+\(y=0\)            & \(2\)     & \(0\)       & \(2\)\\
+\(0<y\le m\)       & \(m+2\)   & \(m-1\)     & \(3\)\\
+\(m<y\le2m\)       & \(2m+2\)  & \(2(m-1)\)  & \(4\)\\
+\(2m<y\)           & \(3m\)    & \(3(m-1)\)  & \(3\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \(3m-x\) other rows in \(M\) each contribute at least one unit of deficit. Hence \(D_{R,M}\ge3m-x\), and by (2)
+\[
+                        D_{R,M}+D_{C,E}\ge3m-4 .
+\]
+Interchanging rows and columns gives \(D_{C,M}+D_{R,E}\ge3m-4\). Together these count the deficit of every row and column exactly once. Subtracting at least \(6m-8\) from the maximum \(2(5m)m\) allowed by the separate lines proves the upper bound.
+
+\textbf{Equality.} Every grid attaining the bound has \(x=2m+2\) and \(y=2m\), in both orientations. Indeed, equality must hold in both directional deficit inequalities and in (2). Only the third row of the table permits this, and its two estimates must then be equalities. Thus exactly \(m-2\) rows in \(M\) have fewer than \(m\) clues, and each of them has \(m-1\). The total deficit of the columns in \(E\) is exactly \(2m-2\).
+
+For \(m\ge3\), every pair \(P_j\) has two columns of deficit one. Each pair must supply the \(2m\) rows in \(T\), so has total deficit at least two, and their sum uses the entire budget \(2(m-1)\). A split into deficits zero and two could supply at most \(m+2<2m\) black cells in \(T\), by Section 2. Thus both deficits are one and the remaining columns in \(E\), at indices \(0,5m-1\), are maximal. The same holds for rows. In particular every optimal grid has exactly \(2m+4\) maximal rows and \(2m+4\) maximal columns. Every other line is one clue short of maximal.
+
+\newpage
+\section*{4. An attaining grid}
+Let \(n=5m\) with \(m\ge2\). Compress each coordinate of the grid by
+\[
+                z(i)=\min\{\max\{i-3,0\},\,n-7\}.
+\]
+The compressed square has coordinates \(0,\ldots,L\), with \(L=n-7=5(m-2)+3\). In each direction the expansion takes the first and last compressed coordinate four times each, and every other coordinate once. Color \((r,c)\) black exactly when
+\[
+                         z(c)\equiv 2z(r)+1\pmod5.                  \tag{3}
+\]
+
+\textbf{Length and clue count.} In a row, let \(b\) be the black column residue in the compressed grid. The row starts with a clue if \(b\ne0\). There is one further clue start for every \(0\le h<L\) with \(h\equiv b\bmod5\), at original column \(h+4\). After an interior black square there are four white compressed columns before the next black square. If a white run meets the edge, replication of that endpoint supplies at least four cells. The same analysis works for a column, using the inverse residue map \(y\mapsto3y+2\bmod5\).
+
+The interval \(0\le h<L\) has \(m-2\) full periods followed by \(0,1,2\). Thus a line has \(m\) clues when \(b=1\) or \(2\), and otherwise \(m-1\). For both residue maps, the two input classes producing \(1,2\) are \(0,3\). In the expanded coordinate list each occurs \(m+2\) times. There are \(2m+4\) maximal rows and as many maximal columns. The total is
+\[
+                     2\bigl(5m(m-1)+2m+4\bigr)=10m^2-6m+8 .
+\]
+
+\textbf{Rotation and connectivity.} Rotation sends a compressed coordinate \(u\) to \(L-u\), where \(L\equiv3\bmod5\). Under this operation (3) is preserved. In the compressed square, no two black cells share a side or a corner. Blacks in a row are separated by five columns, and adjacent rows have black residues differing by two modulo five. Two white cells in a row can therefore be joined by moving horizontally and going around each intervening black square through the three neighboring white cells in an adjacent row. The same holds vertically. Any two rows share a white column among columns \(0,1,2\), since each rules out at most one of these three columns. Horizontal, vertical, and horizontal paths now join any two white cells.
+
+In the expanded square, \((u,v)\mapsto(3+u,3+v)\) embeds the compressed square and preserves the horizontal and vertical edges. Every copy of a white cell belongs to a white rectangle containing that cell's embedded copy. These rectangles extend the paths to all white cells. This finishes the proof.
+
+\newpage
+\section*{5. Verification and references}
+The Lean development proves the extremal equality for the set of actual clue counts of admissible grids. A clue is represented by its first white cell, preceded by black or by the board boundary. The four-letter rule requires the next three cells to exist and be white in the same line. The grid definition imposes this separately on rows and on columns. White-cell paths use ordinary horizontal and vertical adjacency.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Lean theorem & Scope\\
+\midrule
+\code{CrosswordUpper.upper} & Upper bound for every four-letter grid\\
+\code{CrosswordEquality.maximal\_columns} & Number of maximal columns at equality\\
+\code{CrosswordConnected.admissible} & Legality of the explicit grid\\
+\code{FourLetterCrosswords.maximum} & Exact maximum for every \(m\ge2\)\\
+\code{FourLetterCrosswords.relaxed\_maximum} & Extremum without symmetry and connectivity\\
+\code{FourLetterCrosswords.conjecture} & Conjecture 1.4 in the original variable \(n\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The modules use Lean 4.33.1 and \href{https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474}{Mathlib at \code{0df444a360ea}}. From the \href{https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53}{pinned formal-conjectures checkout}, run \code{bash /path/to/FourLetterCrosswords/verify.sh}. The script recompiles the sources and checks each theorem's axiom dependencies.
+
+\textbf{Independent finite checks.} Run \code{python3 FourLetterCrosswords.py}. It enumerates all binary lines of lengths 10, 15 and 20 and checks the separator and deficit inequalities. A separate exact search for a \(10\times10\) board with at least 37 clues uses all 34 legal ten-cell line patterns. Each row and column must choose one of these patterns. Search branches exhaustively, discarding assignments when a shared cell has inconsistent colors or when the sum of the best remaining line counts is too small. It rules out 37 clues even without symmetry and connectivity.
+
+For every multiple of five from 10 through 250, the program counts runs in the constructed grid, checks the rotation, and flood-fills its white cells using four-neighbor steps. It also reproduces \(36,80,144,228,332\) at the five sizes \(10\) through \(30\) compared in the source paper.
+
+\textbf{Source.} Kelly Isham and Abigail Schnitzer, \emph{Maximizing Crossword Grids with a Fixed Minimum Clue Length}, arXiv:2611.03364 (2026). Their Theorem 1.2 treats the other residue classes, with the stated small-size exceptions. Their Section 3 constructs the lower bound at multiples of five and their Conjecture 1.4 asks for its optimality. [\href{https://arxiv.org/abs/2611.03364}{Paper and bibliographic record}.]
+
+\end{document}
