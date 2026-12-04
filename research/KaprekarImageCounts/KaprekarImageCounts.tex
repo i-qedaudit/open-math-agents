@@ -1,0 +1,231 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[left=.93in,right=.93in,top=.78in,bottom=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Counting the digit histograms in the image of Kaprekar subtraction},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\ind}{\mathbf 1}
+\title{Counting the digit histograms in the image\\of Kaprekar subtraction}
+\author{\texttt{i-qedaudit}}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In every base we count the distinct digit histograms produced by one
+Kaprekar subtraction at a prescribed input width. Retaining and discarding
+leading zeros give equal counts. The count is constant on adjacent even and
+odd widths and is a polynomial in the half-width from half-width two
+onward. We determine the polynomial, its leading coefficient, and the
+generating function. The proof gives a one-to-one description of the image
+and a bound on the number of periodic states of all periods combined.
+\end{abstract}
+
+\section{The image count}
+Fix a base \(b\ge2\). Sort the \(w\) input digits into decreasing and
+increasing order and subtract the second numeral from the first. Record
+how often each digit occurs in the result. For the \emph{ordinary} map
+the input is an integer with exactly \(w\) digits, the output drops leading
+zeros, and zero has the empty expansion. For the \emph{fixed-width} map
+the input and output are words of \(w\) digits, including any leading
+zeros. Width zero gives one output in either convention.
+
+\begin{theorem}\label{main}
+The two conventions give the same number \(I_b(w)\) of distinct output
+histograms. Write \(s=\lfloor b/2\rfloor\), \(r=\lceil b/2\rceil\), and
+\(m=\lfloor w/2\rfloor\). At \(m=0\) the count is \(1\), and at \(m=1\)
+it is \(1+r\). For \(m\ge2\) it is
+\[
+ I_b(w)=1+r+s\bin{m-2+r}{r}
+  +\sum_{\ell=1}^{s-1}2(s-\ell)\bin{m-2+r-\ell}{r-\ell}.
+\]
+Thus \(I_b(2m)=I_b(2m+1)\). For fixed \(b\) and \(m\ge2\) this is a
+polynomial in \(m\) of degree \(r\), with leading coefficient \(s/r!\).
+\end{theorem}
+
+For example, in base ten, four- and five-digit inputs each produce 31
+histograms, while six- and seven-digit inputs each produce 116.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+\(m\)&0&1&2&3&4&5&6&7&8&9\\
+\(I_{10}(2m)\)&1&6&31&116&321&734&1476&2706&4626&7486\\
+\bottomrule
+\end{tabular}
+\end{center}
+Kay and Downes-Ward study cycles and fixed points of the transformation
+through the frequencies of the digits \cite{odd,even}. Counting the full
+one-step image also bounds the periodic states at a given width.
+
+\newpage
+\section{A description of every output}
+Put \(B=b-1\). Let \(E_j\) be the histogram of the single digit \(j\),
+and write \(F_j=E_j+E_{B-j}\). Peel the smallest and largest remaining
+input digits until the remainder is constant. The positive differences
+\(g_1,\ldots,g_t\) of the peeled pairs form a nonincreasing list. Write
+\(z=w-2t\) for the length of the constant center. Conversely, every such
+list in \([1,B]\) with \(2t\le w\) occurs. Use the nested endpoint pairs
+\((0,g_i)\) around \(z\) zeros and permute a positive digit to the leading
+place for an ordinary input. When the list is empty use a constant
+nonzero digit at positive width.
+
+Nuez gives the decimal digit-gap parametrization in \cite[Sec.~3]{nuez}.
+In arbitrary base, reading the column subtraction from the units place
+upward gives, when \(t>0\), the digit list
+\[
+ b-g_1,\quad B-g_2,\ldots,B-g_t,\quad
+ \underbrace{B,\ldots,B}_{z},\quad g_t-1,\quad g_{t-1},\ldots,g_1.
+\]
+The borrow starts at the first low digit and continues through the center.
+The first high column has difference \(g_t-1\) and ends the borrow. When
+\(t=1\) the high part consists only of \(g_1-1\). In particular the sole
+possible leading zero of a nonconstant input occurs when \(t=1\) and
+\(g_1=1\). For example, \(7631-1367=6264\) has gaps \(6,3\) and output
+histogram \(E_4+2E_6+E_2\).
+
+\begin{lemma}\label{codes}
+The attainable histograms form the following three families.
+\begin{enumerate}
+\item A constant input gives the zero histogram in the ordinary convention
+and \(wE_0\) in the fixed-width convention.
+\item If \(w\ge2\), there is one code for each \(0\le j<r\), with value
+\(F_j+(w-2)E_B\). In the ordinary convention remove \(E_0\) at \(j=0\).
+\item If \(w\ge4\), choose \(1\le A,D\le s\), put \(L=\min(A-1,D)\), and
+choose a multiset \(P\) on \(\{L,\ldots,r-1\}\) of size at most \(m-2\).
+The value of the code is
+\[
+ E_A+E_{b-A}+E_{D-1}+E_{B-D}
+   +\sum_{j\in P}F_j+(w-4-2|P|)E_B .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A single gap \(u\) gives the second family with \(j=\min(u-1,b-u)\).
+For at least two gaps write \(u=g_1,\ v=g_t\). Reflection in \(b/2\)
+preserves the pair \(E_u+E_{b-u}\) and also preserves
+\(E_{v-1}+E_{B-v}\) when applied to \(v\). Take
+\(A=\min(u,b-u)\) and \(D=\min(v,b-v)\). A middle gap \(p\) contributes
+\(F_j\) with \(j=\min(p,B-p)\). Since \(D\le p\le b-A\), we have
+\(L\le j<r\).
+
+For the converse choose outer gap \(b-A\) and inner gap \(D\). Each
+\(L\le j<r\) lifts to a gap in \([D,b-A]\). Use \(p=j\) if \(j\ge D\).
+Otherwise \(j\ge A-1\), so \(B-j\le b-A\), and \(B-j\ge D\) since
+\(j<D\le s\). Sorting all lifted gaps between the chosen endpoints gives
+the required list. The width supplies exactly the displayed center.
+\end{proof}
+
+\newpage
+\section{Recovering the code}
+\begin{lemma}\label{unique}
+At fixed width and in either convention, distinct codes in
+Lemma~\ref{codes} have distinct values.
+\end{lemma}
+\begin{proof}
+For a pair \(A,D\) put
+\(\sigma(t)=\ind_{A=t}-\ind_{D=t}\) for \(1\le t\le s\).
+Use \(\sigma=0\) for the first two families. We first recover this
+function from the histogram \(y\). For any function \(f\) on
+\(\{0,\ldots,s-1\}\) with \(f(0)=0\), extend it by zero and put
+\(h(j)=f(j)-f(B-j)\). The statistic \(T_f(y)=\sum_{j=0}^B y_j h(j)\)
+vanishes on every \(F_j\), on \(E_B\), and on \(E_0\). For the four
+marked digits its value is
+\[
+ T_f(y)=\sum_{t=1}^s \sigma(t)\Delta_f(t),\qquad
+ \Delta_f(t)=h(t)-h(t-1).
+\]
+Indeed the outer marks contribute \(h(A)-h(A-1)\) and the inner
+marks contribute the negative of that difference at \(D\).
+For \(t<s\) we have \(\Delta_f(t)=f(t)-f(t-1)\). At \(t=s\) it is
+\(-c f(s-1)\), with \(c=2\) for even \(b\) and \(c=1\) for odd \(b\).
+
+First take \(f(j)=j\) on the lower range. Since \(\sum_t\sigma(t)=0\),
+the measured value is \(-[1+c(s-1)]\sigma(s)\), which determines
+\(\sigma(s)\). Next take \(f(j)=\ind_{j\ge t}\) on the lower range
+for each \(1\le t<s\). The result is \(\sigma(t)-c\sigma(s)\).
+Thus a nondiagonal pair is recognized and both its labels are recovered.
+
+Once its marks are removed, the count at digit \(j<r\) is the multiplicity
+of \(j\) in \(P\), doubled only if \(2j=B\). The center digit \(B\) lies
+outside this lower range. Hence \(P\) is recovered. When \(A=D\), the
+four marks themselves form \(F_{A-1}+F_{\min(A,B-A)}\). All their lower
+labels and all the labels of \(P\) are at least \(A-1\). Consequently the
+least occupied label in the enlarged multiset determines \(A\), and
+removing the two marked labels recovers \(P\), including when they coincide.
+
+A diagonal code has at least two labels in this enlarged multiset. A
+single-gap code has one, except for ordinary \(j=0\), which has none and
+is the only single-gap code with this property. Finally, every
+nonconstant input gives some positive digit in its output. This
+distinguishes the constant code. The argument includes \(s=1\), when
+the collection of threshold tests is empty.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The first two families contribute \(1+r\) for \(w\ge2\). For fixed
+\(A,D\) and \(m\ge2\), the number of multisets of at most \(m-2\) letters
+from \(r-L\) labels is \(\bin{m-2+r-L}{r-L}\), by stars and bars.
+There are \(s\) endpoint pairs with \(L=0\). For \(1\le\ell\le s-1\)
+the number with \(L\ge\ell\) is \((s-\ell)(s-\ell+1)\).
+Taking successive differences gives \(2(s-\ell)\) choices with
+\(L=\ell\). Lemmas~\ref{codes} and~\ref{unique} now give the stated
+formula. Only the term with \(L=0\) has degree \(r\).
+\end{proof}
+
+\newpage
+\section{Generating functions and periodic states}
+Let \(J_b(x)=\sum_{m\ge0}I_b(2m)x^m\). The binomial series yields
+\[
+ J_b(x)=\frac{1+r x}{1-x}+
+ x^2\left(\frac{s}{(1-x)^{r+1}}+
+  \sum_{\ell=1}^{s-1}\frac{2(s-\ell)}{(1-x)^{r-\ell+1}}\right).
+\]
+The generating function by input width is \((1+x)J_b(x^2)\).
+In particular
+\[
+ J_{10}(x)=\frac{1+10x^2-15x^4+12x^5-3x^6}{(1-x)^6}.
+\]
+The pole at \(x=1\) has order \(r+1\), since the numerator over the common
+denominator takes the value \(s\) there.
+
+\begin{theorem}\label{bound}
+For either convention the total number of periodic states of width \(w\),
+over all least periods, is at most \(I_b(w)\). At fixed \(b\) this gives
+the upper bound \(s w^r/(2^r r!)+O_b(w^{r-1})\) as \(w\to\infty\).
+\end{theorem}
+\begin{proof}
+The next state depends only on the histogram. The map is injective on
+its periodic states, since it acts as a cyclic permutation on each
+orbit. Thus distinct periodic states have distinct histograms. Each
+periodic state has a predecessor on its orbit. Fixed-width words preserve
+length, and ordinary subtraction can only decrease length, so every
+state on an ordinary cycle has the same width. The histogram of each
+periodic state of width \(w\) therefore lies in the one-step image from
+that same width. The asymptotic bound follows from Theorem~\ref{main}.
+\end{proof}
+
+\paragraph{Verification.}
+The accompanying Lean sources prove the image description, uniqueness,
+the count for actual integers and fixed-width words, the degree and
+leading coefficient, the coefficient identity for \(J_b\), and both
+periodic-state inequalities. A separate Python implementation compares
+the exact image sets against direct integer subtraction on 174,512
+sorted input histograms. It also compares raw gap lists with the
+canonical image on 234 base-width pairs and recovers all binomial
+coefficients independently by inclusion-exclusion in bases 2 through 44.
+
+\begin{thebibliography}{3}
+\bibitem{odd} A. Kay and K. Downes-Ward, \emph{Fixed points and cycles of the
+Kaprekar transformation. 1. Odd bases}, Journal of Integer Sequences
+\textbf{25} (2022), Article 22.6.7.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL25/Kay/kay5.html}{Journal article}.
+\bibitem{even} A. Kay and K. Downes-Ward, \emph{Fixed points and cycles of
+the Kaprekar transformation. 2. Even bases}.
+\href{https://arxiv.org/abs/2408.12257}{arXiv:2408.12257}.
+\bibitem{nuez} F. Nuez, \emph{Symmetries in generalized Kaprekar's routine},
+Symmetry \textbf{14} (2022), Article 37.
+\href{https://doi.org/10.3390/sym14010037}{Journal article}.
+\end{thebibliography}
+\end{document}
