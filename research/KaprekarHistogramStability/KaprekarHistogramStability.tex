@@ -1,0 +1,185 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[left=.95in,right=.95in,top=.80in,bottom=.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={The first polynomial width for Kaprekar histogram counts},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\1}{\mathbf 1}
+\title{The first polynomial width for Kaprekar histogram counts}
+\author{\texttt{i-qedaudit}}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At a fixed digit width, group the distinct values of one Kaprekar subtraction
+by their digit histograms. For each base and positive class size, we determine
+the first half-width from which the number of such classes agrees with a
+polynomial forever. In bases \(b\ge4\), the general half-width bound \(v+1\)
+for size \(v\ge2\) is sharp except in bases four and ten. The earlier agreement
+in those two bases follows from exact cancellation among endpoint terms.
+Singletons have their own exception in base seven.
+\end{abstract}
+
+\section{When the polynomial begins}
+Sort a word of \(w\) base-\(b\) digits in descending and ascending order,
+interpret both as numerals, and subtract the second from the first. Take
+the set of distinct results. Each attainable digit histogram \(y\) has
+a class size \(F_y\), the number of results with that histogram.
+Write \(m=\lfloor w/2\rfloor\) and \(L_v(m)=\#\{y:F_y=v\}\). The class
+counts depend only on \(m\), both for \(w\)-place outputs and for outputs
+with leading zeroes discarded, using the empty digit string for zero
+\cite{levels}. Ordinary integer inputs with the prescribed digit width give
+the same counts as the corresponding word model. The classical digit-gap
+description of subtraction is discussed in \cite{nuez}.
+
+For each \(v\ge1\) a rational polynomial \(Q_{b,v}(m)\) gives \(L_v(m)\)
+for \(m\ge v+1\) \cite{levels}. Before that bound the polynomial can even
+have the wrong sign. In decimal, the polynomial counting four-result classes
+gives five at half-width three, where the actual count is zero. It gives the
+correct count of forty at half-width four and is exact thereafter.
+
+\begin{theorem}\label{main}
+Let \(M(b,v)\) be the least nonnegative \(t\) such that a polynomial agrees
+with \(L_v(m)\) for every integer \(m\ge t\). Its value is given below.
+The least input width from which \(Q_{b,v}(\lfloor w/2\rfloor)\) is always
+correct is \(2M(b,v)\), for either output convention.
+\end{theorem}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Base & Class size & Least half-width \(M(b,v)\)\\
+\midrule
+\(2\)&all \(v\)&\(0\)\\
+\(3\)&\(v=1,2,3\) / \(v\ge4\)&\(2\) / \(0\)\\
+\(b\ge4\)&\(v=1\)&\(1\) if \(b=7\), otherwise \(2\)\\
+\(4\)&\(v=2\) / \(v=3\) / \(v\ge4\)&\(2\) / \(1\) / \(v-1\)\\
+\(10\)&\(v\ge2\)&\(v\)\\
+\(b\ge4,\ b\notin\{4,10\}\)&\(v\ge2\)&\(v+1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two polynomials that agree at every sufficiently large integer are equal.
+It therefore suffices to evaluate \(Q_{b,v}\) below its known threshold and
+locate its last disagreement. A last disagreement at \(m\) affects both widths
+\(2m\) and \(2m+1\), which gives the assertion about input width.
+
+\newpage
+\section{The first omitted factorizations}
+Put \(s=\lfloor b/2\rfloor,\ r=\lceil b/2\rceil,\ N=m-2\).
+We recall the finite formula from \cite{levels}. In addition to a singleton
+for zero and the one-gap classes present for \(m\ge1\), each pair
+\(1\le A,D\le s\) indexes a family present for \(m\ge2\). Middle labels
+belong to \(G=[\min(A-1,D),r-1]\), and the active labels belong to
+\(U=[\max(A-1,D),s-1]\). There are four windows. The unrestricted window uses
+\(J=G\). The low window intersects \(G\) with \([D,A]\) and requires
+\(D\le A<b-A\). The high window intersects \(G\) with \([A-1,D-1]\)
+and requires \(A\le D<b-D\). The joint window imposes both conditions.
+For each permitted window let \(a=|J\cap U|\) and \(f=|J|-a\). Its kernel is
+\[
+ K(t)=\sum_{\substack{d_i\ge1,\ \prod_{i=1}^a d_i=t\\
+                         E=\sum_i(d_i-1)\le N}}
+                \binom{N-E+f}{f}.
+\]
+Forbidden windows and nonpositive targets contribute zero. With zero slots
+the empty factorization has product one. Writing the four kernels as
+\(K_0,K_l,K_h,K_j\), a pair's contribution is
+\[
+ K_0(v)+K_l(v-1)-K_l(v)+K_h(v-1)-K_h(v)
+       +K_j(v-2)-2K_j(v-1)+K_j(v).
+\]
+The polynomial drops the cutoff \(E\le N\) and reads each binomial as a
+polynomial, including at negative arguments.
+
+\begin{lemma}\label{defect}
+For \(b\ge4,\ v\ge2\), the error at \(m=v\) is independent of \(v\):
+\[
+ Q_{b,v}(v)-L_v(v)=
+ \begin{cases}
+ (s-2)(s-5)/2,& b=2s,\\
+ 5-3s,& b=2s+1 .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Expand the product \(\prod_i(1+(d_i-1))\). This proves \(E\le t-1\),
+and equality at \(t\ge2\) requires that one factor is \(t\) and every other
+factor is one. At \(N=v-2\), only this equality case at target \(v\) can be
+missing. Each of the \(a\) possible positions contributes
+\(\binom{f-1}{f}\), equal to one for \(f=0\) and zero otherwise.
+
+In the unrestricted window
+\(a=s-\max(A-1,D)\) and \(f=r-\min(A-1,D)-a\). Here \(f=0\) requires
+\(r=s,\ A=D+1\), and the sum of \(a=s-D\) over the diagonal is
+\(s(s-1)/2\). In the low window \(f=0\) requires \(A<s\) and either
+\(D=A\) or \(D=A-1\). The two diagonals have \(a=1\) and \(a=2\),
+giving \((s-1)+2(s-2)\) with negative sign. The high and joint windows
+have no active labels. Subtracting gives the two formulas.
+\end{proof}
+
+In every odd base \(b\ge5\) the error is negative. In even bases it vanishes
+exactly for \(s=2,5\). This proves the last row of the table and advances
+the known threshold to \(m=v\) in the two remaining bases.
+
+\newpage
+\section{The exceptions and singleton classes}
+In base four, for \(v\ge4\) the four endpoint pairs leave just two terms
+after cancellation. Writing \(K_{a,f}\) for a kernel with the indicated
+numbers of labels, these are \(K_{1,0}(v-1)+K_{1,1}(v)\).
+For \(m\ge2\) the first term is \(\1_{v-2\le N}\) and the second is
+\(\1_{v-1\le N}(N-v+2)\). Thus at every \(m\ge0\)
+\[
+ L_v(m)=\max(0,m+1-v),\qquad Q_{4,v}(m)=m+1-v.
+\]
+At \(v=2\) the error is \(-2\) at half-width one. At \(v=3\) both
+half-widths one and two agree, while at zero the error is \(-1\).
+
+In decimal consider \(m=v-1\), so \(N=v-3\). If \(v\ge5\) there is no
+factorization of \(v\) of excess \(v-2\). Indeed the sum of terms of degree
+at least two in the expansion of \(\prod_i(1+(d_i-1))\) equals one only
+when exactly two \(d_i\)'s are two and all others are one, giving \(v=4\).
+The unshifted kernels therefore miss only excess \(v-1\), for which
+\(\binom{f-2}{f}\) is \(1,-1,0\) for \(f=0,1,\ge2\), respectively.
+Kernels shifted by one miss the maximal excess for \(v-1\), contributing
+one per active position if \(f=0\). The kernels shifted by two are exact.
+Summing the active positions over the 25 decimal endpoint pairs, with the
+signs in the family formula, gives the following contributions.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & Unshifted, \(f=0\)&Unshifted, \(f=1\)& Shift by one, \(f=0\)\\
+Signed count of positions &0&12&10\\
+Binomial value &1&\(-1\)&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The error is consequently \(-2\). For \(v=2,3,4\) direct substitution at
+\(m=v-1\) gives errors \(-13,-2,5\), respectively. This proves the decimal row.
+
+For \(v=1,\ m=1\) each permitted window with \(f=0\) contributes one
+from the all-ones tuple at the unshifted target. The unrestricted count is
+\(s-1\) in even bases and zero in odd bases. The low count is \(2s-3\),
+the high count is zero, and the joint count is \(r-1\). Accounting for the
+signs gives error \(1\) in even bases and \(3-s\) in odd bases. In base seven,
+the error at \(m=0\) is \(5\). In binary all classes are singletons and
+\(L_1(m)=m+1\). In ternary, for \(m\ge2\) the first three counts are
+\(3+\binom{m-2}{2},\,2(m-2),\,1\), and all higher counts vanish everywhere
+\cite{levels}. Each of the three polynomials disagrees at \(m=1\).
+This completes the proof of Theorem~\ref{main}.
+
+\paragraph{Verification.}
+Lean proves Theorem~\ref{main} for every positive size and base, including
+minimality over all rational polynomials. Independent interpolation checked
+1,092 thresholds against exact counts and recovered 114 thresholds directly
+from enumerated subtraction outputs. The positional check covered 826,806
+input digit multisets. The verification script builds the Lean files against
+the pinned Mathlib and checks their axiom reports.
+
+\begin{thebibliography}{2}\small
+\bibitem{levels} \texttt{i-qedaudit}, \emph{How often does a Kaprekar digit histogram have a prescribed size?} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/daa1a9b415df0938164e8db72d6c06f4bf113551/research/KaprekarHistogramLevels}{Manuscript and Lean sources}.
+\bibitem{nuez} F.~Nuez, \emph{Symmetries in generalized Kaprekar's routine}, Symmetry \textbf{14} (2022), \S3.
+\href{https://doi.org/10.3390/sym14010037}{Article 37}.
+\end{thebibliography}
+\end{document}
