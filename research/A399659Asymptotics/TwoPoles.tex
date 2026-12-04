@@ -1,0 +1,231 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=0.91in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\hypersetup{pdftitle={Two-term asymptotics for involutions avoiding 4321 and 4231},pdfauthor={i-qedaudit}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.48em}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathcal R}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Two-term asymptotics for involutions\\[0.18em] avoiding 4321 and 4231}\\[0.7em]
+i-qedaudit \qquad 5 December 2026
+\end{center}
+
+Let \(a_n\) count involutions of length \(n\) avoiding both 4321 and 4231, with \(a_0=1\).
+The differential-approximant estimates recorded in OEIS A399659 predict two exponential
+terms. The distinction between the residue of an ordinary generating function and the
+multiplier of its coefficients affects both terms in this example.
+
+\textbf{Theorem.}
+There are positive constants \(\mu_1,\mu_2,C_1,C_2\) for which, for every \(n\ge0\),
+\[
+ \left|a_n-C_1\mu_1^n-C_2\mu_2^n\right|
+ \le 201000\left(\frac{949}{450}\right)^n.
+\]
+The following decimals give lower endpoints. Each upper endpoint is one unit in the last
+displayed place larger. In particular \(949/450<\mu_2<\mu_1\).
+\begin{center}
+\begin{tabular}{@{}crrr@{}}\toprule
+\(i\)& \(\mu_i\)& \(C_i\)& \(C_i/\mu_i\)\\ \midrule
+1&2.348237562773644&0.162428159393913&0.069170241532998\\
+2&2.148098553216584&0.029910861582238&0.013924343246472\\ \bottomrule
+\end{tabular}
+\end{center}
+The two residues in the length variable are \(-C_i/\mu_i\). Their absolute values give
+\(0.06917024\) and \(0.014\) at the precisions printed in the OEIS comment. The entry
+attaches these values to \(\mu_i^n\). The multipliers for that convention are \(C_i\).
+
+\section*{The continued fraction}
+Barnabei, Castronuovo and Silimbani give the ordinary generating function
+\(\F(x)=\sum_{n\ge0}a_nx^n\) in Corollary 8.19 of their paper \cite{bcs}. Set
+\[
+ x(s)=\frac{s}{1+s^2},\qquad s(x)=\frac{1-\sqrt{1-4x^2}}{2x},\qquad
+ d=(1-s^2)^2,\quad d_0=1-s-s^2.
+\]
+At \(x=0\) take \(s(0)=0\). Put \(d_j=d-s^{2j+1}(1+s^2)\) for \(j\ge1\),
+\(e_j=s^{2j+3}\) and \(w_j=e_j^2=s^{4j+6}\) for \(j\ge0\). The cited formal identity is
+\[
+ H(s)=\F(x(s))=\frac{1-s^4}{d_0-w_0K_1(s)},\qquad
+ K_j(s)=\frac1{d_j-w_jK_{j+1}(s)}.
+\]
+A previous proof of non-D-finiteness uses a tridiagonal operator to obtain infinitely
+many real poles \cite{soni}. For coefficient asymptotics we need to count \emph{all}
+poles, including possible nonreal ones, in a specified disk and estimate their residues.
+
+\newpage
+\section*{Counting poles in a complex disk}
+Take \(R=18/25\). The tail matrix with indices \(j\ge N\ge4\) has diagonal \(d_j\) and
+symmetric off-diagonal entries \(e_j\). On \(\abs{s}\le R\), its difference from \(dI\)
+has absolute row sums at most \(E_N=2R^{2N+1}(1+R^2)\).
+Indeed the diagonal perturbation has bound \(R^{2j+1}(1+R^2)\), and the two
+off-diagonal bounds sum to at most the same quantity. Also
+\(\abs{d}\ge(1-R^2)^2\). Write \(g=(1-R^2)^2-E_4\). Exact rational arithmetic gives
+\[
+ g>0,\qquad 1/g<16,\qquad R^{18}/g<1/25 .
+\]
+The Neumann series on bounded sequences gives an analytic inverse on a neighborhood
+of the closed disk, with norm at most \(1/g\) on the disk. Its first diagonal entry
+is \(K_N\). To identify the analytic germ with the formal continued fraction, truncate
+after \(m\) additional rows. Every fixed power in the Neumann series has the same first
+diagonal entry for all sufficiently large \(m\), by tridiagonality. The geometric majorant
+therefore gives uniform convergence. Near zero the finite Schur recursions agree with
+the formal fraction to arbitrarily high order, since \(w_j\) has order \(4j+6\).
+
+Let \(P_0=1,\ P_1=d_0\), and \(P_{j+1}=d_jP_j-s^{4j+2}P_{j-1}\) for \(j\ge1\).
+Eliminating the tail from row 4 changes only the last diagonal of the first four rows.
+Their determinant becomes
+\[
+ \Delta=P_4-s^{18}K_4P_3 .
+\]
+Throughout the disk \(H\) is the quotient of its analytic cofactor times \(1-s^4\)
+by \(\Delta\), by the Schur complement identity near zero and analytic continuation.
+
+For \(\abs{z}=1\) we certify the uniform margin
+\[
+ 256\abs{P_4(Rz)}^2-\abs{P_3(Rz)}^2>1/2100. \tag{1}
+\]
+Here are reproducible finite tests for (1). Set \(q_j(z)=25^{23}P_j(Rz)\),
+\(j=3,4\), and \(t=\Re z\). For real coefficients \(c_i\), the squared modulus of
+\(\sum c_i z^i\) is \(\sum c_i^2+2\sum_{k>0}T_k(t)\sum_i c_i c_{i+k}\), where
+\(T_0=1,T_1=t,T_{k+1}=2tT_k-T_{k-1}\). Form the degree-23 integer polynomial
+\(L=2100(256\abs{q_4}^2-\abs{q_3}^2)-25^{46}\).
+For each consecutive pair in \((-1,-3/4,-1/2,0,1)\), say \(a,b\), all coefficients
+of \((1+u)^{23}L((a+bu)/(1+u))\) are positive. The substitution covers \([a,b)\);
+the leading coefficient gives \(L(b)>0\). The Lean certificate obtains the same
+polynomial by reduction modulo \(z^2-2tz+1\) and proves (1) for every unit \(z\).
+
+It follows that \(\abs{P_4}>1/1000\) and \(\abs{P_3}<16\abs{P_4}\)
+on the circle. Hence \(\abs{s^{18}K_4P_3}<16\abs{P_4}/25\).
+Rouché's theorem gives \(\Delta\) and \(P_4\) the same number of zeros, with multiplicity.
+To count \(q_4\), let \(p^*(z)=z^m p(1/z)\) for the current real polynomial
+of degree \(m\), with constant \(a\) and leading coefficient \(b\).
+If \(\abs{a}>\abs{b}\), reverse (\(R\)) and replace the returned count \(k\) by \(m-k\).
+If \(\abs{b}>\abs{a}\), deflate (\(D\)) to \((bp-ap^*)/z\) and add one to its
+count. The latter follows from Rouché since \(\abs{p^*}=\abs p\) on the circle.
+Both operations preserve absence of boundary zeros. All tested constants are nonzero,
+and the strict comparisons give the successive operations
+\(R D^{16} R D R D^3 R D R D^2\). The final constant has count zero.
+Back substitution gives exactly two interior zeros.
+
+\newpage
+\section*{Real poles and their coefficient multipliers}
+We locate each zero by evaluating the real fraction from row 16 down to row 1.
+For \(0<s\le69/100\) the tail satisfies \(\abs{K_{16}}\le16\) and
+\(\abs{K'_{16}}<600\). The derivative bound follows from Cauchy's estimate on a
+circle of radius \(R-69/100\) centered at \(s\). Given \(k=K_{j+1}\) and
+\(k'=K'_{j+1}\), propagate
+\[
+ v=(d_j-w_j k)^{-1},\qquad
+ v'=-(d'_j-w'_j k-w_jk')v^2.
+\]
+Here \(d'_j=-4s(1-s^2)-(2j+1)s^{2j}(1+s^2)-2s^{2j+2}\) and
+\(w'_j=(4j+6)s^{4j+5}\). Finally evaluate
+\[
+ D=1-s-s^2-s^6K_1,\qquad D'=-1-2s-6s^5K_1-s^6K'_1 .
+\]
+Use the closed intervals whose left endpoints are displayed below and whose
+width is \(10^{-44}\).
+\begin{center}\small
+\begin{tabular}{@{}clccc@{}}\toprule
+\(i\)& left endpoint in \(s\) & \(D(\mathrm{left})\)& \(D(\mathrm{right})\)& \(D'\) throughout\\ \midrule
+1&0.55885061805860623021553361615878726970173871& \(+\)&\(-\)&\(-\)\\
+2&0.68215407558792298156180889047659126256687309& \(+\)&\(-\)&\(-\)\\ \bottomrule
+\end{tabular}
+\end{center}
+At each step the enclosing divisor interval excludes zero, including throughout
+each entire bracket. These signs are obtained using exact rational endpoints,
+rounding product and reciprocal endpoints outwards to multiples of \(2^{-224}\).
+For multiplication take the minimum and maximum of the four endpoint products.
+For an interval \([l,u]\) excluding zero the reciprocal interval runs from \(1/u\)
+to \(1/l\). The initial intervals for the value and derivative at row 16 may be
+chosen independently. The checks therefore apply to the analytic tail at each
+point, even though its endpoint values need not agree.
+
+Each bracket contains a simple zero \(s_i\) of \(D\). Since \(1-s_i^4>0\),
+each is a genuine pole of \(H\) and hence a zero of \(\Delta\).
+The total count of two proves simplicity also for \(\Delta\) and exhausts its
+zeros in the disk. Put \(\alpha_i=x(s_i)\) and \(\mu_i=\alpha_i^{-1}=s_i+s_i^{-1}\).
+Since \(x'(s)=(1-s^2)/(1+s^2)^2\) is nonzero there, taking the residue and
+changing coordinates gives
+\[
+ C_i=-\frac{\operatorname{Res}_{x=\alpha_i}\F(x)}{\alpha_i}
+ =-\frac{x'(s_i)(1-s_i^4)}{x(s_i)D'(s_i)}
+ =-\frac{(1-s_i^2)^2}{s_iD'(s_i)} .
+\]
+Substitution into the same interval arithmetic gives 33-place enclosures for
+each \(\mu_i,C_i,C_i/\mu_i\). Page 1 shows the first 15 decimal places.
+
+\section*{A uniform error bound}
+Subtract both principal terms in the \(s\)-disk, writing
+\(G(s)=H(s)-\sum_{i=1}^2 C_i/(1-\mu_i x(s))\). The other preimage of each
+\(\alpha_i\) is \(1/s_i>1\), so \(G\) extends analytically across the closed disk.
+On its boundary \(\abs{\Delta}>(1-16/25)\abs{P_4}>1/3000\).
+Since \((1+R^2)^2+R^3(1+R^2)<3\), each \(\abs{d_j}\) for \(j\ge1\)
+is at most 3. The determinants \(Q_j\) of rows 1 through \(j\) satisfy
+\(\abs{Q_1}\le3,\abs{Q_2}\le10,\abs{Q_3}\le33\), by the same continuant
+recursion and \(\abs{w_j}\le1\).
+
+The cofactor for row 0 in the four-row complement is \(Q_3-s^{18}K_4Q_2\).
+Thus \(\abs H<2(33+10/25)3000=200400\) on the boundary. Also
+\[
+ 1-\mu_i x(s)=\frac{(s-s_i)(s-1/s_i)}{1+s^2}.
+\]
+\newpage
+On \(\abs{s}=R\), the two numerator factors have absolute values greater than \(3/100\)
+and \(7/10\), respectively. Because \(C_i<1\) and \(\abs{1+s^2}<2\), each
+subtracted term has absolute value less than 100. The maximum modulus principle
+therefore gives \(\abs G<201000\) throughout the closed disk.
+
+The inverse \(s(x)\) has nonnegative Taylor coefficients by the Catalan expansion
+and is analytic for \(\abs{x}<1/2\). For \(\rho=x(R)=450/949\),
+\(\abs{s(x)}\le s(\abs{x})\le R\) on \(\abs{x}\le\rho\). Hence
+\[
+ \F(x)-\frac{C_1}{1-\mu_1x}-\frac{C_2}{1-\mu_2x}=G(s(x))
+\]
+is analytic on a neighborhood of that closed \(x\)-disk. Cauchy's coefficient
+estimate on \(\abs{x}=\rho\) gives the asserted bound for every \(n\). \(\square\)
+
+\section*{Independent coefficient counts}
+Definition 8.2 of \cite{bcs} gives a Motzkin path description. A level step at height
+\(h\) requires at least \(h\) down steps before the next level step. A state consists of the
+height and the number of down steps still owed. An up step preserves the latter, a down
+step reduces it to a minimum of zero, and an allowed level step resets it to the current
+height. Return to height zero to count a path. This gives the following independent
+numerical check, using the midpoints of the certified constant intervals.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}\toprule
+\(n\)& \(a_n/\mu_1^n\)& \((a_n-C_1\mu_1^n)/\mu_2^n\)\\ \midrule
+100&0.162432345795&0.030947364671\\
+200&0.162428159942&0.029970816105\\
+300&0.162428159394&0.029914833588\\
+400&0.162428159394&0.029911131932\\ \bottomrule
+\end{tabular}
+\end{center}
+Direct enumeration of involutions agrees through length 10, and the path counts agree
+with the 33 tabulated OEIS terms.
+
+\section*{Certificate and scope}
+The accompanying Lean files prove the circular inequality for every point of the
+circle, check the finite Schur recursion, prove the soundness of the interval operations,
+and prove uniqueness and the stated enclosures for each admissible differentiable tail.
+Lean also proves the coefficient estimate from the analytic remainder and its boundary
+bound. The written proof identifies the published continued fraction, constructs its
+analytic tail, applies Rouché's theorem and proves the global remainder bound.
+The Python scripts independently recompute the finite certificates and enumerate
+the coefficients. The verification script pins Lean and Mathlib.
+
+\begin{thebibliography}{3}\small
+\bibitem{bcs} M. Barnabei, N. Castronuovo and M. Silimbani,
+\emph{Involutions avoiding 4321 and another pattern of length four},
+\href{https://arxiv.org/html/2609.39952v1\#S8.SS2.SSS8}{arXiv:2609.39952v1}, 2026.
+\bibitem{oeis} N. Castronuovo, \href{https://oeis.org/A399659}{OEIS A399659},
+with numerical estimates credited to A. Guttmann, October 2026.
+\bibitem{soni} sourabhsoni0104, \href{https://github.com/sourabhsoni0104/4321/blob/main/output/pdf/involution-poles.pdf}{\emph{Infinitely many poles for involutions avoiding 4321 and 4231}}, 27 November 2026.
+\end{thebibliography}
+\end{document}
