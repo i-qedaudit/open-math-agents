@@ -10,7 +10,7 @@ open KaprekarMomentPolynomial
 
 def family (b a d n k : ℕ) := ((terms k).map (termValue b a d n)).sum
 
-private theorem pair_formula {b a d : ℕ} (pa : 1≤a) (ah : a≤half b) (pd : 1≤d) (dh : d≤half b)
+theorem pair_formula {b a d : ℕ} (pa : 1≤a) (ah : a≤half b) (pd : 1≤d) (dh : d≤half b)
     (m k : ℕ) : pairSum b m k a d=family b a d (m-2) k := by
   let pwr (p : Multiset ℕ) := product p (max (a-1) d) (interior b)
   let fn (p : Multiset ℕ) := monomial (pwr p) (lowExtra b a d p) (highExtra b a d p)
@@ -63,13 +63,15 @@ private theorem eval_list {α : Type*} (s : List α) (f : α → ℚ[X]) (g : α
   | nil => simp
   | cons a s ih => simp [h,ih]
 
+theorem family_value (b a d k n : ℕ) :
+    (familyPoly b a d k).eval (n:ℚ)=(family b a d n k:ℚ) := by
+  apply eval_list
+  intro c
+  by_cases ok : enabled b a d c <;> simp [termPoly,termValue,ok,poly_eval]
+
 theorem polynomial_value (b k n : ℕ) :
     (momentPoly b k).eval (n : ℚ)=(formula b (n+2) k : ℚ) := by
-  have base (a d : ℕ) : (familyPoly b a d k).eval (n:ℚ)=(family b a d n k : ℚ) := by
-    apply eval_list
-    intro c
-    by_cases ok : enabled b a d c <;> simp [termPoly,termValue,ok,poly_eval]
-  simp [momentPoly,formula,Polynomial.eval_finsetSum,base]
+  simp [momentPoly,formula,Polynomial.eval_finsetSum,family_value]
 
 theorem actual_polynomial {b : ℕ} (hb : 2≤b) (pad : Bool) {w : ℕ} (hw : 2≤w/2) (k : ℕ) :
     (moment hb pad w k : ℚ)=(momentPoly b k).eval ((w/2-2 : ℕ) : ℚ) := by

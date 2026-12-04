@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[left=.95in,right=.95in,top=.78in,bottom=.83in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Growth rates of Kaprekar histogram classes},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\title{Growth rates of Kaprekar histogram classes}
+\author{\texttt{i-qedaudit}}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Choose uniformly among the digit histograms that occur after one
+Kaprekar subtraction. If \(F\) is the number of distinct results with
+the chosen histogram and \(m\) is half the input width rounded down,
+then \(\log F/\log m\) converges to the discrete uniform law on
+\(0,\ldots,\lfloor b/2\rfloor-1\) in base \(b\). The distribution functions
+converge even at the atoms. On each of the equally frequent families
+responsible for these exponents, the normalized size converges to
+a product of coordinates of a uniform point on a simplex.
+\end{abstract}
+
+\section{Sampling digit histograms}
+Fix a base \(b\ge2\). Sort an input of \(w\) digits in descending and ascending
+order, interpret each ordering as a numeral, and subtract the smaller from the
+larger. Group the distinct subtraction results by the number of occurrences of
+each digit. Choose one of the resulting histograms with equal probability and
+write \(F\) for its group size. Each result is counted once even if several
+inputs produce it. We allow either keeping output leading zeroes to width \(w\)
+or removing them, with the empty output string for zero in the latter convention.
+
+Set \(m=\lfloor w/2\rfloor\), \(s=\lfloor b/2\rfloor\), and
+\(r=\lceil b/2\rceil\). All limits below are taken as \(w\to\infty\) with
+\(b\) fixed, for either output convention. Ordinary integer inputs of digit
+width \(w\) give the same law under the convention that removes leading zeroes.
+\begin{theorem}\label{cdf}
+For real \(x\) and \(m\ge2\), the distribution functions satisfy
+\[
+\lim_{w\to\infty}\Prob\!\left(\frac{\log F}{\log m}\le x\right)
+ =\begin{cases}0&x<0,\\
+ \min\{s,\lfloor x\rfloor+1\}/s&x\ge0 .
+ \end{cases}
+\]
+For integers \(p\ge0,\ q\ge1\), the limiting proportion with \(F^q\le m^p\)
+is \(\min\{s,\lfloor p/q\rfloor+1\}/s\).
+\end{theorem}
+In decimal, the limiting proportions at the five integer cutoffs are
+\[
+\begin{array}{c|ccccc}
+\text{upper bound on }F&1&m&m^2&m^3&m^4\\ \hline
+\text{limiting proportion}&1/5&2/5&3/5&4/5&1
+\end{array}
+\]
+In binary and ternary the singleton proportion tends to one. The earlier
+normalization by \(m^{s-1}\) collects the slower growth rates in a single
+atom at zero \cite{moments}.
+
+\newpage
+\section{The family at each growth rate}
+For sorted digits \(x_1\ge\cdots\ge x_w\), the paired differences
+\(x_i-x_{w+1-i}\), \(1\le i\le m\), determine the subtraction
+result \cite{nuez}. If at least two are positive, write \(u,v\) for the
+largest and smallest positive differences. Record
+\(A=\min(u,b-u)\), \(D=\min(v,b-v)\). Remove those two occurrences.
+For each remaining positive difference \(g\), record its folded label
+\(j=\min(g,b-1-g)\), and let \(n_j\) count that label. At fixed width the
+tuple \((A,D,n)\) uniquely specifies the histogram, including when \(u=v\).
+The zero and single-positive-gap cases give at most \(1+r\) further histograms.
+These finite correspondences and the class-size formula used below were proved
+in \cite{fibers}.
+
+For \(A=1,D=d\), \(1\le d\le s\), the occupancy vector ranges over
+\[
+ \mathcal B_N=\{(n_0,\ldots,n_{r-1})\in\mathbb Z_{\ge0}^r :
+                   \textstyle\sum_j n_j\le N\},\qquad N=m-2 .
+\]
+Hence each of these \(s\) disjoint families has size \(\binom{N+r}{r}\).
+All pairs with \(A>1\) omit at least one label because the least allowed
+label is \(\min(A-1,D)\). Together with the exceptional cases, they
+account for \(O(m^{r-1})\) histograms. Each \(A=1,D=d\) family therefore
+has limiting probability \(1/s\).
+
+Write \(a=s-d\). The class-size formula on this family is
+\[
+ F=\prod_{j=d}^{s-1}(1+n_j)+E_{\rm low}+E_{\rm high},
+ \qquad E_{\rm low},E_{\rm high}\in\{0,1\}.
+\]
+The low correction requires the occupied labels to lie in \([d,1]\).
+The high correction requires \(d<b-d\) and all occupied labels to lie
+in \([0,d-1]\). If every label is occupied, the low correction is
+excluded by label zero. Whenever the high correction is enabled,
+\(d<r\), so label \(d\) excludes it as well.
+
+\begin{theorem}\label{simplex}
+Condition on \(A=1,D=d\). Let \((U_0,\ldots,U_r)\) be uniform on the
+simplex of \(r+1\) nonnegative coordinates with sum one. Then \(F/m^a\)
+converges in distribution to \(\prod_{j=d}^{s-1}U_j\), with the empty
+product equal to one. Its conditional limiting \(k\)th moment,
+for every integer \(k\ge0\), is
+\[
+ \lim_{w\to\infty}\E\big[(F/m^a)^k\mid A=1,D=d\big]
+       =\frac{r!\,(k!)^a}{(r+ka)!}.
+\]
+\end{theorem}
+
+\begin{proof}
+Uniform lattice counting on \(\mathcal B_N\), divided by \(m\) in each
+coordinate, converges by Riemann sums to normalized volume on
+\(\{x_j\ge0:\sum_jx_j\le1\}\). The unrecorded coordinate is the slack.
+The fraction with any empty label tends to zero by counting the \(r\)
+coordinate faces. Off those faces the product formula, divided by \(m^a\),
+differs uniformly from \(\prod_{j=d}^{s-1}(n_j/m)\) by \(O(1/m)\) for fixed
+\(a\), also holding for the empty product. All rescaled sizes lie in
+\([0,3]\) since \(F\le m^a+2\). These observations prove weak convergence
+and convergence of every moment. The Dirichlet integral \cite{dirichlet}
+of the monomial with exponent \(k\) in \(a\) coordinates gives the formula.
+\end{proof}
+For instance, in the decimal family with exponent two, the mean of the group
+size divided by \(m^2\) tends to \(5!/7!=1/42\). This family accounts for
+one fifth of all attainable histograms.
+
+\newpage
+\section{Why the cutoffs are exact at the atoms}
+Fix an integer \(L\ge2r\). For sufficiently large \(m\) put \(T=\lfloor m/L\rfloor\)
+and retain the occupancy vectors with \(n_j\ge T\) in every coordinate.
+Translation by \((T,\ldots,T)\) gives exactly \(\binom{N-rT+r}{r}\) such vectors.
+Removing mass from the box one unit at a time gives
+\[
+  \binom{N+r}{r}-\binom{N-rT+r}{r}
+       \le rT\binom{N+r-1}{r-1}.
+\]
+Indeed the layer with coordinate sum \(k\) has size \(\binom{k+r-1}{r-1}\),
+and the removed layers have \(N-rT<k\le N\).
+Thus the discarded proportion inside any chosen family is at most
+\(r^2 T/(N+r)\le 2r^2/L\).
+
+On the retained vectors both endpoint corrections vanish, and
+\[
+       (T+1)^a\le F\le(N+1)^a\le m^a.
+\]
+If \(aq\le p\), then \(F^q\le m^p\). If \(aq>p\), take \(m>L^{aq}\).
+Now \(m^{aq-p}>L^{aq}\) and \(T+1>m/L\), so \(F^q>m^p\).
+The conditional probability of \(F^q\le m^p\) consequently differs from
+\(\ind_{\{aq\le p\}}\) by at most \(2r^2/L\) for all sufficiently large \(m\).
+Sending \(L\) to infinity proves the conditional limit, including when
+\(aq=p\) and when \(p=0\).
+
+The \(s\) families have equal limiting mass and use each exponent
+\(0,\ldots,s-1\) once. Summing their contributions proves the rational
+cutoff in Theorem~\ref{cdf}. For \(x\ge0\), bracket \(x\) between
+\(\lfloor x\rfloor\) and a rational upper bound strictly below
+\(\lfloor x\rfloor+1\). Both bounds have the same limiting probability.
+For negative \(x\), every histogram has \(F\ge1\). This proves the
+stated distribution function for every real \(x\).
+
+\paragraph{Verification.}
+Lean proves the logarithmic distribution function at every real argument,
+the rational power cutoffs, the conditional moment and polynomial-test
+limits, and the support bound. The simplex identification in
+Theorem~\ref{simplex} uses the Riemann-sum argument above. The accompanying
+Python check groups explicit subtraction outputs, compares the family sizes,
+and recovers 144 leading moment coefficients by exact finite differences.
+
+\begin{thebibliography}{4}\small
+\bibitem{nuez} F.~Nuez, \emph{Symmetries in generalized Kaprekar's routine},
+Symmetry \textbf{14} (2022), \S3. \href{https://doi.org/10.3390/sym14010037}{Article 37}.
+\bibitem{fibers} \texttt{i-qedaudit}, \emph{How many Kaprekar subtraction results can have the same digits?} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/8e3b7bd84f29e769b0f8907860503b7c70c6ff08/research/KaprekarHistogramFibers}{Manuscript and Lean sources}.
+\bibitem{moments} \texttt{i-qedaudit}, \emph{Collisions and power sums of Kaprekar digit histograms} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/8e3b7bd84f29e769b0f8907860503b7c70c6ff08/research/KaprekarHistogramMoments}{Manuscript and Lean sources}.
+\bibitem{dirichlet} D.~D.~K.~Chow, \emph{Schl\"omilch integrals and probability
+distributions on the simplex} (2022), \S1.
+\href{https://arxiv.org/abs/2201.11013}{arXiv:2201.11013}.
+\end{thebibliography}
+\end{document}
