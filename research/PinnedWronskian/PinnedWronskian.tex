@@ -1,0 +1,104 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\coeff}{[x_1^p\cdots x_m^p]}
+\title{The sign of a pinned Wronskian sum}
+\author{GitHub \texttt{i-qedaudit}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the signed expansion of the universal Wronskian constant $c(p)$, retain
+only terms whose intermediate monomial degree after $k$ differentiations is
+zero. The resulting sum equals $(-1)^{kp+\binom{k+1}{2}}c(p)$. This
+proves the sign pattern in Conjecture~6.2 of Shah and Kiselev. The proof
+identifies the constrained sum with a Vandermonde determinant evaluated
+on two walks starting at the same point.
+\end{abstract}
+Put $m=2p-1$, $p\ge1$, and take the weights $1,z,\ldots,z^m$.
+For a permutation $\sigma$ of $\{0,\ldots,m\}$ let $N(\sigma)$ be the
+value at $z=0$ of
+\[
+z^{\sigma(0)}\partial^p\!\left(z^{\sigma(1)}
+\partial^p\!\left(\cdots \partial^p z^{\sigma(m)}\right)\right),
+\qquad \partial=d/dz .
+\]
+The alternating sum of these integers is $Dc(p)$, where
+$D=\prod_{j=0}^m j!$ is the Wronskian of $1,z,\ldots,z^m$ at zero.
+For a nonzero term the intermediate degree after $k$ differentiations
+from the right is
+\[
+ T_k(\sigma)=\sum_{i=m-k+1}^m\sigma(i)-kp .
+\]
+These are the walks of Shah and Kiselev~\cite{SK}. A zero term can be
+included at any permitted cut without affecting a sum.
+\begin{theorem}
+For $0\le k\le m$,
+\[
+  \frac1D\sum_{\sigma:\,T_k(\sigma)=0}
+       \operatorname{sgn}(\sigma)N(\sigma)
+    =(-1)^{kp+\binom{k+1}{2}}c(p).
+\]
+\end{theorem}
+\begin{proof}
+Set $S_0=0$ and $S_i=x_1+\cdots+x_i$. Taylor's identity
+$\partial^p f(z)=p![x^p]f(z+x)$ applied from the outermost derivative
+inwards gives
+\[
+ N(\sigma)=(p!)^m\coeff\prod_{i=0}^m S_i^{\sigma(i)}.
+\]
+Write $r=m-k$. Replace $S_i$ by $B_i=S_i$ for $i\le r$ and by
+$B_i=S_i-S_r$ for $i>r$. The right-hand product now has total degree
+$\sum_{i>r}\sigma(i)$ in $x_{r+1},\ldots,x_m$. Its specified coefficient
+vanishes unless this degree equals $kp$. If it equals $kp$, every factor
+$S_i^{\sigma(i)}=(S_r+B_i)^{\sigma(i)}$ from the right group must contribute
+its full degree in those last variables to deliver $x_{r+1}^p\cdots x_m^p$.
+The specified coefficient is therefore unchanged in precisely the degree
+class retained by the pin. Summing with signs gives the Vandermonde
+\[
+ \sum_{\sigma:\,T_k(\sigma)=0}\operatorname{sgn}(\sigma)N(\sigma)
+   =(p!)^m\coeff V(B_0,\ldots,B_m),\quad
+ V(z_0,\ldots,z_m)=\prod_{i<j}(z_j-z_i).
+\]
+
+Reverse $B_0,\ldots,B_r$ in place. This changes the Vandermonde by the
+sign $(-1)^{\binom{r+1}{2}}$. Read the resulting list as a single walk
+from $B_r$ through $B_0=0$ to $B_m$. Its successive increments are
+\[
+    -x_r,\ldots,-x_1,\quad x_{r+1},\ldots,x_m.
+\]
+Translating every point by $-B_r$ preserves all the differences. Thus the
+new Vandermonde is the ordinary path Vandermonde $V(S_0,\ldots,S_m)$
+with the first $r$ variables reversed and negated. Reversing variables
+preserves their common target exponent $p$. Negating them multiplies the
+specified coefficient by $(-1)^{rp}$. The ordinary path coefficient
+multiplied by $(p!)^m$ equals $Dc(p)$ by the unpinned expansion above.
+Finally $r+k=2p-1$, so
+\[
+  rp+\binom{r+1}{2}-kp-\binom{k+1}{2}=2p(r-k).
+\]
+This gives the stated sign including both endpoints.
+\end{proof}
+For fixed $p$ the signs repeat with period four in $k$. For a fixed odd
+$k$ they alternate between successive $p$, and for even $k$ they are
+independent of $p$. This gives the entries of Table~4 in \cite{SK} for
+all $p$.
+
+For $p=2$ the four normalized sums at $k=0,1,2,3$ are
+$2,-2,-2,2$. The Lean theorem \texttt{signed\_pinned\_sum} proves the
+identity for the original rational sum over admissible permutations,
+including the falling factorial weights of the derivatives. An
+independent subset calculation checks all $90$ pins for $1\le p\le9$.
+\begin{thebibliography}{1}
+\bibitem{SK} K.\,C.\ Shah and A.\,V.\ Kiselev,
+\emph{The counts of parity-odd vs even late-growing permutations in the
+group $\mathbb S_{2p-1}$ differ by $(-1)^p$},
+\href{https://arxiv.org/abs/2610.35779}{arXiv:2610.35779}, \S6.
+\end{thebibliography}
+\end{document}
