@@ -1,0 +1,176 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\tau}
+\newcommand{\vprime}{\nu}
+\title{Counterexamples to a conjecture on three squares\\with the same number of divisors}
+\author{\texttt{i-qedaudit}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+OEIS A399993 proposes a formula for the least middle term of three distinct
+squares in arithmetic progression, each with \(6n-3\) divisors. At \(n=284\)
+the minimum is \(85\,100\,558\,400\), while the proposed formula gives
+\(95\,406\,854\,400\). We determine the unique minimizing triple at this
+index. We also exhibit an infinite family on which the ratio of the
+proposed value to the minimum is unbounded.
+\end{abstract}
+
+Write \(\dd(t)\) for the number of positive divisors of \(t\).
+For \(n\ge1\), let \(a(n)\) be the least \(y^2\) with positive integers
+\(x<y<z\), \(x^2+z^2=2y^2\), and
+\(\dd(x^2)=\dd(y^2)=\dd(z^2)=6n-3\).
+Let \(m(n)\) be the least positive \(m\) coprime to \(7\cdot13\cdot17\)
+with \(\dd(m^2)=2n-1\). Such scales exist since \(2^{n-1}\) qualifies.
+The roots \(7m,13m,17m\) give \(a(n)\le169m(n)^2\).
+Hussain conjectured equality and reported an exhaustive check through \(n=50\)
+in the OEIS entry \cite{oeis}.
+
+\section{A smaller progression at index 284}
+
+Here \(2n-1=567=3^4\cdot7\). For each prime \(q\mid m\), set
+\(f_q=2\vprime_q(m)+1\), so \(\prod f_q=567\). A fixed multiset of
+these factors gives its least admissible \(m\) by assigning the largest
+exponents to the smallest permitted primes. Indeed replacing a prime by a
+smaller unused prime decreases \(m\), and for \(u<v\), \(i>j\) one has
+\(u^iv^j<u^jv^i\).
+A factor \(f_q\ge31\) alone gives \(m\ge2^{15}>23\,760\).
+The table lists all multiplicative partitions with factors below 31 and
+the least admissible \(m\) for each. It uses the primes \(2,3,5,11,19\)
+in that order.
+\[
+\begin{array}{lr@{\qquad}lr}
+\toprule
+(f_q) & \min m &(f_q)&\min m\\
+\midrule
+(3,3,7,9)&23\,760 &(3,9,21)&414\,720\\
+(3,3,3,3,7)&25\,080 &(3,7,27)&1\,105\,920\\
+(7,9,9)&162\,000 &(21,27)&483\,729\,408\\
+(3,3,3,21)&168\,960 &&\\
+\bottomrule
+\end{array}
+\]
+Thus \(m(284)=23\,760=2^4 3^3\cdot5\cdot11\).
+Set \(s=17\,160=2^3\cdot3\cdot5\cdot11\cdot13\).
+The roots \(7s,17s,23s\) give a progression since
+\(7^2+23^2=2\cdot17^2\). Each squared root has
+\(7\cdot3^5=1701\) divisors. Its middle root is \(291\,720\), below the
+predicted \(13m(284)=308\,880\). This already disproves the conjecture.
+
+\newpage
+\begin{theorem}\label{finite}
+At \(n=284\), the least middle term is \(85\,100\,558\,400\).
+The unique minimizing progression has roots
+\[
+ (x,y,z)=(120\,120,291\,720,394\,680).
+\]
+\end{theorem}
+\begin{proof}
+The preceding witness suffices to bound every contender by \(y\le291\,720\).
+Since \(x\ge1\), its largest root satisfies
+\[
+ z\le\left\lfloor\sqrt{2\cdot291\,720^2-1}\right\rfloor=412\,554.
+\]
+There are 35 positive \(r\) up to this bound with \(\dd(r^2)=1701\).
+Among them the equation \(x^2+z^2=2y^2\), with \(x<y<z\) and
+\(y\le291\,720\), has exactly the triple stated. The bounded enumeration
+below gives a reproducible certificate of both claims.
+\end{proof}
+
+\section{An infinite family}
+
+\begin{theorem}\label{family}
+If \(p\ge11\) is prime, put \(e=(p-1)/2\) and \(n=(p^4+1)/2\). Then
+\[
+ m(n)=330^e,\qquad a(n)\le(37\cdot210^e)^2<169m(n)^2 .
+\]
+For every pair of natural numbers \(K,B\) there is \(n>B\) with
+\(K\,a(n)<169m(n)^2\).
+\end{theorem}
+\begin{proof}
+Take any admissible \(m\). The odd factors \(2\vprime_q(m)+1\) of its
+square-divisor count multiply to \(p^4\). Each one is \(p^j\) for some
+\(j\ge1\). If some \(j\ge2\), then
+\[
+ \vprime_q(m)\ge(p^2-1)/2=(p+1)e,\qquad
+ m\ge(2^{p+1})^e\ge330^e .
+\]
+If all \(j=1\), there are exactly four distinct primes, each with exponent
+\(e\). The four smallest permitted primes have product
+\(2\cdot3\cdot5\cdot11=330\). This gives the same lower bound, attained
+by \(330^e\), whose squared divisor count is \((2e+1)^4=p^4\).
+
+The roots \(23,37,47\) satisfy \(23^2+47^2=2\cdot37^2\). They are primes
+coprime to \(210=2\cdot3\cdot5\cdot7\). Multiplying the three roots by
+\(210^e\) therefore gives squared terms with
+\(3(2e+1)^4=3p^4=6n-3\) divisors. In particular,
+\[
+ \frac{a(n)}{169m(n)^2}
+ \le \left(\frac{37}{13}\right)^2
+       \left(\frac7{11}\right)^{p-1}.
+\]
+The right-hand side is already less than one for \(e\ge3\), since
+\(37\cdot7^3<13\cdot11^3\). It tends to zero along the primes,
+and \(n\) tends to infinity. This proves both assertions.
+\end{proof}
+
+\newpage
+\section{Reproducing the finite checks}
+
+\paragraph{Bounded certificate.}
+To list the possible roots \(r\le L\) with \(\dd(r^2)=D\), take the
+smallest prime \(q\) of a composite \(r\). Then \(q\le\sqrt L\).
+Write \(r=q^e u\), where \(e\ge1\), every prime of \(u\) is greater than
+\(q\), and \(2e+1\mid D\). Recursively search with target \(D/(2e+1)\)
+and bound \(\lfloor L/q^e\rfloor\). The value one has target one, and a
+prime root has target three. Each recursive descent reduces the root by at
+least a factor of two. The Lean theorem
+\texttt{rootCandidates\_complete} proves completeness whenever the input
+root is below \(2^{\mathrm{fuel}}\). Fuel 20 suffices for both finite
+intervals in Theorem~\ref{finite}.
+
+The kernel checks the enumerated roots against explicit lists and then
+checks the progression equation on those lists. An independent Python
+sieve visits all multiples of every prime up to \(412\,554\), multiplying
+the count at each root \(r\) by \(2\vprime_q(r)+1\). It obtains the same
+35 roots and the same unique minimizing triple. Both methods also give
+\(m(284)=23\,760\).
+
+\paragraph{Search over indices.}
+For each odd target, \texttt{search.py} enumerates its unordered
+multiplicative partitions into factors at least three. They encode every
+multiset of positive prime exponents of a root. The exchange argument in
+the first section gives \(m(n)\). Put \(Y=13m(n)\). The root search
+assigns distinct primes to exponents in decreasing order up to the bound
+\(L=\lfloor\sqrt{2Y^2-1}\rfloor\). To bound the next prime \(q\) with
+exponent \(e\), let \(c\) be the product already chosen and \(T\) the
+minimum product for the remaining exponents using primes outside \(c\).
+Allowing \(q\) among those tail primes gives a lower bound, so
+\(q^e\le L/(cT)\) is necessary. For equal exponents, increasing prime
+order eliminates repeated assignments. Testing the resulting roots in
+increasing middle-root order gives the exact finite minimum.
+
+This search reproduces all 50 published terms \cite{table}. It finds its
+first failure at 284 and 24 failures in the interval \(1\le n\le1201\).
+These across-index results are reproducible Python computations. The Lean
+proofs establish the exact result at 284 and the full infinite family,
+including the unbounded relative error.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+Sajid Hussain, \emph{OEIS A399993}, 22 November 2026, version of
+1 December 2026. \url{https://oeis.org/A399993}.
+
+\bibitem{table}
+Sajid Hussain, \emph{Table of the first 50 terms of A399993}.
+\url{https://oeis.org/A399993/b399993.txt}.
+\end{thebibliography}
+\end{document}
