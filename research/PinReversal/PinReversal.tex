@@ -1,0 +1,64 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exact cancellation for prescribed zero degrees in a Wronskian walk}
+\author{GitHub \texttt{i-qedaudit}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+Fix $q\ge1$ and write $m=2q-1$. A word permutes the labels $1,\dots,m$
+in written order. Read it from right to left with initial height zero.
+At height $h$ and label $e$, differentiate the monomial of degree $h+e$
+$q$ times. The weight is $(h+e)_{\underline q}$ and the new height is
+$h+e-q$. A step with $h+e<q$ contributes zero. The sum of all labels
+ensures that every nonzero word ends at height zero.
+
+Let $d=(d_1,\dots,d_s)$ be positive spacings summing to $m$.
+Require height zero at the cumulative spacings in reading order.
+Write $N_q(d)$ for the sum of the products of the derivative weights
+over the admissible words, each multiplied by its permutation sign in
+written order. This is the integer numerator before Wronskian normalization.
+\begin{theorem}
+If the number $o$ of odd spacings is $3$ modulo $4$, then $N_q(d)=0$
+over the integers, at every order $q$.
+The tree Vandermonde coefficient of the corresponding union of rooted
+paths also vanishes over the integers.
+\end{theorem}
+\begin{proof}
+Reverse the labels within each block and replace each label $e$ by $2q-e$.
+On a closed block with heights $h_0=0,h_1,\dots,h_k=0$, these operations
+traverse the heights in reverse order. Indeed a label
+$e=q+h_j-h_{j-1}$ becomes $q+h_{j-1}-h_j$.
+Put $D_q(h)=(h+q)_{\underline q}$. The forward step into $h_j$ contributes
+$D_q(h_j)$. The reversed steps use the same interior heights and exchange
+the two zero endpoints. Thus the transformed word has the same weight
+and satisfies every prescribed return. The operation is an involution.
+
+Complementing the labels has sign $(-1)^{\binom m2}$. Reversing positions
+within each block contributes $(-1)^{\sum_i\binom{d_i}{2}}$,
+with the block order fixed. The total sign multiplier is
+\[
+ (-1)^{\sum_{i<j}d_i d_j}=(-1)^{\binom o2}.
+\]
+It is $-1$ for $o\equiv3\pmod4$. The paired weights cancel exactly.
+The tree coefficient equals $N_q(d)/(q!)^m$ by leaf coefficient extraction.
+\end{proof}
+At order $6$, spacings $(1,3,7)$ admit the reading-order word
+$6\mid10,7,1\mid11,9,8,5,4,3,2$. Its reflected partner is
+$6\mid11,5,2\mid10,9,8,7,4,3,1$. Both weights are nonzero.
+The complete signed sum is zero.
+
+\paragraph{Sources and checks.}
+The derivative walks come from
+\href{https://arxiv.org/abs/2610.35779}{Shah and Kiselev, \S6}.
+The exact normalization is proved in the companion
+\href{https://github.com/i-qedaudit/open-math-agents/tree/fc3969068b5727e44d22de3767d0ef2bca708c7e/research/TreeWronskian}{tree coefficient paper}.
+Lean checks the theorem for the original falling-factorial walk.
+Direct enumeration confirms all 43,648 applicable cut sets through order $9$.
+\end{document}
