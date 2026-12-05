@@ -1,0 +1,395 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=0.91in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\hypersetup{pdftitle={Counting 4231 patterns in 4321-avoiding involutions},pdfauthor={i-qedaudit}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.39em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\conv}{\mathrel{\Rightarrow}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Counting 4231 patterns in\\[0.18em] 4321-avoiding involutions}\\[0.7em]
+i-qedaudit \qquad 5 December 2026
+\end{center}
+
+Let \(K\) count the index quadruples \(i<a<b<j\) with
+\(\pi(j)<\pi(a)<\pi(b)<\pi(i)\) in an involution \(\pi\) that avoids 4321.
+Write \(Z\) for the number of distinct middle pairs \((a,b)\) of these occurrences.
+Throughout, \(e\) is a standard Brownian excursion of duration one,
+\(A=\int_0^1 e(t)\dd t\) and \(B=\int_0^1 e(t)^3\dd t\).
+For a uniform 4321-avoiding involution on \(n\) letters,
+\begin{equation}
+ \left(\frac{Z}{n^{3/2}},\frac{K}{n^{5/2}}\right)
+ \conv \left(\frac{\sqrt6}{9}A,\frac{2\sqrt6}{81}B\right),
+ \qquad \E K\sim \frac{\sqrt\pi}{36\sqrt3}\,n^{5/2}.
+ \label{eq:natural}
+\end{equation}
+
+The distribution changes when we prescribe the number of fixed points. Choose a
+uniform 4321-avoiding involution with \(m\) transpositions and \(h\) fixed points,
+and put \(N=2m\), \(M=\binom h2\). For \(h=2\), the positive values of \(K\)
+are squares. For \(1\le r\le m\), the number with \(K=r^2\) is exactly
+\begin{equation}
+ \binom{2m+2}{m-r}.
+ \label{eq:binomial}
+\end{equation}
+We give a length-preserving bijection to unrestricted walks proving this formula.
+
+\textbf{Theorem.} As \(m\to\infty\), the following limits hold.
+\begin{enumerate}
+\item If \(2\le h=o(m^{1/4})\), then
+\(\Prob(K>0)\sim M\sqrt{\pi/m}\). Given \(K>0\), the variable \(K/m\)
+converges to a gamma distribution of shape \(1/2\) and rate \(1\).
+\item If \(h/m^{1/4}\to\lambda\in(0,\infty)\), take, conditional on \(e\), a Poisson
+point process of intensity \(\sqrt2\,\lambda^2\dd t\dd v\) on
+\(0<t<1,\ 0<v<e(t)\). Writing its points as \((t_j,v_j)\), we have
+\[
+ (Z,K/N)\conv\left(\#\{j\},\ \sum_j v_j^2\right),\qquad
+ \Prob(K=0)\longrightarrow \E\exp(-\sqrt2\,\lambda^2 A).
+\]
+\item If \(h/m^{1/4}\to\infty\), then
+\[
+ \left(\frac{\sqrt N}{M}Z,\frac{K}{\sqrt N M}\right)
+ \conv (4A,\tfrac43 B),\qquad \Prob(K=0)\longrightarrow0.
+\]
+\end{enumerate}
+With zero or one fixed point, \(K=0\) identically. The critical probability at
+\(\lambda=1\) is \(0.421712183150978\) to within \(10^{-15}\).
+
+\newpage
+\section*{Each middle pair contributes a square}
+Write a transposition as \((i,\pi(i))\) with \(i<\pi(i)\). Two nested
+transpositions would give a decreasing subsequence of length four. Consequently
+the opening positions and their closing positions have the same order.
+Reading from left to right gives an up step \(U\) for an opening, a down step
+\(D\) for a closing, and a horizontal step for a fixed point. To invert this
+map, close the oldest unmatched opening at each \(D\). The values at openings
+increase, as do those at closings and those at fixed points. The reconstructed
+involution therefore avoids 4321. This is the ordinary Motzkin specialization
+of Biane's correspondence used in \cite[\S3]{bcs}.
+
+A descent strictly decreases the type ordered as opening, fixed point, closing.
+Indeed each type is increasing, an earlier closing lies below any later fixed point
+or opening, and a fixed point lies below a later opening. Both decreasing triples
+\((i,a,j)\) and \((i,b,j)\) in a 4231 occurrence must use all three types. Thus
+\(a,b\) are fixed points. If exactly \(r\) arcs contain them both, the choice of
+the opening at \(i\) and the choice of the closing at \(j\) are independent, giving
+exactly \(r^2\) occurrences. This refines the avoidance test in \cite[Theorem 8.3]{bcs}.
+
+Delete the horizontal steps. A fixed point now occupies a slot \(a\in\{0,\ldots,N\}\)
+after \(a\) letters of the remaining Dyck path. Equal slots are allowed. Let
+\(U_a,D_a,H_a\) be the numbers of rises, falls and the height at that slot.
+For two marked slots \(a\le b\), the open arc indices lying over both are exactly
+\(D_b+1,\ldots,U_a\), when this interval is nonempty. Their number is
+\begin{equation}
+ R(a,b)=(U_a-D_b)_+
+       =\tfrac12\bigl(H_a+H_b-(b-a)\bigr)_+ .
+ \label{eq:band}
+\end{equation}
+Thus \(Z=\sum\ind_{\{R>0\}}\) and \(K=\sum R^2\), summed over unordered pairs of
+distinct fixed points, including pairs in a common slot.
+
+\textbf{Proof of \eqref{eq:binomial}.}
+Cut at the two fixed points. If the middle word has \(d\) falls and \(u\) rises
+and \(R=r>0\), the prefix ends at height \(r+d\). Reverse the suffix and interchange
+\(U,D\) to obtain a second nonnegative prefix ending at \(r+u\). Conversely these
+two prefixes and any middle word with these counts produce a Dyck path, since
+the middle stays at height at least \(r\).
+
+A nonnegative prefix ending at height \(i\) splits uniquely at its unmatched rises
+as \(E_0UE_1\cdots UE_i\), with all \(E_j\) Dyck excursions. Scan the middle
+letters from right to left. At a \(D\) remove the last unmatched rise and its
+excursion from the first prefix, and at a \(U\) remove them from the second.
+The removed excursion forms the interior of a primitive excursion, reflected
+below zero for a \(D\) and above zero for a \(U\). Assemble these primitives in
+the original order of the middle letters to form an unrestricted bridge.
+
+Each prefix has \(r+1\) remaining excursions. List them in reverse order within
+each prefix, first prefix then second. Read the resulting list backwards as
+\(F_1,\ldots,F_{2r+2}\). Append \(UF_1\cdots UF_{2r+2}\) to the bridge. Each
+removed letter and rise paid for one primitive's two exterior steps. The two
+fixed points supply the two extra rises in the tail, so the length is \(2m+2\).
+A free walk ending at \(2r+2\) splits at its last visit to zero. Its bridge gives
+the signs and interiors, and its positive tail gives the two ordered lists.
+Reattaching the removed excursions in the opposite order recovers the marked path.
+Exactly \(m-r\) letters of the free walk are downs, proving the formula.
+
+\newpage
+\section*{Deleting marks and counting occurrences}
+Given \(m\) and \(h\), the skeleton is a uniform Dyck path of length \(N\),
+independent of a uniform weakly increasing list of \(h\) slots in
+\(\{0,\ldots,N\}\). There are \(\binom{N+h}{h}\Cat_m\) objects. If we retain a
+uniform \(k\)-subset of the fixed points and delete the others, the retained
+marks are again uniform given the skeleton. Indeed every retained word has
+\(\binom{N+h}{h-k}\) extensions with distinguished deletions, obtained by choosing
+the positions of the new symbols. The common-arc count of a retained pair is
+preserved.
+
+Write \(T_m=(2m+1)\binom{2m}{m}\), the number of two-mark objects. For every
+\(m,h\) with \(h\ge2\), the expected number of pairs sharing exactly \(r\ge1\)
+arcs is \(M\binom{2m+2}{m-r}/T_m\), interpreted as zero for \(r>m\).
+In particular \(\E Z=M p_m\), where
+\begin{equation}
+ p_m=\frac{1}{T_m}\sum_{j=0}^{m-1}\binom{2m+2}{j}
+     =\sqrt{\pi/m}+O(m^{-1}).
+ \label{eq:single}
+\end{equation}
+The last estimate uses symmetry of the binomial row and Stirling's formula.
+Summing with the multiplicity gives the exact mean
+\begin{equation}
+ \frac{\E K}{M}
+ =\frac{(m+3)4^m-(m+\tfrac32)\binom{2m+2}{m+1}}{T_m}
+ =\tfrac12\sqrt{\pi m}-2+O(m^{-1/2}).
+ \label{eq:mean}
+\end{equation}
+For the evaluation put \(l=m+1,\ b_k=\binom{2l}{l-k}\). We need
+\(\sum_{k=1}^l(k-1)^2b_k\). Symmetry and the variance of
+\(\operatorname{Bin}(2l,1/2)\) give
+\(\sum b_k=(4^l-b_0)/2,\ \sum k^2 b_k=l4^l/4\), with both sums over
+\(1\le k\le l\). Subtracting adjacent entries in row \(2l-1\) gives
+\[
+ k b_k=l\left(\binom{2l-1}{l-k}-\binom{2l-1}{l-k-1}\right),\qquad
+ \sum_{k=1}^l k b_k=l b_0/2 .
+\]
+These three identities yield \eqref{eq:mean}, including \(m=0\) in its exact part.
+
+For two marks conditional on \(R>0\), \(R\) has the law of \(m-X\) for
+\(X\sim\operatorname{Bin}(2m+2,1/2)\) conditional on \(X\le m-1\).
+The standardized cutoff tends to zero and the limiting normal law gives its
+boundary zero mass. Hence \(R/\sqrt m\conv |G|/\sqrt2\) for a standard normal
+\(G\). Squaring gives the gamma law in the theorem for two marks.
+
+We will also use a second way to choose marks, by taking \(h\) independent uniform
+slots and sorting them. Both procedures are uniform on subsets given distinct slots.
+For \(s=N+1\) slots, the tie probability of a specified pair is \(1/s\) for independent
+draws and \(2/(s+1)\) in the original model, by the two-mark formula for uniform
+multisets. A coupling thus differs with probability at most \(3M/s\), by the union
+bound. If the distinct-slot event is empty the bound is already at least one.
+This comparison holds for each fixed skeleton.
+
+\newpage
+\section*{The sparse regime and the limiting band}
+Condition on the skeleton. For two independent uniform slots and any fixed choice
+of the first, the hit probability is at most
+\(\rho=\min(1,(4H_{\max}+1)/(N+1))\), by \eqref{eq:band}. Two distinct pair hits
+have joint probability at most \(\rho^2\), by conditioning on a shared slot when
+necessary. A uniform Dyck skeleton is the contour of a uniform plane tree on
+\(m+1\) vertices. This is a critical Galton--Watson tree with geometric offspring
+of mean one conditioned on its size, since each particular tree has unconditional
+probability \(2^{-(2m+1)}\). The sub-Gaussian height bound in
+\cite[Theorem 1.2]{abdj} implies \(\E H_{\max}^2=O(m)\), so \(\E\rho^2=O(1/m)\).
+
+For independent slots, \(\E[Z(Z-1)]=O(M^2/m)\). Let \(f\) be any bounded
+continuous function. On configurations with a single hit,
+\(f(K/m)=f(R^2/m)\) for that pair. With two or more hits the difference between
+\(\ind_{\{Z>0\}}f(K/m)\) and \(\sum_{R>0}f(R^2/m)\) is bounded by
+\(2\|f\|_\infty Z(Z-1)\). Transfer the first expectation to the original \(h\)-mark
+model using the coupling, and the individual summands to the original two-mark law
+using its two-slot coupling. This yields
+\[
+ \E[\ind_{\{K>0\}}f(K/m)]
+ = M p_m\,\E_{h=2}[f(R^2/m)\mid R>0]
+   +O\!\left(\|f\|_\infty(M^2+M)/m\right).
+\]
+For \(2\le h=o(m^{1/4})\) the error is \(o(M p_m)\). First take \(f=1\), then
+arbitrary bounded continuous \(f\), to prove the first part of the theorem.
+
+For the two remaining regimes use the convergence of the linearly interpolated
+Dyck height \(H_{\lfloor Nt\rfloor}/\sqrt N\) to \(e(t)\) in the uniform topology
+\cite[Proposition 3]{legall}. By the Skorokhod representation it suffices to work
+with deterministic paths whose interpolated heights converge uniformly to a
+continuous excursion \(e\), and then integrate the limiting conditional laws.
+In what follows constants with subscript \(e\) can depend on a uniform bound for
+the scaled paths.
+
+For two independent slots write \(V=R/\sqrt N\). Suppose \(g(0)=0\) and \(g\)
+is continuous on \((0,\infty)\) and bounded on compact intervals including zero.
+Then
+\begin{equation}
+ \sqrt N\,\E[g(V)\mid H]\ \longrightarrow\
+ 4\int_0^1\int_0^{e(t)}g(v)\dd v\dd t .
+ \label{eq:riemann}
+\end{equation}
+Indeed, order the slots as \(a\le b\), put \(t=a/N\) and \(u=(b-a)/\sqrt N\).
+Positive terms lie in a strip \(0\le u\le O_e(1)\). The diagonal contributes
+\(O_e(N^{-1/2})\) after scaling. Off the diagonal there are two orders, and
+\(V\to(e(t)-u/2)_+\) at convergent grid points by uniform continuity.
+The boundary graph \(u=2e(t)\) has planar measure zero. In the open region above
+it the discrete value is eventually exactly zero. Realizing the grid sums as
+integrals of bounded step functions and applying dominated convergence gives
+\(2\int\!\int_0^{2e(t)}g(e(t)-u/2)\dd u\dd t\), which is \eqref{eq:riemann}.
+In particular the limits for \(\ind_{\{v>0\}}\) and \(v^2\) are \(4A\) and
+\(4B/3\). The same two-slot limits hold for the original model by the coupling.
+
+\newpage
+\section*{The critical regime}
+Fix \(s,t\ge0\). In the independent-slot model assign to an unordered pair of
+labels \(i,j\) the loss
+\(f_{ij}=1-\exp(-s\ind_{\{V_{ij}>0\}}-tV_{ij}^2)\).
+All expectations on this page are conditional on the skeleton unless indicated.
+Put \(p=\E f_{12}\). The product of \(1-f_{ij}\) over all label pairs has
+expectation \(\E\exp(-sZ-tK/N)\).
+
+We compare this expectation with \((1-p)^M\) by inserting one pair at a time.
+Let \(f\) denote the new loss, \(G\) the product of all preceding factors and
+\(F\) the product restricted to pairs disjoint from the new pair. Then \(F\)
+is independent of \(f\), and \(0\le F-G\le\sum g\), summed over earlier losses
+sharing a label with the new pair. The one-step difference is
+\[
+ \E[(1-f)G]-(1-p)\E G=\E[f(F-G)]-p\E(F-G).
+\]
+Each summand from the second term is bounded by \(p^2\), and one from the first
+is bounded by \(p\rho\), conditioning on the shared slot and using the independent
+remaining slots. Since \(0\le1-p\le1\), errors add. Each triple of labels yields
+three unordered pairs of neighboring edges, so
+\begin{equation}
+ \left|\E e^{-sZ-tK/N}-(1-p)^M\right|
+ \le 3\binom h3(p^2+p\rho).
+ \label{eq:poisson}
+\end{equation}
+
+If \(h/m^{1/4}\to\lambda>0\) then \(p,\rho=O_e(N^{-1/2})\), so the error
+is \(O_e(N^{-1/4})\). The coupling error is \(O(N^{-1/2})\). Since
+\(M/\sqrt N\to\lambda^2/(2\sqrt2)\), equation \eqref{eq:riemann} gives the
+conditional limiting Laplace transform
+\[
+ \exp\!\left\{-\sqrt2\,\lambda^2
+  \int_0^1\int_0^{e(u)}(1-e^{-s-tv^2})\dd v\dd u\right\}.
+\]
+This is precisely the transform of the stated pair of Poisson functionals.
+Bounded convergence over the skeletons and uniqueness of Laplace transforms
+give joint convergence. For avoidance, apply the same product estimate directly
+to \(f_{ij}=\ind_{\{V_{ij}>0\}}\). The conditional limit is
+\(\exp(-\sqrt2\,\lambda^2 A)\).
+
+Let \(a_1,a_2,\ldots\) be the negative zeros of the Airy function in decreasing
+order. Darling's Laplace transform for the normalized excursion area, as recorded
+in \cite[Eq.~(80)]{janson}, gives the explicit scaling function
+\begin{equation}
+ \E e^{-\sqrt2\,\lambda^2 A}
+   =2\sqrt\pi\,\lambda^2\sum_{j\ge1}\exp(-|a_j|\lambda^{4/3}).
+ \label{eq:airy}
+\end{equation}
+The occurrence count and the number of hit pairs have different critical
+scales because each dot of height \(v\) contributes \(v^2\) to the normalized
+occurrence count.
+
+\newpage
+\section*{The dense regime and a uniform involution}
+Work again with a uniformly convergent deterministic sequence of scaled
+skeletons. For each label pair take either \(W_{ij}=\ind_{\{R>0\}}\) or
+\(W_{ij}=R^2/N\), and put \(Y_h=\sqrt N\,M^{-1}\sum W_{ij}\).
+Both weights are bounded by a constant depending only on the sequence.
+For \(k\) independent slots, each weight has second moment \(O_e(N^{-1/2})\).
+Two weights from disjoint label pairs are independent. The product for
+two pairs sharing a slot has expectation \(O_e(\rho^2)=O_e(N^{-1})\).
+Expanding the variance over \(O(k^2)\) diagonal terms and \(O(k^3)\) neighboring
+pairs gives
+\begin{equation}
+ \Var(Y_k\mid H)=O_e(\sqrt N/k^2+1/k).
+ \label{eq:var}
+\end{equation}
+
+Let \(k=\min(h,\lfloor N^{1/3}\rfloor)\) and suppose \(h/m^{1/4}\to\infty\).
+Then \(k/N^{1/4}\to\infty\) and \(k=o(\sqrt N)\). For \(k\) independent slots,
+\eqref{eq:var} and \eqref{eq:riemann} give convergence in probability to
+\(L=4A\) or \(L=4B/3\), respectively. The coupling transfers convergence in
+probability to the actual \(k\)-mark model. Its mean tends to the same constant
+by the two-slot limit and uniform deletion. This gives convergence in conditional
+\(L^1\), since \(Y_k\ge0\) and
+\(\E|Y_k-L|=\E Y_k+L-2\E\min(Y_k,L)\).
+
+Choose a uniform \(k\)-subset of the \(h\) marks. Given all \(h\) positions and the
+skeleton, the expected normalized statistic of this subset is precisely \(Y_h\).
+Jensen's inequality therefore bounds \(\E|Y_h-L|\) by \(\E|Y_k-L|\).
+This proves the conditional limit for arbitrarily large \(h\). Applying it to both
+weights and integrating bounded continuous tests proves the joint result.
+Since \(A>0\) almost surely, the probability of zero hits tends to zero.
+
+For \eqref{eq:natural}, the number of length-\(n\) objects with \(h\) marks has
+the weight \(\binom nh\Cat_{(n-h)/2}\) when \(n-h\) is even. This is at most
+\(\binom nh2^{n-h}\), which sums to \(3^n\) and induces
+\(\operatorname{Bin}(n,1/3)\) after normalization. The single admissible \(h\)
+nearest \(n/3\) has weight bounded below by a constant times \(3^n/n^2\)
+by Stirling's formula. Binomial concentration thus gives \(h/n\to1/3\) in
+probability. Along every sequence with this ratio we have \(M/n^2\to1/18\) and
+\(N/n\to2/3\). Applying the dense limit conditionally and then averaging proves
+the distributional claim. The conditional expectation in \eqref{eq:mean} divided
+by \(n^{5/2}\) is uniformly bounded and tends to \(\sqrt\pi/(36\sqrt3)\) along
+the same sequences. This proves the assertion about the mean.
+
+\section*{Finite values on the critical scale}
+Exact avoidance probabilities for \(m=h^4\) are given below, rounded to eight
+decimal places. Their limit is the value of \eqref{eq:airy} at \(\lambda=1\).
+\begin{center}
+\begin{tabular}{@{}crrrrr@{}}\toprule
+\(h\)&2&4&6&8&10\\
+\(m\)&16&256&1296&4096&10000\\ \midrule
+\(\Prob(K=0)\)&0.73687934&0.53638824&0.48799212&0.46784222&0.45696731\\
+\bottomrule\end{tabular}
+\end{center}
+
+\newpage
+\section*{Independent computations and proof files}
+The finite probability calculation uses the fixed-point continued fraction
+\cite{fraction}. Let \(P\) range over Dyck paths of semilength \(h\), let \(r(P)\)
+count its returns to zero, and let \(a(P)\) be the sum over its falls of the
+following scores. The fall from height one scores zero, a fall from \(2j\)
+scores \(j+1\) and one from \(2j+1\ge3\) scores \(j\).
+Writing \(u=q/(1+q)^2\), the ordinary series in \(u\) by transpositions is
+\[
+ (1+q)^{h+1}\sum_{P}q^{a(P)}(1-q)^{-(2h-r(P))}.
+\]
+The change of variable in coefficient extraction has logarithmic derivative
+\((1-q)/(1+q)\). Thus the favorable count at \(m\) is the sum of the
+\([q^{m-a(P)}](1+q)^{2m+h}(1-q)^{-(2h-r(P)-1)}\).
+For \(F=(1+q)^d(1-q)^{-k}\), solving
+\((1-q^2)F'=((d+k)+(k-d)q)F\) produces the table using integer arithmetic.
+
+For an independent enclosure of the limiting value we use Tak\'acs's moments
+\cite[Eqs.~(6)--(7)]{janson}. Define \(L_0=-1/2\) and, for \(j\ge1\),
+\[
+ L_j=(3j-4)L_{j-1}/4+\sum_{i=1}^{j-1}L_i L_{j-i},\qquad
+ \frac{\E[(\sqrt2 A)^j]}{j!}=\frac{4\sqrt\pi\,L_j}{\Gamma((3j-1)/2)} .
+\]
+The degree-23 and degree-24 Taylor polynomials bracket \(e^{-x}\) for every
+\(x\ge0\). Applying these to \(x=\sqrt2 A\) and bounding \(\sqrt\pi\) by rational
+interval arithmetic gives
+\[
+ 0.421712183150978 < \E e^{-\sqrt2 A} < 0.421712183150979 .
+\]
+
+The Lean files check the middle-pair square formula for arbitrary finite
+4321-avoiding involutions, the reversible encoding of the three cut words,
+the all-length binomial count, constant deletion fibers and the finite
+dependence and variance estimates. The Brownian limits use the arguments and
+classical probability results cited above. The integer checker independently
+examines every quadruple in the 4321-avoiding involutions through length~12,
+checks the positive histogram through \(m=10\), and reproduces the table.
+
+\begin{thebibliography}{5}\small
+\bibitem{bcs} M. Barnabei, N. Castronuovo and M. Silimbani.
+\emph{Involutions avoiding 4321 and another pattern of length four} (2026).
+\href{https://arxiv.org/abs/2609.39952}{arXiv:2609.39952v1}.
+\bibitem{legall} J.-F. Le Gall. \emph{Mini-course on Brownian geometry}.
+PIMS--CRM Summer School in Probability (2022).
+\href{https://www.imo.universite-paris-saclay.fr/~jean-francois.le-gall/Mini-Course-PIMS.pdf}{Lecture notes}, Proposition~3.
+\bibitem{abdj} L. Addario-Berry, L. Devroye and S. Janson. Sub-Gaussian tail
+bounds for the width and height of conditioned Galton--Watson trees.
+\emph{Ann. Probab.} 41 (2013), 1072--1087.
+\href{https://arxiv.org/abs/1011.4121}{arXiv:1011.4121}.
+\bibitem{janson} S. Janson. Brownian excursion area, Wright's constants in graph
+enumeration, and other Brownian areas. \emph{Probab. Surv.} 4 (2007), 80--145.
+\href{https://doi.org/10.1214/07-PS104}{doi:10.1214/07-PS104}.
+\bibitem{fraction} i-qedaudit. \emph{Fixed points in involutions avoiding 4321 and 4231}
+(2026). \href{https://github.com/i-qedaudit/open-math-agents/blob/870e814a1b7d2ceb5148896d9049de8aad6a2ab8/research/InvolutionFixedPoints/FixedPointFraction.pdf}{Manuscript and fixed-point fraction}.
+\end{thebibliography}
+\end{document}
