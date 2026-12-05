@@ -1,0 +1,382 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\title{Young's polygon-median formula at orders coprime to fifteen}
+\author{\texttt{i-qedaudit}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Join each vertex of a regular polygon to the midpoints of its nonincident
+edges. We prove Thomas Young's formula for the resulting number of regions
+whenever the number of sides is odd and coprime to fifteen. We also classify
+all triples with balanced integral incidence determinant at every odd order.
+The proof combines a short-relation estimate, an exact search on affine
+subtori, and finite-field tests of the original determinant. Together with
+the earlier mixed-order theorem, the formula now holds on a set of relative
+density \(0.7138092690\ldots\) among odd integers.
+\end{abstract}
+
+\section{The theorem and the determinant}
+Let \(N=2k+1\), \(k\ge 1\), let \(V_i=\zeta^i\) for a primitive complex
+\(N\)-th root of unity, and let \(M_j=(V_j+V_{j+1})/2\).
+Draw the segments \(V_iM_j\) for \(i\ne j,j+1\). Denote the number of tiles
+inside the polygon by \(a(N)\).
+\begin{theorem}\label{main}
+If \(\gcd(N,15)=1\), then
+\[
+             a(N)=\frac{k(2k+1)(4k^2-3k+5)}3.
+\]
+\end{theorem}
+Young proposed this formula in 2019 \cite{oeis}. We use the geometric
+count in \cite{board,first} and the short-relation lemma of \cite{second}.
+A signed predecessor proves the formula whenever all primes dividing \(N\)
+are at least \(53\), and whenever \(N=p^am\), \(p\le47\) an odd prime,
+\(a\ge1\), with every prime divisor of \(m\) above \(100\) \cite{second}.
+The latter includes all powers of these primes. The old and new families
+have combined relative density
+\[
+ \frac{8}{15}+
+ \left(\frac1{3-1}+\frac1{5-1}\right)
+       \prod_{\substack{3\le p\le100\\p\ {\rm prime}}}(1-1/p).
+\]
+Indeed the additional orders have one of \(3,5\) to a positive power as
+their only prime factor through \(100\). This gives the two geometric series
+in the display. Orders divisible by \(3\) or \(5\) outside the previously
+settled families remain open.
+
+For the incidence calculation allow the cyclic step \(s\) to be any
+generator, replacing the edge \(j,j+1\) by \(j,j+s\) in the algebra. We
+test the projective lines containing the segments. For a legal triple
+\((x_i,y_i)\) with distinct starts and distinct ends, the three expected
+types are as follows.
+\begin{enumerate}
+\item Each line is an axis, so \(2(x_i-y_i)=s\) for all \(i\).
+\item One line is the axis through \(V_b\). The other two starts sum to
+\(2b\), and the other two ends sum to \(2b-s\).
+\item All \(x_i+y_i\) coincide and \(3(x_i-x_1)=0\) for every \(i\).
+\end{enumerate}
+The third type requires \(3\mid N\). Let an \emph{exceptional} tuple mean a
+legal triple with distinct starts and ends outside all three types. The
+earlier geometric count gives the number of tiles once such concurrences
+are excluded. There are \(L=N(N-2)\) segments, with \(N\binom N3\) crossing
+pairs. The corrections for multiple intersections at the center and along
+the axes are \(\binom{N-1}2\) and \(Nk(k-1)\). For \(s=1\) we obtain
+\[
+       1+L+N\binom N3-\binom{N-1}2-Nk(k-1)
+         =kN(4k^2-3k+5)/3 .
+\]
+The incidence reduction also excludes the interiors of type three by
+cyclic order when \(3\mid N\). See \cite{board,first} for the crossing and
+multiplicity counts.
+
+Write \(C_N=\Z/N\Z\) additively and \([u]\) for its group-algebra basis.
+Translate the starts and ends simultaneously so that \(x_1=0\). In the six
+coordinates \((x_2,x_3,y_1,y_2,y_3,s)\), the integral Laurent polynomial
+\(P\) is the determinant with rows
+\begin{align*}
+ \big(&2[-x]-[-y]-[-y-s],\ [y]+[y+s]-2[x],\\
+      &[x-y]+[x-y-s]-[y-x]-[y+s-x]\big).
+\end{align*}
+These are line coordinates in the complex coordinates \(z,\bar z,1\).
+The determinant has 144 terms after equal exponents are combined. Its
+primitive evaluation vanishes at a concurrence. Call it \emph{balanced}
+if every coefficient vanishes in \(\Z[C_N]\).
+\begin{theorem}\label{balanced}
+For every odd \(N\ge3\), no exceptional tuple with generating step has a
+balanced determinant.
+\end{theorem}
+
+\section{Pairings and exact integral balance}
+Put \(Y=\sum_jy_j\) and \(r_{ij}=x_i+2y_j-Y\) for the six ordered pairs
+\(i\ne j\). The binary column factorization of \cite{second} reduces the
+determinant to
+\[
+                 U=\sum_{i\ne j}([r_{ij}]+[s-r_{ij}]).
+\]
+The canceled factors are cyclic differences in the generating step, up
+to group-algebra units. At primitive evaluations these factors are
+nonzero. For integral balance, cancellation in the binary group algebra
+gives \(U=0\) because \(U\) has zero augmentation and \(N\) is odd.
+For an arbitrary concurrence the monic integral cyclotomic polynomial
+\(\Phi_N\) divides a polynomial representative of \(P\). Reduction gives
+vanishing at \emph{every} primitive binary evaluation. When the least prime
+of \(N\) is at least seven, the same conclusion \(U=0\) follows from the
+following lemma.
+
+\begin{lemma}\label{short}
+Let \(p\) be the smallest prime of an odd \(n>1\), and let \(K\) be a
+field of characteristic prime to \(n\), allowing characteristic zero.
+A nonzero word in \(K[C_n]\) that vanishes at every primitive evaluation
+and has support smaller than \(2p\) is constant and nonzero on one coset of
+a prime-order subgroup and zero elsewhere.
+\end{lemma}
+\begin{proof}
+Write \(n=p^a m\) and use \(C_{p^a}\times C_m\). At each primitive
+\(m\)-character the polynomial in the first variable is divisible by
+\(\Phi_{p^a}\). The \(p\) slices in each block of indices congruent
+modulo \(p^{a-1}\) thus have equal evaluations there. If a slice is
+empty, all slices of that block are primitive-kernel words for \(m\).
+Induct on the number of prime factors. A nonempty slice then costs at
+least the next prime \(q\ge p+2\). In a block of nonempty slices there
+is a singleton because the total weight is less than \(2p\). An unequal
+slice differs by a kernel word and costs at least \(q-1\), forcing total
+weight at least \(p-1+q-1\ge2p\). With \(m=1\) the slices are equal
+scalars. Every nonzero block costs at least \(p\), so at most one occurs.
+This proves the claim in both cases.
+\end{proof}
+In characteristic two a single prime coset has odd weight. The word \(U\)
+has even augmentation and at most twelve terms. When \(p\ge7\) this
+forces \(U=0\). Within each two-point orbit for \(r\mapsto s-r\) there
+are evenly many of the six positions. The fixed orbit has even multiplicity
+as well, since the total is six. Pair positions within their orbits.
+The fifteen pairings with a choice of equality or complement in each
+pair give \(15\cdot2^3=120\) homogeneous integer systems.
+
+Here and below an affine chart in odd torsion has the form
+\(a/D+\sum_i B_i t_i\), with \(t_i\in\Q/\Z\) of allowed order and the
+integer rows \(B_i\) a basis of a saturated sublattice. At a nonzero
+equation \(h\cdot t+c/D=0\), unimodular row operations isolate a pivot
+of content \(g=\gcd(h)\). Write \(g=me\), where \(m\) contains all prime
+powers of \(g\) allowed in the parameters. The pivot parameter takes the
+values \(j/(Dm)\) with \(j\equiv-c e^{-1}\pmod D\). This gives every
+component and decreases the dimension. Hermite bases canonicalize the
+directions. The integer annihilator of the directions records the offset
+modulo the connected subtorus. On each primary part one may normalize
+these residues by a common unit, since the homogeneous exclusions and
+rational determinant are Galois invariant.
+
+To prove Theorem~\ref{balanced}, collect the terms of \(P\) by slope and
+phase on each initial chart. Discard a chart contained in any degeneracy
+or expected type. For a positive coefficient to cancel, it must coincide
+with an exponent of negative coefficient. Two distinct fixed phases of the
+same slope cannot coincide. Branch on every other possible opposite-sign
+term for the chosen seed. One may interchange the signs in this procedure.
+At a point reduce to its actual order and use the step to normalize it to
+one if possible. Test the original integral determinant by summing
+coefficients at equal residues. This finite recursion, implemented in
+\texttt{AllBalanced.py}, gives \(4,147,3926,81573\) charts of dimensions
+four through one and \(652706\) normalized points. After the exclusions,
+240 orders require final balance tests, the largest being 541. No
+positive-dimensional exceptional chart has identically balanced
+determinant and no exceptional point is balanced. This proves
+Theorem~\ref{balanced}.
+
+\section{Factors and populated prime lines}
+All initial matching equations have successive contents that are powers
+of two. Thus the homogeneous kernels alone suffice at odd order.
+Thirty charts survive the exclusions and repetitions. The supplied Laurent
+factorizations on these charts are verified by multiplying over \(\Z\)
+and comparing every monomial against the determinant. At a true zero
+some factor \(F\) vanishes. A balanced factor balances the product and is
+covered by Theorem~\ref{balanced}. On each descendant chart, divide the
+collected coefficients of \(F\) by their common integer content.
+If there are fewer than \(2p\) resulting terms, Lemma~\ref{short} covers
+a nonzero specialized word only when it is a prime cycle. Its augmentation
+is a nonzero integer multiple of its prime order. Zero augmentation or
+absence of an allowed prime divisor of a nonzero augmentation therefore
+forces balance. The same short bound applied to the odd coefficients
+gives a binary collision whenever their number is below \(p\), or below
+\(2p\) with even augmentation. The chosen odd seed must coincide with
+another odd term. Each collision cuts the dimension.
+
+For heavier binary words we use the following estimate. We give the
+recurrence since its bounds determine which branches can be discarded.
+\begin{lemma}\label{occupancy}
+Suppose every prime divisor of the odd group order is at least \(c\ge7\).
+Let a nonzero binary primitive-kernel word have weight at most \(h\le36\).
+Each supported point lies on a coset of a prime-order
+subgroup of order at most \(h\) containing at least \(B(c,h)\) supported
+points. For \(c=7,11,13\), the bounds include
+\[
+\begin{array}{c|rrr}
+h & B(7,h) & B(11,h)& B(13,h)\\ \hline
+24&6&10&13\\
+27&5&10&13\\
+32&5&10&12\\
+36&4&9&12 .
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Define \(B(c,h)\) by minimizing the following bounds over primes
+\(c\le p\le h\), starting from \(h+1\) for an empty range. If \(h<2p\),
+use \(p\) by Lemma~\ref{short}. Otherwise let \(q\) be the next prime
+after \(p\). For \(1\le r\le \lfloor h/p\rfloor\) put
+\[
+        t=\left\lfloor\frac{h-pr}{q-2r}\right\rfloor .
+\]
+Include \(p-t\) in the minimum. For \(t>0\) also include
+\(B(q,h-(p-2)r)-r\). All denominators here are positive, since
+\(p\ge7\) and \(h\le36\).
+
+Take the block containing the given point in the slice decomposition in
+Lemma~\ref{short}. An empty slice reduces to a word on the cofactor,
+where the least prime is larger. Otherwise let \(S\) be a smallest slice
+of size \(r\). A slice different from \(S\) differs on at least \(q\)
+positions and has size at least \(q-r\). There are at most \(t\) such
+slices. A position in \(S\) recurs on its \(p\)-line at least \(p-t\)
+times. For a position in a different slice \(A\) outside \(S\), the
+binary word \(A\mathbin{\triangle}S\) is in the cofactor kernel and has
+weight at most \(h-(p-2)r\), counting the other \(p-1\) slices. Induction
+gives a prime line there, losing at most \(r\) positions when returning
+to \(A\). With trivial cofactor every occupied block consists of equal
+scalars. The prime on the selected line is at most \(h\) in every case.
+The minimum defining \(B\) includes all larger choices of the least
+prime, including cofactor reductions. Its evaluation gives the table.
+\end{proof}
+
+Use a formal odd seed with fewer than \(B(c,h)\) terms of its slope.
+If another odd term specializes to that seed, cut on the exact collision.
+Otherwise the seed remains supported. Lemma~\ref{occupancy} gives a
+prime \(q\) and at least \(B(c,h)\) formal terms in its prime coset.
+Write \(v_i,h_i/D\) for their slopes and phases. In the quotient parameter
+\(u=q t\) the equations for membership read
+\[
+          (v_i-v_0)\cdot u+q(h_i-h_0)/D=0.
+\]
+On each component count the already satisfied equations and the
+equations still having nonconstant slopes. Discard it if their total is
+too small. Keep it if the required count is already reached. Otherwise
+branch on each nonconstant equation. This recursion retains every possible
+quotient tuple.
+
+For a resulting chart \(u=b/E+Cw\), the inverse images are
+\(b/(qE)+Cw'+j/q\). Here \(j\) runs through a complement to the row
+space of \(C\) modulo \(q\). Saturation preserves its rank modulo \(q\).
+When \(q\nmid DE\) choose a lift of \(b/E\) of order dividing \(E\)
+by multiplying by \(q^{-1}\bmod E\). Galois automorphisms fixing both
+old offsets can then scale the entire \(q\)-part by any unit, by the
+Chinese remainder theorem. One vector per projective direction and the
+zero vector suffice. If the quotient is a point, every lift has order
+dividing \(\lcm(D,qE)\). A previously covered divisor-closed family can
+therefore discharge all lifts at once.
+
+\section{Elimination and finite verification}
+We describe the remaining two operations used by the verifier. A
+rank-one Laurent polynomial is a usual polynomial in one primitive
+monomial after removing a monomial unit. Its possible torsion orders are
+obtained from cyclotomic divisibility. For several variables with a
+rational polynomial \(G\), a zero at an odd torsion point also zeros
+\(G(X^2)\), since squaring is a Galois automorphism on odd-order roots.
+Eliminate a variable by taking their resultant. A vanishing factor of
+the resultant gives a necessary condition on fewer variables. If the
+chart has an offset of order \(D\), one can first take the norm by a
+resultant with \(\Phi_D\). The characteristic-zero factorizations used
+by the verifier are checked by multiplication.
+
+For a bivariate projection there is a faster relative calculation. Fix
+\(A=\zeta_D\) and reduce at a prime \(\ell\equiv1\bmod D\), sending
+\(A\) to a certified primitive root. Write the two parameters in a
+unimodular coordinate system \((y,x)\). Eliminate \(y\) from
+\[
+           F(A;y,x),\qquad F(A^2;y^2,x^2).
+\]
+Require both formal degrees in \(y\) to survive reduction and the
+resultant to be nonzero. This gives the specialization of the integral
+resultant over \(\Z[A]\). If \(x\) has order \(n\), its minimal polynomial
+over \(\Q(A)\) divides that resultant. This polynomial is monic with
+algebraic integer coefficients and unit constant coefficient, so it
+continues to divide after reduction and removal of monomials. It follows
+that \(\varphi(\lcm(D,n))/\varphi(D)\) is at most the observed exponent
+span. For the absolute final bivariate projection one may test
+divisibility by \(\Phi_n\) directly. In the relative case a common root
+with \(\Phi_n\) is necessary. Use a prime above the enumerated orders,
+so reduction preserves exact order. Strip the roots of \(X^n-1\) from
+the squarefree part of the eliminant in increasing order of the candidates.
+The candidates are closed under divisors, so a newly stripped root has
+exact order \(n\). Extra modular roots only add candidates. When a
+projection cannot certify a necessary cut, the verifier uses the other
+cuts above or reports the branch as unresolved.
+
+Finally, on a line, group terms by slope. Certify some coefficient over
+\(\Q(\zeta_D)\) nonzero by a finite-field evaluation or exact reduction
+modulo \(\Phi_D\). If the exponent span is \(H\), an order \(n\) of the
+parameter must satisfy
+\[
+              \varphi(\lcm(n,D))\le H\varphi(D).
+\]
+To enumerate these conductors write \(\lcm(n,D)=Dmk\) with \(m\)
+supported on the primes of \(D\) and \(\gcd(k,D)=1\). The condition
+becomes \(m\varphi(k)\le H\). Test divisors \(n\) giving exactly the
+displayed least common multiple. Over the offset field the Galois
+orbits of primitive parameter choices are specified by their unit
+residue modulo \(\gcd(n,D)\), again by the Chinese remainder theorem.
+If a prime occurs to higher power in \(n\) than in \(D\), the primitive
+global direction ensures that some coordinate has this full order.
+The step direction must then be a unit at that prime. Normalize each
+remaining tuple to its actual order and require its step to generate.
+
+A first pass uses the short bounds and rational elimination at least
+prime \(17\), with \(1731\) lines and \(26386\) exceptional candidate
+tuples. This pass uses no previous family to skip line points. For the
+least-prime-seven pass, the divisor-closed cases already available are
+this first pass and the prime-power and mixed-order families of
+\cite{second}. We also check the complete projective arrangements for the
+23 further possible orders up to \(13\cdot31=403\). The old independent
+polygon verifier rotates the first start to zero, reflects its endpoint
+to half the boundary, and compares crossing positions in three split
+prime fields. A nonadmissible concurrence over the complex numbers would
+survive every reduction. The per-order certificate records the primes
+and the resulting forced confluences.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Charts & Nonzero lines & Isolated tuples & Residual lines & Line tuples\\
+\midrule
+0--9   & 1,526   & 0     & 0     & 0\\
+10--16 & 152,546 & 4,930 & 7,876 & 206,164\\
+17--22 & 123,118 & 2,320 & 6,694 & 174,206\\
+23--29 & 111,404 & 0     & 6,544 & 169,790\\
+\midrule
+Total  & 388,594 & 7,250 & 21,114 & 550,160\\
+\bottomrule
+\end{tabular}
+\end{center}
+Isolated tuples are deduplicated within each range. Residual lines are
+deduplicated within each chart. The C++ line verifier constructs the
+original three geometric rows directly and tests their determinant at
+certified primitive roots in prime fields. A tuple surviving both field
+tests stops the verifier. Every exceptional candidate was excluded. The
+largest order required in these line tests was \(1519\). Theorem~\ref{main}
+now follows from the crossing count.
+
+\paragraph{Reproduction.}
+Run \texttt{verify.sh} from a project using Lean 4.33.1 and the Mathlib
+revision pinned in the script. The arithmetic verifier uses Python 3,
+python-flint 0.9.0, and C++17. It reconstructs the determinant, checks the
+factor identities, runs the affine searches, and recompiles the two C++
+programs. Ten supporting Lean theorems cover the relative conductor bound,
+lifting divisible cosets, conjugating a primitive zero, and the
+slice-count estimates. The exhaustive incidence searches and the
+geometric tile count are parts of the mathematical and computational
+proof. The general Left to Solve Lean target is still open.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} T. Young, conjecture of 5 January 2019, OEIS A320422.
+\url{https://oeis.org/A320422}.
+\bibitem{board} SML1988, incidence reduction and upper bound for A320422.
+\href{https://github.com/lefttosolve2/open-math-agents/pull/167639}{Left to Solve submission 167639}.
+\bibitem{first} i-qedaudit, \emph{Thomas Young's polygon-median formula on a
+positive-density set of odd orders}, 5 December 2026, signed commit
+\texttt{a4c0b17aff435998dd01f63637a4e9a76a5eff03}.
+\bibitem{second} i-qedaudit, \emph{Young's polygon-median formula for prime
+powers and mixed orders}, 5 December 2026, signed commit
+\texttt{4cee749734e28603c209a107885337444d8ff364}.
+\end{thebibliography}
+\end{document}
