@@ -1,0 +1,288 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[margin=0.88in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Branching and crossings at arbitrary nesting depth in Platt's trees},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\D}{\Delta}
+\newcommand{\N}{\mathbb N}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\iter}[2]{#1^{\circ #2}}
+\title{Branching and crossings at arbitrary nesting depth\\in Platt's trees}
+\author{\texttt{i-qedaudit}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Daniel Platt proposed a recursive description of the tree of a nested integer
+recurrence with two parameters. We prove the description for every positive
+delay \(k\) and nesting depth \(p\). We give the endpoints of every crossing,
+count the crossings below any label, and show that their discrepancy is bounded
+exactly for \(p\le4\) when \(k>1\). Raising the depth from \(p\) to \(p+1\)
+reverses the usual unit-delay order at exactly \((p+1)(k-1)\) labels. We
+give all of them. The tree and counting formulas are checked in Lean.
+The exact depth comparison is also checked in Rocq against the published
+unit-delay ordering theorems.
+\end{abstract}
+
+\section{From one delay to every delay}
+Write \(a=a_{k,p}\), where \(k,p\ge1\), and use \(f^{\circ j}\) for the
+\(j\)-fold iterate, including the identity at \(j=0\). Platt's family [1] has
+\[
+ a(0)=\cdots=a(k-1)=0,\qquad a(n+k)+a^{\circ p}(n)=n+k \quad (n\ge0).
+\]
+It is uniquely determined. At each new index, all previous values are at
+most their arguments, so the \(p\) calls on the right use earlier indices.
+Put \(F=F_p=a_{1,p}\), \(\D F(0)=0\), and \(\D F(q)=F(q)-F(q-1)\) for \(q>0\).
+The increments of \(F\) are 0 or 1 [2]. One can also prove this by strong
+induction. If adjacent earlier arguments have equal or adjacent images, the
+same holds after each additional application of \(F\). Subtracting the two
+unit-delay recurrences gives the next increment.
+
+\begin{theorem}\label{blocks}
+For \(0\le r<k\), \(j\ge0\), and \(P_j(q)=\prod_{0\le i<j}\D F(F^{\circ i}(q))\),
+\[
+       a^{\circ j}(kq+r)= kF^{\circ j}(q)+rP_j(q).
+\]
+\end{theorem}
+\begin{proof}
+For \(q>0\), \(P_j(q)\) equals \(F^{\circ j}(q)-F^{\circ j}(q-1)\).
+A pair of successive inputs either coalesces or stays adjacent at each
+application. Subtracting successive unit recurrences gives
+\(\D F(q+1)+P_p(q)=1\), also true at \(q=0\).
+Define \(b(kq+r)=kF(q)+r\D F(q)\). Each new offset is \(0\) or \(r\),
+so induction on \(j\) gives the displayed formula for \(b\). Adding
+\(b(k(q+1)+r)\) to \(b^{\circ p}(kq+r)\) gives \(k(q+1)+r\).
+The zero initial block and uniqueness give \(a=b\).
+\end{proof}
+
+\newpage
+\section{Children, branches and entire levels}
+The least unit-delay preimage of \(m\) is \(L(m)\), where \(L(0)=0\) and
+\(L(m+1)=m+F^{\circ(p-1)}(m)+1\). Indeed \(F(q)\le m\) holds exactly
+when \(q\le m+F^{\circ(p-1)}(m)\). This follows from monotonicity, the
+unit increment bound, and the recurrence at \(q\). Thus
+\(L(m)\le q\) is equivalent to \(m\le F(q)\), and the same equivalence
+holds for the corresponding iterates of \(L\) and \(F\) [2,3].
+In particular, for \(m>0\),
+\[
+ L(m+1)-L(m)=1+P_{p-1}(m),\qquad
+ P_j(m)=1\ \Longleftrightarrow\ m=L^{\circ j}(t)\ \text{for some }t\ge1.
+\]
+The second equivalence says that an increasing step reaches the first
+preimage of its new value. Set \(d=p-1\).
+
+\begin{theorem}\label{tree}
+In a positive parent block \(km,\ldots,km+k-1\), every offset \(r\)
+has a child \(kL(m)+r\). Exactly when \(P_d(m)=1\), the next block of \(k\)
+children all have parent \(km\). This describes the complete fibers of
+these parents. The branching pattern on successive regular levels is
+generated from the one-letter word \([d]\) by substitution
+\[
+        0\longmapsto[0,d],\qquad s\longmapsto[s-1]\quad(1\le s\le d).
+\]
+Each letter denotes one block of \(k\) consecutive labels in increasing order.
+\end{theorem}
+\begin{proof}
+The preimage blocks of \(m\) are \(L(m)\le q<L(m+1)\). At the first
+block \(F\) rises, so Theorem~\ref{blocks} copies all offsets. In the
+optional second block \(F\) is constant and all offsets map to zero.
+For the state of \(m\), start with \(d\) and subtract the length of
+the initial run of ones in the \(d\) factors of \(P_d(m)\).
+At \(L(m)\) a one is inserted at the beginning of that list. The state
+therefore decreases by one, down to zero. At an extra child the first
+factor is zero and the state is \(d\). For \(d=0\) the list is empty and
+every block branches. The first regular block is \(m=2\), the extra child
+of \(m=1\), so its state is \(d\). The child blocks of consecutive
+parents are consecutive, proving the word rule for whole levels.
+\end{proof}
+
+Every label from \(2k\) onward belongs to the component rooted at \(k\).
+Below \(k\) all values are zero. The fixed labels are \(0\) and
+\(k,\ldots,2k-1\). Deleting the self-loop at \(k\) leaves the \(k\)
+children \(2k,\ldots,3k-1\) as the first regular level. At a branching
+block, the first child block branches immediately and the extra child
+block encounters exactly \(d\) single-child steps before branching.
+
+Let \(s_e=L^{\circ e}(2)\). Regular level \(e\) is the interval of child
+labels \([ks_e,ks_{e+1})\). The adjunction proves this by pulling the
+endpoints of each level back under \(F\). Its width in blocks is
+\(W_e=s_{e+1}-s_e\). The boundaries satisfy
+\[
+   s_e=e+2\quad(0\le e\le p),\qquad
+   s_{e+p}+1=s_{e+p-1}+s_e\quad(e\ge0).
+\]
+Indeed \(F^{\circ j}(L^{\circ j}(m)-1)=m-1\) for \(m>0\).
+Use this in \(L(m)=m+F^{\circ d}(m-1)\). For \(e\le d\), the remaining
+iterates after the first \(e\) send \(1\) to \(1\), giving the initial values.
+
+\newpage
+\section{Every crossing and its rank}
+For labels on consecutive levels arranged from left to right, two straight
+edges with distinct ends cross in their interiors exactly when their children
+\(i<j\) have parents \(a(i)>a(j)\). Call this inequality an inversion on
+arbitrary labels. Put \(m_t=L^{\circ(p-1)}(t)\) and \(q_t=L^{\circ p}(t)\).
+
+\begin{theorem}\label{cross}
+Every inversion belongs to exactly one rank \(t\ge1\). At that rank the
+children and parents are
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c}
+  \text{child}&\text{parent}&\text{offset}\\
+  kq_t+r&km_t+r&1\le r<k\\
+  k(q_t+1)+h&km_t&0\le h<k .
+\end{array}
+\]
+Each edge in the first row crosses every edge in the second row.
+The proper crossings of the rooted tree are exactly the ranks \(t\ge2\).
+The first such rank has \(m_2=p+1\) and \(q_2=p+2\).
+\end{theorem}
+\begin{proof}
+A pair can reverse order only inside a single parent block, since the
+unit parent is nondecreasing. The two child blocks in
+Theorem~\ref{tree} give exactly the displayed pairs. The rank is unique
+by strict increase of \(L\). At \(t=1\) the first row consists of initial
+self-loops. For \(t\ge2\), \(m_t\ge2\), both parent labels are on the
+same regular level and both child labels are on its successor.
+The first-rank formulas follow from the initial values of \(s_e\).
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.78cm,every node/.style={font=\small}]
+  \foreach \x/\v in {0/12,2/13,4/14} {
+    \node[above] at (\x,1.25) {\(\v\)};
+    \fill (\x,1.18) circle (1.2pt);}
+  \foreach \x/\v in {0/15,1/16,2/17,3/18,4/19,5/20} {
+    \node[below] at (\x,-.08) {\(\v\)};
+    \fill (\x,0) circle (1.2pt);}
+  \draw[gray] (0,1.18)--(0,0);
+  \draw[blue!75!black,thick] (2,1.18)--(1,0) (4,1.18)--(2,0);
+  \foreach \x in {3,4,5} \draw[black!75,dashed] (0,1.18)--(\x,0);
+\end{tikzpicture}
+
+{\small First proper crossing group at \(k=p=3\). Each of the two solid
+blue edges crosses three dashed edges.}
+\end{center}
+
+Let \(R(n)=\#\{(i,j):i<j<n,\ a(i)>a(j)\}\). For \(C(0)=0\) and
+\(C(N+1)=N-F(N)\), one has \(C(N)=F^{\circ p}(\max(0,N-2))\).
+The equivalence \(q_t+1<N\ \Longleftrightarrow\ t\le C(N)\) follows by
+iterated adjunction. Each completed rank contributes \(k(k-1)\).
+Writing \(J=C(N+1)-C(N)\in\{0,1\}\), we obtain
+\[
+ R(kN+h)= k(k-1)C(N)+h(k-1)J \qquad (0\le h\le k).
+\]
+Level \(e\) contains \(W_{e+1}-W_e\) branching blocks by the substitution.
+The edges from regular level \(e\) to level \(e+1\) therefore contribute
+\(k(k-1)(W_{e+1}-W_e)\) crossings.
+
+\newpage
+\section{When increasing the depth decreases a term}
+Letouzey, Li and Steiner proved \(F_p(q)\le F_{p+1}(q)\) for unit
+delay [2]. Increasing the delay can reverse that comparison. For example,
+at delay two the depth-two and depth-three values at label 13 are \(9\)
+and \(8\), respectively. The other reversals for this pair are at 17 and 23.
+
+\begin{theorem}\label{order}
+For \(p,k\ge1\), \(q\ge0\), \(0\le r<k\), and \(T_i=i(i+1)/2\),
+\[
+ a_{k,p}(kq+r)>a_{k,p+1}(kq+r)
+ \quad\Longleftrightarrow\quad
+ r>0\ \text{ and }\ q=p+3+T_i\ \text{for some }1\le i\le p+1 .
+\]
+At each exceptional label the excess is exactly \(r\). There are
+\((p+1)(k-1)\) exceptional labels in the whole sequence. When \(k>1\)
+the last one is \(k(p+4+T_{p+1})-1\).
+\end{theorem}
+\begin{proof}
+Consider \(n=kq+r\). If \(F_p(q)<F_{p+1}(q)\), a gap of at least \(k\)
+between the block bases is larger than either offset. If the bases
+coincide and \(r>0\), a reversal occurs exactly when the two increments
+are \(1\) and \(0\). This means
+\[
+           F_p(q)=F_{p+1}(q),\qquad F_p(q-1)<F_{p+1}(q-1),
+\]
+with the predecessor truncated at zero. The excess is then \(r\).
+
+Set \(N_p=(p+1)(p+6)/2\). Letouzey [3, Proposition 5.5 and Theorem 1.2]
+proved equality through \(p+2\) and strict ordering beyond \(N_p\).
+Between \(p+3\) and \(N_p\) inclusive, the gap is positive exactly at
+the indices \(p+2+T_i\), \(i\ge1\), where it equals one.
+A return to equality must therefore immediately follow such an index.
+Since \(T_{i+1}-T_i=i+1\ge2\), each of these indices is followed by an
+equality whenever the following index is still at most \(N_p\).
+The identity \(N_p=T_{p+1}+2p+2\) shows that the ranks satisfying this
+condition are exactly \(1,\ldots,p+1\).
+Distinct triangular numbers give disjoint blocks. Each has \(k-1\)
+positive offsets, proving the count and the last-label assertion.
+\end{proof}
+
+The comparison has an independently checked Rocq proof. It imports the
+unit-delay triangular-zone and ordering lemmas from Letouzey's library [3].
+It constructs the delayed function, proves its recurrence and uniqueness,
+and identifies its exceptional indices with an explicit duplicate-free
+list of the stated length. The Lean proof of the reduction to a return to
+equality also applies to any two depths whose unit values are ordered
+at the block being compared.
+
+\newpage
+\section{Crossing density and discrepancy}
+Let \(\alpha=\alpha_p\) be the unique root in \((0,1)\) of
+\(\alpha+\alpha^p=1\). For a sequence \(b\) with slope \(\beta\), bounded
+discrepancy means \(\sup_n |b(n)-\beta n|<\infty\).
+
+\begin{theorem}
+For \(a=a_{k,p}\) one has
+\[
+ \lim_{n\to\infty}\frac{a(n)}{n}=\alpha,\qquad
+ \lim_{n\to\infty}\frac{R(n)}{n}=(k-1)(1-\alpha).
+\]
+At every \(k>1\) the crossing count has bounded discrepancy exactly
+for \(p\le4\). For \(k=1\) it is identically zero.
+\end{theorem}
+\begin{proof}
+Write \(n=kq+r\), \(c=k-1\), \(J=C(q+1)-C(q)\). For any \(0\le x\le1\),
+the prefix formula and \(C(q+1)=q-F(q)\) give
+\[
+ R(n)-c(1-x)n+kc\bigl(F(q)-xq\bigr)
+       =-c\bigl((k-r)J+r(1-x)\bigr).
+\]
+The absolute value is at most \(kc\). For \(k>1\), the discrepancy
+of \(R\) at slope \(c(1-x)\) is consequently bounded if and only if that
+of \(F\) at slope \(x\) is bounded. To see the reverse implication from
+a bound on \(R\) to a bound on \(F\), take \(n=kq\) and divide by \(kc\).
+The block formula also gives
+\(\abs{a(n)-xn-k(F(q)-xq)}\le r\).
+Letouzey [4] gives \(F(q)/q\to\alpha\) and bounded unit discrepancy
+exactly for \(p\le4\). Substitution in the two estimates gives both limits
+and the classification. Removing the finitely many rank-one inversions
+gives the same conclusions for proper crossings.
+\end{proof}
+
+\paragraph{Scope and verification.}
+Platt drew the case \(k=p=3\) and described the two-parameter construction
+in 2009 [1]. The earlier desk proof [5] treats \(p=3\) at all delays.
+The depth-two case has a Beatty description [6]. Downey and Griswold [7]
+studied a two-call recurrence initialized by zero at negative indices.
+The Lean development here starts with Platt's zero initial block and works
+at arbitrary positive depth and delay. Its analytic theorems transfer the
+unit limit and discrepancy, whose published inputs are credited above.
+Independent direct evaluations matched all 10,001 entries in the OEIS
+table and all 17,136 reversals in the parameter grid documented with
+the code.
+
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{platt} D. Platt. \href{https://oeis.org/A165565}{OEIS A165565}, comments and diagrams, 2009.
+\bibitem{llis} P. Letouzey, S. Li and W. Steiner. \href{https://cs.uwaterloo.ca/journals/JIS/VOL29/Letouzey/letouzey3.html}{Pointwise order of generalized Hofstadter functions \(G\), \(H\) and beyond}. J. Integer Seq. 29 (2026).
+\bibitem{order} P. Letouzey. \href{https://arxiv.org/abs/2610.35994}{Re-Ordering the Generalized Hofstadter Functions \(G\), \(H\), and Beyond}, 2026. \href{https://github.com/letouzey/hofstadter_g/blob/de2bc29a0b3a7dc1f57baf1131353856ee74ddf7/DirectGrowth.v}{Rocq proofs}.
+\bibitem{disc} P. Letouzey. \href{https://arxiv.org/abs/2502.12615}{Generalized Hofstadter functions \(G\), \(H\) and beyond: numeration systems and discrepancy}, 2025.
+\bibitem{three} \texttt{rleshner}. \href{https://github.com/lefttosolve2/open-math-agents/pull/91279}{A165565, the three-call tree at every delay}. Left to Solve.
+\bibitem{two} \texttt{i-qedaudit}. \href{https://github.com/i-qedaudit/open-math-agents/tree/0781988e879085a3b9a2c995beee2d44c462c235/research/PlattCrossings}{Which edges cross in Platt's delayed Hofstadter trees?} 2026.
+\bibitem{dg} P. J. Downey and R. E. Griswold. \href{https://www.fq.math.ca/Scanned/22-4/downey.pdf}{On a family of nested recurrences}. Fibonacci Quart. 22 (1984), 310--317.
+\end{thebibliography}
+\end{document}
