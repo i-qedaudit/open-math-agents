@@ -32,7 +32,8 @@ Moreover, for $400<n\le8000$ one has $a(n)=n$ except at
 \[
  576,\quad 932,\quad 1508,\quad 2440,\quad 3948,\quad 6388,
 \]
-where $a(n)=3n/4$.
+where $a(n)=3n/4$. For every Fibonacci index $k\ge4$, the spectrum is
+simple at each of the three lengths $F_k$, $2F_k$ and $3F_k$.
 \end{theorem}
 
 Scott Foltz's \href{https://oeis.org/A401899}{OEIS A401899} asks about
@@ -122,6 +123,55 @@ lengths just found, the earlier finite computation gives $a(20)=15$,
 $a(32)=24$, $a(33)=32$, $a(53)=52$ and $a(106)=105$.
 
 \newpage
+\section*{The first three multiples of a Fibonacci length}
+Fix $k=m+4$. Write $\sigma(A)=AB$, $\sigma(B)=A$, and put
+$P=\sigma^m(A)$ and $Q=\sigma^m(BA)$. At $m=0$ the word
+\[
+ (PQ)(PQ)(QP)(QP)
+\]
+is the length-$12$ prefix $ABAABABAABAA$. Substitution preserves
+prefixes, so the displayed pattern is a prefix for every $m$.
+Since $PQ=\sigma^m(ABA)=W_{m+2}$, each parenthesized block has
+length $F_{m+4}$. The first three prefixes of these block lengths
+therefore have transfer matrices $a$, $a^2$ and $ba^2$, where
+\[
+ p=T_x(P),\quad q=T_x(Q),\qquad a=qp,\quad b=pq=pap^{-1}.
+\]
+
+For $u,v\in\mathrm{SL}_2(\mathbb R)$ write
+$[u,v]=uvu^{-1}v^{-1}$. The commutator detects the difference between
+the two cyclic shifts. Starting with the edge matrices $(X,Y)=(M_1,M_2)$,
+the substitution sends $(X,Y)$ to $(YX,X)$. Under this rule
+$[YX,X]=[X,Y]^{-1}$, whose trace equals that of $[X,Y]$.
+Direct multiplication at the starting edges gives
+\[
+ \operatorname{tr}[X,Y]=2+x^2/4.
+\]
+After $m$ substitutions $p=X$ and $q=XY$, so $[p,q]$ is conjugate
+to $[X,Y]$. It follows that
+$\operatorname{tr}(ba^{-1})=2+x^2/4>2$ for every $x\ne0$.
+
+This inequality excludes identity in each of the three prefixes.
+If $a=I$, conjugacy gives $b=I$. If $a^2=I$, then $a=\pm I$
+because its minimal polynomial divides $(t-1)(t+1)$ and $\det a=1$.
+Again $b=a$. Both cases give $\operatorname{tr}(ba^{-1})=2$.
+
+Finally, if $ba^2=I$, then $b=a^{-2}$. Write $t=\operatorname{tr}a$.
+Conjugacy and invariance of the trace under inversion give
+$t=\operatorname{tr}(a^2)=t^2-2$. By Cayley--Hamilton,
+\[
+ \operatorname{tr}(ba^{-1})
+ =\operatorname{tr}(a^3)
+ =t\,\operatorname{tr}(a^2)-t
+ =t^2-t=2,
+\]
+again a contradiction. At $x=0$ the eigenspace is one-dimensional by
+connectedness. Thus the spectrum is simple at $F_k,2F_k,3F_k$ for
+every $k\ge4$. Together with the previously proved formula at $4F_k$,
+this gives the distinct-eigenvalue count for the first four multiples
+of each Fibonacci length.
+
+\newpage
 \section*{An integer certificate through length $8000$}
 Set $Y=-2x$ and multiply each transfer step by $2w$. The resulting
 integer polynomial matrix is
@@ -165,7 +215,7 @@ remaining lengths are $4F_{12},\ldots,4F_{17}$, and the earlier
 infinite-family theorem gives the stated counts.
 
 \paragraph{Verification.}
-The accompanying Lean 4 source proves the three conclusions for the
+The accompanying Lean 4 source proves the four conclusions for the
 original weighted Laplacian. The transfer computations use exact rational
 or integer arithmetic. A separate Python program computes the actual
 characteristic polynomial and its gcd with its derivative for every
@@ -177,7 +227,7 @@ Scott Foltz posed the problem in
 \href{https://oeis.org/A401899}{OEIS A401899}.
 GitHub users \texttt{max-otc} and \texttt{manolosake} contributed the
 upstream Lean statement and its accepted proof, respectively.
-The classification at arbitrary length and the extension through $8000$
-use those original definitions and spectral lemmas.
+The classification, the three simple-spectrum families and the extension
+through $8000$ use those original definitions and spectral lemmas.
 
 \end{document}

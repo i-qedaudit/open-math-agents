@@ -15,7 +15,7 @@ modules = [
     "CycleArithmetic", "CycleTiles", "CycleCones", "CycleDenominators",
     "CycleRealBounds", "CycleFinite", "CycleBounds", "RealConjugates",
     "CycleSpectralModel", "CycleClassification", "CycleRangeCertificate",
-    "CycleRangeProof", "CycleThrough8000",
+    "CycleRangeProof", "CycleThrough8000", "CycleFirstMultiples",
 ]
 if len(sys.argv) < 2 or sys.argv[1] != "--inside":
     project = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
@@ -53,6 +53,7 @@ with TemporaryDirectory() as directory:
         copy2(source/(module+".lean"), dest/(module+".lean"))
     required = {"CycleExceptions."+name for name in ("integer_loops", "rational_double",
                 "rational_when_unique", "deficit_one", "through_8000", "checked_range")}
+    required.add("CycleFirstMultiples.first_three")
     assert required <= set(names) and len(names) == len(set(names))
     statements = (source/"CheckedStatements.lean").read_text()
     assert not unchecked.search(statements)
