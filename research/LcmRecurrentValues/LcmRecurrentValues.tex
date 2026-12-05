@@ -1,0 +1,234 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Recurrent quotients in Cloitre's LCM recurrences},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\vp}{\nu_p}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\LCM}{\operatorname{lcm}}
+\title{Recurrent quotients in Cloitre's LCM recurrences}
+\author{\texttt{i-qedaudit}}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+Fix integers $K\ge0$ and $u\ge1$. Set $X_1=u$ and, for $n\ge2$, write
+\[
+ X_n=KX_{n-1}+\LCM(X_{n-1},n),\qquad
+ Q_n=\frac{X_n}{X_{n-1}}-K=\frac{n}{\gcd(n,X_{n-1})}.
+\]
+For $K=2$ and $u=1$, the quotients are the terms of OEIS A135508.
+The first four are $2,3,1,1$. We ask which fixed values occur infinitely
+often, and which fixed pairs of values occur at a common input when $K$
+and $u$ are changed.
+
+\begin{theorem}\label{single}
+For every integer $d\ge1$, the following are equivalent.
+\begin{enumerate}
+\item $Q_n=d$ for infinitely many $n$.
+\item $d\mid Q_n$ for infinitely many $n$.
+\item $d=1$, or $d$ is a prime divisor of $K$.
+\end{enumerate}
+For a prime $p\mid K$, put $a=\vp(u)$ and $h=\vp(K+p)$. At every $n\ge2$,
+\[
+ p\mid Q_n\quad\Longleftrightarrow\quad
+ n=p^{a+1+jh}\text{ for some }j\ge0 .
+\]
+At each such input $Q_n=p$. For a prime $p\nmid K$, there is a constant
+$\delta>0$ such that $\vp(X_n)\log n\ge\delta n$ for all sufficiently large $n$.
+\end{theorem}
+
+Here $\vp(m)$ is the exponent of $p$ in a positive integer $m$.
+When $K=0$, every prime divides $K$ and $h=1$. When $K=1$, the only fixed
+recurrent value is $1$. Changing the seed can move every occurrence of a
+recurrent prime. With $K=2$, the value $2$ appears at odd powers of $2$
+for seed $1$ and at positive even powers of $2$ for seed $2$.
+
+\paragraph{Previous work.}
+Ruiz-Cabello studied the role of the seed for $K=1$
+\href{https://arxiv.org/abs/1504.05041}{[2015]}.
+For $(K,u)=(2,1)$, Cloitre gave the exact $2$-adic schedule
+\href{https://arxiv.org/html/2510.18891v2\#S6.SS3}{[Prop.~6.5]},
+Johnson formalized a prime progression result
+\href{https://github.com/alchemist2014/a135508-mceachen-lean}{[Lean]},
+and Backman proved that each fixed odd prime divides finitely many quotients
+\href{https://aixiv.online/abs/2612.01065}{[2026]}.
+Backman's \href{https://github.com/Fink692/cloitre-lcm-recurrence/blob/main/LcmValuation.lean}{valuation-block proof}
+also treats general coefficients with seed $1$. We allow both parameters to vary
+and classify the ordered pairs of recurrent values.
+
+\newpage
+\section*{Prime divisors of the coefficient}
+
+Since $Q_n$ is a positive divisor of $n$, the identity
+$X_n=X_{n-1}(K+Q_n)$ gives a chain of divisibilities.
+Write $v_n=\vp(X_n)$. For every prime $p$,
+\begin{equation}\label{val}
+ \vp(Q_n)=\max(0,\vp(n)-v_{n-1}),\qquad
+ v_n=v_{n-1}+\vp(K+Q_n).
+\end{equation}
+Suppose $p\mid K$. The second expression can increase only when $p\mid Q_n$.
+Initially $v_1=a$. At all inputs less than $p^{a+1}$ the first expression
+is zero, by induction. At $p^{a+1}$ the quotient is a divisor of $p^{a+1}$
+of valuation one, hence equals $p$. The new valuation is $a+h$, with $h\ge1$.
+Starting from this input, the same argument leaves the valuation fixed until
+$p^{a+h+1}$. Induction gives every listed input. The successive powers
+increase without bound, so the intervening intervals exhaust all remaining
+inputs. This proves the exact formula in Theorem~\ref{single}.
+
+\section*{Prime divisors outside the coefficient}
+
+Fix a prime $p\nmid K$, so $K>0$. We first find a prime $\ell\ne p$
+with $\ell\nmid K$ and $\ell\mid X_N$ for some $N$. Choose a prime
+$t>K+p+1$. By Dirichlet's theorem, there is a prime $r>t+K+p+2$
+with $r\equiv-K\pmod t$. If $r\mid X_{r-1}$, take $\ell=r$ and $N=r-1$.
+Otherwise $Q_r=r$, so $t\mid K+r\mid X_r$, and we take $\ell=t$ and $N=r$.
+
+\begin{lemma}\label{transfer}
+If $\ell>1$ divides $X_N$, then every sufficiently large prime
+$s\equiv K\pmod\ell$ satisfies $Q_s=s$.
+\end{lemma}
+\begin{proof}
+Take $s>u+2K+N+2$. If $s\mid X_{s-1}$, it divides some multiplier
+$K+Q_j$ for $2\le j<s$, since $s>u$. The bounds $0<K+Q_j\le K+j<2s$
+give $Q_j=s-K$. Since $Q_j\mid j$ and $j<s<2(s-K)$, we obtain
+$j=s-K=Q_j$. This forces $\gcd(j,X_{j-1})=1$. But $\ell\mid s-K=j$
+and $j-1\ge N$ implies $\ell\mid X_{j-1}$. Hence $s\nmid X_{s-1}$,
+giving $Q_s=s$.
+\end{proof}
+
+Apply the Chinese remainder theorem to the two conditions
+\[
+ s\equiv K\pmod\ell,\qquad s\equiv-K\pmod p .
+\]
+They define a reduced class $b$ modulo $M=\ell p$, since both primes are
+coprime to $K$. Each sufficiently large prime $s$ in the class contributes
+at least one factor of $p$ to $X_s$ through its multiplier $K+s$.
+The same class works at every sufficiently large input of this trajectory.
+
+\newpage
+\section*{Valuation growth and recurrent values}
+
+Let $\theta_b(n)$ be the sum of $\log s$ over primes $s\le n$ in that
+class, and let $\pi_b(n)$ be their count. The prime number theorem in
+arithmetic progressions and the preceding construction give
+\[
+ \frac{\theta_b(n)}{n}\longrightarrow\frac{1}{\varphi(M)},\qquad
+ \theta_b(n)\le\pi_b(n)\log n\le (B+v_n)\log n
+\]
+for a fixed $B$ absorbing the initial primes. With $\delta=1/(4\varphi(M))$,
+we have $\theta_b(n)>2\delta n$ and $B\log n<\delta n$ eventually.
+Consequently $v_n\log n\ge\delta n$ eventually.
+
+If $p\mid Q_{n+1}$, equation~\eqref{val} gives
+$p^{v_n+1}\mid n+1$, hence $v_n\log p\le\log(n+1)$. For large $n$
+this would imply
+\[
+ \delta n\log p \le \log n\,\log(n+1).
+\]
+The right side is $o(n)$, so each fixed prime $p\nmid K$ divides only
+finitely many quotients.
+
+Now suppose $d>1$ divides infinitely many $Q_n$. Any prime divisor $p$
+of $d$ must divide $K$, by the preceding paragraph. At every input where
+$d\mid Q_n$, the exact formula for $p$ gives $Q_n=p$. It follows that
+$d=p$. Conversely, each prime dividing $K$ occurs at every power on its
+infinite schedule.
+
+To see that $1$ recurs, consider the integers with precisely two distinct
+prime divisors $r,s$, both fixed. Every prime divisor of their quotient
+must be $r$ or $s$. For either prime dividing $K$, the exact formula
+requires an input that is a pure power of that prime. Each of the other
+primes has only finitely many occurrences as a divisor of any quotient.
+Thus $Q_n=1$ at all sufficiently large inputs of this form. Taking $n=6^j$
+proves the remaining assertion of Theorem~\ref{single}. It also makes
+two arbitrary trajectories equal to $1$ at the same inputs.
+
+\paragraph{The OEIS index.}
+For \href{https://oeis.org/A135508}{A135508}, the published definition is
+$a(i)=X_{i+1}/X_i-2$. Its input in the recurrence is $n=i+1$. Thus,
+for $i\ge1$,
+\[
+     a(i)=2\quad\Longleftrightarrow\quad i+1=2\cdot4^j
+                   \text{ for some }j\ge0 .
+\]
+The first positions are $1,7,31,127,511$. In this indexing, McEachen's
+conjecture asks whether $a(p-1)=p$ for \emph{every} prime $p$ with $p-2$
+nonprime. It remains open. The finite-divisor theorem allows the exceptional
+inputs for different primes to depend on the prime.
+
+\paragraph{Verification.}
+The Lean proof imports the prime number theorem in progressions from the
+\href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/55270df807213fc3584523d09e0311d7dc073ff5}{Prime Number Theorem and\ldots\ project}.
+It proves the classification for the successive ratios as written and
+checks the two \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/OEIS/135508.lean}{Formal Conjectures definitions}
+used for A135508. A separate integer calculation reproduces all $10{,}000$
+entries of \href{https://oeis.org/A135508/b135508.txt}{McEachen's table} with their original indices.
+
+\newpage
+\section*{Pairs at a common input}
+
+Use $X=(K,u)$ and $Y=(J,v)$ to label the trajectories, and write
+$Q^X_n,Q^Y_n$ for their quotients. For each prime $p$ put
+$a_X=\vp(u)$ and $h_X=\vp(K+p)$, with $a_Y,h_Y$ defined analogously.
+Define the condition $I_p(X,Y)$ by the implication
+\[
+ p\mid K\quad\Longrightarrow\quad
+ p\mid J,\quad h_Y\mid h_X,\quad a_X\equiv a_Y\pmod{h_Y}.
+\]
+The congruence is needed only when $p\mid J$, in which case $h_Y>0$.
+
+\begin{theorem}\label{pairs}
+A fixed pair $(Q^X_n,Q^Y_n)=(a,b)$ occurs infinitely often exactly
+in the following cases, with $p$ prime.
+\[
+\begin{array}{ll}
+\toprule
+ (a,b)&\text{Necessary and sufficient condition}\\
+\midrule
+ (1,1)&\text{Always}\\
+ (p,1)&I_p(X,Y)\ \text{fails}\\
+ (1,p)&I_p(Y,X)\ \text{fails}\\
+ (p,p)&p\mid K,\ p\mid J,\quad a_X\equiv a_Y\pmod{\gcd(h_X,h_Y)}\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+If $p\mid K$, the exponents of the inputs where $p\mid Q^X_n$ are exactly
+$a_X+1+jh_X$. For two such progressions, eventual inclusion holds precisely
+when the target period divides the source period and the residues agree
+modulo the target period. Necessity follows by subtracting two successive
+late exponents. Sufficiency follows from the congruence once both starting
+points have been passed. If $p\nmid K$, the first trajectory has finitely
+many such inputs. If $p\mid K$ and $p\nmid J$, infinitely many first
+inputs fall outside the finite second set. This proves that $I_p(X,Y)$
+is equivalent to eventual inclusion of the two prime divisibility tests.
+
+At any input $p^e$, a quotient coprime to $p$ must be $1$. Thus failure
+of the inclusion gives exactly the criterion for $(p,1)$, and swapping the
+trajectories gives $(1,p)$. The two exponent progressions intersect in an
+unbounded set exactly when their residues agree modulo $\gcd(h_X,h_Y)$,
+by the Chinese remainder theorem. This proves the $(p,p)$ row. The single
+classification forces both nonunit entries of any recurrent pair to be
+coefficient primes. At a simultaneous occurrence the input must be a pure
+power of each, so the primes coincide. Together with the $6^j$ argument,
+this proves Theorem~\ref{pairs}.
+
+\paragraph{Eventual agreement.}
+For every fixed $d\ge1$, the tests $d\mid Q^X_n$ and $d\mid Q^Y_n$ agree
+eventually if and only if $K,J$ have the same prime divisors and, for
+each of them, $h_X=h_Y$ and $a_X\equiv a_Y\bmod h_X$. Indeed, primes require
+both inclusions above, while each fixed composite divides finitely many
+quotients. The cutoff may depend on $d$. For seeds $1$ and coefficients
+$2,6$, the recurrent pairs are $(1,1),(1,2),(1,3),(2,1),(2,2)$.
+For coefficients $4,8$, every pair of positive seeds gives eventual
+agreement for each fixed $d$, since the only period is $\nu_2(6)=\nu_2(10)=1$.
+
+\end{document}
