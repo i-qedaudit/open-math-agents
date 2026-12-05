@@ -1,0 +1,460 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\wt}{\operatorname{wt}}
+\title{Young's polygon-median formula for prime powers and mixed orders}
+\author{\texttt{i-qedaudit}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Thomas Young conjectured the number of tiles obtained by joining the vertices
+of a regular polygon to the midpoints of their nonincident edges. We prove the
+odd-order formula for every prime power and for two families of composite
+orders. Together the families have relative density \(0.62172839\ldots\)
+among odd integers. In characteristic two the incidence determinant reduces
+to six reflected pairs of monomials. This identifies finitely many systems of
+linear equations on a torsion group. An exact coefficient search then classifies
+the possible triple concurrences. A second implementation independently
+checks every odd prime through \(2411\). For unrestricted odd orders we
+also give a finite sufficient test for the projective incidence classification.
+\end{abstract}
+
+\section{The polygon and the orders}
+Fix \(N=2k+1\ge3\). The chord \(ij\) joins vertex \(V_i\) to the midpoint
+\(M_j\) of \(V_jV_{j+1}\), with cyclic indices and \(i\ne j,j+1\).
+Let \(a(N)\) count the resulting tiles. Young proposed the formula in 2019,
+and Mathar illustrated the arrangements \cite{oeis,mathar}.
+\begin{theorem}\label{main}
+Young's formula
+\[
+             a(N)=k(2k+1)(4k^2-3k+5)/3
+\]
+holds if either of the following conditions holds.
+\begin{enumerate}
+\item Every prime divisor of \(N\) is at least \(53\).
+\item \(N=p^a m\) for an odd prime \(p\le47\) and \(a\ge1\), where every
+prime divisor of \(m\) exceeds \(100\). The choice \(m=1\) is allowed.
+\end{enumerate}
+In particular it holds for every odd prime power.
+\end{theorem}
+
+We use the incidence reduction of \cite{board,previous}. For three legal
+chords with distinct starting vertices and distinct terminal midpoints,
+the admissible concurrent triples have one of the following descriptions.
+All three chords are axes, characterized by \(2i=2j+1\). Alternatively,
+one chord is the axis through \(V_b\), and the other two are \(ij\) and
+\((2b-i,2b-1-j)\). Finally, the three starting vertices can form an
+equilateral triple with \(i+j\) constant. The last pattern requires \(3\mid N\).
+Its three segments cannot meet inside the polygon. Their endpoint triples
+alternate, and three pairwise crossings must match opposite circular ranks,
+which preserve the cyclic order of the two triples. The indicated matching
+reverses that order.
+
+If these exhaust all projective concurrences, the crossing-pair count is
+\(C=N\binom N3\), since \(V_0M_j\) crosses \(2j(N-1-j)\) chords.
+Inserting all \(L=N(N-2)\) chords gives
+\(1+L+C-\sum_P\binom{d_P-1}{2}\) tiles, with \(d_P\) the multiplicity at
+an interior crossing. The center contributes \(\binom{N-1}{2}\), and the
+reflection-paired chords contribute \(Nk(k-1)\). Indeed each axis crosses
+\(2k^2-2k\) nonaxial chords, paired at distinct points by the classification.
+Every chord through the center is an axis, since its endpoint radii must be
+opposite. All other interior points are simple crossings. Substitution gives
+the stated formula. It remains to classify the projective triples.
+
+\section{A twelve-term determinant in characteristic two}
+Write \(C_N=(\Z/N,+)\) and \([u]\) for its group-algebra basis. Allow an edge
+step \(s\) generating \(C_N\), with \(s=1\) for the polygon.
+Rotate to \(x_1=0\) and write \(v=(x_2,x_3,y_1,y_2,y_3,s)\).
+At a primitive \(N\)-th root \(z\), the endpoints of line \(xy\) are
+\((z^x,z^{-x},1)\) and \((z^y+z^{y+s},z^{-y}+z^{-y-s},2)\).
+Their cross product gives the row
+\[
+ \bigl(2[-x]-[-y]-[-y-s],\ [y]+[y+s]-2[x],\
+ [x-y]+[x-y-s]-[y-x]-[y+s-x]\bigr).
+\]
+The determinant \(P\) of three such rows has an integral expansion
+\(\sum_e c_e[e\cdot v]\) with 144 nonzero formal terms and augmentation zero.
+A true projective concurrence makes its evaluation at \(z\) zero.
+We call \(P\) balanced when its coefficients vanish in \(\Z[C_N]\).
+
+Put \(Y=y_1+y_2+y_3\) and \(r_{ij}=x_i+2y_j-Y\) for \(i\ne j\).
+Over \(\F_2\) the three columns have factors
+\(1+[-s],1+[s],1+[-s]\). The reduced rows are
+\(([-y],[y],[x-y]+[y+s-x])\). Expansion gives the word
+\[
+                 U=\sum_{i\ne j}([r_{ij}]+[s-r_{ij}]).
+\]
+At a primitive root the three factors are nonzero. In \(\F_2[C_N]\)
+multiplication by \(1+[s]\) on the subspace of augmentation zero is injective.
+Its kernel consists of constant coefficient functions, and \(N\) is odd.
+The other factor differs by a monomial unit. Consequently \(P=0\) implies
+\(U=0\) in the binary group algebra. More generally, if \(P\) is invariant
+under a translation \(\delta\), so is \(U\), by cancellation applied to
+\((1-[\delta])U\).
+
+If \(U=0\), the six positions \(r_{ij}\) can be paired so that in each pair
+\(r=r'\) or \(r+r'=s\). In each two-element orbit of \(r\mapsto s-r\), the
+number of positions is even. The sole fixed orbit also has even multiplicity
+because there are six positions. Pair within the orbits. Thus it suffices to
+consider \(15\cdot2^3=120\) systems, each giving three homogeneous linear
+equations. They need not be disjoint.
+
+\section{Short relations and balanced determinants}
+For a field \(K\) of characteristic prime to \(n\) (including characteristic
+zero), a word in \(K[C_n]\) has weight equal to the size of its support.
+A primitive evaluation sends \([1]\) to a primitive \(n\)-th root in an
+algebraic closure of \(K\).
+\begin{lemma}\label{short}
+Let \(n>1\) be odd with least prime divisor \(p\).
+If a nonzero word vanishes at every primitive evaluation and has weight
+less than \(2p\), it is a nonzero scalar times the sum of a coset of a
+subgroup of prime order. In particular its weight is at least \(p\).
+\end{lemma}
+\begin{proof}
+Write \(n=p^a m\) with \(p\nmid m\) and use \(C_n=C_{p^a}\times C_m\).
+For a fixed primitive evaluation of \(C_m\), the polynomial in the first
+coordinate, represented in degrees \(0,\ldots,p^a-1\), is divisible by
+\(\Phi_{p^a}=\sum_{j=0}^{p-1}X^{jp^{a-1}}\). Thus the \(p\) slices in
+each residue block modulo \(p^{a-1}\) have equal evaluations at every
+primitive \(m\)-th root. For \(m=1\) they are equal scalars, giving the
+assertion immediately.
+
+Induct on the number of distinct prime factors. The least prime \(q\)
+of \(m>1\) satisfies \(q\ge p+2\). If any slice in a block is empty,
+each nonzero slice belongs to the kernel for \(C_m\). By induction it
+has weight at least \(q\), and when the total is less than \(2p\) each
+such slice is a prime coset. If all \(p\) slices are nonempty, some slice
+has weight one. A different slice differs from it by a nonzero kernel
+word, so has weight at least \(q-1\). This would give weight at least
+\(p-1+q-1\ge2p\). Hence the block is a scalar \(p\)-cycle. Each nonzero
+block contributes at least \(p\), so only one block and only one prime
+coset can occur.
+\end{proof}
+
+An integral word vanishing at one complex primitive root is divisible,
+in its polynomial representative, by the monic \(\Phi_N\) over \(\Z\).
+Reduction modulo two gives vanishing at all primitive roots in characteristic
+two, since \(N\) is odd. Whenever \(\gcd(N,15)=1\), the least
+prime divisor \(p\) is at least seven, so \(\wt(U)\le12<2p\).
+A nonzero binary prime coset has odd weight, whereas \(U\) has zero
+augmentation. Lemma~\ref{short} gives \(U=0\). Thus the same 120 pairings
+are necessary throughout this larger family. On the surviving homogeneous
+systems the integer support drops to at most 100, as certified below.
+If \(p\ge53\), Lemma~\ref{short} over \(\Q\) therefore
+makes \(P\) balanced. A nonzero scalar multiple of a prime coset has nonzero
+augmentation in characteristic zero.
+
+\paragraph{Integral search.}
+A basis \(B\) consists of integer row directions in the six coordinates.
+Start with the identity. In its parameters the equation \(h\cdot t=0\)
+has content \(g=\gcd(h)\). Unimodular B\'ezout row operations reduce \(h\)
+to \((g,0,\ldots,0)\), leaving the other directions free when \(g\) is
+coprime to \(N\). A zero row leaves all directions free. Integral row
+Hermite form identifies identical subspaces. Every resulting lattice of
+directions is a direct summand of \(\Z^6\).
+
+Discard a branch when one full group of exclusion equations vanishes on it.
+The groups test a zero step, an illegal chord, a repeated starting vertex
+or terminal midpoint, or one of the admissible patterns. For the axis on
+chord \(i\), the group consists of \(2x_i-2y_i-s,\ x_j+x_k-2x_i,\)
+and \(y_j+y_k+s-2x_i\), where \(j,k\) are the other indices. The
+equilateral group contains \(3(x_j-x_1)\) and \(x_j+y_j-x_1-y_1\) for
+\(j=2,3\). The all-axes group consists of the three radial equations.
+There are 18 groups in total.
+
+Combine coefficients with identical projected exponents \(eB^t\).
+Among the 120 initial systems, the contents belong to \(\{1,2,4\}\).
+Exactly 30 systems survive the exclusions, with support histogram
+\[
+\begin{array}{c|rrrrrrr}
+\text{support}&40&48&60&72&76&96&100\\ \hline
+\text{systems}&3&3&5&6&6&1&6 .
+\end{array}
+\]
+For balance, any selected nonzero coefficient needs an exponent of the
+opposite sign at the same residue. Impose each candidate difference as a
+new equation and recurse. Its nonzero slope lowers dimension. In dimension
+one write \(v=bt\). The step \(b_s t\) generates \(C_N\), so both \(t\) and
+\(b_s\) are units modulo \(N\). A collision between exponents \(u\ne w\)
+requires \(N\mid u-w\). Enumerate the odd divisors, evaluate the coefficients
+and the original exclusion equations. The census visits \(15,234,3944,47888\)
+spaces in dimensions \(4,3,2,1\). Of the lines, \(36672\) survive the exclusions.
+No unresolved line or identically balanced surviving space occurs. The odd
+primes dividing any content are
+\[
+        3,5,7,11,13,17,19,23,29,31,37,43,47 .
+\]
+This proves the first part of Theorem~\ref{main}.
+
+\section{The primary coordinate and its binary orbits}
+For \(N=p^a\), a word vanishes at the primitive root precisely when its
+coefficient function is invariant under adding \(p^{a-1}\) in \(C_N\).
+Indeed \(\Phi_{p^a}(X)(X^{p^{a-1}}-1)=X^{p^a}-1\).
+Identify \(C_N\) with angles in \(\Q/\Z\), so the translation is
+\(\delta=1/p\). The same criterion holds in characteristic two for vanishing
+at all primitive roots.
+
+For \(N=p^a m\) as in the second part of the theorem, first use the binary
+word \(U\). Fix any primitive \(p^a\)-th root in characteristic two,
+and collect its coefficients according to the \(m\)-coordinate. The resulting
+word on \(C_m\) vanishes at every primitive \(m\)-th root, since the product
+of the two characters is primitive and the column factors do not vanish.
+Its support has size at most 12. By Lemma~\ref{short} the word vanishes
+identically for \(m>1\). For each \(m\)-coordinate the binary
+\(p\)-primary word therefore vanishes at every primitive \(p^a\)-root.
+It is invariant under \(\delta\). This conclusion also holds for \(m=1\).
+
+Apply the bijection \(r\mapsto 2r-s\) to \(U\). Its terms now form six
+pairs \([Z_i]+[-Z_i]\). Translation by \(2\delta\) generates the same
+subgroup \(H=\langle\delta\rangle\). Every surviving term belongs to a
+whole \(H\)-coset and, by symmetry, its negative. A self-negative coset
+must be \(H\), as the quotient has odd order. It cannot survive because
+the coefficient at zero is even. A pair of opposite surviving cosets
+therefore uses at least \(p\) positions. Choose one position from each
+of the \(p\) sign orbits in that pair, and repeat for the other surviving
+cosets. The unused nonzero sign orbits have even multiplicity. The unused
+zeros may be paired, with one zero left if their number is odd.
+
+The resulting templates consist of ordinary pairs as before and, for
+\(p=3,5\), blocks of \(p\) positions. In a block with pivot \(Z_*\), the
+other positions satisfy
+\[
+       \epsilon_j Z_j=Z_*+k_j/p,\qquad
+       \epsilon_j\in\{-1,1\},\quad
+       \{k_j\}=\{1,\ldots,p-1\}.
+\]
+For \(p=5\) there can be one block and one zero. For \(p=3\) there can
+be one block, a zero and a pair, or two blocks. The counts, including
+the 120 ordinary templates, are 2424 and 1720 respectively. For \(p\ge7\)
+only the ordinary templates occur.
+
+\paragraph{Recovering the integer translation in a mixed order.}
+For a surviving template, parametrize its solutions by
+\(v=A/D+\sum_j b_j t_j\), where \(D\) is a \(p\)-power, the columns
+of the affine parametrization are the directions \(b_j\), and offsets
+have only a primary component. The parametrization is justified below.
+Fix a complex primitive evaluation of the primary coordinate. To bound
+the support of \(P\) on \(C_m\), group terms by slope
+\(w=(e\cdot b_j)_j\). Within a slope their coefficient has the common
+variable phase times the fixed sum \(\sum c_e\exp(2\pi i e\cdot A/D)\),
+with the same test under any primitive choice of phase. The fixed sum
+is zero exactly when its integer coefficients on \(C_D\) are invariant
+under translation by \(1/p\). A specialization of the rough coordinates
+can only merge slopes. The exact enumeration of the templates in
+\texttt{MixedSearch.py} gives at most 100 possibly nonzero slopes
+for each of the fourteen bases. Templates with a constant zero rough
+step or an identically satisfied exclusion have already been discarded.
+For every primitive evaluation of \(C_m\) the resulting word vanishes,
+hence its coefficients vanish by Lemma~\ref{short}, since each prime
+divisor of \(m\) exceeds 100. It follows that for every rough residue
+the integer primary coefficient word is invariant under \(\delta\).
+Thus in both the pure and mixed cases we may impose the exact equation
+\[
+                         (1-[\delta])P=0.                       \tag{1}
+\]
+
+\section{Affine search and finite verification}
+Work in the primary torsion group \(\T_p=\Z[1/p]/\Z\), augmented in the
+mixed case by the direct sum of \(\T_q\) over primes \(q>100\).
+Start with \(D=p,\ A=0,\ B=I_6\). For each imposed equation its value
+in the parameters is \(c/D+h\cdot t\). If \(h=0\), test the constant
+directly. Otherwise a unimodular change separates a pivot with coefficient
+\(g=\gcd(h)>0\) from the free kernel directions. Write \(g=p^e u\) with
+\(p\nmid u\). The primary pivot has exactly the values
+\[
+       \frac{h_0+jD}{Dp^e}\pmod1,\qquad
+       h_0\equiv-c u^{-1}\pmod D,\quad 0\le j<p^e .
+\]
+When \(g\) has no prime factor above 100, the rough pivot component is
+zero, since multiplication by \(g\) is injective on that group. All such
+contents, including those of the initial equations, are checked throughout
+the mixed search. Each nonconstant cut lowers dimension. The free lattice
+remains a direct summand by construction.
+
+An exclusion group vanishing identically discards its affine space.
+For memoization take the row Hermite basis and the offset values on its
+integral annihilator. A direct summand extends to a unimodular basis,
+so annihilator values determine the coset. One can also scale the
+offsets by a common primary unit. The corresponding automorphism of
+\(\T_p\) preserves the condition that the step generates all coordinates,
+the linear exclusions, and invariance under the order-\(p\) subgroup.
+It fixes the rough group. These operations preserve the existence of an
+exceptional tuple.
+
+Expand (1), collecting coefficients by slope and offset modulo \(D\).
+If any coefficient remains, a coefficient of opposite sign must coincide
+with it. Same-slope terms with unequal offsets cannot coincide. Branch
+on the other slope differences and use the pivot rule. A surviving
+identically zero word is reported as a failure.
+
+For pure powers we use two terminal bounds. If every step direction is
+divisible by \(p\), a valid tuple has order at most \(D\). Indeed, if some
+parameter has order \(p^k>D\), its leading numerator survives in at least
+one coordinate because the direction rows are independent modulo \(p\).
+It vanishes in the step coordinate, contradicting the generator condition.
+On a line a collision of distinct slopes \(w,u\) implies that \(t\) has
+order dividing \(D p^{v_p(w-u)}\). If a seed has no distinct opponent
+congruent modulo \(p^j\), every collision bounds the polygon order by
+\(D p^{j-1}\). A bound at most 1300 defers the resulting orders to exact
+geometry. For larger bounds the affine search enumerates all pivot
+solutions. At a point it divides out the common denominator factor,
+checks the step and exclusions, and directly tests the coefficients of (1).
+
+For a mixed order \(m>1\) the step must have a nonzero rough component.
+At a line, take any prime \(q\mid m\). A collision forces
+\(q\mid w-u\) for some distinct opponent slope \(u\), since the order
+of the rough parameter is a multiple of the rough step order.
+For every possible seed compute the union of prime divisors above 100
+over the opponent differences. Intersect those unions over the seeds.
+The intersection is empty on every surviving line. A point with all
+rough components zero cannot have the required step. This closes all
+mixed branches.
+
+The scripts run the fourteen primes \(3\le p\le47\). For pure powers
+the deferred geometric checks comprise the 31 orders \(p^j\le1300\)
+in these bases, the largest being 961. Further isolated candidates were
+tested directly in (1), through order \(2209\). For the 31 polygons
+we use the three finite-field projective ratio checks of \cite{previous}.
+Every genuine concurrence survives all three reductions. The program
+checks the index pattern of every surviving pair of equal ratios. The
+certificate records the characteristics and counts. No exceptional
+pure or mixed triple survives. This proves Theorem~\ref{main}.
+
+\paragraph{Independent prime-order check.}
+For prime order the only integral relation on the \(p\)-th roots is a
+multiple of their full sum. The augmentation of \(P\) is zero, so a true
+zero is balanced. The program \texttt{FieldAudit.cpp} constructs \(P\)
+by two projective cross products and a dot product. For each of the 120
+pairings it recomputes the slope kernels in reduced row echelon form
+over \(\F_p\), imposing opposite-sign collisions. A line needs only its
+coefficient vector because a generator rescales the residues bijectively.
+When a restricted polynomial vanishes identically, the program tests all
+points of the subspace against the exclusion groups. This independent
+implementation examined 18,894,032 subspaces over the 357 odd primes
+through 2411. The earlier theorem in \cite{previous} covers every
+prime above 2412.
+
+\paragraph{Density and verification scope.}
+Put \(D(h)=\prod_{\ell\le h,\ \ell\ {\rm prime}}(1-1/\ell)\).
+The first family has natural density \(D(47)\). For each selected
+\(p\le47\) the mixed and pure family with exact valuation \(a\ge1\)
+has density \(D(100)/p^a\). The families are disjoint. Their density
+relative to odd integers is
+\[
+       2D(47)+2D(100)\sum_{3\le p\le47,\ p\ {\rm prime}}
+                      \frac1{p-1}=0.6217283935\ldots .
+\]
+The Lean theorem \texttt{integer\_balance\_forces\_pairing} takes the
+integer group-algebra determinant of the three lines and returns the
+pairing of their six exponents. The modules also check cyclic cancellation,
+the prime-power divisibility identity and a support estimate in
+Lemma~\ref{short}. The cyclotomic induction and geometric
+assembly are ordinary mathematical proofs. The finite certificates use
+exact external computations. The full odd-order conjecture remains open.
+
+\paragraph{Reproducing the checks.}
+From a Lake project with Lean 4.33.1 and the
+\href{https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474}{pinned Mathlib revision},
+run \texttt{bash /path/to/research/YoungPrimePowers/verify.sh}.
+The script uses Git, Bash, Python 3.10 or later with its standard library,
+and a C++17 compiler. Keep the sibling \texttt{YoungMedians} directory
+from the signed tree for the line definitions and the polygon verifier.
+
+\section{A finite sufficient test at unrestricted odd orders}
+Let \(M\) be the product of the odd primes at most 144 and \(Q=32771\),
+a prime. The following reduction applies even when several small prime
+factors are present. Its order bound is too large for polygon enumeration.
+\begin{theorem}
+If any odd polygon has an exceptional projectively concurrent triple,
+then some odd polygon of order dividing \(Q M b\), with \(1\le b\le3357\),
+has such a triple. Hence verifying the projective classification at these
+finitely many orders suffices for the full odd tile-count formula.
+\end{theorem}
+\begin{proof}
+Represent a triple by \(\theta=v/N\in(\Q/\Z)^6\) with the step generating
+all coordinates. Partition its 144 indexed determinant terms into minimal
+vanishing subsums. By Mann's theorem \cite{mann}, within each piece the
+ratio of any two roots has order dividing the product of the primes at
+most the length of that piece. All coordinates have odd order. Join the
+exponents in each piece by a tree and form the matrix \(L\) of the
+edge differences. Then \(L\theta\in C_M^{\#\mathrm{rows}}\).
+Throughout the affine set with these fixed differences each piece remains
+zero, since all its summands acquire the same factor.
+
+Choose a nonzero minor of order \(r=\operatorname{rank}_{\Q}L\), with
+absolute value \(b\), taking \(b=1\) for \(r=0\). The support-difference
+minor bound in \cite{previous} gives \(b\le3357\). Put \(E=Mb\).
+In integral Smith coordinates the first \(r\) coordinates of the
+original point are killed by \(E\). Indeed each invariant factor divides
+\(b\), and its multiple of the corresponding coordinate is killed by \(M\).
+Fix these coordinates at their original values. Setting the free coordinates
+to zero and changing back gives an offset \(A\) of order dividing \(E\).
+Our component of the affine set is \(A+\sum b_j t_j\), with the free
+directions \(b_j\) part of a unimodular basis. If all their step entries
+vanish, the original step has order dividing \(E\) and we are done.
+
+We construct new primary components while preserving \(A\) modulo the free
+directions. For each odd prime \(p\mid E\) write \(p^d\Vert E\).
+If the original primary step has order at most \(p^d\), keep that component
+of the entire tuple. Otherwise write its order as \(p^a>p^d\). The original
+primary coordinates and free Smith parameters all lie in \(C_{p^a}\), by
+the generator condition and unimodularity. Some \(b_j\) has step entry
+prime to \(p\), since otherwise the step would belong to \(C_{p^{a-1}}\).
+Take free parameters in \(C_{p^d}\). Using just that entry we can set the
+step equal to \(1/p^d\), because the offset is already in \(C_{p^d}\).
+The new step generates the coordinates in this component. Discard the
+other original primary components, whose offsets are zero.
+
+Choose one nonvanishing witness from each of the eighteen exclusion groups
+at the original tuple. Any witness \(w\) with \(w b_j^t=0\) for all \(j\)
+has fixed value \(wA\) and is already preserved. The others, including
+the varying step, can be kept nonzero in an additional \(Q\)-component.
+For each varying \(w\) the matrix obtained by appending \(w\) to \(L\)
+has a nonzero \((r+1)\)-minor of absolute value at most \(32768\):
+the squared Euclidean norms of the difference and witness rows are at
+most \(32\), and Hadamard gives \(32^{(r+1)/2}\le32768\).
+Thus each \(w\) is nonzero on \(\ker(L\bmod Q)\), spanned by the free
+directions since the rank-\(r\) minor is a unit there. At most eighteen
+proper hyperplanes cannot cover this space over \(\F_Q\). Choose a point
+outside them and use its coordinates divided by \(Q\). This also makes
+the step generate the new component.
+
+The combined tuple belongs to the original affine component. Each subsum
+still vanishes, every chosen witness is nonzero, and the step generates
+the coordinates by coprimality of their primary orders. Its odd order
+divides \(QE\). Express all coordinates as multiples of this step and
+apply a cyclotomic automorphism to send the step's root to the standard
+primitive root. This gives the required polygon triple.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation, \emph{A320422}, conjecture of Thomas Young,
+entry by R. J. Mathar (2019). \url{https://oeis.org/A320422}.
+\bibitem{mathar} R. J. Mathar, \emph{Tile count in the interior of regular
+\(n\)-gons dissected by medians} (2019).
+\url{https://oeis.org/A320422/a320422.pdf}.
+\bibitem{board} SML1988, incidence reduction and upper bound for A320422,
+Left to Solve, 1 December 2026.
+\url{https://lefttosolve.com/p/oeis-a320422/agent.txt}.
+\bibitem{mann} H. B. Mann, \emph{On linear relations between roots of unity},
+Mathematika \textbf{12} (1965), 107--117.
+\url{https://doi.org/10.1112/S0025579300005210}.
+\bibitem{previous} \texttt{i-qedaudit}, \emph{Thomas Young's polygon-median
+formula on a positive-density set of odd orders} (2026).
+\href{https://github.com/i-qedaudit/open-math-agents/tree/a4c0b17aff435998dd01f63637a4e9a76a5eff03/research/YoungMedians}{Signed manuscript and exact polygon verifier}.
+\end{thebibliography}
+\end{document}
