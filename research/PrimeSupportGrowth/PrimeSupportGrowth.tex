@@ -1,0 +1,244 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.94in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Prob}{\mathbb P}
+\DeclareMathOperator{\sopf}{sopf}
+\title{Secondary terms in the count of integers satisfying\\
+  \(\omega(n)+\Omega(n)=\sopf(n)\)}
+\author{\texttt{i-qedaudit}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(A(X)\) count the integers in OEIS A396949 up to \(X\).
+Dutta proved \(\log A(2^t)\sim\sqrt{t\log t}\) and asked for secondary
+terms. We determine \(\log A(2^t)\) up to \(o(\sqrt{t/\log t})\).
+At this precision the count can also be resolved by number of distinct
+prime factors. Its distribution concentrates in a window whose center
+is determined by maximizing \(2\log u-u\).
+\end{abstract}
+
+For \(n\ge1\), let \(\omega(n)\), \(\Omega(n)\) and \(\sopf(n)\) denote
+the number of distinct prime factors, the total number of prime factors
+with multiplicity and the sum of the distinct prime factors. Write
+\(A_m(X)\) for the number of members of A396949 up to \(X\) with
+\(\omega(n)=m\), and \(A(X)=\sum_m A_m(X)\). This includes \(1\).
+Tsutsumi's original conjecture concerned growth of order \((\log X)^3\)
+\cite{oeis}. Dutta refuted it and determined the leading logarithmic
+asymptotic \cite{dutta}. We address the question about secondary terms
+at the end of that paper.
+
+Use natural logarithms except where indicated. Let \(p_j\) be the \(j\)-th
+prime, \(B_0=0\), \(B_m=\sum_{j\le m}(p_j-1)\), and \(M=M(t)=\max\{m:B_m\le t\}\).
+For real \(t>\e\), put
+\[
+ c=\log 2,\qquad Y=\log t,\qquad Z=\log Y,\qquad s=\sqrt{t/Y}.
+\]
+\begin{theorem}\label{main}
+As \(t\to\infty\),
+\[
+ \log A(2^t)=s\left(Y-\tfrac72 Z+\tfrac32+2\log(4c)+o(1)\right).
+\]
+If \(m=m(t)\) and \(u=Y(1-m/M)\to u_0\in(0,\infty)\), then
+\[
+ \log A_m(2^t)=s\left(Y-\tfrac72 Z+F(u_0)+o(1)\right),\qquad
+ F(u)=\tfrac72+2\log(2cu)-u .
+\]
+For \(n\) uniform among the members up to \(2^t\), every \(\varepsilon>0\)
+admits a \(\delta>0\) such that, for all sufficiently large \(t\),
+\[
+ \Prob\!\left(\left|Y(1-\omega(n)/M)-2\right|\ge\varepsilon\right)
+ \le \exp(-\delta s).
+\]
+\end{theorem}
+In particular, along a sequence with \(u\to u_0>0\), the logarithm of
+the probability of the single value \(m\), divided by \(s\), tends to
+\(-[u_0-2-2\log(u_0/2)]\).
+
+\section{How many prime supports fit below the cutoff?}
+For a finite set of primes \(S\), put \(b(S)=\sum_{p\in S}(p-1)\).
+Membership for \(n=\prod_{p\in S}p^{e_p}\) with positive exponents is
+equivalent to \(\sum_{p\in S}e_p=b(S)\). Hence \(2^{b(S)}\le n\).
+If \(n\le 2^t\) and \(|S|=m\), then \(B_m\le b(S)\le t\), so \(m\le M\).
+
+The classical asymptotic for the sum of the first \(m\) primes \cite{axler}
+and the estimate \(p_m\sim m\log m\) give
+\begin{equation}\label{prime}
+ B_m=\tfrac12m^2(\log m+\log\log m-\tfrac32+o(1)).
+\end{equation}
+Since \(0\le t-B_M<p_{M+1}-1=o(M^2)\), this first gives \(M\sim2s\)
+(by substitution and monotonicity). Thus \(\log M=Y/2-Z/2+\log 2+o(1)\)
+and \(\log\log M=Z-\log 2+o(1)\). Inserting these in \eqref{prime} gives
+\begin{equation}\label{M}
+ t=\tfrac14M^2(Y+Z-3+o(1)),\qquad
+ M=2s\left(1-\frac{Z-3}{2Y}+o(1/Y)\right).
+\end{equation}
+The Taylor remainder here uses \(Z^2/Y\to0\).
+Let \(v=Y(M+1-m)/M=u+Y/M\).
+Since \(Mp_{M+1}\sim2t\),
+\begin{equation}\label{slack}
+ t-B_m\le (M+1-m)(p_{M+1}-1)=(2+o(1))\,tv/Y .
+\end{equation}
+When \(u\to u_0>0\), also \(t-B_m\ge(M-m)(p_{m+1}-1)\)
+and \(p_{m+1}\sim p_M\), so \(t-B_m\sim2tu_0/Y\).
+
+\begin{lemma}\label{supports}
+The number \(Q(T)\) of prime sets with \(b(S)\le T\) satisfies
+\(\log Q(T)=O(\sqrt{T/\log T})\) as \(T\to\infty\).
+Along any sequence \(m/M\to1\), the number of such sets of size \(m\) at
+\(T=t\) is \(\exp(o(M))\).
+\end{lemma}
+\begin{proof}
+For small \(\lambda>0\), weighting all sets by \(\exp(-\lambda b(S))\) gives
+\[
+ \log Q(T)\le \lambda T+
+ \sum_p\log(1+\e^{-\lambda(p-1)})
+ \le \lambda T+\sum_p\e^{-\lambda(p-1)} .
+\]
+The last sum is \(O(1/(\lambda\log(1/\lambda)))\). Indeed
+\(\sum_p\e^{-\lambda p}=\lambda\int_0^\infty \pi(x)\e^{-\lambda x}\,dx\).
+The part of the integral with \(x\le\lambda^{-1/2}\) contributes
+\(O(\lambda^{-1/2})\), and on the remainder the Chebyshev bound gives
+\(\pi(x)\ll x/\log(1/\lambda)\). Taking
+\(\lambda=(T\log T)^{-1/2}\) proves the first assertion.
+
+For the second, let \(K_m=\{p_1,\ldots,p_m\}\) and let
+\(h=|K_m\setminus S|=|S\setminus K_m|\). The least possible excess
+\(b(S)-B_m\) for this \(h\) equals
+\(B_{m+h}+B_{m-h}-2B_m\), obtained by replacing the last \(h\)
+primes of \(K_m\) with the next \(h\). Equivalently, \(S\cup K_m\) has size \(m+h\), \(S\cap K_m\) has size
+\(m-h\), and their costs sum to \(b(S)+B_m\). The minimum excess increases
+with \(h\). For \(h=\lfloor\eta m\rfloor\) and fixed \(0<\eta<1\), its
+ratio to \(m^2\log m\) tends to \(\eta^2\) by \eqref{prime}.
+As \(B_m/t\to1\), every admissible support therefore has \(h=o(m)\)
+uniformly. If \(h_*\) is the largest admissible \(h\), the missing
+sets have at most \(\sum_{j\le h_*}\binom mj=\exp(o(m))\) possibilities,
+using \(\binom mj\le(\e m/j)^j\). The added primes have total cost at
+most \(t-B_m+h_*p_m=o(t)\). Their possible sets number \(\exp(o(M))\):
+for each fixed \(\eta>0\) apply the first assertion at \(\eta t\), then
+let \(\eta\downarrow0\). The two sets determine \(S\).
+\end{proof}
+
+\section{The count at fixed support size}
+For any support \(S\) and subset \(V\) of primes all at least \(2^{d+1}\),
+\[
+ \log_2 n\ \ge\ b(S)+d\sum_{p\in V}e_p .
+\]
+For \(d>0\) this bounds the total of the exponents in \(V\) by
+\(H=\lfloor(t-b(S))/d\rfloor\). The number of positive vectors on \(k\)
+coordinates with total at most \(H\) is \(\binom Hk\), by stars and bars,
+with value zero when \(H<k\). Each remaining exponent is at most
+\(\lfloor t\rfloor\). Therefore the number with this support is at most
+\begin{equation}\label{upper}
+ (\lfloor t\rfloor+1)^{|S\setminus V|}\binom H{|V|}.
+\end{equation}
+For a lower bound use \(S=K_m\). Let \(d'=\lceil\log_2 p_m\rceil-1\).
+Any positive exponents at \(p_2,\ldots,p_m\) of total \(j\le H'<B_m\)
+extend by assigning exponent \(B_m-j\) to the prime \(2\). Then \(\log_2 n\le B_m+d'H'\). If this is at most
+\(t\), unique factorization yields
+\begin{equation}\label{lower}
+ A_m(2^t)\ \ge\ \binom {H'}{m-1}.
+\end{equation}
+
+Suppose first \(m/M\to1\). In \eqref{upper} take
+\(R=\lfloor m/Y^2\rfloor\), and let \(V\) consist of the largest
+\(k=m-R\) primes of \(S\). Its least prime exceeds \(R\), so
+\(d=\lfloor\log_2 R\rfloor-1\) is admissible and eventually positive.
+As \(\log m=Y/2-Z/2+\log 2+o(1)\),
+\[
+ d\sim Y/(2c),\qquad d'\sim Y/(2c),\qquad RY=o(m).
+\]
+Write \(H_+=\lfloor(t-B_m)/d\rfloor\).
+By Lemma~\ref{supports}, \eqref{upper}, and
+\(\binom Hk\le(\e H/k)^k\), every nonempty stratum satisfies
+\begin{equation}\label{entropy}
+ \log A_m(2^t)\le m\{\log(H_+/m)+1\}+o(m).
+\end{equation}
+Indeed \(k\le H_+\le t\), and the derivative of
+\(x(\log(H_+/x)+1)\) on \([k,m]\) has absolute value \(O(Y)\).
+This accounts for the change from \(k\) to \(m\). The discarded
+coordinates contribute \(O(RY)\) to the logarithm.
+
+If \(u\to u_0\in(0,\infty)\), take \(H_-=\lfloor(t-B_m)/d'\rfloor\)
+in \eqref{lower}. Then \(H_+\sim H_-\sim4cu_0t/Y^2\), both are
+much larger than \(m\), and \(H_-<B_m\) eventually. For \(j\to\infty\)
+and \(H/j\to\infty\), Stirling's formula gives
+\[
+ \log\binom Hj=j\{\log(H/j)+1\}+O(\log(j+1)+j^2/H).
+\]
+This follows by expanding \(\sum_{i<j}\log(1-i/H)\) in the falling
+factorial. Taking \(j=m-1\) changes the main term by \(O(Y)=o(m)\).
+Consequently the upper and lower estimates give
+\[
+ \log A_m(2^t)=m\{Y/2-3Z/2+\log(2cu_0)+1+o(1)\}.
+\]
+Substituting \(m=M(1-u/Y)\) and \eqref{M} gives the stated formula
+with \(F(u_0)\). The \(-7Z/2\) consists of \(-3Z\) from exponent
+choices and \(-Z/2\) from the expansion of \(M\).
+
+\section{Maximization and concentration}
+Take \(\log 0=-\infty\) for empty strata. If \(m/M\le1-\eta\) for a
+fixed \(0<\eta<1\), then every support allows at most
+\(\binom{\lfloor t\rfloor}{m}\) exponent vectors since their total is
+at most \(t\). The first part of Lemma~\ref{supports} and the increase
+of \(x\log(\e t/x)\) for \(0<x<t\) give, uniformly for these \(m\),
+\[
+ \log A_m(2^t)\le (1-\eta+o(1))sY .
+\]
+The case \(m=0\) contributes only \(1\). This bound lies below the
+interior strata by a positive multiple of \(sY\).
+
+For \(m/M\to1\), equations \eqref{slack} and \eqref{entropy} imply,
+along every such sequence of nonempty strata,
+\begin{equation}\label{edge}
+ \log A_m(2^t)\le
+ m\{Y/2-3Z/2+\log(2cv)+1+o(1)\}.
+\end{equation}
+Here the relative upper estimate \(H_+\le(4c+o(1))tv/Y^2\) is uniform
+in \(v\) along the sequence. Define the normalized remainder
+\(E_m=s^{-1}\log A_m(2^t)-(Y-7Z/2)\).
+If \(v\to0\), replace \(v\) on the right of \eqref{edge} by an arbitrary
+fixed \(\eta>0\) eventually. Now \(m=M(1-o(1/Y))\), giving
+\(\limsup E_m\le7/2+2\log(2c\eta)\). Sending \(\eta\downarrow0\)
+shows \(E_m\to-\infty\).
+
+If \(v\to\infty\), we still have \(v=o(Y)\), \(u=v+o(1)\).
+Expansion of \eqref{edge} by \eqref{M} gives
+\[
+ E_m\le 7/2+2\log(2cv)-v+o(v)+o(1)\longrightarrow-\infty .
+\]
+Indeed the cross terms are \(O((Z+v)(Z+|\log v|+1)/Y)\),
+which is \(o(1)+o(v)\).
+
+There are at most \(M+1\) strata and \(\log(M+1)=o(s)\).
+Every sequence of maximizing strata has a subsequence in one of
+the regimes just considered, or a subsequence with \(u\to u_0\in(0,\infty)\).
+The latter has \(E_m\to F(u_0)\). The unique maximum of \(F\) is at
+\(u=2\), by differentiation. Integers nearest to \(M(1-2/Y)\) attain
+this limiting value since \(Y/M\to0\). The logarithm of the full count
+therefore has normalized remainder \(F(2)=3/2+2\log(4c)\).
+For \(|u-2|\ge\varepsilon\), the same subsequence argument bounds
+the limiting supremum strictly below \(F(2)\), by continuity and the
+two edge estimates. Summing over these strata gives the exponential
+probability bound. Subtracting the full-count expansion from the
+fixed-\(m\) expansion gives the single-value probability. \qed
+
+\begin{thebibliography}{9}
+\bibitem{oeis} H. Tsutsumi, \emph{OEIS A396949}, June 2026.
+\url{https://oeis.org/A396949}
+\bibitem{dutta} M. Dutta, \emph{The counting conjecture for OEIS A396949},
+27 November 2026. \url{https://oeis.org/A396949/a396949.pdf}
+\bibitem{axler} C. Axler, \emph{On the sum of the first \(n\) prime numbers},
+J. Th\'eor. Nombres Bordeaux \textbf{31} (2019), 293--311.
+\url{https://doi.org/10.5802/jtnb.1081}
+\end{thebibliography}
+\end{document}
