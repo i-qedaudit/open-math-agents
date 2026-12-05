@@ -1,0 +1,114 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\F}{F}
+\title{The signed count of permutations with nonpositive partial sums}
+\author{GitHub \texttt{i-qedaudit}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+Let $x=(x_0,\ldots,x_{n-1})$ be labelled real increments. Give each
+permutation its ordinary sign relative to this reference order. Set
+\[
+ \F(x)=\sum_{\sigma\in S_n}\sgn(\sigma)\,
+ \mathbf 1\!\left\{\sum_{i=0}^{k-1}x_{\sigma(i)}\le0
+                     \text{ for every }0\le k\le n\right\}.
+\]
+The empty walk has sign $+1$. Equal increments retain distinct labels.
+
+\begin{theorem}\label{t:main}
+Let $\tau$ list the labels in decreasing order of absolute value. At an
+equal absolute value put the nonpositive entry first. Break ties between
+equal entries by their original labels. If $x_{\tau(i)}$ is nonpositive
+at every even position and positive at every odd position, then
+$\F(x)=\sgn(\tau)$. In all other cases $\F(x)=0$.
+\end{theorem}
+\begin{proof}
+Changing the reference order by $\tau$ multiplies every sign by
+$\sgn(\tau)$, so assume the reference order already has the stated
+magnitude ordering. Write $I(x)$ for the indicator of the desired sign
+pattern. We prove $\F(x)=I(x)$ by induction on $n$. This holds for
+zero or one increment.
+
+For $n\ge2$, if the total is positive, every permutation violates the
+final partial-sum inequality. Otherwise splitting by the last label gives
+\begin{equation}\label{e:del}
+  \F(x)=\sum_{j=0}^{n-1}(-1)^{n-1-j}
+   \F(x_0,\ldots,\widehat{x_j},\ldots,x_{n-1}).
+\end{equation}
+Moving label $j$ to the last position crosses $n-1-j$ labels. The
+previous partial sums are exactly those of the shorter permutation.
+Deletion preserves the magnitude ordering, so each shorter signed
+count in \eqref{e:del} is its sign-pattern indicator.
+
+If two consecutive entries have the same sign class, only deletion of
+one of this pair can give an alternating pattern. Both deletions give the
+same sign word and carry opposite coefficients. Thus $\F(x)=0$, including
+the case of positive total. If the signs alternate starting positive,
+each positive entry exceeds the magnitude of the following nonpositive
+entry by the tie rule. Each pair has positive sum, as does any remaining
+positive entry, so the total is positive. If the signs alternate starting
+nonpositive, all such successive pairs have nonpositive sum, as does any
+last unpaired entry. The total is nonpositive and only deleting the last
+entry preserves the pattern. Its coefficient in \eqref{e:del} is $+1$.
+\end{proof}
+
+\newpage
+\begin{corollary}\label{c:zero}
+Suppose the increments are distinct, listed in increasing order, and
+sum to zero. Then $\F(x)=0$ unless their set is invariant under negation.
+For an invariant set of size $2q$ the signed count is $1$. For an
+invariant set of size $2q+1$ it is $(-1)^q$.
+\end{corollary}
+\begin{proof}
+A nonzero signed count forces the sorted pattern of Theorem~\ref{t:main}.
+Within each consecutive pair the negative magnitude is at least the positive
+magnitude. Each pair therefore makes a nonpositive contribution to the
+total. Equality forces each pair to sum to zero and forces any last
+entry to be zero. Conversely, for a set invariant under negation, write
+its positive elements as $0<a_1<\cdots<a_q$. The sorted word is
+\[
+ -a_q,+a_q,-a_{q-1},+a_{q-1},\ldots,-a_1,+a_1,
+\]
+followed by zero in odd size. Its signs alternate as required. Each
+positive entry forms two inversions with each smaller-magnitude pair,
+and a final zero forms one further inversion with each positive entry.
+The inversion count is $q(q-1)$ in even size and $q^2$ in odd size.
+\end{proof}
+
+A permutation of $1,\ldots,m$ is \emph{late-growing} when the sum of its
+first $k$ entries is at most $k(m+1)/2$ for every $k$. Let $E_m$ and $O_m$
+denote its even and odd counts. Shah and Kiselev proved the odd-size
+identity by pairing lattice paths \cite[Theorem 2.1]{SK}. Center the
+labels at $(m+1)/2$. Their increasing order is preserved and their set is
+invariant under negation, so Corollary~\ref{c:zero} gives the following two identities.
+\[
+ E_{2q}-O_{2q}=1,\qquad E_{2q+1}-O_{2q+1}=(-1)^q.
+\]
+In particular $E_m+O_m$, the sequence A147681 \cite{OEIS}, is odd for
+every $m$. At $m=4$, the seven admissible permutations split into four
+even and three odd permutations.
+
+The accompanying Lean proof starts with the sum over the full permutation
+group, its ordinary sign, and every prefix inequality. It also proves
+the two cardinality identities for the original uncentered labels. The
+independent finite check compares the classification with the last-letter
+recurrence on all $2^{17}$ subsets of $\{-8,\ldots,8\}$, and with literal
+permutation enumeration on 1,097 labelled lists including repetitions.
+\begin{thebibliography}{9}
+\bibitem{SK} K. C. Shah and A. V. Kiselev,
+\emph{The counts of parity-odd vs even late-growing permutations in the
+group $\mathbb{S}_{2p-1}$ differ by $(-1)^p$},
+\href{https://arxiv.org/abs/2610.35779}{arXiv:2610.35779} (2026).
+\bibitem{OEIS} OEIS Foundation, \href{https://oeis.org/A147681}{A147681},
+number of late-growing permutations.
+\end{thebibliography}
+\end{document}
