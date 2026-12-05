@@ -1,0 +1,247 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=0.92in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Prime-power valuations of the universal Wronskian constants},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\title{Prime-power valuations of the universal Wronskian constants}
+\author{\texttt{i-qedaudit}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Shah and Kiselev conjectured that the universal Wronskian constant
+\(c(p)\) has \(p\)-adic valuation \(p-1\) at each prime \(p\).
+We prove their conjecture and determine the first nonzero base-\(p\)
+digit at every prime-power index. The central coefficient of a
+Vandermonde product in successive partial sums is \(1\) in every
+finite field of the corresponding order. Its evaluation reduces to
+a sum over paths through the field elements, in which each element
+occurs in a pair of consecutive positions.
+\end{abstract}
+
+\section{The constants and their leading digits}
+
+Let \(\partial=\dd/\dd x\). The alternating composition of \(2n\)
+operators \(w_i\partial^n\) is \(c(n)\operatorname{Wr}(w_0,\ldots,w_{2n-1})
+\partial^n\), with \(c(1)=1\) and the determinant in increasing
+derivative order. The positive integers \(c(n)\) are the universal
+constants of Dzhumadil'daev's \(2n\)-commutator \cite{dz}, tabulated as
+OEIS A392714 \cite{oeis}. Shah and Kiselev conjectured
+\(v_p(c(p))=p-1\) \cite[Conj.~5.1]{sk1}. They proved the lower
+bound and restated the equality in \cite[Thm.~8.5 and Conj.~8.6]{sk2}.
+
+\begin{theorem}\label{main}
+Let \(p\) be prime, \(a\ge 1\), \(q=p^a\), and put
+\[
+ B=\frac{q-1}{p-1},\qquad E=aq-B,\qquad
+ \eps_p=(-1)^{p(p+1)/2}.
+\]
+Then
+\[
+           c(q)\equiv \eps_p^{\,a}\,p^E \pmod{p^{E+1}}.
+\]
+In particular \(v_p(c(p))=p-1\). For an odd prime \(p\), the unit
+\(c(p)/p^{p-1}\) is \(-1\bmod p\) for \(p\equiv1\bmod4\) and
+\(1\bmod p\) for \(p\equiv3\bmod4\).
+\end{theorem}
+
+For example \(c(3)=90\) gives \(90/9\equiv1\bmod3\), while
+\(c(5)=1915103977500\) gives \(c(5)/625\equiv-1\bmod5\).
+At composite indices the theorem gives \(v_2(c(4))=5\) and
+\(v_3(c(9))=14\).
+
+\newpage
+\section{A coefficient formula over the integers}
+
+Write \(m=2n-1\), \(S_0=0\), \(S_i=t_1+\cdots+t_i\) and
+\(D_k=\prod_{j=0}^{k-1}j!\). Define
+\[
+ V=\prod_{0\le i<j\le m}(S_j-S_i),\qquad
+ H_n=[t_1^n\cdots t_m^n]V.
+\]
+There are \(\binom{2n}{2}=mn\) linear factors in \(V\).
+For instance \(n=2\) gives
+\(V=t_1t_2t_3(t_1+t_2)(t_2+t_3)(t_1+t_2+t_3)\) and \(H_2=3\).
+
+\begin{lemma}\label{bridge}
+For each \(n\ge1\) one has \(D_{2n}c(n)=(n!)^m H_n\).
+\end{lemma}
+\begin{proof}
+The coefficient of \(\partial^n\) in the composition of
+\(w_{\sigma(0)}\partial^n,\ldots,w_{\sigma(m)}\partial^n\), in that
+order, is
+\[
+ w_{\sigma(0)}\,\partial^n\!\left(w_{\sigma(1)}
+       \partial^n\!\left(\cdots\partial^n w_{\sigma(m)}\right)\right).
+\]
+Indeed the last operator already supplies all \(n\) derivatives on the
+test function. Take \(w_j(x)=x^j\). The Wronskian at zero is \(D_{2n}\).
+For each polynomial \(f\), \(\partial^n f(x)=n![t^n]f(x+t)\).
+Apply this identity from the outside in and set \(x=0\). Each new
+translation adds \(t_i\) to the argument of every remaining weight,
+so that the displayed expression at zero becomes
+\[
+ (n!)^m [t_1^n\cdots t_m^n]\prod_{i=0}^m S_i^{\,\sigma(i)}.
+\]
+Here \(S_0^0=1\). Summing with permutation signs gives the
+determinant \(\det(S_i^j)_{0\le i,j\le m}=V\), which proves the identity.
+\end{proof}
+
+\section{The coefficient over a finite field}
+
+\begin{lemma}\label{paths}
+Let \(T\) be a finite subset of a field and \(x\notin T\).
+For an ordering \(x_1,\dots,x_k\) of \(T\) set \(x_0=x\).
+Then
+\[
+ \sum_{\text{orderings of }T}\ \prod_{i=1}^k(x_i-x_{i-1})^{-1}
+       =\prod_{y\in T}(y-x)^{-1}.
+\]
+\end{lemma}
+\begin{proof}
+The empty ordering has weight \(1\). For \(T\ne\varnothing\), group
+the orderings by their first point \(b\) and apply induction to
+\(T\setminus\{b\}\). Multiplying the resulting sum by
+\(\prod_{y\in T}(y-x)\) gives
+\[
+ \sum_{b\in T}\prod_{y\in T\setminus\{b\}}\frac{y-x}{y-b}=1.
+\]
+The summands are the Lagrange basis polynomials evaluated at \(x\).
+Their sum is the constant one because it has degree at most \(k-1\)
+and equals one at all \(k\) points of \(T\).
+\end{proof}
+
+\newpage
+\begin{theorem}\label{coefficient}
+If \(q=p^a\) with \(p\) prime and \(a\ge1\), then \(H_q\equiv1\bmod p\).
+\end{theorem}
+\begin{proof}
+Work over \(K=\F_q\), set \(m=2q-1\), and remove the adjacent
+factors from \(V\). The resulting polynomial
+\[
+ Q=\prod_{0\le i<j-1\le m-1}(S_j-S_i)
+\]
+has degree \(m(q-1)\), and its coefficient at
+\(t_1^{q-1}\cdots t_m^{q-1}\) is \(H_q\). For every polynomial \(P\)
+of total degree at most \(m(q-1)\), one has
+\[
+ \sum_{t\in K^m}P(t)=(-1)^m[t_1^{q-1}\cdots t_m^{q-1}]P.
+\]
+Indeed \(\sum_{t\in K}t^e=0\) for \(0\le e<q-1\), including
+\(e=0\) since \(q=0\) in \(K\). At exponent \(q-1\) the sum is
+\(q-1=-1\). Every other monomial of the permitted total degree has at
+least one exponent below \(q-1\). The finite-field multiplicative
+group is cyclic, which gives the stated power sums.
+
+Changing variables from the increments to \(S_1,\ldots,S_m\) is
+bijective, with inverse \(t_i=S_i-S_{i-1}\). The term \(Q\) is
+nonzero exactly when no two equal entries of \(S_0,\ldots,S_m\)
+lie two or more positions apart. Each field element can occur at most
+twice, with its two occurrences adjacent. There are \(2q\) positions
+and only \(q\) elements, so the word has the form
+\[
+       (x_0,x_0,x_1,x_1,\ldots,x_{q-1},x_{q-1}),
+       \qquad x_0=0,\qquad \{x_0,\ldots,x_{q-1}\}=K.
+\]
+For such a word, each pair of distinct blocks contributes four
+differences, except that one is omitted at the boundary between
+consecutive blocks. Writing \(\Delta=\prod_{i<j}(x_j-x_i)\), we obtain
+\[
+       Q=\frac{\Delta^4}{\prod_{i=1}^{q-1}(x_i-x_{i-1})}.
+\]
+The numerator is \(1\) in every ordering. In fact
+\[
+ \Delta^4=\prod_{x\in K}\prod_{y\ne x}(y-x)^2=1.
+\]
+For fixed \(x\), the factors before squaring run through \(K^\times\),
+whose product is \(-1\). This follows by pairing inverses and holds in
+characteristic two as well. Lemma~\ref{paths} shows that the sum of
+the surviving terms is \((\prod_{y\in K^\times} y)^{-1}=-1\).
+As \(m\) is odd, \(H_q=1\) in \(K\), giving the integer congruence.
+\end{proof}
+
+\section{Valuation and leading unit}
+
+For \(n=q=p^a\), Lemma~\ref{bridge} and Theorem~\ref{coefficient} give
+\[
+ v_p(c(q))=(2q-1)v_p(q!)-\sum_{j=0}^{2q-1}v_p(j!).
+\]
+Legendre's formula gives \(v_p(q!)=B\). In the denominator, for
+\(1\le i\le a\) the values of \(\lfloor j/p^i\rfloor\) come in complete
+blocks of length \(p^i\), while \(2q-1<p^{a+1}\). Thus
+\[
+ \sum_{j=0}^{2q-1}v_p(j!)=
+ \sum_{i=1}^a q(2q/p^i-1)=2qB-aq.
+\]
+Subtracting gives \(E=aq-B\).
+
+\newpage
+For the leading unit, the assertion for \(p=2\) follows immediately from
+the valuation. Suppose \(p\) is odd. Let
+\(U(j)=j!/p^{v_p(j!)}\bmod p\), \(T(L)=\prod_{j=0}^{L-1}U(j)\),
+and let \(D=\prod_{r=0}^{p-1}r!\bmod p\). Every complete block of
+\(p\) positive integers contributes \((p-1)!=-1\bmod p\) once its
+multiple of \(p\) is put aside. Taking out one factor \(p\) from each
+multiple leaves the factorial at the smaller index. Consequently
+\[
+ U(pk+r)=(-1)^k U(k)\,r!\quad(0\le r<p),\qquad
+ T(pL)=(-1)^{pL(L-1)/2} T(L)^p D^L.
+\]
+Pairing \(j!\) with \((p-1-j)!\) gives
+\[
+ j!(p-1-j)!\equiv(-1)^{j+1}\pmod p,\qquad
+ D^2=(-1)^{p(p+1)/2}=\eps_p.
+\]
+For the first identity, the last \(j\) factors of \((p-1)!\) are
+\((-1)^j j!\bmod p\), and Wilson's theorem gives the product \(-1\).
+At \(L=2p^i\), \(L(L-1)/2\) is odd and \(D^L=\eps_p\).
+Fermat's identity \(T(L)^p=T(L)\) and \(T(2)=1\) therefore give
+\[
+ T(2q)=(-\eps_p)^a,\qquad U(q)=(-1)^a.
+\]
+The second equality follows from the recurrence for \(U\), since every
+\(p^i\) is odd and \(U(1)=1\). After removing the powers of \(p\) in
+Lemma~\ref{bridge}, the image of \(c(q)/p^E\) is
+\[
+ H_q\frac{U(q)^{2q-1}}{T(2q)}
+      =\frac{(-1)^a}{(-\eps_p)^a}=\eps_p^{\,a}.
+\]
+This finishes the proof of Theorem~\ref{main}.
+
+\paragraph{Formal verification.}
+The accompanying Lean proof defines the constant from the signed sum
+of ordinary polynomial derivatives divided by the monomial Wronskian.
+It proves Lemma~\ref{bridge}, the finite-field identity, and both
+conclusions of Theorem~\ref{main} for this definition. Integrality
+also follows inside the proof. Taking the \(n\)-th forward difference
+in every variable gives \((n!)^m H_n\) as an integer sum of values
+of \(V\), each divisible by \(D_{2n}\) by the integral Vandermonde
+divisibility theorem. A separate calculation from the signed derivatives
+reproduces the published constants through order 11.
+
+\begin{thebibliography}{9}
+\bibitem{dz} A.~S.~Dzhumadil'daev, \(2p\)-commutator on differential
+operators of order \(p\), \emph{Letters in Mathematical Physics}
+\textbf{104} (2014), 849. \href{https://arxiv.org/abs/1401.1730}{arXiv:1401.1730}.
+\bibitem{sk1} K.~C.~Shah and A.~V.~Kiselev, New integer sequence
+OEIS A392714 counts Wronskians. Fast evaluation via late-growing permutations
+(2026). \href{https://arxiv.org/abs/2610.08636}{arXiv:2610.08636}.
+\bibitem{sk2} K.~C.~Shah and A.~V.~Kiselev, New integer sequence
+OEIS A392714 counts Wronskians, II. Computing within the permutation group
+algebra (2026). \href{https://arxiv.org/abs/2611.39941}{arXiv:2611.39941}.
+\bibitem{oeis} K.~Shah, Universal constants in
+the Wronskian identity, entry \href{https://oeis.org/A392714}{A392714}
+and \href{https://oeis.org/A392714/b392714.txt}{table of values},
+On-Line Encyclopedia of Integer Sequences.
+\end{thebibliography}
+\end{document}
