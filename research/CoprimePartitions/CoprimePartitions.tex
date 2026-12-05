@@ -1,0 +1,204 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[hmargin=29mm,vmargin=25mm]{geometry}
+\linespread{1.08}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Partitions whose number of parts is coprime to the integer partitioned},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\W}{\mathcal W}
+\newcommand{\card}{\operatorname{card}}
+\title{Partitions whose number of parts is coprime\\to the integer partitioned}
+\author{\texttt{i-qedaudit}}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+Let $p(n)$ count the integer partitions of $n$, with $p(0)=1$, and let
+$\ell(\lambda)$ denote the number of parts of a partition $\lambda$.
+Vladeta Jovovic's sequence A102628 counts the partitions of $n$ for
+which $\gcd(\ell(\lambda),n)=1$. Pierre Colmant conjectured that the
+proportion of such partitions is asymptotic to $\varphi(n)/n$ over all
+positive integers. His chapter proves the limit along primes and powers
+of two. We prove the full conjecture by grouping partitions according
+to their parts of size at least three.
+\cite{oeis,colmant}
+
+\begin{theorem}\label{main}
+Write $a(n)=\#\{\lambda\vdash n:\gcd(\ell(\lambda),n)=1\}$.
+Then, for every $\varepsilon>0$,
+\[
+ \frac{n\,a(n)}{\varphi(n)p(n)}
+ =1+O_{\varepsilon}\bigl(n^{-1/2+\varepsilon}\bigr).
+\]
+In particular the ratio tends to one, as asserted in
+Conjecture~12.8 of Colmant \cite{colmant}.
+\end{theorem}
+
+The modulus and the integer being partitioned can vary independently.
+For $q\ge1$ and $t\ge0$ define
+\[
+ \A(n;q,t)=\#\{\lambda\vdash n:\gcd(\ell(\lambda)+t,q)=1\}.
+\]
+Write $\omega(q)$ for the number of distinct prime divisors of $q$.
+
+\begin{theorem}\label{uniform}
+For $n\ge2$, $q\ge1$, and $t\ge0$,
+\[
+ \left|\A(n;q,t)-\frac{\varphi(q)}q p(n)\right|
+ \le 2^{\omega(q)}\bigl(p(n)-p(n-2)\bigr).
+\]
+Fix $D>0$ and $0<s<1/2$. Uniformly for $1\le q\le n^D$ and
+all $t\ge0$,
+\[
+ \left|\frac{q\A(n;q,t)}{\varphi(q)p(n)}-1\right|
+ \ll_{D,s} n^{-s}.
+\]
+\end{theorem}
+
+\newpage
+\section*{Intervals of partition lengths}
+
+For integers $a,L\ge0$, let $I=(a,a+L]\cap\mathbb Z$.
+Inclusion--exclusion gives
+\[
+ \#\{k\in I:\gcd(k,q)=1\}
+ =\sum_{d\mid q}\mu(d)
+ \left(\left\lfloor\frac{a+L}{d}\right\rfloor-
+       \left\lfloor\frac a d\right\rfloor\right).
+\]
+The difference of floors differs from $L/d$ by the difference of
+two fractional parts. Its error has absolute value at most one.
+Also $\sum_{d\mid q}\mu(d)/d=\varphi(q)/q$, as follows by counting
+a full period. Each squarefree divisor of $q$ is determined by the
+subset of prime divisors that it contains. Hence
+\begin{equation}\label{interval}
+ \left|\#\{k\in I:\gcd(k,q)=1\}-\frac{\varphi(q)}q L\right|
+ \le \sum_{d\mid q}|\mu(d)|=2^{\omega(q)}.
+\end{equation}
+
+Fix a multiset of parts of size at least three which occurs in a
+partition of $n$. If it has $c$ parts of total size $n-u$, the remaining
+mass $u$ is filled by $j$ twos and $u-2j$ ones, for
+$0\le j\le\lfloor u/2\rfloor$. The length of the resulting partition is
+$c+u-j$. Thus each integer in the interval
+\begin{equation}\label{fiber}
+ [c+u-\lfloor u/2\rfloor,\ c+u]
+\end{equation}
+occurs exactly once in this family. For example, with $n=8$ and a single
+large part $3$, the remaining mass is $5$. Using two, one, or zero twos
+gives lengths $4$, $5$, and $6$.
+
+Write $\B(n)$ for the number of partitions of $n$ containing no two.
+Each family in \eqref{fiber} has exactly one such member. This gives
+$\B(n)$ families, whose lengths as intervals add to $p(n)$.
+For $n\ge2$, removing a two from a partition containing one gives a
+bijection with all partitions of $n-2$. Therefore
+\begin{equation}\label{bases}
+ \B(n)=p(n)-p(n-2).
+\end{equation}
+Apply \eqref{interval} after shifting each interval in \eqref{fiber}
+by $t$, and sum over the families. This proves the finite bound in
+Theorem~\ref{uniform}. For example, $p(8)=22$ and $a(8)=10$, so the
+normalized ratio in Theorem~\ref{main} at $n=8$ is $10/11$.
+
+\newpage
+\section*{How many partitions contain no two?}
+
+\begin{lemma}\label{boundary}
+For every $0<r<1/2$, all sufficiently large $n$ satisfy
+$\B(n)n^r\le5p(n)$.
+\end{lemma}
+
+\begin{proof}
+Let $d(\lambda)$ denote the number of distinct sizes in $\lambda$.
+Mark one distinct size $k$ in a partition containing no two. Remove
+one part of size $k$. Replace it by $\lfloor k/2\rfloor$ twos and
+$k\bmod 2$ ones, and record the parity of $k$. The number of twos in
+the image, together with the parity, recovers $k$. Removing the newly
+specified parts and inserting $k$ then recovers the original partition.
+In particular the construction is injective even for $k=1$. Hence
+\begin{equation}\label{marked}
+ \sum_{\substack{\lambda\vdash n\\2\ \mathrm{absent}}}d(\lambda)
+ \le 2p(n).
+\end{equation}
+A partition with at most $H$ distinct sizes is specified by at most
+$H$ pairs consisting of a size and its multiplicity. Order the pairs
+by size and pad to length $H$ with $(0,0)$. Both coordinates are at
+most $n$, so there are at most $(n+1)^{2H}$ such partitions.
+Splitting the sum in \eqref{marked} at $H$ gives, for $H\ge1$,
+\begin{equation}\label{split}
+ \B(n)\le (n+1)^{2H}+\frac{2p(n)}H.
+\end{equation}
+
+For $m(m+1)\le n$, each subset of $\{2,\ldots,m+1\}$ gives a partition
+of $n$ by adjoining ones. The parts larger than one recover the subset,
+so $p(n)\ge 2^m$. For $n\ge16$ take $m=\lfloor\sqrt n/2\rfloor$.
+Then $m(m+1)\le n$ and $m\ge\sqrt n/4$.
+
+Set $H=\lfloor n^r\rfloor$. For large $n$ we have $H\ge n^r/2$.
+Furthermore,
+\[
+ \log\big((n+1)^{2H} n^r\big)
+ =2H\log(n+1)+r\log n
+ =O(n^r\log n)=o(\sqrt n).
+\]
+Consequently $(n+1)^{2H} n^r\le 2^m\le p(n)$ for all sufficiently
+large $n$. Substituting into \eqref{split} yields
+$\B(n)\le p(n)n^{-r}+4p(n)n^{-r}$.
+\end{proof}
+
+\newpage
+\section*{The relative error}
+
+Euler's product gives $q/\varphi(q)=\prod_{p\mid q} p/(p-1)
+\le 2^{\omega(q)}$. Combining this inequality with the interval count
+gives
+\begin{equation}\label{relative}
+ \left|\frac{q\A(n;q,t)}{\varphi(q)p(n)}-1\right|
+ \le 4^{\omega(q)}\,\frac{\B(n)}{p(n)} .
+\end{equation}
+For every $\eta>0$ there is a constant $C_\eta$ such that
+$4^{\omega(q)}\le C_\eta q^\eta$ for all $q\ge1$. Indeed, choose
+$K$ so that $4\le p^\eta$ for $p\ge K$. The primes below $K$
+contribute at most $4^K$, and the product of the distinct primes
+dividing $q$ divides $q$.
+
+Given $D>0$ and $0<s<1/2$, choose $s<r<1/2$ and set $\eta=(r-s)/D$.
+For $q\le n^D$, \eqref{relative} and Lemma~\ref{boundary} give a
+bound of $5C_\eta n^{D\eta-r}=5C_\eta n^{-s}$, independent of
+$q$ and $t$. This proves Theorem~\ref{uniform}. Taking $D=1$, $q=n$
+and $t=0$ proves Theorem~\ref{main}.
+
+\section*{Formal statement and numerical check}
+
+The Lean statement uses the finite type \texttt{Nat.Partition n}
+of multisets of positive integers with sum $n$. Its numerator counts
+the subtype for which the multiset cardinality is coprime to $n$.
+The proof formalizes the interval equivalence, the marked-part
+injection, the growth estimates and the limiting argument.
+The file \texttt{CheckedStatements.lean} gives the limit and the uniform
+estimate with the finite types written explicitly.
+
+An independent calculation uses the recurrence
+$P(n,k)=P(n-1,k-1)+P(n-k,k)$ for partitions into $k$ parts and checks
+the row sums against Euler's product. It recovers all 1,000 terms in
+the sequence table \cite{oeis}. Direct enumeration checks each family
+in \eqref{fiber} for $1\le n\le24$.
+
+\begin{thebibliography}{2}
+\bibitem{oeis} V.~Jovovic, \emph{Number of partitions of $n$ in which
+the number of parts is relatively prime to $n$}, OEIS A102628 (2005).
+Table through $n=1000$ by P.~Colmant.
+\href{https://oeis.org/A102628}{OEIS entry and table}.
+\bibitem{colmant} P.~Colmant, \emph{Recherches sur les suites
+d'entiers}, chapter~12, Conjecture~12.8, p.~79 (29 November 2026).
+\href{https://doi.org/10.5281/zenodo.24661515}{doi:10.5281/zenodo.24661515}.
+\end{thebibliography}
+\end{document}
