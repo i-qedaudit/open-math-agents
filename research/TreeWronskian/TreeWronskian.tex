@@ -1,0 +1,163 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Lin}{\mathcal L}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\title{A tree Vandermonde coefficient and the sign imbalance of its vertex orders}
+\author{GitHub \texttt{i-qedaudit}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+Let $T$ be a rooted tree on $0,\dots,2q-1$, with parents smaller than their
+children. Give the edge entering $v>0$ an indeterminate $t_v$. Write $S_v$ for
+the sum of the edge variables from the root to $v$, with $S_0=0$. Define
+\[
+ H_q(T)=\left[\prod_{v>0}t_v^q\right]\prod_{0\le i<j<2q}(S_j-S_i).
+\]
+A linear extension $\sigma$ lists the vertices in an order in which each parent
+precedes its children. Its sign is taken relative to $0,1,\dots,2q-1$.
+Let $I(T)=\sum_{\sigma\in\Lin(T)}\sgn(\sigma)$.
+\begin{theorem}\label{main}
+Let $q=p^a$ for a prime $p$ and $a\ge1$. Then $H_q(T)\equiv I(T)\pmod p$.
+If $T$ has no perfect matching, $I(T)=0$. Otherwise let $M$ be its perfect
+matching and $E(T/M)$ the number of linear extensions after its matched edges
+are contracted. Write each matched edge with its smaller label first, and
+let $c(M)$ count pairs $(u,v),(b,d)$ with $u<b<v<d$. Then, over the integers,
+\[
+ I(T)=(-1)^{c(M)}E(T/M).
+\]
+\end{theorem}
+For instance, on six vertices let the parents of $1,2,3,4,5$ be
+$0,0,0,1,2$. The matched edges $(0,3),(1,4),(2,5)$ cross in three pairs.
+The contracted tree has a root with two children, so $I(T)=-2$.
+Direct coefficient extraction gives $H_3(T)=-80$, congruent to $-2$ modulo $3$.
+
+\paragraph{Removing the edge factors.}
+For independent labels $x_v$ write $\Delta(x)=\prod_{i<j}(x_j-x_i)$ and set
+$Q_T(x)=\prod_{i<j,\,ij\notin T}(x_j-x_i)$. At $x=S$, every discarded
+factor is a single $t_v$. Thus $H_q(T)$ is the uniform coefficient at exponent
+$q-1$ of $Q_T(S)$, which has total degree $(2q-1)(q-1)$. A monomial of this
+degree with a different exponent vector has an exponent less than $q-1$.
+Over $\F_q$, summing any such power over the field gives zero, including
+exponent zero. The power sum at $q-1$ is $-1$. Increments and vertex labels
+with $x_0=0$ determine one another by $t_v=x_v-x_{\mathrm{parent}(v)}$. Hence
+\[
+ \sum_{x_0=0} Q_T(x)=-H_q(T)\quad\text{in }\F_q.
+\]
+Here and below every other coordinate in a grid sum ranges freely over $\F_q$.
+
+\newpage
+\paragraph{Expanding over vertex orders.}
+For a list $w=(w_0,\dots,w_{2q-1})$ let
+$F(w)=\prod_{j-i\ge2}(w_j-w_i)$. The rooted-tree form of Greene's
+rational-function identity is
+\[
+ \frac1{\prod_{u\to v}(x_v-x_u)}
+ =\sum_{\sigma\in\Lin(T)}
+   \frac1{\prod_{i=1}^{2q-1}(x_{\sigma(i)}-x_{\sigma(i-1)})}.
+\]
+One can derive it by exposing the next available vertex. If $A$ is the
+nonempty set of available vertex labels and $z$ the last exposed label,
+the induction step is Lagrange interpolation of the constant polynomial $1$,
+\[
+ \sum_{b\in A}
+ \frac1{(b-z)\prod_{c\in A\setminus\{b\}}(c-b)}
+ =\frac1{\prod_{c\in A}(c-z)}.
+\]
+Internal forest edges contribute common factors. Multiplication by $\Delta(x)$
+and alternation of the Vandermonde give the polynomial identity
+$Q_T(x)=\sum_{\sigma\in\Lin(T)}\sgn(\sigma)F(x\circ\sigma)$.
+Deriving it with independent indeterminates permits specialization to all
+vertex labels, including repeated values.
+
+Each $\sigma$ fixes the first vertex and hence permutes the grid $x_0=0$.
+The grid sum of $F(x)$ is $-1$. Indeed its nonzero words consist of adjacent
+equal pairs using every field element once. For such a word write the
+successive distinct pair values as $b_0=0,b_1,\dots,b_{q-1}$.
+The product of differences across all pairs is $\Delta(b)^4=1$, since
+$\prod_{c\ne b}(c-b)=-1$ for every $b\in\F_q$. The omitted adjacent factors
+between distinct pairs give $F(x)=1/\prod_{i>0}(b_i-b_{i-1})$.
+Iterating the displayed interpolation identity sums this over all orders
+of $\F_q^\times$ to $1/\prod_{c\ne0}c=-1$. The grid sum of $Q_T$ is
+therefore $-I(T)$, proving the congruence.
+
+\paragraph{The sign and the contraction.}
+Group an extension's slots into pairs $(0,1),(2,3),\dots$.
+If a pair contains a nonedge, swap the vertices of the first such pair.
+Consecutive comparable vertices of a tree extension must form a parent edge,
+so this swap preserves the extension and reverses its sign. Its first nonedge
+pair stays at the same place. The unpaired extensions consist entirely
+of matched edges. Two perfect matchings in a tree would have an even cycle
+in their symmetric difference, so $M$ is unique. Each surviving pair is in
+parent-first order. Reading pairs gives precisely a linear extension of $T/M$,
+whose inverse expands each pair in parent-first order.
+Exchanging two whole pairs has even sign. Among two increasing pairs the
+number of inversions between them is odd exactly when their endpoints
+interleave. All survivors thus have sign $(-1)^{c(M)}$.
+
+\newpage
+\paragraph{Several prescribed zero degrees.}
+Shah and Kiselev consider a signed sum of iterated derivatives of monomials.
+Put $m=2q-1$. A word $(e_1,\dots,e_m)$ permutes $1,\dots,m$ in its written
+order. Read it from right to left, starting at degree zero. On reading $e$
+at degree $h$, multiply the weight by $(h+e)_{\underline q}$ and move to
+$h+e-q$. A step with $h+e<q$ contributes zero. The final degree is zero.
+Multiply by the sign of the written word. For a composition $d_1+\cdots+d_s=m$
+of positive lengths, let $N(d)$ sum these signed weights subject to degree
+zero after every cumulative length in reading order.
+\begin{corollary}\label{pins}
+The integer $N(d)$ is divisible by $(q!)^m$. For $q=p^a$ as in
+Theorem~\ref{main}, its quotient satisfies
+\[
+ \frac{N(d)}{(q!)^m}\equiv
+ \begin{cases}
+ (q-1)!/\prod_{i=1}^s\lfloor d_i/2\rfloor!,&
+                  \text{exactly one $d_i$ is odd},\\[2pt]
+ 0,&\text{otherwise}
+ \end{cases}\pmod p .
+\]
+The multinomial is taken in the integers before reduction.
+\end{corollary}
+\begin{proof}
+Join paths of lengths $d_s,\dots,d_1$ at a common root and label each arm
+consecutively, from the root outwards, in the displayed arm order. Expand
+$\det(S_i^j)_{0\le i,j\le m}$ by permutations. Its root row forces exponent
+zero there, leaving the signed words above. Within one arm, eliminate its
+variables from the tip to the root. If the current exponent at a vertex is
+$b$, taking $[t^q](S_{\rm parent}+t)^b$ gives
+$\binom bq S_{\rm parent}^{b-q}$ for $b\ge q$ and zero otherwise.
+Thus each arm begins at degree zero when read from the tip. At its base
+$S_{\rm root}=0$ forces its final degree to vanish. These are exactly the
+prescribed returns between arms. Since $q!\binom bq=b_{\underline q}$,
+the exact equality is $N(d)=(q!)^m H_q(T)$.
+
+A matching pairs the root with the first vertex of one arm. That arm must
+have odd length and every other arm even length. Conversely these parity
+conditions force a matching. Its internal edges join consecutive labels.
+Its root edge can nest other pairs and crosses none. After contraction the
+arms have lengths $\lfloor d_i/2\rfloor$ beyond their common root.
+Interleaving these fixed chains gives the stated multinomial.
+\end{proof}
+
+\paragraph{Sources and verification.}
+The path coefficient and the single prescribed zero degree arise in
+\href{https://arxiv.org/abs/2610.35779}{Shah and Kiselev, \S6}.
+For Greene's identity see
+\href{https://www-users.cse.umn.edu/~reiner/Papers/Greene.pdf}{Boussicault, F\'eray, Lascoux and Reiner}.
+For sign imbalance and the domino involution see
+\href{https://arxiv.org/abs/math/0211113}{Stanley} and
+\href{https://arxiv.org/abs/2311.02203}{Soukup}.
+The Lean development proves Theorem~\ref{main} and Corollary~\ref{pins},
+including the falling-factorial normalization. Its independent calculation
+of the multinomial groups shuffles by the positions of each successive arm.
+Direct integer checks cover every cut set at $q=2,3,4,5,7,8,9$.
+\end{document}
