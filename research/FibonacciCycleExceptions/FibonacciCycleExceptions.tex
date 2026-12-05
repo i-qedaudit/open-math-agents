@@ -1,0 +1,183 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Repeated eigenvalues of Fibonacci-weighted cycles},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{e_1}
+\newcommand{\norm}[1]{\lVert#1\rVert_1}
+\newcommand{\matrixsmall}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\title{Repeated eigenvalues of Fibonacci-weighted cycles}
+\author{\texttt{i-qedaudit}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\noindent
+Form the infinite Fibonacci word from $W_0=A$, $W_1=AB$ and
+$W_{k+2}=W_{k+1}W_k$. Give the $n$ edges of a cycle the weights of the
+first $n$ letters in order, with $w(A)=1$ and $w(B)=2$. Write $L_n$ for
+its weighted graph Laplacian and $a(n)$ for the number of distinct real
+eigenvalues. Take $n\ge3$ throughout.
+\begin{theorem}
+The equality $a(n)=n-1$ holds exactly at $n=33,53,106$.
+A rational number $x$ is a repeated eigenvalue of $L_n$ precisely for
+\[
+ (n,x)=(20,1),\ (32,2),\ (33,1),\ (53,1),\ (106,1).
+\]
+Moreover, for $400<n\le8000$ one has $a(n)=n$ except at
+\[
+ 576,\quad 932,\quad 1508,\quad 2440,\quad 3948,\quad 6388,
+\]
+where $a(n)=3n/4$.
+\end{theorem}
+
+Scott Foltz's \href{https://oeis.org/A401899}{OEIS A401899} asks about
+exceptional lengths outside $4F_k$, where $F_0=0$ and $F_1=1$.
+The \href{https://github.com/lefttosolve2/open-math-agents/pull/118077}{earlier proof} gives $a(4F_k)=3F_k$ for $k\ge4$ and
+all values through $400$. The theorem classifies every occurrence of deficit
+one at arbitrary length. Outside the known family, a further exceptional
+length must exceed $8000$ and have at least two distinct repeated irrational
+eigenvalues.
+
+\section*{Transfer around the cycle}
+Write $j_i=w_i(u_{i+1}-u_i)$ with cyclic indices. The eigenvalue equation
+at vertex $i$ gives $j_i=j_{i-1}-xu_i$. One step therefore sends
+$(u_i,j_{i-1})$ to $(u_{i+1},j_i)$ by
+\[
+ M_w(x)=\begin{pmatrix}1-x/w&1/w\\-x&1\end{pmatrix},\qquad \det M_w(x)=1.
+\]
+For a word $V$, let $T_x(V)$ be the product with its last letter on the
+left. The eigenspace is the fixed space of the product around the cycle.
+Each eigenvalue has multiplicity at most two, and it has multiplicity two
+exactly when that product is the identity. Hence $n-a(n)$ counts the
+distinct $x$ for which $T_x=I$.
+
+The identity $u^\mathsf{T} L_n u=\sum_i w_i(u_{i+1}-u_i)^2$ puts
+the spectrum in $[0,8]$ and makes the zero eigenspace the constant vectors.
+Since $L_n$ has integral entries, a rational eigenvalue is an integer.
+It remains to determine when the product is the identity at $x=1,\ldots,8$.
+
+\newpage
+\section*{Bounds valid at every length}
+Fix $k$. Every prefix of the infinite word consists of complete blocks of
+types $W_k,W_{k+1}$ followed by a proper prefix $R$ of one of these blocks,
+possibly empty. This follows by decomposing larger Fibonacci words with
+$W_{j+2}=W_{j+1}W_j$ and stopping at the prefix boundary. Write $U$ for
+the complete blocks together. If $T_x(UR)=I$, then
+$T_x(U)\one=T_x(R)^{-1}\one$, with $\one=(1,0)^\mathsf{T}$.
+
+\paragraph{The eigenvalue $1$.}
+Use the blocks $W_7,W_8$ of lengths $34,55$. Direct multiplication gives
+\[
+ 2T_1(W_7)=\begin{pmatrix}1&1\\-2&2\end{pmatrix},\qquad
+ 2T_1(W_8)=\begin{pmatrix}-2&2\\-3&1\end{pmatrix}.
+\]
+Both columns of each integer matrix have odd sum. After $b$ blocks the
+vector $2^bT_1(U)\one$ has integer coordinates of odd sum. For each
+proper prefix $R$, direct multiplication gives
+$4(1,1)T_1(R)^{-1}\one\in\mathbb Z$. If $b\ge3$, the sum of the
+coordinates of $2^bT_1(R)^{-1}\one$ is even. Identity therefore forces
+$b\le2$ and $n<165$.
+
+\paragraph{The eigenvalues $2$ through $8$.}
+For each row below, use complete blocks $W_k,W_{k+1}$ of length at most
+$L$, and write $C(V)=S^{-1}T_x(V)S$. For each complete block $V$,
+one of $C(V)$ and $-C(V)$ has nonnegative entries with both column
+sums at least two. Induction gives $\norm{C(U)\one}\ge2^b$, since a
+vector in the positive or negative quadrant stays in one of these
+quadrants at each step. The column headed $B$ is the maximum
+$\norm{C(R)^{-1}\one}$ over all proper block prefixes. Each entry
+is a finite rational computation with the displayed $M_w(x)$.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{rrrrrr}
+\toprule
+$x$ & $k$ & $L$ & $S$ & $B$ & $h$ with $B<2^h$\\
+\midrule
+2 & 8 & 89 & $\matrixsmall{-1}{1}{-1}{0}$  & $11/2$ & 3\\
+3 & 3 & 8  & $\matrixsmall{-1}{2}{-2}{3}$  & $6$ & 3\\
+4 & 2 & 5  & $\matrixsmall{1}{-1}{2}{-4}$  & $2$ & 2\\
+5 & 4 & 13 & $\matrixsmall{0}{-1}{1}{-5}$  & $9$ & 4\\
+6 & 2 & 5  & $\matrixsmall{0}{-1}{1}{-4}$  & $23/2$ & 4\\
+7 & 1 & 3  & $\matrixsmall{-1}{-1}{-1}{-4}$ & $9$ & 4\\
+8 & 1 & 3  & $\matrixsmall{-1}{-1}{-3}{-1}$ & $9$ & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus identity implies $b<h$ and $n<hL\le267$. Multiplying the transfer
+matrices along all prefixes through $267$ gives exactly the five pairs in
+the theorem. The bounds make this finite check exhaustive for rational $x$.
+
+\paragraph{Why deficit one forces rationality.}
+If there is a single doubled eigenvalue $r$, every algebraic conjugate
+of $r$ is real because the integral characteristic polynomial of $L_n$
+splits over $\mathbb R$. Each conjugate also satisfies the four rational
+polynomial equations $T_x=I$. Hence $r$ has only one conjugate.
+Separability in characteristic zero gives $r\in\mathbb Q$. Of the five
+lengths just found, the earlier finite computation gives $a(20)=15$,
+$a(32)=24$, $a(33)=32$, $a(53)=52$ and $a(106)=105$.
+
+\newpage
+\section*{An integer certificate through length $8000$}
+Set $Y=-2x$ and multiply each transfer step by $2w$. The resulting
+integer polynomial matrix is
+\[
+ K_w(Y)=\begin{pmatrix}2w+Y&2\\ wY&2w\end{pmatrix}.
+\]
+Write $K=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ for
+the product in transfer order, and $s=\prod_i 2w_i$.
+A doubled eigenvalue gives a common zero $Y$ of $a-s,b,c,d-s$.
+For any nonempty word, $a-s$ is monic and all its complex roots have
+absolute value at most $16$. These polynomial bounds are supplied by the
+\href{https://github.com/i-qedaudit/open-math-agents/blob/f8e5a4e13e4875d40f97735855a53625ecf288e0/proofs/oeis-a401899.lean}{earlier spectral certificate}.
+
+Let $H$ be the monic minimal polynomial of such a $Y$ over $\mathbb Q$.
+It has integer coefficients because $Y$ is an algebraic integer, and it
+divides each of the four residual polynomials over $\mathbb Z$. Evaluating
+at $t=1009$ gives
+\[
+  (1009-16)^{\deg H}
+     \ \le\ |H(1009)|\ \le\
+  g_n,\qquad
+  g_n=\gcd\bigl((a-s)(t),b(t),c(t),(d-s)(t)\bigr)
+\]
+whenever $g_n>0$. The first inequality multiplies $|1009-z|\ge993$
+over all roots $z$ of $H$. The second follows from divisibility.
+Consequently $0<g_n<993^2$ forces $\deg H=1$, so the doubled eigenvalue
+$x=-Y/2$ is rational.
+
+The arithmetic check starts at $(a,b,c,d,s)=(1,0,0,1,1)$ and appends
+each edge of the Fibonacci prefix. At $Y=t$ the update is
+\[
+\begin{aligned}
+ (a',b')&=(2w+t)(a,b)+2(c,d),\\
+ (c',d')&=wt(a,b)+2w(c,d),&s'&=2ws .
+\end{aligned}
+\]
+For all $7594$ lengths from $401$ through $8000$ outside $4F_k$,
+the kernel computes $0<g_n\le20000<993^2$. The rational classification
+excludes a doubled eigenvalue at every one of these lengths. The six
+remaining lengths are $4F_{12},\ldots,4F_{17}$, and the earlier
+infinite-family theorem gives the stated counts.
+
+\paragraph{Verification.}
+The accompanying Lean 4 source proves the three conclusions for the
+original weighted Laplacian. The transfer computations use exact rational
+or integer arithmetic. A separate Python program computes the actual
+characteristic polynomial and its gcd with its derivative for every
+$3\le n\le120$. It also checks the large-evaluation bound at $t=769$
+on the same $7594$ lengths, where the largest gcd is $769$.
+
+\paragraph{Attribution.}
+Scott Foltz posed the problem in
+\href{https://oeis.org/A401899}{OEIS A401899}.
+GitHub users \texttt{max-otc} and \texttt{manolosake} contributed the
+upstream Lean statement and its accepted proof, respectively.
+The classification at arbitrary length and the extension through $8000$
+use those original definitions and spectral lemmas.
+
+\end{document}
