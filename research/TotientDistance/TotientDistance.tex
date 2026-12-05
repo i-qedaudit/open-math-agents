@@ -1,0 +1,241 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[hmargin=28mm,vmargin=24mm]{geometry}
+\linespread{1.06}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Prime bands and finite fibers of the totient-divisor gap},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ph}{\varphi}
+\newcommand{\N}{\mathbb N}
+\title{Prime bands and finite fibers\\of the totient-divisor gap}
+\author{\texttt{i-qedaudit}}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+Let $g(d)=d\ph(d)$, where $\ph$ is Euler's totient. Pierre Colmant's
+sequence A396605 measures the distance from an integer $n\ge2$ to the
+closest $g(d)$ for a divisor $d>1$ of $n$ by setting
+\[
+ a(n)=\min_{\substack{d\mid n\\d>1}} |n-g(d)|.
+\]
+For a prime $q$ put $T=q(q-1)$ and
+\[
+ B_q=\{n\ge2:a(n)=n-T\},\qquad
+ E_q=B_q\setminus\{q r:r\text{ prime}\}.
+\]
+For $v\ge1$, write $F(v)=\{n\ge2:a(n)=v\}$ and let $\tau(v)$ count
+the positive divisors of $v$. Colmant conjectured that every member of
+$E_q$ is at most $q^3$, and asked which positive fibers saturate the bound
+$2(\tau(v)-1)$. These are Conjectures 1.18 and 1.25 in his monograph.
+\cite{colmant,oeis}
+
+\begin{theorem}\label{main}
+For $n>q^3$, membership in $B_q$ is equivalent to $n=qr$ for some
+prime $r$. For odd $q$ the largest member of $E_q$ is $q^3$. For
+$q=2$ we have $E_2=\{2\}$. If $q\ge7$ and $p$ is the largest prime
+below $q$, the second largest member of $E_q$ is $q^2p$.
+\end{theorem}
+
+\begin{theorem}\label{fib}
+For every $v\ge1$,
+\[
+ |F(v)|\le \tau(v)-1+\left\lfloor\tfrac12\tau(v)\right\rfloor.
+\]
+For $v\ge2$, equality with Colmant's original bound $2(\tau(v)-1)$
+holds exactly at odd primes. On the full positive domain there is one
+additional equality, $|F(1)|=0=2(\tau(1)-1)$.
+\end{theorem}
+
+\newpage
+\section*{Divisors at the minimum}
+
+A minimizing divisor $d$ divides $n$ and $g(d)$, hence also $a(n)$.
+For $n\in B_q$ this yields $d\mid T$. Moreover, $n\ge T$ and
+$|n-g(d)|=n-T$ imply $g(d)\ge T$. If $q\nmid d$, then $d\mid q-1$
+and $g(d)\le d^2\le(q-1)^2<T$, a contradiction. Thus $q\mid n$.
+For example, $30\in B_5$ and the least prime divisor of $30$ is $2$.
+
+If $n=uv\in B_q$ with $u,v>1$, at least one of $g(u),g(v)$ is at most
+$T$. Indeed the smaller divisor, say $d=\min(u,v)$, satisfies $g(d)\le
+d^2\le n$. A value $g(d)>T$ would place $g(d)$ closer to $n$ than the
+claimed minimum $n-T$. We will also use $g(a)\le g(b)$ when $a\mid b$
+and $b>0$, since $\ph(a)\mid\ph(b)$ in that case.
+
+Suppose now $n=qm\in B_q$ with $m$ composite. Factor $m=rs$ with
+$r$ its smallest prime factor. We have $r\le s$ and $g(qr)>T$,
+because $qr>q$ and $\ph(qr)\ge\ph(q)$. Applying the preceding comparison
+to the complementary divisors $qr$ and $s$ gives
+\begin{equation}\label{cofactor}
+ s\ph(s)\le T.
+\end{equation}
+If $r<s$, the $r-1$ integers from 1 through $r-1$ are coprime to $s$,
+as is the additional integer $s-1$. Thus $m=rs\le s\ph(s)\le T$.
+If $s=r$, then \eqref{cofactor} gives $r(r-1)\le q(q-1)$ and $r\le q$.
+When $r<q$, we even have $r^2\le(q-1)^2<T$. Consequently,
+\begin{equation}\label{short}
+ qm\in E_q \quad\Longrightarrow\quad m\le T\ \text{or}\ m=q^2.
+\end{equation}
+The case $m=1$ also satisfies this implication.
+
+Conversely, if $r$ is prime and $r>q^2$, then $g(r)=r(r-1)\ge2qr$.
+The divisor $q$ gives $T\le qr$, while every divisor of $qr$ greater
+than one other than $q$ is divisible by $r$ and has weight at least
+$g(r)$. This proves the equivalence beyond $q^3$ in Theorem~\ref{main}.
+For odd $q$, the divisors $q^2$ and $q^3$ of the cube have weight at
+least $g(q^2)=q^3(q-1)\ge2q^3$. The divisor $q$ therefore yields
+$q^3\in E_q$, also a consequence of Colmant's prime-power formula
+\cite{colmant}. For $q=2$ the only band indices up to 8 are 2 and 4,
+and $4=2\cdot2$. This gives the binary assertion.
+
+\newpage
+\section*{The upper half of the exceptional range}
+
+\begin{theorem}\label{upper}
+Let $q\ge7$ be prime and $2n>q^2(q-1)$. Then
+\[
+ n\in E_q \quad\Longleftrightarrow\quad
+ n=qrs\ \text{with primes }r\le s\le q .
+\]
+Repeated prime factors are allowed.
+\end{theorem}
+\begin{proof}
+For necessity write $n=qrs$ with $r$ the least prime factor of the
+composite $m=n/q$ and $s=m/r$. The threshold excludes $m=1$.
+By \eqref{cofactor}, $s\ph(s)\le T<2rs$. We show that $s$ is prime.
+
+If $s$ is composite and $r\ge3$, choose prime factors $t,u$ with
+$r\le t\le u$ and $tu\mid s$, using two copies of a repeated prime
+when necessary. If $t=u$, then $\ph(t^2)=t(t-1)\ge2r$.
+If $t<u$, then $\ph(tu)=(t-1)(u-1)\ge2r$. Thus $\ph(s)\ge2r$,
+which contradicts the strict inequality above. If $r=2$, the
+threshold gives $4s>T\ge42$, so $s\ge7$ and $\ph(s)\ge4$.
+For the last bound, an odd integer $k\ge5$ has at least four units
+$1,2,k-2,k-1$. For even $s=2k\ge8$, use $\ph(2k)=\ph(k)$ for odd
+$k$ and $\ph(2k)=2\ph(k)$ for even $k$, with $\ph(k)\ge2$ for $k\ge3$.
+This again contradicts $\ph(s)<2r$. We now have prime $s$, so
+$s(s-1)\le q(q-1)$ forces $s\le q$.
+
+Conversely, take $n=qrs$ as stated. The threshold $2rs>T$ and $s\le q$
+give $q\le2r$. We claim $(r-1)^2\ge2q$. For $r\ge6$ we have
+$(r-1)^2\ge4r\ge2q$. For $r<6$ the prime and size conditions give
+$r=5$, $q=7$. Every single prime divisor $b$ of $n$ has $g(b)\le T$.
+Every pair $b,c$ of the three factors satisfies
+$\ph(bc)\ge(b-1)(c-1)\ge(r-1)^2\ge2q$. The remaining factor is at most
+$q$, so $g(bc)\ge2n$. The same lower bound holds for $g(n)$ by
+divisibility. Since $T\le n$ and $g(q)=T$, the minimum is $n-T$.
+The partner $rs$ is composite, giving $n\in E_q$.
+\end{proof}
+
+For the second largest exception, Bertrand's postulate applied to
+$\lfloor q/2\rfloor$ gives a prime strictly between $q/2$ and $q$
+for odd prime $q\ge7$. Thus the preceding prime $p$ satisfies $2p>q-1$.
+The integer $q^2p$ lies in the range of Theorem~\ref{upper} and is
+exceptional. Every larger exception below the cube would have the form
+$qrs$ with $r\le s\le q$. Since $r<q$ we have $r\le p$, yielding
+$qrs\le q^2p$. This finishes Theorem~\ref{main}.
+
+\newpage
+\section*{The signed candidates for a fiber}
+
+Fix $v\ge1$. By the minimizing-divisor argument every $n\in F(v)$
+has the form
+\[
+ n=g(d)+v\quad\text{or}\quad n=g(d)-v,
+ \qquad d\mid v,\ d>1 .
+\]
+This is Colmant's candidate description \cite{colmant,english}.
+The plus sign gives at most $\tau(v)-1$ candidates. For the minus
+sign the original domain $n\ge2$ requires $g(d)\ge v+2$. Since
+$g(d)\le d^2$, each such $d$ is strictly above $\sqrt v$.
+The map $d\mapsto v/d$ pairs it injectively with a divisor strictly
+below $\sqrt v$. At most $\lfloor\tau(v)/2\rfloor$ divisors can
+therefore contribute the minus sign. This proves the improved bound
+of Theorem~\ref{fib}, allowing for different candidates to coincide.
+
+If $v\ge2$ is composite, then $\tau(v)\ge3$. Hence
+$\tau(v)-1+\lfloor\tau(v)/2\rfloor<2(\tau(v)-1)$.
+For a prime $p$, the only possible minimizing divisor is $p$, giving
+candidates $p^2$ and $p(p-2)$. We recall the verification that both
+belong to the fiber for odd $p$, which was already given by Colmant
+\cite{oeis,english}.
+
+At $p^2$ the divisor $p$ gives gap $p$. The only other eligible divisor
+is $p^2$ itself and $\ph(p^2)=p(p-1)\ge2$, so it gives a gap at least
+$p^2$. For $p\ge3$ set $n=p(p-2)=g(p)-p$. Any divisor divisible by $p$
+has weight at least $g(p)=n+p$. Any divisor $d>1$ with $p\nmid d$
+divides $p-2$. Its totient is at most $d-1$, giving
+\[
+ g(d)\le(p-2)(p-3)=n-3(p-2)\le n-p .
+\]
+The divisor $p$ attains the gap. Thus $F(p)=\{p^2,p(p-2)\}$
+for odd primes and both candidates are distinct. At $p=2$ only
+the positive candidate $4$ is in the domain. At $v=1$ there is no
+divisor $d>1$ of $v$, so the empty fiber attains the zero bound.
+This completes the equality characterization.
+
+The candidate description also gives $n\le v^2$ at every positive
+level. Indeed, $d\le v$ and $\ph(d)\le d-1$, so
+$n\le g(d)+v\le v(v-1)+v$. Thus a computation through index $X$
+contains complete fibers through $\lfloor\sqrt X\rfloor$.
+
+\newpage
+\section*{Finite enumeration and verification}
+
+All exceptional indices can be recovered from a finite list of
+partners. For a prime $q$, use
+\[
+ \{m:q-1\le m\le q(q-1)\}\ \cup\ \{q^2\}.
+\]
+Retain the nonprime $m$ for which $a(qm)+q(q-1)=qm$.
+Divisibility, the lower bound $qm\ge q(q-1)$ and \eqref{short} prove
+that multiplying this list by $q$ gives exactly $E_q$.
+For the infinite tail one has the exact count
+\[
+ \#\{q^3<n\le X:n\in B_q\}
+ =\#\{r\text{ prime}:q^2<r\le \lfloor X/q\rfloor\}.
+\]
+The first four exceptional sets are small.
+\begin{center}
+\begin{tabular}{rl}
+\toprule
+$q$ & $E_q$\\
+\midrule
+2 & $2$\\
+3 & $27$\\
+5 & $20,30,125$\\
+7 & $42,56,147,175,245,343$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The Lean development defines $a(n)$ as a finite minimum over mathlib's
+positive divisors with one removed. The checked statements identify
+the distance with the absolute value of an integer difference and count
+the entire set of indices in each positive fiber. The proof of the
+second maximum uses mathlib's Bertrand theorem. A separate Python sieve
+computes all gaps through $10^6$ by visiting every multiple of every
+eligible divisor. It checks the complete fibers through $v=1000$ and
+reproduces both the OEIS table and the longer table in \cite{english}.
+The code and replays accompany the manuscript.
+
+\begin{thebibliography}{3}
+\bibitem{colmant} P.~Colmant, \emph{Recherches sur les suites d'entiers},
+chapter 1, Propositions 1.12, 1.14 and 1.23, Conjectures 1.18 and
+1.25 (29 November 2026).
+\href{https://doi.org/10.5281/zenodo.24661515}{doi:10.5281/zenodo.24661515}.
+\bibitem{english} P.~Colmant, \emph{On the Distance Between an Integer
+and the Values $d\ph(d)$ of Its Divisors}, Proposition 5 and Theorem 8
+(29 November 2026).
+\href{https://doi.org/10.5281/zenodo.24640142}{doi:10.5281/zenodo.24640142}.
+\bibitem{oeis} P.~Colmant, \emph{The smallest difference between $n$
+and the product of a nontrivial divisor of $n$ with the totient of that
+divisor}, OEIS A396605 (2026).
+\href{https://oeis.org/A396605}{OEIS entry and table}.
+\end{thebibliography}
+\end{document}
