@@ -1,0 +1,231 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\title{The odd and even first corrections for late-growing permutations}
+\author{GitHub \texttt{i-qedaudit}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A permutation of $1,\dots,m$ is late-growing when the sum of its first $k$
+entries is at most $k(m+1)/2$ for every $k$. Its count, divided by $(m-1)!$,
+has excess above one of order $1/m$. We determine the coefficient on each
+parity subsequence. For odd sizes it is $3.203$ to three decimal places.
+For even sizes it lies between $1.27556$ and $1.27573$. Each sufficiently
+large even size has smaller excess than both neighboring odd sizes.
+\end{abstract}
+
+Write $a(m)$ for the count in the abstract (OEIS A147681), and put
+$r_m=a(m)/(m-1)!$ for $m\ge1$. Shah and Kiselev observed the neighboring
+odd--even inequality in footnote 4 of \cite{SK2}. They report a bound of
+order $\log(p)/p$ and discuss the different behavior of the two subsequences.
+Their earlier ratio-limit question \cite{SK1} has a machine-checked convergence
+proof \cite{ratio}. Here we determine the leading term of the excess. Parity
+refers to the size $m$ of the alphabet.
+
+Let $d_1=1$. For $s\ge2$ let $d_s$ be the density at zero of the sum of $s$
+independent uniform random variables on $[-1/2,1/2]$. Its explicit value is
+\begin{equation}\label{e:density}
+d_s=\frac1{(s-1)!}\sum_{j=0}^{\lfloor s/2\rfloor}
+  (-1)^j \binom{s}{j}(s/2-j)^{s-1}.
+\end{equation}
+
+\begin{theorem}\label{t:main}
+The two sums below converge, and
+\[
+  \lim_{\substack{m\to\infty\\m\ {\rm odd}}}m(r_m-1)
+     = C_{\rm odd}=\sum_{s\ge1}\frac{d_s}{s},\qquad
+  \lim_{\substack{m\to\infty\\m\ {\rm even}}}m(r_m-1)
+     = C_{\rm even}=\sum_{\substack{s\ge1\\s\ {\rm even}}}\frac{d_s}{s}.
+\]
+Moreover $C_{\rm odd}-C_{\rm even}\ge1$, $C_{\rm even}\ge1/2$, and for all
+sufficiently large $\ell$, $r_{2\ell}<\min(r_{2\ell-1},r_{2\ell+1})$.
+\end{theorem}
+
+\section{Pointing a letter}
+For a finite set $A$ of distinct integer labels let $E(A)$ count orderings
+whose prefix sums are all nonnegative. Include $E(\varnothing)=1$. For
+$m=|A|\ge1$ write $R(A)=E(A)/(m-1)!$. Replacing $i$ by $m+1-2i$ sends the
+late-growing permutations to these orderings on $A_m=\{m+1-2i:1\le i\le m\}$.
+Thus $r_m=R(A_m)$.
+
+\begin{lemma}\label{l:rec}
+If $A$ has sum zero and $m\ge1$, then
+\[
+ m E(A)=\sum_{\substack{\varnothing\ne B\subseteq A\\\sum B=0}}
+       |B|!\,E(A\setminus B).
+\]
+For a uniform $s$-subset $U_s$ of $A$ this gives
+\begin{equation}\label{e:rec}
+ R(A)-1=\sum_{s=1}^{m-1}\frac1s\,\E[\one_{\{\sum U_s=0\}}R(U_s)] .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Mark a letter in a nonnegative word and let $b$ be the suffix starting at
+the mark. Split the part before the mark as $ua$, cutting just after its
+last prefix with sum zero (the empty prefix qualifies). The prefixes of $u$
+are nonnegative, its total is zero, and every nonempty prefix of $a$ has
+strictly positive sum. The word $ab$ is nonnegative and has sum zero.
+Every prefix of $b$ therefore has sum at least the full sum of $b$. Output
+$u$ and the ordinary linear word $v=ba$.
+
+Conversely take a nonnegative zero-total word $u$ and any nonempty zero-total
+word $v$ on the complementary alphabet. Cut $v=ba$ at its last minimum
+among the prefix sums, including the empty and full prefixes. Since the
+full sum is zero, this cut has positive index. The prefixes of $b$ lie at
+or above its final height. Every nonempty prefix of $a$ is strictly positive.
+Thus $ab$ is nonnegative of total zero. Append it to $u$ and mark the first
+letter of $b$. The defining minimum of $ba$ occurs for the last time at the
+end of $b$. The last zero before the mark in $uab$ is at the end of $u$.
+This proves the bijection. Given the alphabet $B$ of $v$ there are $|B|!$
+choices for $v$. Dividing by $m!$ gives \eqref{e:rec} since
+$(m-s)!(s-1)!/m!=1/(s\binom{m}{s})$ for $s\ge1$.
+\end{proof}
+
+In particular $R(A)\ge1$, with equality if $A$ has no nonempty proper
+zero-sum subset. In an ordered sample of $s$ distinct labels the first
+$s-1$ prescribe the last if the total is to be zero. This bounds its
+probability by $1/(m-s+1)$. Complementation also bounds it by $1/(s+1)$.
+The smaller bound is at most $2/(m+2)$. For $m<64$ the trivial estimate
+$R(A)\le m$ suffices. For $m\ge64$ use $H_{m-1}\le7+m/8\le(m+2)/4$,
+where $H_j=\sum_{i=1}^j1/i$. Inductively \eqref{e:rec} and the bound $64$
+on smaller alphabets give $R(A)\le1+64\cdot 2H_{m-1}/(m+2)\le33\le64$.
+
+\section{A uniform local bound}
+Write $P_m(s)=\Prob(\sum U_s=0)$ on $A_m$.
+\begin{lemma}\label{l:small}
+For $1\le s\le m/2$, $P_m(s)\le160/(m\sqrt{s})$.
+\end{lemma}
+\begin{proof}
+Use labels $0,\ldots,m-1$. The desired uncentered sum is $s(m-1)/2$.
+Expose $k=s-1$ distinct labels in random order. There is at most one
+completion and it must belong to the interval of $m$ possible last labels.
+Thus the first $k$ labels must sum into a particular interval of length
+$m-1$. Conditional on their values, success has probability at most
+$1/(m-k)\le2/m$. It remains to bound the interval probability.
+
+Set $n=\lfloor m/2\rfloor$. Pair $i$ with $i+n$ for $0\le i<n$. When $m$
+is odd there is also the singleton $2n$. Let $e$ record selection of this
+singleton (zero for even $m$). Of the pairs let $j,t,v$ contain one, two
+and zero selected elements. Then $j+2t+e=k$ and $v=n-t-j$.
+Conditional on these occupancies for each named pair, the $j$ orientations
+are independent fair choices. Their contribution is a constant plus $n$
+times a $\mathrm{Bin}(j,1/2)$ variable. The interval meets at most four
+of these levels. Its conditional probability is at most $4/\sqrt{j+1}$.
+Indeed the binomial peak for $j=2h$ is $b_h=\binom{2h}{h}/4^h$ and
+$(2h+1)b_h^2\le1$ by induction using $b_{h+1}/b_h=(2h+1)/(2h+2)$.
+For $j=2h+1$ the peak is $b_h(2h+1)/(2h+2)\le1/\sqrt{2h+2}$.
+
+For fixed $e$ the number of unordered samples in the class $j$ is
+$W_{e,j}=n!\,2^j/(t!\,j!\,v!)$, or zero if the class is infeasible.
+Suppose $k\ge8$ and $j<k/2$. Then $t\ge k/8$ and $v\ge t$ since $k\le n$.
+Exchanging one full and one empty pair for two singles gives
+\[
+ W_{e,j}=\frac{(j+1)(j+2)}{4tv}W_{e,j+2},\qquad
+ \frac{W_{e,j}}{\sqrt{j+1}}\le\frac{16}{\sqrt{k}}W_{e,j+2}.
+\]
+For $j\ge k/2$ use $1/\sqrt{j+1}\le\sqrt{2/k}$. Sum over $e,j$ and divide
+by $\binom{m}{k}$. The shifted class sizes sum to at most $\binom{m}{k}$,
+as do the unshifted sizes in the second bound. This gives
+$\E[1/\sqrt{j+1}]\le(16+\sqrt{2})/\sqrt{k}\le20/\sqrt{k+1}$.
+For $k<8$ the last bound follows from $1/\sqrt{j+1}\le1$. The orientation
+and final-completion bounds now give the stated constant.
+\end{proof}
+
+\section{Fixed blocks and passage to the limit}
+For $m$ even and $s$ odd the target $T=s(m-1)/2$ is a half-integer and
+$P_m(s)=0$. Otherwise $T$ is integral. For fixed $s\ge2$ the number of
+ordered $s$-tuples in $\{0,\ldots,m-1\}^s$ of sum $T$, including repeats, is
+\begin{equation}\label{e:count}
+ \sum_{\substack{0\le j\le s\\jm\le T}}(-1)^j\binom{s}{j}
+     \binom{T-jm+s-1}{s-1}.
+\end{equation}
+This is the coefficient of $z^T$ in $(1-z^m)^s/(1-z)^s$. Dividing by
+$m^{s-1}$ and passing to the limit gives \eqref{e:density}. The term at
+$j=s/2$ has zero limiting contribution. The same density formula follows
+by differentiating the inclusion--exclusion expression for the volume of
+the part of $[0,1]^s$ with coordinate sum at most $x$, at $x=s/2$.
+For a specified collision, fixing the other $s-2$ coordinates determines the two
+equal coordinates from the total. At most $m^{s-2}$ tuples have that collision.
+Removing collisions and dividing by $m(m-1)\cdots(m-s+1)$ proves
+$mP_m(s)\to d_s$ along each allowed parity. For $s=1$ the exact probability
+is $1/m$ at odd $m$ and zero at even $m$.
+
+If a zero-total $s$-tuple has a nonempty proper zero-total block, fix its index
+set. Both this block and its complement have prescribed sum zero in centered
+coordinates. After fixing all coordinates except one from each block, the last
+two are determined. Summing over the at most $2^s$ index sets gives probability
+$O_s(m^{-2})$. Otherwise Lemma~\ref{l:rec} gives $R(U_s)=1$. Since $R\le64$,
+replacing $P_m(s)$ by $\E[\one_{\{\sum U_s=0\}}R(U_s)]$ preserves the scaled
+fixed-$s$ limits.
+
+For $s\le m/2$, the scaled summand in \eqref{e:rec} is at most
+$64\cdot160/s^{3/2}$ by Lemma~\ref{l:small}. For $s>m/2$ put $j=m-s$.
+The zero-sum event agrees with that of the complementary $j$-subset, and
+$R(U_s)\le64$. The upper half of the scaled sum is at most
+\[
+ \sum_{1\le j<m/2}\frac{64\cdot160}{(m-j)\sqrt{j}}=O(m^{-1/2}).
+\]
+Dominated convergence on the lower half gives both limits in
+Theorem~\ref{t:main}. The densities are nonnegative, $d_1=1$ and $d_2=1$,
+giving the two inequalities. Multiplying $r_{m\pm1}-1$ by $m$ in place of
+$m\pm1$ preserves each neighboring limit. This proves the strict comparison
+for all sufficiently large even $m$.
+
+\section{Numerical enclosures}
+For $s\ge2$ Fourier inversion gives
+$d_s=(2/\pi)\int_0^\infty(\sin x/x)^s\,dx$. Indeed the characteristic
+function of a uniform $[-1/2,1/2]$ variable is $\sin(t/2)/(t/2)$ and
+its $s$th power is integrable. Put $G_s=\sqrt{6/(\pi s)}$. We use
+\[
+ G_s(1-9/(20s))-\frac6{\pi s}e^{-s/6}-\frac{2\pi^{-s}}{s-1}
+ \ \le d_s\le\ G_s+\frac{2\pi^{-s}}{s-1}.
+\]
+On $[0,\pi]$, $\sin x/x\le e^{-x^2/6}$. The derivative of
+$(1-x^2/3)\sin x-x\cos x$ equals $x(\sin x-x\cos x)/3\ge0$.
+Integrate $\cot x-1/x\le-x/3$ to get the upper bound.
+On $[0,1]$ use $\sin x/x\ge1-x^2/6$ and
+$\log(1-y)\ge-y-y^2/(2(1-y))$ to obtain
+$\log(\sin x/x)\ge -x^2/6-x^4/60$. Hence the lower integral there is at least
+the integral of $e^{-sx^2/6}(1-sx^4/60)$. The Gaussian fourth moment divided
+by its mass is $27/s^2$. The Gaussian tail beyond $1$ is at most
+$(3/s)e^{-s/6}$. Beyond $\pi$, the absolute integral is at most
+$\int_\pi^\infty x^{-s}dx=\pi^{1-s}/(s-1)$. These estimates give the display.
+
+The accompanying program sums \eqref{e:density} exactly through $N=512$.
+After extracting $G_s/s$ from the tails, the three summed errors are bounded by
+\[
+ \frac3{10N}\sqrt{\frac6{\pi N}},\qquad \frac{48}{N^3},\qquad 3^{-N}.
+\]
+Here $\exp(-s/6)\le72/s^2$ and $\pi>3$. The sum of $s^{-3/2}$ above $N$
+is between $2/\sqrt{N+1}$ and $2/\sqrt N$. Restricting to even $s$ gives
+$1/\sqrt{N+2}$ and $1/\sqrt N$. Rational bounds on $\pi$ from Machin's
+identity and integer square-root enclosures give
+\[
+ 3.20299<C_{\rm odd}<3.20315,\qquad 1.27556<C_{\rm even}<1.27573 .
+\]
+At $m=24,25,26,27$ the published counts give scaled excesses
+$1.196949$, $3.125166$, $1.202825$, $3.134574$ respectively to six decimal places.
+
+\begin{thebibliography}{9}
+\bibitem{SK1} K.\ C.\ Shah and A.\ V.\ Kiselev, \href{https://arxiv.org/abs/2610.08636}
+{arXiv:2610.08636}, Conjecture 3.1.
+\bibitem{SK2} K.\ C.\ Shah and A.\ V.\ Kiselev, \emph{The counts of parity-odd vs even
+late-growing permutations in the group $\mathbb S_{2p-1}$ differ by $(-1)^p$},
+\href{https://arxiv.org/abs/2610.35779}{arXiv:2610.35779}, p.~3, footnote~4.
+\bibitem{ratio} TrureTuring, \href{https://the-omega-institute.github.io/trureturing-mdbook/Problems/shah-kiselev-2026-late-growing-ratio-limit.html}
+{Shah--Kiselev Conjecture 3.1, the late growing ratio}, formalization and proof.
+\bibitem{oeis} OEIS Foundation, \href{https://oeis.org/A147681}{A147681}.
+\end{thebibliography}
+\end{document}
