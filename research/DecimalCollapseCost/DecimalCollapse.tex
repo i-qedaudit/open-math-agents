@@ -1,0 +1,203 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cost}{c}
+\newcommand{\E}{E}
+\newcommand{\ds}{s}
+\title{How many plus signs does a decimal integer need?}
+\author{\texttt{i-qedaudit}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Splitting a decimal integer into contiguous blocks and summing them has a cost
+of one plus sign per cut. We prove that the minimum total cost of reaching one
+digit is unbounded in every residue class modulo nine. For almost all inputs
+with $L$ digits, the minimum cost is $(1+o(1))\log_2 L$. We give explicit
+examples for every budget and two-sided bounds on the first integer that
+requires each number of signs. The finite inequalities use the registered
+Lean definitions of a decimal split and a collapse.
+\end{abstract}
+
+For $x\in\N$, let $\cost(x)$ be the least total number of plus signs needed to
+reach a single digit. At each stage we partition the ordinary decimal expansion
+of the current integer into nonempty blocks and evaluate their sum. Leading
+zeros are permitted in a block. A number below ten has cost zero. For instance,
+$118$ becomes $19$ by adding $1+18$, then $10$ by adding $1+9$, then $1$.
+Let $a(n)$ be the least $x$ with $\cost(x)\ge n$, when such an $x$ exists.
+
+Butler, Graham and Stong give a midpoint strategy and ask whether its
+order of growth, $\log\log x$, is sharp for total sign count \cite{bgs}.
+The entry for OEIS A293929 records the first seven values, from $a(0)=0$
+through Demers's value $a(6)=3003344034004$ \cite{oeis,demers}.
+We establish the following worst-case and typical-case form of the order estimate.
+
+\begin{theorem}\label{main}
+Write $M(L)=\max_{0\le x<10^L}\cost(x)$. Then
+\[
+ M(L)=(1+o(1))\log_2 L,\qquad
+ \frac{\cost(X_L)}{\log_2 L}\longrightarrow 1
+ \quad\hbox{in probability}
+\]
+for $X_L$ uniform on the $L$-digit positive integers. Every $a(n)$ exists,
+$\cost(a(n))=n$, and $a(n+1)>a(n)$. More explicitly, for $t,m\ge0$,
+\[
+ 10^{2^t+2}\ \le\ a(t+5),\qquad
+ a(m+1)\ <\ 10^{\,2^m(2m+10)^2}.
+\]
+Consequently $\log_2\log_{10}a(n)=n+O(\log n)$ as $n\to\infty$.
+\end{theorem}
+
+\section{A family of hard integers}
+
+View a digit $d$ in column $e$ (units have column zero) as $d$ marks of value
+$10^e$. Denote the total number of marks by $\ds(x)$, the digit sum.
+
+\begin{lemma}\label{cover}
+If $\cost(x)\le m$, there is a set $C$ of at most $2^m$ nonnegative integers
+such that every occupied column $e$ of $x$ satisfies
+\[
+ e\le c,\qquad 9(c-e)\le\ds(x)
+ \qquad\text{for some }c\in C.
+\]
+\end{lemma}
+\begin{proof}
+In one split using $k$ cuts, each mark moves down by the position of the
+right edge of its block. There are $k+1$ possible offsets, including zero.
+To evaluate the sum, repeatedly replace ten marks in one column by one in the
+next column. This preserves numerical value and decreases the mark count by
+nine. Upon termination all column counts are decimal digits, so they give the
+canonical expansion of the sum. Follow any original mark through the
+successive carries, assigning it to the new mark whenever it is one of the ten
+being replaced. Its upward displacement counts carries on its path.
+
+In a complete collapse every surviving mark ends in column zero. If $c$ is
+the sum of the downward offsets encountered by an original mark, it has risen
+by $c-e$ columns. The entire trajectory has at most $\ds(x)/9$ carries.
+Taking all sums of one possible offset per stage gives a set of size at most
+$\prod_i(k_i+1)\le 2^{\sum_i k_i}\le2^m$.
+\end{proof}
+
+For $q>2^m$, set $W_q=\sum_{i=0}^{q-1}10^{iq}$. Its digit sum is $q$.
+A center covering column $iq$ must lie between $iq$ and $iq+q/9$, so
+distinct columns require distinct centers. Lemma~\ref{cover} gives
+$\cost(W_q)>m$. Since $W_q\equiv q\pmod9$, this constructs an example in
+every prescribed residue for every budget. It also establishes existence of
+every $a(n)$.
+
+Every input admits a collapse because cutting off the last digit decreases
+each input of at least ten. If $x=a(n)$ and $x\ge10$, any such cut gives
+$y<x$, hence $\cost(y)<n$ by minimality. Thus $\cost(x)=n$. The base case
+is $a(0)=0$. The defining sets are nested, and $a(n)$ drops out of the next
+one, proving strict increase.
+
+\section{Counting inputs with a short collapse}
+
+Let $E_m(L)=\#\{x<10^L:\cost(x)\le m\}$.
+For any fixed integer $D$ that bounds $L+m$ and fixed integer $M\ge m$, put
+$P=20(D+1)$ and $K=P(M+1)$.
+
+\begin{lemma}\label{count}
+For all such $D,M,m,L$,
+\[
+ E_m(L)\le 10K^m\,10^{\,L-\lfloor L/2^m\rfloor}.
+\]
+In particular one can take $K=20(L+m+1)(m+1)$.
+\end{lemma}
+\begin{proof}
+Induct on $m$, keeping $D,M$ fixed. There are at most ten terminal inputs.
+For each other input choose a successful first step of cost $1\le k\le m$.
+Pad its first block with leading zeros to bring the input to width $L$.
+Choose a longest block of width $w$. A description of the split consists of
+its index and the ordered widths of the other $k$ blocks. This gives at
+most $(k+1)(L+1)^k\le[2(D+1)]^k$ descriptions.
+
+For a fixed description, record the digits outside the chosen block and
+the output $y$ of the step. The outside digits form one string of known
+length $L-w$. Their block widths determine their respective values.
+Subtracting their sum from $y$ restores the missing value, and $w$ restores
+its leading zeros. This encoding is injective even if the original input
+had fewer than $L$ digits. Every block value is less than $10^w$, so
+$y<(k+1)10^w\le10^{w+k}$. It needs at most $m-k$ further signs. Therefore
+a fixed description gives at most $10^{L-w}E_{m-k}(w+k)$ possible inputs.
+
+The induction bound applies since $(w+k)+(m-k)\le L+m\le D$.
+Also $L\le(k+1)w\le2^kw$, so
+$\lfloor(w+k)/2^{m-k}\rfloor\ge\lfloor L/2^m\rfloor$.
+Writing $V=10^{L-\lfloor L/2^m\rfloor}$, the contribution of all descriptions
+of cost $k$ is at most
+\[
+ [2(D+1)]^k\,10K^{m-k}\,10^k V
+ =10V P^k K^{m-k}\le 10V P K^{m-1}.
+\]
+For $m\ge1$ this quantity bounds the ten terminal inputs as well.
+Adding the $m$ possible first costs and the terminal case gives at most
+$(m+1)10V P K^{m-1}\le10V K^m$. For $m=0$ the terminal case suffices.
+\end{proof}
+
+A concrete tail bound is convenient. If $m\le t$, $L\le 2^{t+1}$, and
+\[
+ t(t+2)+1+R \ \le\ \lfloor L/2^m\rfloor,
+ \quad\text{then}\quad E_m(L)\,10^R \le 10^L.                 \tag{1}
+\]
+Indeed, $m+1\le 2^t$ and $L+m+1\le3\cdot2^t$ give
+$20(L+m+1)(m+1)\le60\cdot4^t\le10^{t+2}$. Lemma~\ref{count} now gives (1).
+
+\section{Typical cost and records}
+
+For $t\ge0$, every input below $10^{2^t+2}$ collapses with at most $t+4$
+signs. In the base case $x<1000$, cut off the last digit whenever needed.
+The first three upper bounds are $108,19,10$. At the fourth cut the only
+remaining two-digit possibility is $10$, which becomes $1$. For the induction
+step set $j=2^t+1$ and $b=10^j$. An input $x<b^2$ splits into
+$\lfloor x/b\rfloor$ and $x\bmod b$, both below $b$. Their sum is below
+$10b=10^{2^t+2}$. When $x<b$, apply the induction hypothesis directly.
+This proves the upper bound for $M(L)$ and the lower bound on $a(t+5)$.
+
+For large $L$ take $t=\lfloor\log_2 L\rfloor$, $R=t$, and
+\[
+ m=\left\lfloor\log_2\!\left(\frac{L}{t(t+2)+1+t}\right)\right\rfloor
+   =\log_2 L-2\log_2\log_2 L+O(1).
+\]
+Equation (1) bounds the proportion of $L$-digit inputs with cost at most $m$
+by $(10/9)10^{-t}$. The uniform upper bound is $\log_2 L+O(1)$. These two
+estimates imply both limiting assertions in Theorem~\ref{main}.
+
+For the upper bound on the first hard input take $L=2^m(2m+10)^2$,
+$t=2m+8$, and $R=1$. The inequality $(2m+10)^2\le2^{m+9}$ follows by
+induction, giving $L\le2^{t+1}$. The remaining condition in (1) holds since
+$t(t+2)+2\le(2m+10)^2$. At least one input below $10^L$ therefore
+requires more than $m$ signs. Taking logarithms of the two record bounds
+gives the last assertion of Theorem~\ref{main}.
+
+\paragraph{Scope of the formal verification.}
+The accompanying Lean files prove the column covering, the explicit examples
+in every residue, strict increase, the midpoint bound, Lemma~\ref{count},
+inequality (1), and both displayed record bounds against the source
+definitions \cite{statement}. The probability limit and logarithmic
+asymptotics above follow analytically from those finite inequalities.
+The digital root of each first hard input and Demers's proposed quadratic
+recurrence remain open here.
+
+\begin{thebibliography}{9}
+\bibitem{bgs} S.~Butler, R.~Graham and R.~Stong.
+\href{https://mathweb.ucsd.edu/~ronspubs/16_02_insert_and_add.pdf}{Inserting Plus Signs and Adding}.
+\emph{American Mathematical Monthly} 123 (2016), 274--279.
+\bibitem{demers} S.~Demers.
+\href{https://doi.org/10.1080/00029890.2018.1538435}{The smallest number that cannot be
+collapsed using fewer than 6 plus signs is 3003344034004}.
+\emph{American Mathematical Monthly} 126 (2019), 351.
+\bibitem{oeis} OEIS Foundation Inc. \href{https://oeis.org/A293929}{Sequence A293929}.
+\bibitem{statement} Left to Solve. \href{https://github.com/lefttosolve2/open-math-agents/blob/main/statements/oeis-a293929.lean}{Registered definitions for A293929}.
+\end{thebibliography}
+\end{document}
