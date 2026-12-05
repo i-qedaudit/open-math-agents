@@ -1,0 +1,228 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=.94in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\title{When can shifted prime squares have equal successive ratios?}
+\author{\texttt{i-qedaudit}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Zhi-Wei Sun conjectured that two successive-prime ratios of shifted squares
+can agree only in one specified case. We verify this whenever the later
+starting prime is at most $4\cdot10^{18}$, or the earlier starting prime is
+at most $77\,999\,996$, with arbitrary later prime. We obtain a divisor test
+for each pair of gaps and a sixth-power bound on the later prime. As a
+consequence the later primes in all collisions have relative density zero
+among the primes.
+\end{abstract}
+
+Write $p=p_m$, $P=p_{m+1}=p+h$, $q=p_n$, $Q=p_{n+1}=q+H$ for primes
+indexed from one, with $1\le m<n$. A \emph{collision} is an integer
+$-2p<k\le2p$ for which
+\begin{equation}\label{ratio}
+ \frac{k+P^2}{k+p^2}=\frac{k+Q^2}{k+q^2}.
+\end{equation}
+Both denominators are positive. Sun's conjecture in OEIS A263399 asserts
+that the only such $(k,m,n)$ is $(-9,5,11)$. Sun reported checking $n\le2000$
+and also investigated larger ranges for two individual shifts \cite{sun}.
+The wider shift range in the definition of the OEIS sequence gives different
+counts.
+
+\begin{theorem}\label{principal}
+If $q\le4\cdot10^{18}$, or $p\le77\,999\,996$, the only collision is
+\[
+ (p,P,q,Q,k)=(11,13,31,37,-9),\qquad
+ \frac{160}{112}=\frac{1360}{952}=\frac{10}{7}.
+\]
+Every collision with $p>2$ satisfies $64q<H^6$. The number of distinct
+later primes $q<X$ in collisions is $O(X^{5/6})$, and for each fixed shift it
+is $O_k(\sqrt X)$.
+\end{theorem}
+
+\section{A bounded determinant}
+Put $t=Hp-hq$, $T=2pq+hq+Hp$, and $D=H(2q+H)-h(2p+h)$.
+Cross multiplication in \eqref{ratio} gives
+\[
+ (k+p^2)D=h(2p+h)(q^2-p^2)>0,\qquad kD=-tT.
+\]
+Thus $D>0$. Also $t\ne0$, since otherwise $pQ=qP$ would imply that
+the prime $p$ divides the distinct prime $q$ or $P$. In particular $k\ne0$.
+The identity $HT-pD=h(Hq+2p^2+hp)>0$ gives
+\begin{equation}\label{det}
+ |t|p<|k|H,\qquad |t|<2H,\qquad hq<(p+2)H.
+\end{equation}
+Here $H\ge2$ since $q$ is odd. If $h\ge H$, then
+$hq-Hp\ge h(q-p)\ge h^2\ge2H$, a contradiction. Hence $h<H$.
+For $p=2$, \eqref{det} gives $q<4H$.
+
+\newpage
+\section{Finite enumeration at fixed gaps}
+Suppose $p>2$. Write $h=2gu$, $H=2gv$ with $g,u,v>0$, $u<v$.
+Set
+\[
+ a=p+gu,\quad b=q+gv,\quad d=vp-uq,\quad s=vb-ua,\quad C=v^2-u^2.
+\]
+We have $s=D/(4g)>0$, and $t=2gd$ gives $0<|d|<2v$.
+The two linear identities $Ca=vd+us$, $Cb=ud+vs$ and the shift equation
+$ks=-d(ab-g^2uv)$ yield
+\begin{equation}\label{resultant}
+ s\bigl(C^2k+uvds+(u^2+v^2)d^2\bigr)=uvd(g^2C^2-d^2).
+\end{equation}
+In particular $s$ divides an integer determined by $g,u,v,d$ alone.
+
+\begin{lemma}\label{strict}
+The integer on the right of \eqref{resultant} is nonzero and $|d|<gC$.
+\end{lemma}
+\begin{proof}
+Since $u\le v-1$, we have $C\ge2v-1$ and $|d|\le2v-1\le gC$.
+If $d=gC$, substitute in \eqref{resultant}, cancel $s$, and use $Ca=vd+us$
+to obtain $k=-gvp-g^2u(u+v)$. If $d=-gC$, the same substitutions give
+$k=gvp+g^2u(v-u)$. As $gv\ge2$, both values fall outside the allowed interval.
+\end{proof}
+
+\begin{lemma}\label{size}
+The later prime satisfies $q<g^2uv^2|d|C\le g^2v^6$.
+\end{lemma}
+\begin{proof}
+The positive divisor $s$ is at most $uv|d|(g^2C^2-d^2)$. From
+$Cq=vs+ud-gvC$ and Lemma~\ref{strict}, $Cq<vs$. Bounding $s$ now gives
+$q<g^2uv^2|d|C$. The inequalities $4u(v-u)\le v^2$ and $v+u\le2v$
+give $2uC\le v^3$. Apply $|d|<2v$ to finish.
+\end{proof}
+Taking $g=1$ gives $64q<H^6$. For $p=2$, $q<4H\le H^6$.
+For a fixed $k$, nonzero integrality of $t$ and \eqref{det} give
+$p<|k|H$ and $hq<|k|H^2+2H$. Thus
+\begin{equation}\label{fixed}
+ q< (|k|+2)H^2 .
+\end{equation}
+Moreover, for each fixed earlier prime $p$ there can be only finitely many
+later primes in collisions. Indeed \eqref{det} gives $H/q>h/(p+2)>0$,
+whereas $p_{n+1}/p_n\to1$ by the prime number theorem.
+
+\section{Counting later primes}
+Let $A(X)$ count distinct later primes $q<X$ in any collision. For integers
+$B\ge1$ the primes counted in $[B^6,(2B)^6)$ all have $H>B$. The blocks
+of $B$ integers starting at these primes are disjoint and lie below
+$(2B)^6+B$. If their number is $N$, then $NB\le(2B)^6+B$.
+
+\newpage
+In particular $N\le64 B^5+1$. Induction on $j$ gives
+\[
+ A\bigl((2^j)^6\bigr)\le3(2^j)^5.
+\]
+Indeed the new shell at $B=2^j$ is covered by the increase
+$3((2B)^5-B^5)$. By monotonicity this is $A(X)=O(X^{5/6})$.
+Since $\pi(X)\sim X/\log X$, the proportion of primes that occur as a
+later starting prime tends to zero.
+
+For fixed $k$, put $K=|k|+2$ and write $A_k(X)$ for the corresponding count.
+Equation~\eqref{fixed} gives $H>B$ on $[KB^2,K(2B)^2)$. The same packing
+gives at most $4KB+1$ new later primes. Starting with $A_k(K)\le K$ and
+summing over $B=2^j$ gives
+\[
+ A_k\bigl(K(2^j)^2\bigr)\le5K2^j,\qquad A_k(X)=O_k(\sqrt X).
+\]
+These counts give each later prime weight one even if several earlier primes
+or shifts work for it.
+
+\section{The finite computation}
+For odd $p$ take $g=\gcd(h/2,H/2)$, so $\gcd(u,v)=1$. The definition of
+$d$ implies $\gcd(d,uv)=1$. A prime dividing $d,u$ would divide $p$ and
+$P$. A prime dividing $d,v$ would divide $q$ and $Q$. For each pair
+$1\le gu<gv\le599$, enumerate $d$ with $0<|d|<\min(2v,gC)$ and the
+stated coprimality. Factor the five positive integers
+\[
+ u,\quad v,\quad |d|,\quad gC-d,\quad gC+d.
+\]
+Enumerate all positive divisors $s$ of their product and recover
+\[
+ a=(vd+us)/C,\quad b=(ud+vs)/C,\quad k=-d(ab-g^2uv)/s .
+\]
+Keep integral $a,b,k$, odd $p=a-gu\ge3$, odd $q=b-gv\ge p+h$, and
+$-2p<k\le2p$. Primality of the four endpoints and absence of interior primes
+test consecutiveness. The congruence $us\equiv-vd\bmod C$ skips impossible
+divisors. All Miller--Rabin tests use the first twelve prime bases, sufficient
+for unsigned 64-bit integers by Sorenson and Webster \cite{sw}.
+The program uses signed 128-bit arithmetic for products of endpoints and
+checks each divisor extension for overflow.
+
+\begin{center}
+\begin{tabular}{lr}
+\hline
+Parameter tuples $(g,u,v,d)$ & $99\,158\,350$\\
+Divisors giving integral centers and ordered odd endpoints & $34\,545\,022$\\
+Integral shifts in the allowed range & $3\,833\,287$\\
+Pairs of consecutive-prime gaps in this list & $1$\\
+\hline
+\end{tabular}
+\end{center}
+The surviving tuple is $(g,u,v,d,s)=(1,1,3,2,90)$ and gives Sun's example.
+For $p=2$ and $H\le1476$, the inequality $q<4H$ implies $Q<7380$.
+A sieve of Eratosthenes tests every successive odd-prime pair in this range
+and all eight integers $-3\le k\le4$. It finds no collision.
+
+\newpage
+\section{The two prime ranges}
+The exhaustive record table of Oliveira e Silva, Herzog and Pardi
+\cite[Table~8]{records} gives the following upper bounds for gaps starting at $q$.
+The authors also publish first occurrences for individual gap lengths \cite{data}.
+\[
+\begin{array}{l|r}
+\text{range of the later starting prime }q & H\text{ at most}\\
+\hline
+ q<c_1=80\,873\,624\,627\,234\,849 &1198\\
+ c_1\le q<c_2=352\,521\,223\,451\,364\,323 &1272\\
+ c_2\le q\le4\cdot10^{18}&1476
+\end{array}
+\]
+The first range is covered by the divisor search. In the other two ranges
+the inequalities $1272^6<64c_1$ and $1476^6<64c_2$ contradict
+Lemma~\ref{size} for odd $p$. The sieve handles $p=2$. This proves
+the bound on $q$ in Theorem~\ref{principal}.
+
+For $q>4\cdot10^{18}$ use the corrected theorem of Cully-Hugill and Lee
+\cite[Theorem~1 and Table~2]{chl}. Every real $x\ge4\cdot10^{18}$
+has a prime in $(x(1-1/\Delta),x]$ for $\Delta=39\,097\,000$.
+We may weaken this to $\Delta=39\,000\,000$ and take
+$x=q\Delta/(\Delta-1)$. The left endpoint is $q$, so
+$(\Delta-1)H\le q$. By \eqref{det},
+\[
+ (\Delta-1)h<p+2 .
+\]
+For $p=2$ this is impossible. Otherwise $h\ge2$, so $p>77\,999\,996$.
+This proves the bound on $p$ and completes Theorem~\ref{principal}.
+
+\paragraph{Verification.}
+The Lean files prove the determinant, divisor and size inequalities, the
+dyadic counts, and the reduction from the stated numerical gap bounds.
+They also prove the conjecture for $H\le8$ at arbitrary prime indices by
+kernel evaluation. The larger divisor enumeration runs in C++ and Python
+and uses the published prime-gap data. The full uniqueness conjecture at
+arbitrary prime indices remains open.
+
+\begin{thebibliography}{5}
+\bibitem{sun} Z.-W. Sun, \href{https://oeis.org/A263399}{OEIS A263399} (2015).
+\bibitem{records} T. Oliveira e Silva, S. Herzog and S. Pardi,
+\href{https://doi.org/10.1090/S0025-5718-2013-02787-1}{Empirical verification of
+the even Goldbach conjecture and computation of prime gaps up to $4\cdot10^{18}$},
+\emph{Math. Comp.} \textbf{83} (2014), 2033--2060.
+\bibitem{data} T. Oliveira e Silva, \href{https://sweet.ua.pt/tos/gaps.html}{Gaps
+between consecutive primes}, numerical data accompanying the computation.
+\bibitem{chl} M. Cully-Hugill and E. S. Lee,
+\href{https://arxiv.org/pdf/2103.05986v3}{Explicit interval estimates for prime numbers},
+corrected version, 14 September 2022.
+\bibitem{sw} J. P. Sorenson and J. Webster,
+\href{https://doi.org/10.1090/mcom/3134}{Strong pseudoprimes to twelve prime bases},
+\emph{Math. Comp.} \textbf{86} (2017), 985--1003.
+\end{thebibliography}
+\end{document}
