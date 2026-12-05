@@ -1,0 +1,272 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[hmargin=27mm,vmargin=24mm]{geometry}
+\linespread{1.06}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Maximal residue classes and density in the Fibonacci sieve},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\av}{\operatorname{av}}
+\title{Maximal residue classes and density\\in the Fibonacci sieve}
+\author{\texttt{i-qedaudit}}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+Let $F_0=0$, $F_1=1$ and $F_{t+2}=F_{t+1}+F_t$. For $t\ge3$, define
+\[
+ C_t=\{x\in\N:x\equiv F_{t-1}\pmod {F_t}\},\qquad
+ S=\N\setminus\bigcup_{t\ge3} C_t .
+\]
+The increasing enumeration of $S$ is OEIS A292794, beginning
+$0,4,6,10,12,16,22,24$. Ely Golden contributed the sequence in 2017.
+In 2018 M.~F.~Hasler described the sieve and gave the numerical density
+$0.2187\ldots$. There is some redundancy even at small indices.
+For example, $C_6$ consists of the integers $5\bmod 8$ and is contained
+in $C_3$, the odd integers. We determine exactly when a single forbidden
+class contains another and use this to evaluate the limiting density.
+
+\begin{theorem}\label{classes}
+For $a,b\ge3$, set $h_3=1$, $h_a=2$ for even $a\ge4$, and $h_a=4$
+for odd $a\ge5$. Then
+\[
+ C_b\subseteq C_a
+ \quad\Longleftrightarrow\quad b=aq\ \text{for some }q\equiv1\pmod {h_a}.
+\]
+The maximal classes are indexed precisely by
+an odd prime, a power $2^e$ with $e\ge2$, twice a prime $p\ge5$,
+or $pq$ with $p,q>3$ prime and $p\equiv q\equiv3\bmod4$.
+The primes in the last family may coincide.
+\end{theorem}
+
+\begin{theorem}\label{density}
+The natural density $\delta=\lim_{N\to\infty}|S\cap[0,N)|/N$ exists and
+\[
+ 2187158435254497946899712 < 10^{25}\delta < 2187158435254497946899713 .
+\]
+For the sieve stopped at index $T\ge3$, with density $\delta_T$,
+one has $0\le\delta_T-\delta\le6/F_{T+1}$.
+\end{theorem}
+
+For $n\ge4$ put $L_n=\lcm(F_1,\ldots,F_n)$. The OEIS entry asks whether
+$L_n\in S$ for every $n\ge4$. We also prove that the limiting fraction
+of multiples of $L_n$ outside $S$ lies between $1/F_p$ and $3/F_p$,
+where $p$ is the first prime exceeding $n$. For example, when $n=16$
+this gives a fraction between $1/1597$ and $3/1597$. Membership of the
+specific multiple $L_n$ remains open. The included Lean development
+proves all three results, including the strict numerical inequalities.
+
+\newpage
+\section*{Which residue classes contain others?}
+
+The first two elements of $C_b$ are $F_{b-1}$ and $F_{b-1}+F_b$.
+Consequently $C_b\subseteq C_a$ if and only if $F_a\mid F_b$ and
+$F_{b-1}\equiv F_{a-1}\bmod F_a$. The strong divisibility identity
+$\gcd(F_a,F_b)=F_{\gcd(a,b)}$ gives $F_a\mid F_b$ if and only if $a\mid b$
+when $a\ge3$, because $F_j<F_a$ for every $j<a$.
+
+Work modulo $F_a$ and put $u=F_{a+1}=F_{a-1}$ in this residue ring.
+The Fibonacci addition law gives $F_{aq+1}\equiv u^q\bmod F_a$ by
+induction on $q$. Indeed, for the induction step use
+\[
+ F_{a+aq+1}=F_aF_{aq}+F_{a+1}F_{aq+1}.
+\]
+When $b=aq$, $F_{b-1}$ and $F_{b+1}$ agree modulo $F_a$. The remaining
+condition is therefore $u^q=u$. Cassini's identity gives
+$u^2=(-1)^a$, so $u$ is a unit. At $a=3$ it equals $1$.
+For $a\ge4$, the representative $F_{a-1}$ lies strictly between $1$
+and $F_a$. Thus the order of $u$ is $2$ for even $a$.
+For odd $a\ge5$, $F_a>2$, whence $u^2=-1\ne1$ and $u^4=1$.
+The order is $4$. This proves the criterion in Theorem~\ref{classes}.
+
+\paragraph{Classification.}
+A proper inclusion $C_t\subseteq C_a$ forces $a<t$, so descent always
+reaches a maximal class. If $3\mid t$, then $C_t\subseteq C_3$, so only $3$
+can be maximal in this case. For an even $t$ with $3\nmid t$, write
+$t=2^e m$ with $m$ odd. When $e\ge2$ the odd multiplier $m$ gives
+$C_t\subseteq C_{2^e}$. When $e=1$ and $m$ is composite, any prime
+factor $r$ of $m$ gives the proper inclusion $C_t\subseteq C_{2r}$.
+
+For odd composite $t$ coprime to $3$, any prime factor $r\equiv1\bmod4$
+is an admissible multiplier in $t=(t/r)r$. The index $t/r$ is at least
+$5$. If all prime factors are $3\bmod4$ and there are at least three,
+the product of two of them is an admissible multiplier. Hence an odd
+composite maximal index must be a product of two primes $3\bmod4$,
+each exceeding $3$.
+
+Conversely, for a prime index the only divisor at least $3$ is itself.
+At an index $2^e$ any admissible multiplier is odd, hence $1$.
+For $2p$ with $p\ge5$ prime the only proper candidate index is $p$,
+whose multiplier $2$ fails. For $pq$ in the last family the proper
+candidate indices are $p$ and $q$, each leaving a multiplier $3\bmod4$.
+Thus each listed class is maximal. In particular $C_{25}\subseteq C_5$,
+whereas $C_{49}$ is maximal. Here maximality refers throughout to
+containment in another single progression.
+
+\newpage
+\section*{A uniform estimate for stopping the sieve}
+
+Let $S_T=\N\setminus\bigcup_{3\le t\le T} C_t$. For a set
+$A\subseteq\N$ and $N\ge1$ write
+$\av_N(A)=|A\cap[0,N)|/N$. The finite sieve $S_T$ is periodic.
+Its density $\delta_T$ is the proportion surviving in any complete
+period. The sequence $\delta_T$ is decreasing and nonnegative and hence
+has a limit. A bound on frequencies in every initial interval identifies
+that limit with the density of $S$.
+
+\begin{lemma}\label{uniform}
+For every $T\ge3$ and $N\ge1$,
+\[
+ 0\le\av_N(S_T)-\av_N(S)\le\frac{6}{F_{T+1}} .
+\]
+\end{lemma}
+\begin{proof}
+Write $m=F_t$ and $b=F_{t-1}$. The recurrence and monotonicity give
+$m/2\le b<m$. Write $N=km+r$, $0\le r<m$. The number of hits of $C_t$
+in $[0,N)$ is $k+\mathbf 1_{\{r>b\}}$. If $r>b$, then $2r\ge m$, and
+$m(k+1)\le2N$. If $r\le b$, then $mk\le N$. Thus
+\[
+ \av_N(C_t)\le 2/F_t .
+\]
+Only finitely many indices can hit a fixed interval since a hit at $x$
+requires $F_{t-1}\le x$. The union bound over those indices gives
+$\av_N(S_T)-\av_N(S)\le2\sum_{t>T}1/F_t$.
+
+For $j\ge2$, $F_{j+1}/F_j\ge3/2$. Rearranging gives
+\[
+ \frac{1}{F_j}\le3\left(\frac{1}{F_j}-\frac{1}{F_{j+1}}\right),
+ \qquad
+ \sum_{j=s}^{s+\ell-1}\frac{1}{F_j}
+ \le3\left(\frac{1}{F_s}-\frac{1}{F_{s+\ell}}\right).
+\]
+Taking $s=T+1$ bounds the reciprocal tail by $3/F_{T+1}$ and proves
+the lemma.
+\end{proof}
+
+Given $\varepsilon>0$, choose $T$ so that $6/F_{T+1}<\varepsilon/3$ and
+$\delta_T$ is within $\varepsilon/3$ of $\inf_J\delta_J$. For this fixed
+$T$, choose $N$ large enough that $\av_N(S_T)$ is within $\varepsilon/3$
+of $\delta_T$. The lemma proves $\av_N(S)\to\inf_J\delta_J$.
+Passing to the limit in the same inequality proves the cutoff bound
+in Theorem~\ref{density}.
+
+The argument also works after intersecting $S_T$ and $S$ with any fixed
+arithmetic progression $A$. The difference of the two indicators is
+bounded pointwise by the original difference, and $A\cap S_T$ is still
+periodic. This supplies the existence of the conditional frequencies
+used on the final page.
+
+\newpage
+\section*{Computing the density without listing a full period}
+
+For $T=128$ there are $126$ exclusions before simplification.
+Theorem~\ref{classes} leaves $55$ maximal indices. Join two remaining
+indices if their Fibonacci moduli have a common divisor greater than
+one. This graph has $30$ connected components. The moduli of different
+components are relatively prime, so the Chinese remainder theorem
+makes the survival proportions multiply. The largest component is
+\[
+ \{7,11,14,22,49,77,121\}.
+\]
+Another component consists of $4,8,16,32,64,128$. The common period
+given by the least common multiple of the $55$ moduli has $524$
+decimal digits.
+
+Within one component, the intersection of the classes
+$x\equiv a\bmod m$ and $x\equiv b\bmod n$ is empty if
+$a\not\equiv b\bmod\gcd(m,n)$. Otherwise it is one class modulo
+$\lcm(m,n)$. Starting with the unrestricted class, take a residue
+class $D$ and a list of exclusions $C,E_1,\ldots,E_k$. The proportion
+in $D$ that avoids all exclusions is the proportion in $D$ avoiding
+the $E_i$ minus the corresponding proportion in $D\cap C$.
+At the end of the recursion a single class modulo $m$ contributes
+$1/m$. All these operations are on rational numbers.
+
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+$T$ & Classes & Components & $\delta_T$ (rounded) & $6/F_{T+1}$ (rounded)\\
+\midrule
+16 & 10 & 6 & $0.218927998539$ & $3.76\times 10^{-3}$\\
+32 & 18 & 11 & $0.218715898605$ & $1.70\times 10^{-6}$\\
+64 & 32 & 18 & $0.218715843525$ & $3.49\times 10^{-13}$\\
+128 & 55 & 30 & $0.218715843525$ & $1.47\times 10^{-26}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $T=128$ the exact rational $\delta_{128}$ has a $428$-digit numerator
+and a $429$-digit denominator in lowest terms. With $F_{129}=
+407305795904080553832073954$, the endpoints of the resulting enclosure
+have decimal expansions
+\begin{align*}
+ \delta_{128}-6/F_{129}&=0.218715843525449794689971264199\ldots,\\
+ \delta_{128}&=0.218715843525449794689971278930\ldots.
+\end{align*}
+The numerical certificate proves both strict integer comparisons in
+Theorem~\ref{density} by exact kernel reduction. It also checks
+that the displayed groups cover every original exclusion through index
+$128$ and that the groups are independent. An independent Python check
+discovers the groups from their moduli and uses inclusion--exclusion on
+pairwise compatible subsets. It reproduces the interval and, by sieving
+$[0,45694]$, agrees with all $10{,}001$ entries in Golden's table.
+
+\newpage
+\section*{Multiples of the Fibonacci least common multiple}
+
+\begin{theorem}\label{relative}
+Fix $n\ge4$ and let $p$ be the least prime exceeding $n$. The relative
+rejection frequency
+\[
+ R_n=\lim_{N\to\infty}
+ \frac{|\{0\le x<N:L_n\mid x,\ x\notin S\}|}
+      {|\{0\le x<N:L_n\mid x\}|}
+\]
+exists and satisfies $1/F_p\le R_n\le3/F_p$. Consequently $R_n\to0$.
+\end{theorem}
+
+\begin{proof}
+Write $M=L_n$. The preceding uniform estimate gives a limiting density
+for $M\N\cap S$, and the multiples have density $1/M$. Their difference
+and quotient give the displayed limit.
+
+If $M\mid x$ and $x\in C_t$, then $\gcd(M,F_t)$ divides $F_{t-1}$.
+Consecutive Fibonacci numbers are coprime, so $\gcd(M,F_t)=1$.
+For $t<p$ this is impossible. Indeed, choose a maximal class $C_a$
+containing $C_t$. By Theorem~\ref{classes}, $a\mid t$ and $a\le t<p$.
+If $a$ is prime, use $d=a$. For a power of two use $d=4$. For an
+index of the form $2q$ or $qr$ use the odd prime divisor $d=q$.
+In each case $3\le d\le n$ and $d\mid a$, so
+$F_d\ge2$ divides both $M$ and $F_a$. This precludes a hit of $C_a$
+and hence a hit of $C_t$ by any multiple of $M$.
+
+For any remaining $t$, when $\gcd(M,F_t)=1$ the Chinese remainder
+theorem gives joint density $1/(MF_t)$ for $M\N\cap C_t$. Otherwise
+that intersection is empty. At a finite cutoff the relative frequency
+removed by all classes from $p$ onward is at most their sum,
+$\sum_{t\ge p}1/F_t\le3/F_p$. Letting the cutoff increase gives the
+upper bound for $R_n$.
+
+For every $1\le i\le n$, primality of $p>n$ gives
+$\gcd(F_i,F_p)=F_{\gcd(i,p)}=1$. Hence $M$ itself is coprime to $F_p$.
+The class $C_p$ therefore removes exactly the proportion $1/F_p$ of
+all multiples. This proves the lower bound. Finally $p>n$ and
+$F_p\to\infty$, which proves the asserted convergence.
+\end{proof}
+
+\paragraph{Sources and verification.}
+Golden's sequence entry includes Hasler's sieve, indexed values due to
+Jacques Tramu, and the question about $L_n$.
+The first Left to Solve reduction also uses the common-divisor
+obstruction in the proof above. The formal files and verifier accompany
+this paper. \href{https://oeis.org/A292794}{OEIS A292794},
+\href{https://oeis.org/A035105}{OEIS A035105},
+\href{https://github.com/lefttosolve2/open-math-agents/blob/04ce4f6984a829226a7f1e457c5edaec3f2ebdec/reductions/oeis-a292794.R1.lean}{earlier reduction}, and
+\href{https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Fib/Basic.lean}{Mathlib Fibonacci identities}.
+\end{document}
