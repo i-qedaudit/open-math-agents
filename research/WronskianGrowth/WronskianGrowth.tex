@@ -1,0 +1,259 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.92in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Growth of the universal Wronskian constants},pdfauthor={i-qedaudit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\capn}{\mathcal C_n}
+\title{Growth of the universal Wronskian constants}
+\author{\texttt{i-qedaudit}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the universal constants \(c(n)\) of the alternating composition of
+\(2n\) differential operators of order \(n\), we determine the
+quadratic growth constant \(b=2\log(2\pi)-1\) in a claim of
+Zaboronski reported by Shah and Kiselev. We also determine the
+coefficients of \(n\log n\) and \(n\), with remainder \(O(\log^2(n+1))\).
+The adjacent gaps of the cotangent grid give an exact doubly stochastic
+scaling of an interval incidence matrix. Two classical permanent
+inequalities then give the required accuracy.
+\end{abstract}
+
+For \(\partial=\mathrm d/\mathrm dx\) and smooth weights \(w_j\), the
+constant \(c(n)\) is specified by Dzhumadil'daev's operator identity
+\[
+ \sum_{\sigma\in S_{2n}}\operatorname{sgn}(\sigma)
+ (w_{\sigma(0)}\partial^n)\circ\cdots\circ(w_{\sigma(2n-1)}\partial^n)
+ =c(n)\operatorname{Wr}(w_0,\ldots,w_{2n-1})\partial^n ,
+\]
+where the Wronskian uses increasing derivative orders \cite{dz}.
+Thus \(c(1)=1,c(2)=2,c(3)=90\).
+Shah and Kiselev tabulate this sequence as OEIS A392714. Their
+Claim~5.2, attributed to Zaboronski, gives the first two orders with
+\(b\ge 2.6744\). Their Open Problem~1 asks for constraints on the
+coefficients of the six-parameter expansion fitted in Table~8 \cite{sk}.
+Their second paper restates the growth claim in \S7.2 \cite{sk2}.
+Here every logarithm is natural.
+\begin{theorem}\label{main}
+As \(n\to\infty\) through all positive integers,
+\[
+\boxed{\begin{aligned}
+\log c(n)={}&2n^2\log n-\bigl(2\log(2\pi)-1\bigr)n^2\\
+ &{}+n\log n+(2-2\log\pi)n+O\bigl(\log^2(n+1)\bigr).
+\end{aligned}}
+\]
+In particular the constant in Claim~5.2 is \(b=2.67575413281869\ldots\).
+\end{theorem}
+
+\section{Intervals and cyclic sines}
+Put \(m=2n-1\), \(N=mn\), \(h=2n+1\), and \(D=\prod_{k=0}^{2n-1}k!\).
+For \(1\le i<j<h\), set \(T_{ij}(u)=\sum_{r=i}^{j-1}u_r\), and write
+\[
+ V(u)=\prod_{1\le i<j<h}T_{ij}(u),\qquad
+ H_n=[u_1^n\cdots u_m^n]V(u).
+\]
+The operator normalization is
+\begin{equation}\label{coeff}
+                 D c(n)=(n!)^m H_n .
+\end{equation}
+Indeed, specialize \(w_j=x^j\) at zero, where their Wronskian is \(D\).
+The last operator supplies all \(n\) derivatives on the test function
+in the coefficient of \(\partial_x^n\). Each of the preceding \(m\)
+derivatives acts on the remaining weights. Replacing
+\(\partial_x^n f(x)\) by \(n![u^n]f(x+u)\) gives the signed monomial
+determinant on \(0,u_1,u_1+u_2,\ldots,u_1+\cdots+u_m\).
+Its Vandermonde product is \(V\). The coefficient identity for the
+signed nested derivatives is also verified in Lean \cite{formal}.
+
+Let \(\delta=\pi/h,\ s_j=\sin(j\delta)\),
+\(x_j=-\cot(j\delta)\) for \(1\le j<h\), and \(t_r=x_{r+1}-x_r\).
+Then \(t_r=s_1/(s_r s_{r+1})>0\) and
+\(x_j-x_i=s_{j-i}/(s_i s_j)\). For an interval row \(I=(i,j)\) put
+\[
+ q_{I,r}=\begin{cases}
+ t_r/(x_j-x_i),&i\le r<j,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+
+\begin{lemma}\label{balance}
+Every row of \(q\) sums to one and each of its \(m\) columns sums to \(n\).
+\end{lemma}
+\begin{proof}
+The row sum telescopes. For the columns put
+\(F_{ij}=s_i s_j/\sin((j-i)\delta)\) at distinct indices
+\(0\le i,j<h\), with \(F_{ii}=0\). Entries incident to \(0\) vanish.
+Writing \(s_j=\sin((j-i)\delta)\cos(i\delta)+\cos((j-i)\delta)s_i\)
+gives, for \(j\ne i\),
+\[
+ F_{ij}=s_i\cos(i\delta)+s_i^2\cot((j-i)\delta).
+\]
+The cotangents sum to zero by pairing the residues \(k,-k\bmod h\).
+Consequently \(\sum_j F_{ij}=2n s_i\cos(i\delta)\).
+Skew symmetry cancels the contributions with \(i,j\le r\) in the
+sum of the first \(r+1\) rows. On the other hand
+\[
+ \frac{s_r s_{r+1}-s_{r-1}s_r}{s_1}=2s_r\cos(r\delta).
+\]
+Summing this identity from \(1\) through \(r\) yields
+\(\sum_{i\le r<j}F_{ij}=n s_r s_{r+1}/s_1=n/t_r\),
+which gives the column sum.
+\end{proof}
+
+\begin{lemma}\label{cap}
+The exact minimum over positive gaps is
+\[
+ \capn=\min_{u>0}\frac{V(u)}{\prod_r u_r^n}
+      =\frac{V(t)}{\prod_r t_r^n}
+      =\frac{h^{h/2}}{(2\sin(\pi/h))^{nh}} .
+\]
+\end{lemma}
+\begin{proof}
+In each row \(T_{ij}(u)/T_{ij}(t)=\sum_r q_{I,r}(u_r/t_r)\).
+Weighted AM--GM and Lemma~\ref{balance}, followed by a product over the
+rows, show \(V(u)/V(t)\ge\prod_r(u_r/t_r)^n\).
+To compute the value at \(t\), place the \(h\) points
+\(0,\delta,\ldots,(h-1)\delta\) on the circle of angles modulo \(\pi\).
+In the ratio of the product of all pairwise sine distances to the
+\(n\)-th power of the product of all cyclic adjacent sine distances,
+divide each sine distance by \(s_i s_j\), with the factor at vertex
+\(0\) defined as one. Every vertex has degree \(h-1=2n\) in the
+numerator and degree \(2n\) in the denominator. Each edge incident to
+\(0\) becomes one, and all other distances become \(x_j-x_i\).
+This identifies that ratio with \(V(t)/\prod_r t_r^n\).
+Upon multiplying every sine distance by two the ratio is unchanged,
+since \(\binom h2=nh\). These doubled distances are the chords between
+the \(h\)-th roots of unity. At every root the product of the other
+\(h-1\) chord lengths is \(h\), the modulus of the derivative of
+\(z^h-1\). The product over unordered pairs is therefore \(h^{h/2}\).
+Each adjacent chord has length \(2s_1\).
+\end{proof}
+
+\section{The permanent and its error}
+Form an \(N\)-by-\(N\) matrix \(B\) with interval rows \(I\) and
+columns \((r,k)\), \(1\le r\le m,\ 1\le k\le n\). Set
+\(B_{I,(r,k)}=q_{I,r}/n\). Lemma~\ref{balance} makes \(B\) doubly
+stochastic. There are \(H_n\) assignments of an allowed position
+to each interval with every position used \(n\) times. Each has
+\((n!)^m\) lifts to bijections with the labelled columns, and every lift
+has weight \(\prod_r t_r^n/(n^N V(t))\). Hence, by \eqref{coeff},
+\begin{equation}\label{per}
+       c(n)=\frac{n^N\capn}{D}\per B .
+\end{equation}
+
+For an interval \(I\) write \(M_I=\max_r q_{I,r}\) and
+\(k_I=\lfloor n/M_I\rfloor\). In particular \(n\le k_I\le N\),
+since \(1/m\le M_I\le1\).
+\begin{lemma}\label{finite}
+For every \(n\ge1\),
+\[
+ \frac{N!}{N^N}\ \le\ \per B\
+ \le\ \prod_{I}\frac{(k_I!)^{1/k_I}}{k_I}.
+\]
+\end{lemma}
+\begin{proof}
+The lower bound is the van der Waerden permanent theorem
+\cite{gurvits}. For the upper bound each entry in row \(I\) is at most
+\(1/k_I\). Holding the other rows fixed makes the permanent a linear
+functional of that row. Its maximum under the entry bound and the
+row-sum constraint is attained by placing \(1/k_I\) on the \(k_I\)
+largest cofactors. Repeating for all rows increases the permanent
+weakly. Clearing the row denominators gives a zero--one matrix with
+\(k_I\) ones in row \(I\). The Br\'egman--Minc inequality \cite{bregman}
+gives the displayed upper bound.
+\end{proof}
+
+\begin{lemma}\label{rowmax}
+The row maxima satisfy \(\sum_I M_I=O(h\log h)\).
+\end{lemma}
+\begin{proof}
+For \(I=(i,j)\) put \(D_I=\min(i,h-j)\),
+\(K=\min(D_I,j-i)\), and \(d(r)=\min(r,h-1-r)\).
+Every gap in the interval has \(d(r)\ge D_I\). Starting at the
+end of the interval with \(d(r)=D_I\), the first \(K\) gaps have
+\(d(r)+1\le 2D_I\), since \(d\) changes by at most one per step.
+For \(1\le a<h\) one has
+\[
+ \frac{2\min(a,h-a)}h\le s_a\le\frac{\pi\min(a,h-a)}h .
+\]
+For \(a=r,r+1\) the minimum in this formula lies between \(d(r)\)
+and \(d(r)+1\). Thus each of the \(K\) selected gaps is at least
+\(1/\pi^2\) times the largest gap in the interval. It follows that
+\[
+ M_I\le \frac{\pi^2}{K}\le \pi^2
+   \left(\frac1{j-i}+\frac1i+\frac1{h-j}\right).
+\]
+In each of the three sums over all intervals each denominator occurs
+at most \(h\) times. The harmonic sum estimate gives the claim.
+\end{proof}
+
+Integrating the increasing function \(\log x\) between consecutive
+integers gives \(k\log k-k+1\le\log(k!)\le k\log k-k+1+\log k\)
+for \(k\ge1\). Hence the lower bound in Lemma~\ref{finite} gives
+\(\log\per B+N\ge1\). The upper bound contributes at most
+\((1+\log N)/k_I\) per row after adding \(1\).
+Since \(n/M_I<k_I+1\le2k_I\), and the harmonic sum through \(h\) is
+at most \(1+\log h\), Lemma~\ref{rowmax} gives the explicit bound
+\begin{equation}\label{effective}
+  1\le \log\per B+N\le
+  6\pi^2\frac{h}{n}(1+\log N)(1+\log h).
+\end{equation}
+In particular
+\begin{equation}\label{pererr}
+ \log\per B=-N+O\bigl(\log^2(n+1)\bigr).
+\end{equation}
+Combining \eqref{effective} with \eqref{per} gives an explicit error
+bound at every positive order.
+
+\section{Expansion}
+The Barnes \(G\)-function satisfies \(D=G(2n+1)\). Its standard
+Stirling expansion \cite{barnes} yields
+\[
+ \log D=2n^2\log(2n)-3n^2+n\log(2\pi)+O(\log(n+1)).
+\]
+Since \(\log(\sin(\pi/h)/(\pi/h))=O(h^{-2})\), Lemma~\ref{cap} gives
+\[
+\begin{aligned}
+ \log\capn
+ &= (nh+h/2)\log h - nh\log(2\pi)+O(1)\\
+ &= 2n^2\log(n/\pi)+2n\log n
+     +(1+\log(2/\pi))n+O(\log(n+1)).
+\end{aligned}
+\]
+Here \(h=2n+1\) and \(\log(1+1/(2n))=1/(2n)+O(n^{-2})\).
+Substituting both expressions and \eqref{pererr} into \eqref{per},
+with \(N=2n^2-n\), proves Theorem~\ref{main}.
+The two further parameters multiplying \(\log n\) and \(1\) in the
+six-parameter fit \cite[Eq.~(12)]{sk} remain undetermined.
+
+\begin{thebibliography}{9}
+\bibitem{dz} A.\ Dzhumadil'daev, \emph{\(2p\)-commutator on
+differential operators of order \(p\)}, \href{https://arxiv.org/abs/1401.1730}{arXiv:1401.1730}.
+\bibitem{sk} K.\ C.\ Shah and A.\ V.\ Kiselev,
+\emph{New integer sequence OEIS A392714 counts Wronskians:
+fast evaluation via late-growing permutations},
+\href{https://arxiv.org/abs/2610.08636}{arXiv:2610.08636}, \S5.2.
+\bibitem{sk2} K.\ C.\ Shah and A.\ V.\ Kiselev,
+\emph{New integer sequence OEIS A392714 counts Wronskians, II},
+\href{https://arxiv.org/abs/2611.39941}{arXiv:2611.39941}, \S7.2.
+\bibitem{formal} \texttt{i-qedaudit}, \emph{Prime-power valuations of the universal
+Wronskian constants}, Lemma~2 and the formalization of the monomial
+operator identity, \href{https://github.com/i-qedaudit/open-math-agents/tree/4c392655b1104616ec8872b24f9931d88c363ecf/research/WronskianValuation}{signed research commit}.
+\bibitem{gurvits} L.\ Gurvits, \emph{Van der Waerden/Schrijver--Valiant like
+conjectures and stable homogeneous polynomials}, Electron.\ J.\ Combin.\
+15 (2008), R66, \href{https://arxiv.org/abs/0711.3496}{arXiv:0711.3496}.
+\bibitem{bregman} J.\ Radhakrishnan, \emph{An entropy proof of Bregman's
+theorem}, J.\ Combin.\ Theory Ser.\ A 77 (1997), 161--164,
+\href{https://doi.org/10.1006/jcta.1996.2727}{doi:10.1006/jcta.1996.2727}.
+\bibitem{barnes} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/5.17}{\S5.17, Barnes' \(G\)-function}, Eq.~(5.17.5).
+\end{thebibliography}
+\end{document}
