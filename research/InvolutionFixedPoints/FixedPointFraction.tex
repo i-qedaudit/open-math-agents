@@ -1,0 +1,302 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=0.91in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\hypersetup{pdftitle={Fixed points in involutions avoiding 4321 and 4231},pdfauthor={i-qedaudit}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.40em}
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\fp}{\operatorname{fix}}
+\newcommand{\des}{\operatorname{des}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\dd}{\mathrm{d}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Fixed points in involutions avoiding\\[0.18em] 4321 and 4231}\\[0.65em]
+i-qedaudit \qquad 5 December 2026
+\end{center}
+
+Select uniformly among the involutions on \(2m+h\) letters with \(h\) fixed points that
+avoid the decreasing pattern 4321. For each fixed \(h\ge2\), the probability that the
+involution contains the pattern 4231 is
+\begin{equation}
+ \binom h2\sqrt{\frac{\pi}{m}}+O_h(m^{-1}) \qquad(m\longrightarrow\infty).
+ \label{eq:prob}
+\end{equation}
+For \(h=0,1\) this probability is zero for every \(m\). The event records two fixed
+points lying inside a common transposition in the path model of
+Barnabei, Castronuovo and Silimbani \cite[Theorem 8.3]{bcs}.
+
+We obtain \eqref{eq:prob} from a continued fraction that retains the number of fixed
+points. Write \(I_n\) for the involutions on \(n\) letters avoiding both patterns, and put
+\[
+ F(x,y,z)=\sum_{n\ge0}\sum_{\pi\in I_n}x^n y^{\des(\pi)}z^{\fp(\pi)} .
+\]
+Let \(N\) be the unique series with \(N=1+x^2N(N-1+y)\) and \(N(0)=1\). Define
+\[
+ s=xN,\qquad b=N-1+y=\frac{y}{1-xs},\qquad
+ q=\frac{yx^2}{(1-xs)^2},\qquad L=\frac{ys}{(1-s^2)^2}.
+\]
+\textbf{Theorem 1.} Set \(c_1=L(1-q)\) and, for \(j\ge1\), set
+\(c_{2j}=Ls^2q^j\), \(c_{2j+1}=Lq^j\). Then
+\begin{equation}
+ G(z)=\cfrac{1}{1-\cfrac{zc_1}{1-\cfrac{zc_2}{1-\cfrac{zc_3}{\ddots}}}},
+ \qquad A=1+zx\,bG(z),\qquad
+ 1+zxF(x,y,z)=\frac{A}{1-(1-y)zxA}.
+ \label{eq:main}
+\end{equation}
+Each coefficient is determined by finitely many heights. Setting \(z=1\) gives
+\cite[Theorem 8.18]{bcs}. Section~9 of that paper asks for a combinatorial derivation.
+We split its admissible Motzkin paths at the horizontal steps, apply the paper's
+fractional-linear substitution to the resulting gap operator, and pair steps of an
+ordinary weighted Dyck path as in Flajolet's interpretation of continued fractions
+\cite{flajolet}. The pairing identifies every fixed-point coefficient.
+
+\textbf{Theorem 2.} Let \(a_{2m+h,h}=[x^{2m+h}z^h]F(x,1,z)\).
+For fixed \(h\ge2\),
+\[
+ a_{2m+h,h}=
+ \frac{2^h}{h!\sqrt{\pi}}\,4^m m^{h-3/2}
+ -\frac{2^{h-1}}{(h-2)!}\,4^m m^{h-2}
+ +O_h(4^m m^{h-5/2}).
+\]
+For two fixed points there is also an exact count. Among the 4321-avoiding
+involutions of length \(2m+2\) with two fixed points, exactly
+\[
+ 2\cdot4^m-6\binom{2m}{m}+3\Cat_m+\Cat_{m+1}
+\]
+contain 4231, where \(\Cat_m=\binom{2m}{m}/(m+1)\).
+
+\newpage
+\section*{Cutting at fixed points}
+Biane's paths for 4321-avoiding involutions are ordinary Motzkin paths. An up step
+\(U\) opens a transposition, a down step \(D\) closes the oldest open transposition,
+and a horizontal step \(H\) marks a fixed point. Descents correspond to adjacent
+\(UD,UH,HD\). Between two successive horizontal steps, all transpositions open at
+the first must have closed by the second for the path to avoid 4231 \cite[\S\S3,8]{bcs}.
+
+Let \(S_{ij}\) count nonnegative \(U,D\) words from height \(i\) to height \(j\)
+that have at least \(i\) down steps. Give a word \(w\) weight
+\[
+ x^{|w|}y^{\#UD(w)+[w\text{ starts with }D]+[w\text{ ends with }U]} .
+\]
+The condition is equivalent to having at least \(j\) up steps. Reversal followed by
+interchanging \(U,D\) shows \(S_{ij}=S_{ji}\). At the start of a full path the
+initial \(D\) bonus cannot occur, and at its end the final \(U\) bonus cannot occur.
+The initial and final gaps meet the down-step condition automatically. Cutting a
+path with \(h\) horizontal steps gives
+\begin{equation}
+ F(x,y,z)=\sum_{h\ge0}(zx)^h(S^{h+1})_{00}.
+ \label{eq:split}
+\end{equation}
+A word counted by \(S_{ij}\) has at least \(i\) downs and \(j\) ups, hence length at
+least \(i+j\). This bound makes the matrix products coefficientwise finite.
+
+Let \(V_i(u)\) count unrestricted nonnegative suffixes from \(i\), with \(u\)
+marking the final height, internal \(UD\) peaks and the usual final \(U\) bonus.
+Imagine a preceding \(D\), so an initial \(D\) has weight \(x\).
+Ordinary Dyck excursions weighted by their peaks have series \(N\) by the unique
+decomposition \(UADB\) of a nonempty excursion. To descend for the first time by
+one unit costs a Dyck excursion followed by \(D\), with series \(s=xN\).
+Cutting at successive first visits to the minimum \(k\) gives
+\[
+ V_i(u)=V_0(u)\sum_{k=0}^{i}s^{i-k}u^k .
+\]
+A path from zero ending at height \(j>0\) has \(j\) unmatched up steps separated
+by excursions. The final excursion contributes \(N-1+y=b\), since its empty case
+leaves a final \(U\). Thus
+\[
+ V_0(u)=N+\frac{bsu}{1-su}=\frac{N(1-(1-y)xu)}{1-su}.
+\]
+
+For \(i>0\) cut a good gap just after its \(i\)-th down step. The prefix is
+\(U^{a_1}D\cdots U^{a_i}D\), with all \(a_k\ge0\). It stays nonnegative and ends
+at height \(\sum a_k\). The first block earns \(y\) even when \(a_1=0\).
+Each later block earns \(y\) exactly when \(a_k>0\). Its prefix series in the
+final height variable \(v\) is therefore
+\[
+ P_i(v)=\frac{xy}{1-xv}\left(\frac{x(1-(1-y)xv)}{1-xv}\right)^{i-1}
+       =\frac{y\,\omega(v)^i}{1-(1-y)xv},\qquad
+ \omega(v)=\frac{x(1-(1-y)xv)}{1-xv}.
+\]
+The suffix starts immediately after \(D\). Summing \(V_{\sum a_k}\) and using the
+finite geometric sum yields \(\sum_jS_{ij}u^j=V_0(u)(uP_i(u)-sP_i(s))/(u-s)\).
+For \(i=0\) this row is \(V_0(u)\).
+
+\newpage
+\section*{From gap powers to Dyck paths}
+Let \(e_0=(1,0,\ldots)^\top\), \(e(u)_i=u^i\) and \(T=S-(1-y)e_0e_0^\top\).
+This gives the empty gap at ground level weight \(y\). Put
+\[
+ \sigma=1-(1-y)xs,\quad
+ K(u)=u-x-xu^2+(1-y)x^2u=\frac{x}{s}(u-s)(1-su),\quad
+ \lambda(u)=\frac{x(1-(1-y)xu)}{1-xs}.
+\]
+Here \(s(1-xs)=x\sigma\) by the equation for \(N\). Substitution in the row
+formulas, including the changed zeroth row, gives
+\[
+ T e(u)=\frac{y}{K(u)}\{u\,e(\omega(u))-\lambda(u)e(s)\},
+ \qquad T e_0=b\,e(s).
+\]
+The last identity also follows by symmetry from the coefficients of \(V_0(u)\).
+
+Use the coordinates \(\phi(t)=(s+t)/(1+st)\) from \cite[proof of Theorem 8.18]{bcs}.
+The identity \((s-(1-y)x)(1-xs)=yx\) gives
+\(q=x(s-(1-y)x)/(1-xs)=ys^2/\sigma^2\). Direct substitution gives
+\[
+ \omega(\phi(t))=\phi(qt),\qquad
+ (1+st)\lambda(\phi(t))=s+qt,\qquad
+ s(1+st)^2K(\phi(t))=xt(1-s^2)^2.
+\]
+Write \(g(t)=e(\phi(t))/(1+st)=\sum_{j\ge0}g_jt^j\). The preceding identities imply
+\[
+ xTg(t)=\frac{L}{t}\bigl((s+t)(1+sqt)g(qt)-(s+qt)g_0\bigr).
+\]
+The apparent pole at zero cancels. Coefficient extraction expresses \(xTg_j\) as
+\(r_{j+1}g_{j+1}+\alpha_jg_j+r_jg_{j-1}\), omitting the last term for \(j=0\), with
+\[
+ \alpha_0=L(1+s^2q-q),\quad \alpha_j=L(1+s^2q)q^j\ (j\ge1),\quad
+ r_j=Lsq^j\ (j\ge1).
+\]
+Let \(J\) be the symmetric tridiagonal matrix with this diagonal and edges
+\(J_{j-1,j}=r_j\). Since \(g_0=e(s)\) and
+\(e(s)^\top g(t)=1/((1+st)(1-s\phi(t)))=1/(1-s^2)\), all terms with \(j>0\)
+are killed by the row \(e(s)^\top\). Induction on the power gives, for \(h\ge1\),
+\begin{equation}
+ x^h(T^{h+1})_{00}=\frac{xb^2}{1-s^2}(J^{h-1})_{00}.
+ \label{eq:moment}
+\end{equation}
+Only \(g_0,\ldots,g_{h-1}\) enter this computation.
+
+Give a Dyck up step weight 1 and a fall from height \(j\) weight \(c_j\). Mark each
+fall by \(z\). First return at each level gives \(G(z)\) in \eqref{eq:main}.
+Remove the first \(U\) and last \(D\) of a nonempty path. Pair the intervening steps
+at odd heights \(2j+1\). The level pairs \(DU,UD\) have combined weight
+\(c_{2j+1}+c_{2j+2}=\alpha_j\), including \(j=0\). An upward pair has weight 1,
+and a downward pair from \(2j+1\) has weight \(c_{2j}c_{2j+1}=r_j^2\).
+Every closed walk crosses each edge equally often in both directions, so each
+crossing can instead carry the symmetric weight \(r_j\).
+The removed fall weighs \(c_1=xb/(1-s^2)\), proving
+\([z^h]G=c_1(J^{h-1})_{00}\) for \(h\ge1\).
+
+\newpage
+\section*{Reassembling paths and fixing the number of marks}
+Together with \(T_{00}=b\), equation \eqref{eq:moment} gives
+\(\sum_{h\ge0}(zx)^h(T^{h+1})_{00}=bG(z)\).
+For \(w=zx\), let \(Q_M=e_0^\top(I-wM)^{-1}e_0\). The inverse here means its
+formal geometric series. Since \(S=T+(1-y)e_0e_0^\top\), cutting a product at the
+first chosen rank-one term yields
+\(Q_S=Q_T+(1-y)wQ_TQ_S\).
+Equations \eqref{eq:split} and \eqref{eq:moment} give \(Q_S=1+wF\) and
+\(Q_T=1+wbG\), finishing Theorem~1.
+
+For an explicit comparison at \(z=1\), pair the steps at even heights. The diagonal
+is \(c_1\) at zero and \(c_{2j}+c_{2j+1}=L(1+s^2)q^j\) at \(2j>0\).
+The edge product leaving \(2j\) upwards and returning is \(c_{2j+1}c_{2j+2}\).
+Writing \(d=(1-s^2)^2\), the successive positive-height denominators multiplied by
+\(d\) give
+\[
+ D_j=d-ys(1+s^2)q^j,\qquad
+ \Phi=D_1-\cfrac{y^2s^4q^3}{D_2-\cfrac{y^2s^4q^5}{D_3-\cdots}} .
+\]
+Using \(xb=ys/\sigma\) at the root gives
+\[
+ xbG(1)=\frac{ys(1-s^2)}{\sigma(1-s^2)-ys-y^2s^4q/\Phi}.
+\]
+This recovers the bivariate fraction, including its exceptional root weight.
+
+Now set \(y=1\), \(u=x^2\), \(\ee=\sqrt{1-4u}\) with \(\ee(0)=1\).
+The Catalan series \(C(u)=\sum_{k\ge0}\Cat_k u^k=2/(1+\ee)\) equals \(b=N\),
+and \(q=s^2=(1-\ee)/(1+\ee)\). Define \(B_h(u)=x^{-h}[z^h]F(x,1,z)\).
+Here \(F=CG\), and dividing each fall weight by \(x\) gives
+\[
+ w_1=\frac1{\ee},\quad
+ w_{2j}=\frac{1+\ee}{2\ee^2}q^{j+1},\quad
+ w_{2j+1}=\frac{1+\ee}{2\ee^2}q^j\qquad (j\ge1).
+\]
+For \(h=2\) the paths \(UDUD,UUDD\) give \(B_2=C(w_1^2+w_1w_2)\).
+The full class has \((2m+1)\binom{2m}{m}\) objects and series \(\ee^{-3}\).
+Write \(E=\ee^{-1}\). Since \(q=C-1\) and \(C(1+E)=2E\), their difference is
+\[
+ E^3-CE^2-(C-1)^2E^3=2E^2-6E+3C+C^2 .
+\]
+Taking coefficients proves the exact two-fixed-point formula on page~1.
+
+A Dyck path \(P\) of semilength \(h\) with \(r\) returns to zero contributes to \(B_h\)
+\begin{equation}
+ 2^{1-h+r}(1+\ee)^{h-r-1}\ee^{-(2h-r)}q^{A(P)}.
+ \label{eq:skeleton}
+\end{equation}
+Here \(A(P)\) sums the displayed powers of \(q\) over its falls, with a zero
+contribution from height one. Only \(r=1,2\) affect the two largest pole orders.
+There are \(\Cat_{h-1}\) paths with one return, of the form \(UQD\), and for
+\(h\ge2\) there are also \(\Cat_{h-1}\) with two returns by the Catalan convolution.
+
+For a path \(Q\), let \(H(Q)\) be the sum of the starting heights of its down steps
+and \(O(Q)\) the number of such heights that are odd. A fall from height \(k\) in
+\(Q\) becomes one from \(k+1\) in \(UQD\). Twice its contribution to \(A(UQD)\)
+is \(k+3[k\text{ odd}]\). Thus \(2A(UQD)=H(Q)+3O(Q)\).
+
+\newpage
+\section*{The two leading coefficients}
+Write \(H(u),O(u)\) for the generating series of the totals of \(H(Q),O(Q)\)
+over all Dyck paths by semilength. In \(Q=UADB\), let \(|A|\) be the semilength
+of \(A\). The lifted falls in \(A\) gain one each and reverse parity, giving
+\begin{align*}
+ H(Q)&=1+|A|+H(A)+H(B),\\
+ O(Q)&=1+|A|-O(A)+O(B).
+\end{align*}
+The signed subtree contributions cancel in the second equation after summation.
+Hence \(O=uC(C+uC')\), \(H=O+2uCH\). Since
+\(C+uC'=1/\ee\) and \(1-2uC=\ee\),
+\[
+ 2O=\ee^{-1}-1,\qquad 2H=\ee^{-2}-\ee^{-1}.
+\]
+In particular for \(k=h-1\ge1\), the sum of \(H(Q)+3O(Q)\) over paths of size
+\(k\) is \(4^k/2+(k+1)\Cat_k\). This follows by extracting the coefficient of
+\(u^k\) and using \(\binom{2k}{k}=(k+1)\Cat_k\).
+
+In \eqref{eq:skeleton} the one-return paths have leading factor \(2^{2-h}\)
+and relative linear term \(h-2-2A(P)\) since \(q=1-2\ee+O(\ee^2)\).
+The two-return paths have leading factor \(2^{3-h}\). Adding both contributions
+therefore gives
+\[
+ B_h(u)=2^{2-h}\Cat_{h-1}\ee^{-(2h-1)}
+        -2^{h-1}\ee^{-(2h-2)}+O_h(\ee^{-(2h-3)}).
+\]
+For fixed \(h\), formula \eqref{eq:skeleton} is a finite sum of rational functions
+of \(\ee\). Its only possible poles are \(0,-1\), and \(-1\) lies outside the
+principal branch. The expansion holds in a dented neighborhood of \(u=1/4\),
+with analytic continuation to a slit disk of larger radius. Singularity transfer
+\cite{transfer}, or the binomial coefficient asymptotic for the powers of \(1-4u\),
+now gives Theorem~2 since
+\(2^{2-h}\Cat_{h-1}/\Gamma(h-\tfrac12)=2^h/(h!\sqrt\pi)\).
+The first correction to the leading transfer is already of order
+\(4^m m^{h-5/2}\).
+
+There are \(\binom{2m+h}{h}\Cat_m\) paths for the full 4321-avoiding class
+with \(h\) fixed points. Choose a Dyck excursion of semilength \(m\) and the
+\(h\) positions for its horizontal steps. Dividing Theorem~2 by this count proves
+\eqref{eq:prob}. With fewer than two horizontal steps the admissibility condition is vacuous.
+
+\textbf{Verification.} The accompanying Lean files prove the reversible compulsory-down
+cut, the algebraic coordinate identities, the walk contractions at every length and the
+Catalan statistic totals. The connection to involutions uses \cite{bcs}, and the
+asymptotic estimate uses the transfer theorem above. The exact enumeration compares involutions
+through length 10, path polynomials through length 24, and the two leading singular
+coefficients for \(2\le h\le41\).
+
+\begin{thebibliography}{3}\small
+\bibitem{bcs} M. Barnabei, N. Castronuovo and M. Silimbani.
+\emph{Involutions avoiding 4321 and another pattern of length four}.
+\href{https://arxiv.org/abs/2609.39952}{arXiv:2609.39952v1} (2026).
+\bibitem{flajolet} P. Flajolet. Combinatorial aspects of continued fractions.
+\emph{Discrete Math.} 32 (1980), 125--161.
+\href{https://doi.org/10.1016/0012-365X(80)90050-3}{doi:10.1016/0012-365X(80)90050-3}.
+\bibitem{transfer} P. Flajolet and A. Odlyzko. Singularity analysis of generating functions.
+\emph{SIAM J. Discrete Math.} 3 (1990), 216--240.
+\href{https://doi.org/10.1137/0403019}{doi:10.1137/0403019}.
+\end{thebibliography}
+\end{document}
