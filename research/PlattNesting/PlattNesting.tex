@@ -137,9 +137,10 @@ children and parents are
   k(q_t+1)+h&km_t&0\le h<k .
 \end{array}
 \]
-Each edge in the first row crosses every edge in the second row.
-The proper crossings of the rooted tree are exactly the ranks \(t\ge2\).
-The first such rank has \(m_2=p+1\) and \(q_2=p+2\).
+Every first-row child forms an inversion with every second-row child.
+The proper crossings are precisely these pairs at ranks \(t\ge2\).
+For \(k>1\), the first proper group has \(m_2=p+1\) and \(q_2=p+2\).
+For \(k=1\), the first row is empty at every rank.
 \end{theorem}
 \begin{proof}
 A pair can reverse order only inside a single parent block, since the
