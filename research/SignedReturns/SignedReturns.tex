@@ -1,0 +1,127 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\stir}[2]{\genfrac{\{}{\}}{0pt}{}{#1}{#2}}
+\title{Signed counts of permutations by returns of their partial sums}
+\author{GitHub \texttt{i-qedaudit}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+Let $X=\{x_1<\dots<x_n\}$ be a set of real numbers. For a permutation
+$\sigma$ write $s_k=\sum_{i=1}^k x_{\sigma(i)}$ and $s_0=0$.
+We count permutations satisfying $s_k\le0$ for every $k$ and $s_n=0$,
+with each permutation weighted by its ordinary sign in the increasing
+reference order. A \emph{return} is a time $k>0$ at which $s_k=0$,
+including $k=n$ when $n>0$.
+
+\begin{theorem}\label{t:main}
+If $X\ne-X$, the signed count vanishes for every exact return count,
+every specified set of required return times, and every exact set of
+return times. Suppose $X=-X$ and write $n=2q+e$ with $e\in\{0,1\}$,
+$h=q+e$ and $w=(-1)^{qe}$. For exactly $r$ returns the signed count is
+\[
+ w\,(-1)^{h-r}\,r!\stir{h}{r} \qquad (0\le r\le h),
+\]
+where the braces denote Stirling numbers of the second kind. It vanishes
+for $r>h$. The empty permutation contributes $1$ for $r=0$.
+
+For $n>0$ prescribe $0=k_0<k_1<\dots<k_\ell=n$ and let
+$d_i=k_i-k_{i-1}$. If exactly $e$ of the $d_i$ are odd, the signed counts
+with these returns required and with these returns exact are respectively
+\[
+ w\,M(d),\qquad w\,(-1)^{h-\ell} M(d),\qquad
+ M(d)=\frac{q!}{\prod_{i=1}^{\ell}\lfloor d_i/2\rfloor!}.
+\]
+Both counts vanish for all other block lengths.
+\end{theorem}
+
+\paragraph{Required returns.}
+A zero-total block with all its partial sums nonpositive has signed count
+zero unless its set is invariant under negation. For an invariant set
+the count is $+1$ relative to the reference order
+\[
+   -a_q,+a_q,\ -a_{q-1},+a_{q-1},\ \ldots,\ -a_1,+a_1
+\]
+with $a_q>\cdots>a_1>0$ and a final zero when present. This is the
+zero-total signed-walk classification \cite{SB}. Relative to increasing
+order this reference has sign $w$. Two pairs contribute an even number
+of cross inversions, and moving zero to the end crosses $q$ positives.
+
+Fix the set of letters in each prescribed block. Since the running sum
+starts each block at zero, its admissible orders may be chosen independently.
+Their signs multiply with the sign of concatenating the block references.
+A nonzero contribution requires each block to be invariant under negation,
+so their union is invariant as well. Treat each opposite pair and the
+possible zero as a distinct unit. Exchanging two intact pairs, or moving
+zero past a pair, has positive sign. Each surviving assignment of units
+to blocks therefore contributes the same $w$. The odd block receives
+zero when it exists. Distributing $q$ labelled pairs among the blocks
+gives exactly $M(d)$ assignments.
+
+\newpage
+\paragraph{One return.}
+For a fixed word, inclusion--exclusion over its interior zero times gives
+weight $1$ if it has no interior zero, and weight $0$ otherwise. Thus
+the signed count for a single return is the alternating sum of the
+required-return counts, with coefficient $(-1)^{j-1}$ for $j$ blocks.
+When $X\ne-X$ every summand is zero. For invariant $X$, sum over all
+sets of required times having $j$ blocks. Each ordered partition of the
+$h$ units into $j$ nonempty parts gives its own block lengths, by counting
+two letters per pair and one for zero. Summing over lengths therefore
+gives $w\,j!\stir{h}{j}$. For $h>0$ the one-return signed count is
+\[
+ w\sum_{j=1}^{h} (-1)^{j-1}j!\stir{h}{j}=w(-1)^{h-1}.
+\]
+The equality follows by substituting $t=-1$ in
+$t^h=\sum_j\stir{h}{j}\,t(t-1)\cdots(t-j+1)$.
+This polynomial identity counts maps from an $h$-element set to a
+$t$-element set according to the number of image points for every
+positive integer $t$.
+
+\paragraph{Exact times and exact counts.}
+Cut at every return. All blocks must now have one return, at their
+last time. As above, their signed counts vanish unless their letters
+are unions of units. A block containing $h_i$ units contributes
+$(-1)^{h_i-1}$ in its paired reference order. Concatenation supplies
+the global factor $w$, so an assignment to $\ell$ exact blocks contributes
+$w(-1)^{h-\ell}$. For fixed lengths the number of assignments remains
+$M(d)$. Summing over all possible lengths with $r$ blocks counts every
+ordered partition of the $h$ units once, giving $r!\stir{h}{r}$.
+This proves Theorem~\ref{t:main}.
+
+\paragraph{Late-growing permutations.}
+For the labels $1,\ldots,n$ let a permutation be late-growing when
+$\sum_{i=1}^k \sigma(i)\le k(n+1)/2$ at every $k$. Center the labels
+by taking increments $2j-(n+1)$. They form an increasing invariant
+set and their zero prefixes are exactly the times of equality.
+Theorem~\ref{t:main} thus gives the even count minus the odd count
+for each possible set or number of equalities. For $n=6$, the signed
+counts for one, two and three returns are $1,-6,6$. Their sum is $1$.
+Shah and Kiselev proved the total signed count for odd $n$
+\cite[Theorem 2.1]{SK}. OEIS A147681 records the total number of
+late-growing permutations \cite{OEIS}.
+
+The accompanying Lean proofs start from the full permutation group,
+ordinary sign and actual prefix equalities. They give separate cardinality
+identities for the original positive labels. The formal proof derives the
+one-return case by deleting the last letter and the general count by
+splitting at the first return. An independent finite check tests all
+5,044 zero-total subsets of $\{-8,\ldots,8\}$ and all positive-label
+permutations through size nine.
+
+\begin{thebibliography}{9}
+\bibitem{SB} \texttt{i-qedaudit}, \emph{The signed count of permutations with nonpositive partial sums},
+\href{https://github.com/i-qedaudit/open-math-agents/tree/84b36019db756831700f024918d03387e6e2e24a/research/SignedBallot}{proof and formalization} (2026).
+\bibitem{SK} K. C. Shah and A. V. Kiselev, \emph{The counts of parity-odd vs even late-growing
+permutations in the group $\mathbb S_{2p-1}$ differ by $(-1)^p$},
+\href{https://arxiv.org/abs/2610.35779}{arXiv:2610.35779} (2026).
+\bibitem{OEIS} OEIS Foundation, \href{https://oeis.org/A147681}{A147681}.
+\end{thebibliography}
+\end{document}
