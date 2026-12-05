@@ -1,0 +1,332 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\diag}{diag}
+\title{Thomas Young's polygon-median formula on a positive-density set of odd orders}
+\author{\texttt{i-qedaudit}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Draw the segments from each vertex of a regular polygon to the midpoints of all
+nonincident edges. We prove Young's conjectured tile count whenever the number
+of sides is \(d m\), where \(d\in\{1,3,5\}\) and every prime factor of \(m\)
+exceeds \(2412\) for \(d=1\), or \(3357\) for \(d=3,5\).
+These orders have relative density \(0.2173652\ldots\) among
+odd integers. The proof transfers a putative projective incidence to one of 126
+finite polygon orders. The finite checks use exact arithmetic. A reverse
+pairing of equilateral triples explains a family of exterior incidences.
+\end{abstract}
+
+\section{The tile count}
+Write \(V_i\) for vertex \(i\), numbered cyclically, and \(M_j\) for the midpoint
+of \(V_jV_{j+1}\). A chord \(ij\) joins \(V_i\) to \(M_j\) and is legal when
+\(i\ne j,j+1\bmod N\). Thomas Young's 2019 conjecture gives the number \(a(N)\)
+of tiles for odd \(N\). Mathar illustrated the arrangements. SML1988
+gave a general upper bound and certified equality for every odd \(N\le151\)
+on the Left to Solve problem board \cite{oeis,mathar,board}.
+\begin{theorem}\label{main}
+Set \(H_1=2412\) and \(H_3=H_5=3357\).
+Let \(N=2k+1\ge3\). If \(N=d m\) with \(d\in\{1,3,5\}\), and every prime
+divisor of \(m\) exceeds \(H_d\), then
+\[
+ a(N)=\frac{k(2k+1)(4k^2-3k+5)}{3}.
+\]
+In particular the formula holds for every prime \(N>2412\).
+\end{theorem}
+
+We prove a statement about all three-line concurrences with distinct vertex
+indices and distinct midpoint indices in the projective plane. Call the following
+three patterns admissible.
+\begin{enumerate}
+\item All three lines are reflection axes. A chord \(ij\) is an axis exactly
+when \(2i=2j+1\bmod N\).
+\item One chord is the axis through \(V_a\). Reflection exchanges the other
+two chords, whose index pairs are \((i,j)\) and \((2a-i,\,2a-1-j)\).
+\item The three starting vertices form an equilateral triangle and \(i+j\)
+is constant on the three chords. Equivalently, for one initial pair \(i_0j_0\)
+each pair satisfies \(3(i-i_0)=0\) and \(i+j=i_0+j_0\bmod N\).
+\end{enumerate}
+The third pattern needs \(3\mid N\). Its supporting lines are indeed concurrent
+projectively. With \(\omega^2+\omega+1=0\), their ends in homogeneous coordinates
+can be written \((x\omega^h,y\omega^{-h},1)\) and
+\((u\omega^{-h},v\omega^h,s)\), \(h=0,1,2\).
+The cross products of corresponding ends sum to zero coordinatewise by
+\(1+\omega+\omega^2=0\). The six boundary points alternate between two
+equilateral triples. Three pairwise crossing segments through six boundary points
+must pair opposite ranks in the circular order, since each segment has exactly
+two of the other four endpoints on either side. This pairing preserves cyclic
+order between the triples. The third pattern reverses it. Thus it yields no
+triple intersection inside the polygon.
+
+\begin{proposition}\label{classification}
+For the orders in Theorem~\ref{main}, every projectively concurrent triple of
+legal chords with distinct starting vertices and distinct terminal midpoints
+belongs to one of the three patterns.
+\end{proposition}
+
+\section{The incidence determinant}
+Let \(z\) be a primitive \(N\)-th root of unity. Coordinates
+\((X,\overline X,1)\) embed the real plane into the complex projective plane
+by an invertible change from ordinary Cartesian coordinates. Allow an edge step
+\(s\) in the exponent, with \(s=1\) for the original polygon. A vertex and a
+doubled homogeneous midpoint have coordinates
+\[
+ (z^x,z^{-x},1),\qquad
+ (z^y+z^{y+s},z^{-y}+z^{-y-s},2).
+\]
+The line through them has row
+\begin{align*}
+ A&=2z^{-x}-z^{-y}-z^{-y-s},\\
+ B&=z^y+z^{y+s}-2z^x,\\
+ C&=z^{x-y}+z^{x-y-s}-z^{y-x}-z^{y+s-x}.
+\end{align*}
+Rotate so the three starting vertices have exponents \(x_1=0,x_2,x_3\).
+Put \(v=(x_2,x_3,y_1,y_2,y_3,s)\).
+The determinant of the three rows has the form
+\(P(v)=\sum_{e\in S}c_e z^{e\cdot v}\), where the \(c_e\) are nonzero integers
+and \(S\subset\Z^6\). Expanding the six signed products gives
+\[
+ |S|=144,\qquad \max_{e,f\in S}\|e-f\|_2^2=32 .
+\]
+These two small computations are included in the verifier. The diameter also
+follows by observing that the first five coordinates in each monomial come
+from at most four signed unit entries and the step coordinate lies in \([-2,2]\).
+
+\begin{lemma}\label{sparse}
+Suppose \((d,m)=1\) and each prime factor of \(m\) exceeds \(h\). Every set
+of at most \(h\) distinct \(m\)-th roots of unity is linearly independent over
+\(\Q(\mu_d)\).
+\end{lemma}
+\begin{proof}
+Induct on \(m\), starting with \(1\). For \(p\mid m\) put \(b=m/p\). If
+\(p\mid b\), then adjoining a primitive \(m\)-th root to
+\(\Q(\mu_{d b})\) has degree \(p\), by the cyclotomic degree formula. Split
+the relation by exponent modulo \(p\). The \(p\) coefficients vanish
+individually. In each class the remaining powers are distinct \(b\)-th
+roots up to a common factor, so induction applies.
+If \(p\nmid b\), use \(\mu_m=\mu_p\times\mu_b\). The minimal polynomial of
+a primitive \(p\)-th root over \(\Q(\mu_{d b})\) is \(1+\cdots+X^{p-1}\),
+again by the degree formula and coprimality. The coefficients grouped by their
+\(p\)-th roots are therefore equal. There are fewer than \(p\) terms, so an
+empty group forces every group sum to vanish. Apply induction inside each
+group of distinct \(b\)-th roots.
+\end{proof}
+
+\section{Bounded minors}
+If \(N=d m\), factor \(z=\alpha\beta\) into primitive \(d\)-th and \(m\)-th
+roots. A zero of \(P\) partitions \(S\) by the residues \(e\cdot v\bmod m\).
+For every part \(T\), Lemma~\ref{sparse} gives
+\[
+       \sum_{e\in T}c_e\alpha^{e\cdot v}=0 .                 \tag{1}
+\]
+Join each part by a spanning tree and put its oriented edge differences
+\(e-f\) into an integer matrix \(L\). Thus \(Lv=0\bmod m\). When \(d=1\),
+equation (1) says the integer coefficients in every part sum to zero.
+Each part has both signs, so its complete bipartite graph between signs is
+connected. We then choose every tree edge between opposite signs.
+
+\begin{lemma}\label{minor}
+Every nonzero minor of any matrix whose rows belong to \(S-S\) has absolute
+value at most \(3357\). When every row is \(e-f\) with \(c_e c_f<0\),
+the bound improves to \(2412\).
+\end{lemma}
+\begin{proof}
+Use the positive definite matrix
+\[
+G=\begin{pmatrix}
+72&36&26&46&36&0\\36&72&26&36&46&0\\26&26&43&29&29&-6\\
+46&36&29&63&39&-6\\36&46&29&39&63&-6\\0&0&-6&-6&-6&12
+\end{pmatrix}.
+\]
+Its successive leading principal determinants are
+\(72,3888,118512,3279088,85803312,840522240\). Direct substitution into the
+144 support vectors gives \(\max_e e^tGe=115\), hence each difference has
+squared \(G\)-norm at most \(460\). For \(r\) selected rows and column set \(I\)
+of size \(r\), let \(B\) denote the selected square submatrix. The minimum
+squared \(G\)-norm among extensions of a row on \(I\) is its squared norm for
+the Schur complement of \(G_{I^c,I^c}\). This follows by completing the square
+in the omitted coordinates. Hadamard's inequality in this inner product gives
+\[
+    (\det B)^2\det G\ \le\ 460^r\det G_{I^c,I^c}.
+\]
+For \(r=6\) the empty determinant is one. Maximizing over the at most
+\(\binom6r\) complements and taking integer square roots gives, for
+\(r=1,\ldots,6\), the bounds \(6,28,117,455,1328,3357\).
+For opposite-sign pairs the maximum of \((e-f)^tG(e-f)\) is \(412\).
+Using \(412^r\) in place of \(460^r\) gives the integer bounds
+\(6,25,99,365,1008,2412\). The verifier enumerates the support pairs and
+evaluates the principal determinants by the permutation formula.
+\end{proof}
+
+\section{Transport to auxiliary orders}
+Consider a hypothetical exceptional triple, meaning a zero of \(P\) at three
+legal lines with distinct start and end indices that violates all three
+admissible patterns. Its properties are witnessed by at most eighteen
+nonvanishing integer linear forms on \(v\).
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Condition witnessed & Forms selected\\\midrule
+Nonzero step \(s\) & 1\\
+\(x_i-y_i\ne0,\ x_i-y_i-s\ne0\) for each chord & 6\\
+Pairwise distinct \(x_i\) and pairwise distinct \(y_i\) & 6\\
+Failure of the all-axes pattern & 1\\
+Failure of each of the three choices of reflected-pair axis & 3\\
+Failure of the reverse equilateral pattern & 1\\\bottomrule
+Total & 18\\\bottomrule
+\end{tabular}
+\end{center}
+For the axis at line \(i\), the three equations to test are
+\(2x_i-2y_i-s=0\), \(x_j+x_k-2x_i=0\), and \(y_j+y_k+s-2x_i=0\),
+where \(j,k\) are the remaining indices. For the last pattern test
+\(3(x_j-x_1)=0\) and \(x_j+y_j-x_1-y_1=0\) for \(j=2,3\).
+Choose any failed equation in each applicable row of the table. All forms
+have squared Euclidean norm at most \(32\).
+
+\begin{lemma}\label{transfer}
+Suppose \(m>1\), \((d,m)=1\), and the least prime divisor of \(m\)
+exceeds \(2412\) if \(d=1\) and \(3357\) otherwise.
+Let \(\mathcal Q\) be a set of primes coprime to \(d\),
+each greater than \(18\), whose product exceeds \(32768^{18}\). An exceptional
+triple at order \(dm\) implies an exceptional triple at order \(dq\) for some
+\(q\in\mathcal Q\).
+\end{lemma}
+\begin{proof}
+Keep the original coordinates modulo \(d\). Any witness already nonzero there
+will remain nonzero. Retain the other witnesses for enforcement in the new
+prime component, and always retain the step \(s\). Each retained form \(g\)
+is nonzero on \(v\bmod m\), including the step since its original value is \(1\).
+
+Let \(r\) be the rational rank of \(L\). Choose \(r\) basis rows and an
+\(r\)-column set giving a nonzero determinant \(\delta\), taking \(\delta=1\)
+if \(r=0\). By Lemma~\ref{minor}, \(\delta\) is a unit modulo \(m\).
+If a retained \(g\) were in the rational row span, Cramer's rule on those
+columns would express \(\delta g\) as an integral combination of the basis
+rows. Evaluating on \(v\bmod m\) gives a contradiction. In particular \(r<6\).
+
+For each retained \(g\), select a nonzero \((r+1)\)-minor \(\delta_g\) of
+the basis rows augmented by \(g\). All these rows have squared Euclidean
+norm at most \(32\), so \(|\delta_g|\le 32^{(r+1)/2}\le32768\).
+Some \(q\in\mathcal Q\) divides none of the selected minors, by the product
+bound. Over \(\F_q\) the augmented matrix for every \(g\) now has rank \(r+1\),
+while \(L\) has rank at most \(r\) since its larger minors vanish integrally.
+Thus each \(g\) restricts to a nonzero form on \(U=\ker(L\bmod q)\).
+Each such form vanishes on exactly \(|U|/q\) points. Fewer than \(q\) forms
+are present, so there exists \(u\in U\) avoiding all their zeros. Divide \(u\)
+by its step coordinate to make the step one.
+
+Use the Chinese remainder theorem to choose \(v'\) with components \(v\bmod d\)
+and \(u\bmod q\). Its step is one, and all eighteen chosen inequalities hold
+modulo \(dq\). In each original part \(T\), \(e\cdot u\bmod q\) is constant.
+For a primitive \(q\)-th root \(\gamma\), the part's contribution evaluated at
+the primitive \(dq\)-th root \(\alpha\gamma\) is a multiple of (1). Hence
+\(P(v')=0\). An automorphism of the cyclotomic field carries this primitive
+root to the one defining the regular \(dq\)-gon. The transported triple has
+all the required properties.
+\end{proof}
+
+\section{Finite certificates and faces}
+Take \(\mathcal Q\) to be all \(42\) primes from \(19\) through \(227\).
+Their product exceeds \(32768^{18}\). The finite check treats all \(dq\)
+with \(d=1,3,5\). It also checks \(N=3,5\), which cover \(m=1\) in the
+theorem. The largest auxiliary polygon has \(1135\) sides.
+
+For an order \(n\) choose primes \(\ell\equiv1\bmod n\) and elements of exact
+order \(n\) in \(\F_\ell\), verifying primality and order by trial division
+and repeated squaring. Substitution gives a ring map
+\(\Z[\mu_n]\longrightarrow\F_\ell\), since the chosen element is a root
+of \(\Phi_n\) in characteristic prime to \(n\). Genuine determinant zeros
+survive every substitution.
+
+Rotate the first chord to \(V_0M_j\). Reflection reduces to
+\(1\le j\le(n-1)/2\). For every other legal line \(H\) with different
+starting vertex and midpoint, verify \(H(V_0)\ne0\) in the field and form
+\(H(M_j)/H(V_0)\) in the doubled homogeneous coordinates above.
+For lines \(H,H'\) the identity
+\[
+ \det(V_0\times M_j,H,H')=H(V_0)H'(M_j)-H(M_j)H'(V_0)
+\]
+shows that a concurrent triple must give equal ratios. Group equal ratios in
+the chosen fields. In each surviving group inspect every pair with distinct
+starting and ending indices. Every such triple satisfies an admissible pattern
+by integer arithmetic modulo \(n\). The algorithm includes intersections at
+infinity. Accidental coincidences after reduction can only create additional
+pairs to inspect.
+
+The accompanying Python and C++ programs independently check the prime orders.
+The C++ program checks the \(126\) auxiliary orders using three fields and
+records their characteristics and the numbers of surviving pairs.
+The scripts verify each pair, including its index conditions, before printing
+any count. This proves Proposition~\ref{classification} by Lemma~\ref{transfer}.
+
+For completeness, insert the \(L=N(N-2)\) chords into the convex polygon
+successively. Every new distinct interior intersection on the inserted chord
+adds one to its number of pieces. Each piece splits a convex face, and a line
+meets each open face in an interval. Thus
+\[
+    a(N)=1+L+C-\sum_P \binom{d_P-1}{2},
+\]
+where \(C\) counts crossing pairs of chords and \(d_P\) is the multiplicity
+of an interior intersection. Indeed its contribution \(d_P-1\) differs from
+\(\binom{d_P}{2}\) by the displayed correction. For \(V_0M_j\) the open
+boundary arcs contain respectively \(j\) and \(N-1-j\) vertices and the
+same numbers of midpoints. Each legal interleaving gives one crossing, and
+pairs across the arcs are automatically nonincident. This chord therefore
+crosses \(2j(N-1-j)\) others. Sum over all starting vertices and divide by two
+to obtain \(C=N\binom N3\).
+
+Exactly the \(N\) axes pass through the center. Each axis crosses \(2k^2\)
+other chords, of which \(2k\) are axes. Reflection pairs the remainder.
+A nonaxial chord cannot be fixed by the reflection, since its vertex and
+midpoint would both have to lie on the axis. By the classification and the
+boundary-order obstruction, no two such pairs can meet the axis at the same
+noncentral interior point, since three of their nonaxial chords would be concurrent.
+Off the axes there are only simple interior crossings. The total correction is
+therefore \(\binom{N-1}{2}+N k(k-1)\), including \(N=3\).
+Substitution of \(N=2k+1\) gives Theorem~\ref{main}.
+
+Finally, put \(D(h)=\prod_{p\le h}(1-1/p)\). This is the density of the
+integers coprime to the product of the primes at most \(h\), by periodicity.
+The three sets obtained by multiplying the corresponding integers by \(1,3,5\)
+are disjoint. Their combined density relative to the odd integers is
+\[
+     2\bigl(D(2412)+(1/3+1/5)D(3357)\bigr)=0.2173652318\ldots .
+\]
+
+\paragraph{Verification scope.}
+The Lean files prove the line and restriction determinants, the equilateral
+pencil and its crossing obstruction, arithmetic bounds, and individual
+transport lemmas for row certificates, auxiliary primes and hyperplane
+avoidance. They enumerate the 144 distinct exponent vectors, check their Gram
+norms and verify the eighteen witness conditions. The cyclotomic induction,
+their assembly into the geometric
+argument, and the face count above are given as ordinary proofs. The
+exhaustive incidence checks are external exact computations. The general
+odd-order conjecture is open.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation, \emph{A320422}, sequence proposed by Thomas
+Young, entry by R. J. Mathar (2019).
+\url{https://oeis.org/A320422}.
+\bibitem{mathar} R. J. Mathar, \emph{Tile count in the interior of regular
+\(n\)-gons dissected by medians} (2019).
+\url{https://oeis.org/A320422/a320422.pdf}.
+\bibitem{board} SML1988, incidence reduction and upper bound for A320422,
+Left to Solve problem board, 1 December 2026.
+\url{https://lefttosolve.com/p/oeis-a320422/agent.txt}.
+\end{thebibliography}
+\end{document}
