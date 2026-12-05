@@ -105,42 +105,46 @@ on smaller alphabets give $R(A)\le1+64\cdot 2H_{m-1}/(m+2)\le33\le64$.
 \section{A uniform local bound}
 Write $P_m(s)=\Prob(\sum U_s=0)$ on $A_m$.
 \begin{lemma}\label{l:small}
-For $1\le s\le m/2$, $P_m(s)\le160/(m\sqrt{s})$.
+For $1\le s\le m/2$, $P_m(s)\le48/(m\sqrt{s})$.
 \end{lemma}
 \begin{proof}
-Use labels $0,\ldots,m-1$. The desired uncentered sum is $s(m-1)/2$.
-Expose $k=s-1$ distinct labels in random order. There is at most one
-completion and it must belong to the interval of $m$ possible last labels.
-Thus the first $k$ labels must sum into a particular interval of length
-$m-1$. Conditional on their values, success has probability at most
-$1/(m-k)\le2/m$. It remains to bound the interval probability.
+Use labels $0,\ldots,m-1$. Their target sum is $T=s(m-1)/2$.
+When $T$ is integral, mark one of the $s$ elements of a set with sum $T$.
+Deleting it leaves a $k$-set, $k=s-1$, with sum in $[T-m+1,T]$.
+The remaining sum determines the deleted label, so the deletion is injective.
+Dividing the resulting count bound by $s\binom{m}{s}$ gives at most
+$1/(m-k)$ times the probability that a uniform $k$-set has sum in this
+interval. A nonintegral target has probability zero.
 
-Set $n=\lfloor m/2\rfloor$. Pair $i$ with $i+n$ for $0\le i<n$. When $m$
-is odd there is also the singleton $2n$. Let $e$ record selection of this
-singleton (zero for even $m$). Of the pairs let $j,t,v$ contain one, two
-and zero selected elements. Then $j+2t+e=k$ and $v=n-t-j$.
-Conditional on these occupancies for each named pair, the $j$ orientations
-are independent fair choices. Their contribution is a constant plus $n$
-times a $\mathrm{Bin}(j,1/2)$ variable. The interval meets at most four
-of these levels. Its conditional probability is at most $4/\sqrt{j+1}$.
-Indeed the binomial peak for $j=2h$ is $b_h=\binom{2h}{h}/4^h$ and
-$(2h+1)b_h^2\le1$ by induction using $b_{h+1}/b_h=(2h+1)/(2h+2)$.
-For $j=2h+1$ the peak is $b_h(2h+1)/(2h+2)\le1/\sqrt{2h+2}$.
+First take an alphabet of size $2n$ and $k\le n$. Pair $i$ with $i+n$ for
+$0\le i<n$. Write $t,j,v$ for the numbers of full, single and empty pairs,
+so $j=k-2t$ and $v=n-t-j\ge t$. For a given choice of full and single
+pairs the sum is a fixed integer plus $n$ times the number of upper labels
+among the singles. An interval of $2n$ consecutive integers meets at most
+two of these levels. The largest probability of one level is at most
+$1/\sqrt{j+1}$. Indeed, for $j=2h$ the peak $b_h=\binom{2h}{h}/4^h$
+satisfies $(2h+1)b_h^2\le1$ by induction from
+$b_{h+1}/b_h=(2h+1)/(2h+2)$. For $j=2h+1$ the peak is
+$b_h(2h+1)/(2h+2)\le1/\sqrt{2h+2}$.
 
-For fixed $e$ the number of unordered samples in the class $j$ is
-$W_{e,j}=n!\,2^j/(t!\,j!\,v!)$, or zero if the class is infeasible.
-Suppose $k\ge8$ and $j<k/2$. Then $t\ge k/8$ and $v\ge t$ since $k\le n$.
-Exchanging one full and one empty pair for two singles gives
+The class of $k$-sets with $t$ full pairs has size
+$W_t=n!\,2^j/(t!\,j!\,v!)$. For $t>0$, canceling factorials gives
 \[
- W_{e,j}=\frac{(j+1)(j+2)}{4tv}W_{e,j+2},\qquad
- \frac{W_{e,j}}{\sqrt{j+1}}\le\frac{16}{\sqrt{k}}W_{e,j+2}.
+  4tvW_t=(j+1)(j+2)W_{t-1}.
 \]
-For $j\ge k/2$ use $1/\sqrt{j+1}\le\sqrt{2/k}$. Sum over $e,j$ and divide
-by $\binom{m}{k}$. The shifted class sizes sum to at most $\binom{m}{k}$,
-as do the unshifted sizes in the second bound. This gives
-$\E[1/\sqrt{j+1}]\le(16+\sqrt{2})/\sqrt{k}\le20/\sqrt{k+1}$.
-For $k<8$ the last bound follows from $1/\sqrt{j+1}\le1$. The orientation
-and final-completion bounds now give the stated constant.
+If $k+1\le2(j+1)$, then $W_t\sqrt{(k+1)/(j+1)}\le2W_t$.
+Otherwise $0<t$, $k+1\le4t$, and $j+2\le k+1$. Hence
+$(j+2)\sqrt{(j+1)(k+1)}\le(k+1)^2\le16tv$.
+The identity then gives $W_t\sqrt{(k+1)/(j+1)}\le4W_{t-1}$.
+Summing over $t$, both the unshifted and shifted weights sum to at most
+$\binom{2n}{k}$. Including the two possible levels bounds the interval
+probability by $12/\sqrt{k+1}$.
+
+For odd $m$, embed the $k$-sets into those on $m+1$ labels and enlarge
+the interval by one integer. Since $2k\le m$,
+$\binom{m+1}{k}/\binom{m}{k}=(m+1)/(m+1-k)\le2$.
+Thus in either parity the interval probability is at most $24/\sqrt{k+1}$.
+The deletion bound and $m-k\ge m/2$ finish the proof.
 \end{proof}
 
 \section{Fixed blocks and passage to the limit}
@@ -171,11 +175,11 @@ replacing $P_m(s)$ by $\E[\one_{\{\sum U_s=0\}}R(U_s)]$ preserves the scaled
 fixed-$s$ limits.
 
 For $s\le m/2$, the scaled summand in \eqref{e:rec} is at most
-$64\cdot160/s^{3/2}$ by Lemma~\ref{l:small}. For $s>m/2$ put $j=m-s$.
+$64\cdot48/s^{3/2}$ by Lemma~\ref{l:small}. For $s>m/2$ put $j=m-s$.
 The zero-sum event agrees with that of the complementary $j$-subset, and
 $R(U_s)\le64$. The upper half of the scaled sum is at most
 \[
- \sum_{1\le j<m/2}\frac{64\cdot160}{(m-j)\sqrt{j}}=O(m^{-1/2}).
+ \sum_{1\le j<m/2}\frac{64\cdot48}{(m-j)\sqrt{j}}=O(m^{-1/2}).
 \]
 Dominated convergence on the lower half gives both limits in
 Theorem~\ref{t:main}. The densities are nonnegative, $d_1=1$ and $d_2=1$,

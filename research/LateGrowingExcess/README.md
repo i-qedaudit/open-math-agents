@@ -19,9 +19,11 @@ Only even-sized zero-sum blocks survive on the even alphabets. The single letter
 
 ## What Lean checks
 
-The source definition of a late-growing word is linked by a bijection to nonnegative centered words. Lean checks the marked-letter bijection, the exact factorial recurrence for arbitrary zero-sum alphabets, the uniform bound on their normalized counts, the negligible contribution of reducible subsets of each fixed size, the forbidden parity, the one- and two-letter counts, and the passage from local probabilities to both limits and the strict comparison. [Permutation definition](LatePermutations.lean) · [Counting identity](PointedRecurrence.lean) · [Fixed-size error](LocalWeights.lean) · [Parity and pairs](LatticeParity.lean)
+Lean proves both first-order limits for the cardinality of the original set of late-growing permutations. It also proves convergence of both series, the gap of at least one between their sums, and the strict comparison with both neighboring odd sizes for every sufficiently large even size. The final statements have no arithmetic hypotheses. [Main theorems](LateGrowingTheorem.lean) · [Permutation definition](LatePermutations.lean)
 
-The final Lean theorem takes two arithmetic results as hypotheses. One gives a uniform bound for small subset sizes, and the other gives each allowed fixed-size local limit on the odd and even subsequences. Sections 2 and 3 of the manuscript prove them by pairing letters and counting bounded compositions. The interval calculation uses the Fourier estimates in section 4 and exact rational arithmetic in Python. [Final Lean theorem](FirstCorrection.lean) · [Numerical verifier](check_excess.py)
+The marked-letter bijection gives an exact recurrence on arbitrary zero-sum alphabets. For fixed subset size, an inclusion–exclusion count for bounded tuples and a bound on repeated labels give the local limit. For growing subset sizes, pairing labels bounds the probability of zero sum by $48/(m\sqrt{s})$ for $1\le s\le m/2$. These estimates justify passage from the recurrence to the two infinite series. [Counting identity](PointedRecurrence.lean) · [Fixed-size limits](FixedLatticeLimit.lean) · [Uniform bound](LatticeConcentration.lean) · [Passage to the limit](FirstCorrection.lean)
+
+The decimal enclosures use the Fourier tail estimates in section 4 of the manuscript and exact rational arithmetic in Python. [Numerical verifier](check_excess.py)
 
 ## Reproduce the checks
 
